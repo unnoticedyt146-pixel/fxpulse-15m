@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FXPulse 15M — Live Forex, Gold & BTC Signal Terminal</title>
+  <title>FXPulse 15M — Live Crypto, Forex, Gold & Indices Terminal</title>
   <style>
     :root {
       --bg: #070b14;
@@ -17,7 +17,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 1140px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
@@ -44,21 +44,29 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; margin-bottom: 24px;
     }
-    .chart-bar {
+    .chart-top-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 12px;
+      gap: 10px; margin-bottom: 10px;
     }
-    .chart-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .chart-title { font-size: 0.98rem; font-weight: 700; color: var(--text); }
     .chart-title span { color: var(--accent); }
-    .pair-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 5px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--accent); color: #070b14; border-color: var(--accent);
+    }
+    .pair-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .pair-tab {
       background: #090f1d; color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
     .pair-tab:hover, .pair-tab.active {
       background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent);
     }
-    #tv_chart_container { height: 430px; width: 100%; border-radius: 10px; overflow: hidden; }
+    #tv_chart_container { height: 440px; width: 100%; border-radius: 10px; overflow: hidden; }
 
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
@@ -105,8 +113,8 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>FXPulse <span>15M</span> — Live Forex, Gold &amp; BTC Signals</h1>
-        <p id="lastUpdated">Scanning 24/7 BTC &amp; London/NY 15M Confluence Setups...</p>
+        <h1>FXPulse <span>15M</span> — 20-Pair Crypto, Forex, Gold &amp; Indices</h1>
+        <p id="lastUpdated">Scanning 24/7 Crypto &amp; London/NY 15M Confluence Setups...</p>
       </div>
       <a class="tg-btn" id="tgChannelBtn" href="https://t.me/FXPulse15MSignals" target="_blank" rel="noopener">
         Instant Telegram Alerts
@@ -116,16 +124,22 @@
     <div class="stats">
       <div class="stat-box"><small>Active Signals</small><strong id="activeCount">0</strong></div>
       <div class="stat-box"><small>Completed Wins (TP1/TP2)</small><strong id="winCount" style="color:var(--buy)">0</strong></div>
-      <div class="stat-box"><small>Strategy Timeframe</small><strong>15M Intraday</strong></div>
+      <div class="stat-box"><small>Monitored Pairs</small><strong>20 Pairs (15M)</strong></div>
       <div class="stat-box"><small>Risk : Reward</small><strong>1:2 &amp; 1:3 ATR</strong></div>
     </div>
 
     <!-- Live TradingView 15M Chart -->
     <section class="chart-section" id="chartSection">
-      <div class="chart-bar">
+      <div class="chart-top-bar">
         <div class="chart-title">Live 15M Chart: <span id="activeChartPair">BTC/USD</span></div>
-        <div class="pair-tabs" id="pairTabs"></div>
+        <div class="cat-tabs" id="catTabs">
+          <button class="cat-btn active" onclick="setCategory('ALL')">All (20)</button>
+          <button class="cat-btn" onclick="setCategory('CRYPTO')">Crypto (5)</button>
+          <button class="cat-btn" onclick="setCategory('METALS_INDICES')">Metals &amp; Indices (4)</button>
+          <button class="cat-btn" onclick="setCategory('FOREX')">Forex (11)</button>
+        </div>
       </div>
+      <div class="pair-tabs" id="pairTabs"></div>
       <div id="tv_chart_container"></div>
     </section>
 
@@ -137,22 +151,51 @@
     const MY_TELEGRAM_CHANNEL = "https://t.me/FXPulse15MSignals";
     document.getElementById("tgChannelBtn").href = MY_TELEGRAM_CHANNEL;
 
-    const TV_SYMBOLS = {
-      "BTC/USD": "COINBASE:BTCUSD",
-      "XAU/USD": "OANDA:XAUUSD",
-      "EUR/USD": "FX:EURUSD",
-      "GBP/USD": "FX:GBPUSD",
-      "USD/JPY": "FX:USDJPY",
-      "AUD/USD": "FX:AUDUSD",
-      "USD/CAD": "FX:USDCAD",
-      "GBP/JPY": "FX:GBPJPY"
+    const PAIR_CONFIG = {
+      // Crypto (24/7)
+      "BTC/USD": { tv: "COINBASE:BTCUSD",    cat: "CRYPTO",         unit: "pts" },
+      "ETH/USD": { tv: "COINBASE:ETHUSD",    cat: "CRYPTO",         unit: "pts" },
+      "SOL/USD": { tv: "COINBASE:SOLUSD",    cat: "CRYPTO",         unit: "pts" },
+      "XRP/USD": { tv: "BITSTAMP:XRPUSD",    cat: "CRYPTO",         unit: "pts" },
+      "BNB/USD": { tv: "BINANCE:BNBUSDT",    cat: "CRYPTO",         unit: "pts" },
+
+      // Metals & Indices
+      "XAU/USD": { tv: "OANDA:XAUUSD",       cat: "METALS_INDICES", unit: "p" },
+      "XAG/USD": { tv: "OANDA:XAGUSD",       cat: "METALS_INDICES", unit: "p" },
+      "NAS100":  { tv: "OANDA:NAS100USD",    cat: "METALS_INDICES", unit: "pts" },
+      "US30":    { tv: "OANDA:US30USD",      cat: "METALS_INDICES", unit: "pts" },
+
+      // Forex Majors & Crosses
+      "EUR/USD": { tv: "FX:EURUSD",          cat: "FOREX",          unit: "p" },
+      "GBP/USD": { tv: "FX:GBPUSD",          cat: "FOREX",          unit: "p" },
+      "USD/JPY": { tv: "FX:USDJPY",          cat: "FOREX",          unit: "p" },
+      "AUD/USD": { tv: "FX:AUDUSD",          cat: "FOREX",          unit: "p" },
+      "USD/CAD": { tv: "FX:USDCAD",          cat: "FOREX",          unit: "p" },
+      "GBP/JPY": { tv: "FX:GBPJPY",          cat: "FOREX",          unit: "p" },
+      "EUR/JPY": { tv: "FX:EURJPY",          cat: "FOREX",          unit: "p" },
+      "USD/CHF": { tv: "FX:USDCHF",          cat: "FOREX",          unit: "p" },
+      "NZD/USD": { tv: "FX:NZDUSD",          cat: "FOREX",          unit: "p" },
+      "EUR/GBP": { tv: "FX:EURGBP",          cat: "FOREX",          unit: "p" },
+      "AUD/JPY": { tv: "FX:AUDJPY",          cat: "FOREX",          unit: "p" }
     };
 
+    let currentCategory = "ALL";
     let currentPair = "BTC/USD";
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("onclick").includes(`'${cat}'`));
+      });
+      renderPairTabs();
+    }
 
     function renderPairTabs() {
       const tabs = document.getElementById("pairTabs");
-      tabs.innerHTML = Object.keys(TV_SYMBOLS).map(pair => `
+      const filteredPairs = Object.keys(PAIR_CONFIG).filter(pair =>
+        currentCategory === "ALL" || PAIR_CONFIG[pair].cat === currentCategory
+      );
+      tabs.innerHTML = filteredPairs.map(pair => `
         <button class="pair-tab ${pair === currentPair ? 'active' : ''}" onclick="loadChart('${pair}', false)">
           ${pair}
         </button>
@@ -160,7 +203,7 @@
     }
 
     function loadChart(pair, shouldScroll = true) {
-      if (!TV_SYMBOLS[pair]) return;
+      if (!PAIR_CONFIG[pair]) return;
       currentPair = pair;
       document.getElementById("activeChartPair").innerText = pair;
       renderPairTabs();
@@ -171,7 +214,7 @@
       if (typeof TradingView !== "undefined") {
         new TradingView.widget({
           autosize: true,
-          symbol: TV_SYMBOLS[pair],
+          symbol: PAIR_CONFIG[pair].tv,
           interval: "15",
           timezone: "Etc/UTC",
           theme: "dark",
@@ -214,21 +257,21 @@
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
-          const initialPair = (list[0] && TV_SYMBOLS[list[0].pair]) ? list[0].pair : "BTC/USD";
+          const initialPair = (list[0] && PAIR_CONFIG[list[0].pair]) ? list[0].pair : "BTC/USD";
           loadChart(initialPair, false);
         }
 
         const grid = document.getElementById('signalGrid');
         if (!list.length) {
           grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
-            Waiting for next 15M high-probability setup...
+            Waiting for next 15M high-probability setup across 20 pairs...
           </div>`;
           return;
         }
 
         grid.innerHTML = list.map(s => {
           const stClass = s.status.includes('TP2') ? 'TP2' : s.status.includes('TP1') ? 'TP1' : s.status.includes('SL') ? 'SL' : '';
-          const unit = s.pair === 'BTC/USD' ? 'pts' : 'p';
+          const unit = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].unit) ? PAIR_CONFIG[s.pair].unit : 'p';
           return `
             <div class="card">
               <div class="card-top">
