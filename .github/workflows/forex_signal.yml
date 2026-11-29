@@ -29,10 +29,10 @@ jobs:
 
       - name: Run 15M Scanner & Auto Video Generator
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
-          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
+          WHATSAPP_PHONE: \${{ secrets.WHATSAPP_PHONE }}
+          WHATSAPP_APIKEY: \${{ secrets.WHATSAPP_APIKEY }}
         run: python bot.py
 
       - name: Commit updated signals.json
