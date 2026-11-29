@@ -20,14 +20,31 @@ WHATSAPP_APIKEY = os.getenv("WHATSAPP_APIKEY", "").strip()
 SIGNALS_FILE = Path("signals.json")
 
 PAIRS = {
-    "BTC/USD": {"ticker": "BTC-USD",  "pip": 1.0,    "digits": 2, "is_crypto": True},
-    "XAU/USD": {"ticker": "GC=F",     "pip": 0.10,   "digits": 2, "is_crypto": False},
-    "EUR/USD": {"ticker": "EURUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False},
-    "GBP/USD": {"ticker": "GBPUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False},
-    "USD/JPY": {"ticker": "USDJPY=X", "pip": 0.01,   "digits": 3, "is_crypto": False},
-    "AUD/USD": {"ticker": "AUDUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False},
-    "USD/CAD": {"ticker": "USDCAD=X", "pip": 0.0001, "digits": 5, "is_crypto": False},
-    "GBP/JPY": {"ticker": "GBPJPY=X", "pip": 0.01,   "digits": 3, "is_crypto": False},
+    # Crypto (24/7)
+    "BTC/USD": {"ticker": "BTC-USD",  "pip": 1.0,    "digits": 2, "is_crypto": True,  "is_index": False},
+    "ETH/USD": {"ticker": "ETH-USD",  "pip": 0.10,   "digits": 2, "is_crypto": True,  "is_index": False},
+    "SOL/USD": {"ticker": "SOL-USD",  "pip": 0.01,   "digits": 2, "is_crypto": True,  "is_index": False},
+    "XRP/USD": {"ticker": "XRP-USD",  "pip": 0.0001, "digits": 4, "is_crypto": True,  "is_index": False},
+    "BNB/USD": {"ticker": "BNB-USD",  "pip": 0.10,   "digits": 2, "is_crypto": True,  "is_index": False},
+
+    # Metals & Indices (Mon-Fri London/NY)
+    "XAU/USD": {"ticker": "GC=F",     "pip": 0.10,   "digits": 2, "is_crypto": False, "is_index": False},
+    "XAG/USD": {"ticker": "SI=F",     "pip": 0.01,   "digits": 3, "is_crypto": False, "is_index": False},
+    "NAS100":  {"ticker": "NQ=F",     "pip": 1.0,    "digits": 2, "is_crypto": False, "is_index": True},
+    "US30":    {"ticker": "YM=F",     "pip": 1.0,    "digits": 2, "is_crypto": False, "is_index": True},
+
+    # Forex Majors & Crosses (Mon-Fri London/NY)
+    "EUR/USD": {"ticker": "EURUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "GBP/USD": {"ticker": "GBPUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "USD/JPY": {"ticker": "USDJPY=X", "pip": 0.01,   "digits": 3, "is_crypto": False, "is_index": False},
+    "AUD/USD": {"ticker": "AUDUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "USD/CAD": {"ticker": "USDCAD=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "GBP/JPY": {"ticker": "GBPJPY=X", "pip": 0.01,   "digits": 3, "is_crypto": False, "is_index": False},
+    "EUR/JPY": {"ticker": "EURJPY=X", "pip": 0.01,   "digits": 3, "is_crypto": False, "is_index": False},
+    "USD/CHF": {"ticker": "USDCHF=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "NZD/USD": {"ticker": "NZDUSD=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "EUR/GBP": {"ticker": "EURGBP=X", "pip": 0.0001, "digits": 5, "is_crypto": False, "is_index": False},
+    "AUD/JPY": {"ticker": "AUDJPY=X", "pip": 0.01,   "digits": 3, "is_crypto": False, "is_index": False},
 }
 
 
@@ -156,7 +173,7 @@ def analyze_pair(pair_name, cfg, existing_signals):
     now_utc = datetime.now(timezone.utc)
     is_crypto = cfg.get("is_crypto", False)
 
-    # Crypto (BTC/USD) runs 24/7; Forex & Gold run Mon-Fri during London + NY sessions (07:00 - 20:00 UTC)
+    # Crypto runs 24/7; Forex, Metals & Indices run Mon-Fri during London + NY sessions (07:00 - 20:00 UTC)
     if not is_crypto:
         if now_utc.weekday() >= 5 or not (7 <= now_utc.hour <= 20):
             return None
@@ -242,7 +259,7 @@ def main():
                 signals.insert(0, sig)
                 new_count += 1
                 emoji = "🟢 BUY" if sig["type"] == "BUY" else "🔴 SELL"
-                unit = "pts" if cfg.get("is_crypto") else "pips"
+                unit = "pts" if (cfg.get("is_crypto") or cfg.get("is_index")) else "pips"
                 safe_reason = html.escape(sig["reason"])
                 msg = (
                     f"<b>{emoji} SIGNAL — {sig['pair']} (15M)</b>\n\n"
@@ -259,8 +276,8 @@ def main():
         except Exception as e:
             print(f"Error scanning {pair_name}: {e}")
 
-    # Keep latest 40 signals
-    db["signals"] = signals[:40]
+    # Keep latest 60 signals
+    db["signals"] = signals[:60]
     save_signals(db)
     print(f"Scan complete. New signals: {new_count}")
 
