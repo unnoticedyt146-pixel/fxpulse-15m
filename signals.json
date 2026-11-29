@@ -1,6 +1,40 @@
 {
-  "updated_at": "2026-11-29 12:49 UTC",
+  "updated_at": "2026-11-29 12:56 UTC",
   "signals": [
+    {
+      "id": "BNBUSD_1795956990",
+      "pair": "BNB/USD",
+      "timeframe": "15M",
+      "type": "SELL",
+      "entry": 545.02,
+      "sl": 547.51,
+      "tp1": 540.05,
+      "tp2": 537.56,
+      "pips_sl": 24.9,
+      "pips_tp1": 49.7,
+      "confidence": 86,
+      "reason": "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
+      "status": "ACTIVE",
+      "candle_time": "2026-11-29 12:30:00+00:00",
+      "created_at": "2026-11-29 12:56 UTC"
+    },
+    {
+      "id": "XRPUSD_1795956989",
+      "pair": "XRP/USD",
+      "timeframe": "15M",
+      "type": "SELL",
+      "entry": 0.9233,
+      "sl": 0.9285,
+      "tp1": 0.9128,
+      "tp2": 0.9076,
+      "pips_sl": 52.4,
+      "pips_tp1": 104.8,
+      "confidence": 84,
+      "reason": "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
+      "status": "ACTIVE",
+      "candle_time": "2026-11-29 12:30:00+00:00",
+      "created_at": "2026-11-29 12:56 UTC"
+    },
     {
       "id": "BTCUSD_1795956571",
       "pair": "BTC/USD",
