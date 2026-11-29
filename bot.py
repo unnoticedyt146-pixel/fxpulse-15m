@@ -1,3 +1,4 @@
+import html
 import json
 import os
 from datetime import datetime, timezone
@@ -9,12 +10,12 @@ import yfinance as yf
 # ==========================================
 # CONFIGURATION (GitHub Secrets Theke Nibe)
 # ==========================================
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "YOUR_TELEGRAM_BOT_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "@FXPulse15MSignals")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "@FXPulse15MSignals").strip()
 
 # Optional: Free Personal WhatsApp Alert (CallMeBot)
-WHATSAPP_PHONE = os.getenv("WHATSAPP_PHONE", "")
-WHATSAPP_APIKEY = os.getenv("WHATSAPP_APIKEY", "")
+WHATSAPP_PHONE = os.getenv("WHATSAPP_PHONE", "").strip()
+WHATSAPP_APIKEY = os.getenv("WHATSAPP_APIKEY", "").strip()
 
 SIGNALS_FILE = Path("signals.json")
 
@@ -62,6 +63,8 @@ def send_telegram(text):
     try:
         r = requests.post(url, json=payload, timeout=15)
         print("Telegram status:", r.status_code)
+        if r.status_code != 200:
+            print("Telegram response:", r.text)
     except Exception as e:
         print("Telegram error:", e)
 
@@ -178,7 +181,7 @@ def analyze_pair(pair_name, cfg, existing_signals):
         bullish_close = close > open_p and close > ema20
         if pulled_back and bullish_close and 42 <= rsi <= 65:
             signal_type = "BUY"
-            reason = "Uptrend (EMA 50>200) + EMA20 Pullback Bounce + RSI Momentum"
+            reason = "Uptrend (EMA 50 > 200) + EMA20 Pullback Bounce + RSI Momentum"
             confidence = min(91, int(80 + (rsi - 42) * 0.45))
 
     # SELL SETUP: Strong Downtrend + EMA20 Rejection + Bearish Close + RSI Momentum
@@ -187,7 +190,7 @@ def analyze_pair(pair_name, cfg, existing_signals):
         bearish_close = close < open_p and close < ema20
         if pulled_back and bearish_close and 35 <= rsi <= 58:
             signal_type = "SELL"
-            reason = "Downtrend (EMA 50<200) + EMA20 Rejection + RSI Momentum"
+            reason = "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum"
             confidence = min(91, int(80 + (58 - rsi) * 0.45))
 
     if not signal_type:
@@ -240,6 +243,7 @@ def main():
                 new_count += 1
                 emoji = "🟢 BUY" if sig["type"] == "BUY" else "🔴 SELL"
                 unit = "pts" if cfg.get("is_crypto") else "pips"
+                safe_reason = html.escape(sig["reason"])
                 msg = (
                     f"<b>{emoji} SIGNAL — {sig['pair']} (15M)</b>\n\n"
                     f"🎯 <b>Entry Now:</b> <code>{sig['entry']}</code>\n"
@@ -247,7 +251,7 @@ def main():
                     f"✅ <b>Take Profit 1:</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']} {unit})\n"
                     f"🚀 <b>Take Profit 2:</b> <code>{sig['tp2']}</code>\n\n"
                     f"📊 <b>Setup Strength:</b> {sig['confidence']}%\n"
-                    f"💡 <b>Confluence:</b> {sig['reason']}\n"
+                    f"💡 <b>Confluence:</b> {safe_reason}\n"
                     f"⏰ {sig['created_at']}"
                 )
                 send_telegram(msg)
