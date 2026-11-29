@@ -181,7 +181,6 @@
         const vw = srcVideo.videoWidth;
         const vh = srcVideo.videoHeight;
 
-        // 1. Blurred Zoomed Full-Screen Background
         ctx.save();
         ctx.filter = "blur(28px) brightness(0.45) contrast(1.15)";
         const coverScale = Math.max(W / vw, H / vh) * 1.1;
@@ -190,7 +189,6 @@
         ctx.drawImage(srcVideo, (W - bw) / 2, (H - bh) / 2, bw, bh);
         ctx.restore();
 
-        // 2. Crisp Foreground Frame with Subtle Dynamic Zoom Pulse
         const boxX = 55, boxY = 345, boxW = W - 110, boxH = 1210;
         const zoom = 1 + Math.sin(progress * Math.PI * 2) * 0.025;
         const fitScale = Math.min(boxW / vw, boxH / vh) * zoom;
@@ -211,7 +209,6 @@
         roundRect(boxX, boxY, boxW, boxH, 28, null, "#38bdf8", 3);
       }
 
-      // 3. Top Header & Hook
       roundRect(300, 75, 480, 56, 28, "rgba(15, 23, 42, 0.95)", "#38bdf8", 2.5);
       ctx.fillStyle = "#38bdf8";
       ctx.font = "800 28px system-ui, sans-serif";
@@ -229,7 +226,6 @@
       ctx.font = "800 34px system-ui, sans-serif";
       ctx.fillText(sub.slice(0, 42), W / 2, 265);
 
-      // 4. Bottom CTA Banner
       roundRect(55, 1595, W - 110, 215, 28, "rgba(15, 23, 42, 0.95)", "#38bdf8", 2.5);
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 36px system-ui, sans-serif";
