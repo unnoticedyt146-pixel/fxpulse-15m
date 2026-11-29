@@ -20,7 +20,7 @@
     .container { max-width: 1180px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
     }
     .brand h1 { font-size: 1.5rem; letter-spacing: -0.5px; }
     .brand h1 span { color: var(--accent); }
@@ -29,6 +29,17 @@
       background: #0088cc; color: #fff; text-decoration: none; font-weight: 700;
       padding: 11px 18px; border-radius: 10px; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px;
     }
+
+    /* Adsterra Responsive Wrappers */
+    .ad-slot {
+      width: 100%; display: flex; justify-content: center; align-items: center;
+      margin: 22px 0; overflow-x: auto; text-align: center;
+    }
+    .ad-native-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin: 20px 0;
+    }
+
     .stats {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px; margin-bottom: 20px;
@@ -42,7 +53,7 @@
     /* Live Chart Section */
     .chart-section {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px; margin-bottom: 24px;
+      padding: 14px; margin-bottom: 20px;
     }
     .chart-top-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -107,6 +118,10 @@
     .status-pill { font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #1e293b; color: #e2e8f0; }
     .status-pill.TP1, .status-pill.TP2 { background: rgba(16, 185, 129, 0.2); color: var(--buy); }
     .status-pill.SL { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.78rem;
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -143,7 +158,31 @@
       <div id="tv_chart_container"></div>
     </section>
 
+    <!-- Adsterra Native Banner -->
+    <div class="ad-native-wrap" id="ad-native-banner">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f45f14823aa7c59cfbecc98280325242"></script>
+      <div id="container-f45f14823aa7c59cfbecc98280325242"></div>
+    </div>
+
     <div class="grid" id="signalGrid"></div>
+
+    <!-- Adsterra Banner 300x250 -->
+    <div class="ad-slot" id="ad-bottom-banner">
+      <script>
+        atOptions = {
+          'key' : '8819840757ab3abb72ce189db261edc3',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/8819840757ab3abb72ce189db261edc3"></script>
+    </div>
+
+    <footer>
+      FXPulse 15M Algorithmic Market Scanner • Educational &amp; Technical Analysis Only
+    </footer>
   </div>
 
   <script src="https://s3.tradingview.com/tv.js"></script>
@@ -306,5 +345,8 @@
     loadSignals();
     setInterval(loadSignals, 60000);
   </script>
+
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://bauval.org/14/1b623d2637b6246cdeba4f348f482bc1"></script>
 </body>
 </html>
