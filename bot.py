@@ -1,252 +1,267 @@
-import json
-import os
-from datetime import datetime, timezone
-from pathlib import Path
-import pandas as pd
-import requests
-import yfinance as yf
-
-# ==========================================
-# CONFIGURATION (GitHub Secrets ba Env Theke Nibe)
-# ==========================================
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "YOUR_TELEGRAM_BOT_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "@your_channel_or_chat_id")
-
-# Optional: Free Personal WhatsApp Alert (CallMeBot)
-WHATSAPP_PHONE = os.getenv("WHATSAPP_PHONE", "")      # e.g. "88017XXXXXXXX"
-WHATSAPP_APIKEY = os.getenv("WHATSAPP_APIKEY", "")    # CallMeBot free apikey
-
-SIGNALS_FILE = Path("signals.json")
-
-PAIRS = {
-    "EUR/USD": {"ticker": "EURUSD=X", "pip": 0.0001, "digits": 5},
-    "GBP/USD": {"ticker": "GBPUSD=X", "pip": 0.0001, "digits": 5},
-    "USD/JPY": {"ticker": "USDJPY=X", "pip": 0.01,   "digits": 3},
-    "AUD/USD": {"ticker": "AUDUSD=X", "pip": 0.0001, "digits": 5},
-    "USD/CAD": {"ticker": "USDCAD=X", "pip": 0.0001, "digits": 5},
-    "GBP/JPY": {"ticker": "GBPJPY=X", "pip": 0.01,   "digits": 3},
-    "XAU/USD": {"ticker": "GC=F",     "pip": 0.10,   "digits": 2},
-}
-
-
-def load_signals():
-    if SIGNALS_FILE.exists():
-        try:
-            return json.loads(SIGNALS_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return {"updated_at": "", "signals": []}
-
-
-def save_signals(data):
-    data["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    SIGNALS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
-
-
-def send_telegram(text):
-    if not TELEGRAM_BOT_TOKEN or "YOUR_" in TELEGRAM_BOT_TOKEN:
-        print("[Telegram Skip] Token set kora hoyni.")
-        return
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
-        "text": text,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True,
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FXPulse 15M — Live Forex, Gold & BTC Signal Terminal</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --buy: #10b981;
+      --sell: #ef4444;
+      --accent: #38bdf8;
     }
-    try:
-        r = requests.post(url, json=payload, timeout=15)
-        print("Telegram status:", r.status_code)
-    except Exception as e:
-        print("Telegram error:", e)
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .brand h1 { font-size: 1.5rem; letter-spacing: -0.5px; }
+    .brand h1 span { color: var(--accent); }
+    .brand p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .tg-btn {
+      background: #0088cc; color: #fff; text-decoration: none; font-weight: 700;
+      padding: 11px 18px; border-radius: 10px; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-box small { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .stat-box strong { display: block; font-size: 1.35rem; margin-top: 4px; }
 
+    /* Live Chart Section */
+    .chart-section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 24px;
+    }
+    .chart-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .chart-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .chart-title span { color: var(--accent); }
+    .pair-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pair-tab {
+      background: #090f1d; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .pair-tab:hover, .pair-tab.active {
+      background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent);
+    }
+    #tv_chart_container { height: 430px; width: 100%; border-radius: 10px; overflow: hidden; }
 
-def send_whatsapp(text):
-    if not WHATSAPP_PHONE or not WHATSAPP_APIKEY:
-        return
-    url = "https://api.callmebot.com/whatsapp.php"
-    params = {"phone": WHATSAPP_PHONE, "text": text, "apikey": WHATSAPP_APIKEY}
-    try:
-        requests.get(url, params=params, timeout=15)
-    except Exception as e:
-        print("WhatsApp error:", e)
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      transition: transform 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #334155; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .pair { font-size: 1.2rem; font-weight: 800; }
+    .tf { font-size: 0.75rem; background: #1e293b; color: var(--accent); padding: 3px 8px; border-radius: 6px; margin-left: 6px; }
+    .badge {
+      padding: 5px 12px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px;
+    }
+    .badge.BUY { background: rgba(16, 185, 129, 0.16); color: var(--buy); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge.SELL { background: rgba(239, 68, 68, 0.16); color: var(--sell); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .lvl {
+      background: #090f1d; border: 1px solid var(--border); border-radius: 9px; padding: 10px;
+      cursor: pointer;
+    }
+    .lvl:hover { border-color: var(--accent); }
+    .lvl span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .lvl b { font-size: 1.02rem; font-family: ui-monospace, monospace; }
+    .lvl.sl b { color: var(--sell); }
+    .lvl.tp b { color: var(--buy); }
+    .reason { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .footer-row {
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem;
+      color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; gap: 8px;
+    }
+    .chart-link-btn {
+      background: #1e293b; color: var(--accent); border: none; padding: 4px 10px;
+      border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .chart-link-btn:hover { background: #334155; }
+    .status-pill { font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #1e293b; color: #e2e8f0; }
+    .status-pill.TP1, .status-pill.TP2 { background: rgba(16, 185, 129, 0.2); color: var(--buy); }
+    .status-pill.SL { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>FXPulse <span>15M</span> — Live Forex, Gold &amp; BTC Signals</h1>
+        <p id="lastUpdated">Scanning 24/7 BTC &amp; London/NY 15M Confluence Setups...</p>
+      </div>
+      <a class="tg-btn" id="tgChannelBtn" href="https://t.me/FXPulse15MSignals" target="_blank" rel="noopener">
+        Instant Telegram Alerts
+      </a>
+    </header>
 
+    <div class="stats">
+      <div class="stat-box"><small>Active Signals</small><strong id="activeCount">0</strong></div>
+      <div class="stat-box"><small>Completed Wins (TP1/TP2)</small><strong id="winCount" style="color:var(--buy)">0</strong></div>
+      <div class="stat-box"><small>Strategy Timeframe</small><strong>15M Intraday</strong></div>
+      <div class="stat-box"><small>Risk : Reward</small><strong>1:2 &amp; 1:3 ATR</strong></div>
+    </div>
 
-def compute_indicators(df):
-    close = df["Close"]
-    high = df["High"]
-    low = df["Low"]
+    <!-- Live TradingView 15M Chart -->
+    <section class="chart-section" id="chartSection">
+      <div class="chart-bar">
+        <div class="chart-title">Live 15M Chart: <span id="activeChartPair">BTC/USD</span></div>
+        <div class="pair-tabs" id="pairTabs"></div>
+      </div>
+      <div id="tv_chart_container"></div>
+    </section>
 
-    df["ema20"] = close.ewm(span=20, adjust=False).mean()
-    df["ema50"] = close.ewm(span=50, adjust=False).mean()
-    df["ema200"] = close.ewm(span=200, adjust=False).mean()
+    <div class="grid" id="signalGrid"></div>
+  </div>
 
-    # RSI 14
-    delta = close.diff()
-    gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
-    loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
-    rs = gain / loss.replace(0, 1e-10)
-    df["rsi"] = 100 - (100 / (1 + rs))
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script>
+    const MY_TELEGRAM_CHANNEL = "https://t.me/FXPulse15MSignals";
+    document.getElementById("tgChannelBtn").href = MY_TELEGRAM_CHANNEL;
 
-    # ATR 14
-    tr = pd.concat([
-        high - low,
-        (high - close.shift()).abs(),
-        (low - close.shift()).abs(),
-    ], axis=1).max(axis=1)
-    df["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
-    return df
+    const TV_SYMBOLS = {
+      "BTC/USD": "COINBASE:BTCUSD",
+      "XAU/USD": "OANDA:XAUUSD",
+      "EUR/USD": "FX:EURUSD",
+      "GBP/USD": "FX:GBPUSD",
+      "USD/JPY": "FX:USDJPY",
+      "AUD/USD": "FX:AUDUSD",
+      "USD/CAD": "FX:USDCAD",
+      "GBP/JPY": "FX:GBPJPY"
+    };
 
+    let currentPair = "BTC/USD";
 
-def check_active_targets(signals, pair_name, latest_high, latest_low):
-    for sig in signals:
-        if sig["pair"] != pair_name or sig["status"] != "ACTIVE":
-            continue
-        if sig["type"] == "BUY":
-            if latest_low <= sig["sl"]:
-                sig["status"] = "SL HIT"
-            elif latest_high >= sig["tp2"]:
-                sig["status"] = "TP2 HIT"
-            elif latest_high >= sig["tp1"]:
-                sig["status"] = "TP1 HIT"
-        elif sig["type"] == "SELL":
-            if latest_high >= sig["sl"]:
-                sig["status"] = "SL HIT"
-            elif latest_low <= sig["tp2"]:
-                sig["status"] = "TP2 HIT"
-            elif latest_low <= sig["tp1"]:
-                sig["status"] = "TP1 HIT"
-
-
-def analyze_pair(pair_name, cfg, existing_signals):
-    df = yf.download(cfg["ticker"], period="7d", interval="15m", progress=False)
-    if df is None or len(df) < 210:
-        return None
-
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_values(0)
-
-    df = compute_indicators(df)
-
-    # Last closed candle = -2, previous closed = -3
-    c_prev = df.iloc[-3]
-    c_curr = df.iloc[-2]
-    candle_time = str(df.index[-2])
-
-    # Update active trade status first
-    check_active_targets(existing_signals, pair_name, float(c_curr["High"]), float(c_curr["Low"]))
-
-    # Prevent duplicate signal on the same candle
-    for s in existing_signals:
-        if s["pair"] == pair_name and s["candle_time"] == candle_time:
-            return None
-
-    # London + NY Session Filter (07:00 - 20:00 UTC)
-    utc_hour = datetime.now(timezone.utc).hour
-    if not (7 <= utc_hour <= 20):
-        return None
-
-    close = float(c_curr["Close"])
-    open_p = float(c_curr["Open"])
-    ema20 = float(c_curr["ema20"])
-    ema50 = float(c_curr["ema50"])
-    ema200 = float(c_curr["ema200"])
-    rsi = float(c_curr["rsi"])
-    atr = float(c_curr["atr"])
-    digits = cfg["digits"]
-    pip = cfg["pip"]
-
-    signal_type = None
-    reason = ""
-    confidence = 82
-
-    # BUY SETUP: Strong Uptrend + EMA20 Pullback Bounce + Bullish Close + RSI Momentum
-    if close > ema200 and ema50 > ema200:
-        pulled_back = float(c_prev["Low"]) <= float(c_prev["ema20"]) * 1.0003
-        bullish_close = close > open_p and close > ema20
-        if pulled_back and bullish_close and 42 <= rsi <= 65:
-            signal_type = "BUY"
-            reason = "Uptrend (EMA 50>200) + EMA20 Pullback Bounce + RSI Momentum"
-            confidence = min(91, int(80 + (rsi - 42) * 0.45))
-
-    # SELL SETUP: Strong Downtrend + EMA20 Rejection + Bearish Close + RSI Momentum
-    elif close < ema200 and ema50 < ema200:
-        pulled_back = float(c_prev["High"]) >= float(c_prev["ema20"]) * 0.9997
-        bearish_close = close < open_p and close < ema20
-        if pulled_back and bearish_close and 35 <= rsi <= 58:
-            signal_type = "SELL"
-            reason = "Downtrend (EMA 50<200) + EMA20 Rejection + RSI Momentum"
-            confidence = min(91, int(80 + (58 - rsi) * 0.45))
-
-    if not signal_type:
-        return None
-
-    sl_dist = max(atr * 1.5, pip * 10)
-    if signal_type == "BUY":
-        entry = round(close, digits)
-        sl = round(entry - sl_dist, digits)
-        tp1 = round(entry + sl_dist * 2.0, digits)
-        tp2 = round(entry + sl_dist * 3.0, digits)
-    else:
-        entry = round(close, digits)
-        sl = round(entry + sl_dist, digits)
-        tp1 = round(entry - sl_dist * 2.0, digits)
-        tp2 = round(entry - sl_dist * 3.0, digits)
-
-    pips_sl = round(sl_dist / pip, 1)
-    pips_tp1 = round((sl_dist * 2.0) / pip, 1)
-
-    return {
-        "id": f"{pair_name.replace('/', '')}_{int(datetime.now(timezone.utc).timestamp())}",
-        "pair": pair_name,
-        "timeframe": "15M",
-        "type": signal_type,
-        "entry": entry,
-        "sl": sl,
-        "tp1": tp1,
-        "tp2": tp2,
-        "pips_sl": pips_sl,
-        "pips_tp1": pips_tp1,
-        "confidence": confidence,
-        "reason": reason,
-        "status": "ACTIVE",
-        "candle_time": candle_time,
-        "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    function renderPairTabs() {
+      const tabs = document.getElementById("pairTabs");
+      tabs.innerHTML = Object.keys(TV_SYMBOLS).map(pair => `
+        <button class="pair-tab ${pair === currentPair ? 'active' : ''}" onclick="loadChart('${pair}', false)">
+          ${pair}
+        </button>
+      `).join('');
     }
 
+    function loadChart(pair, shouldScroll = true) {
+      if (!TV_SYMBOLS[pair]) return;
+      currentPair = pair;
+      document.getElementById("activeChartPair").innerText = pair;
+      renderPairTabs();
 
-def main():
-    db = load_signals()
-    signals = db.get("signals", [])
-    new_count = 0
+      const container = document.getElementById("tv_chart_container");
+      container.innerHTML = "";
 
-    for pair_name, cfg in PAIRS.items():
-        try:
-            sig = analyze_pair(pair_name, cfg, signals)
-            if sig:
-                signals.insert(0, sig)
-                new_count += 1
-                emoji = "🟢 BUY" if sig["type"] == "BUY" else "🔴 SELL"
-                msg = (
-                    f"<b>{emoji} SIGNAL — {sig['pair']} (15M)</b>\n\n"
-                    f"🎯 <b>Entry Now:</b> <code>{sig['entry']}</code>\n"
-                    f"🛑 <b>Stop Loss:</b> <code>{sig['sl']}</code> (-{sig['pips_sl']} pips)\n"
-                    f"✅ <b>Take Profit 1:</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']} pips)\n"
-                    f"🚀 <b>Take Profit 2:</b> <code>{sig['tp2']}</code>\n\n"
-                    f"📊 <b>Setup Strength:</b> {sig['confidence']}%\n"
-                    f"💡 <b>Confluence:</b> {sig['reason']}\n"
-                    f"⏰ {sig['created_at']}"
-                )
-                send_telegram(msg)
-                send_whatsapp(msg.replace("<b>", "*").replace("</b>", "*").replace("<code>", "").replace("</code>", ""))
-        except Exception as e:
-            print(f"Error scanning {pair_name}: {e}")
+      if (typeof TradingView !== "undefined") {
+        new TradingView.widget({
+          autosize: true,
+          symbol: TV_SYMBOLS[pair],
+          interval: "15",
+          timezone: "Etc/UTC",
+          theme: "dark",
+          style: "1",
+          locale: "en",
+          toolbar_bg: "#0f172a",
+          enable_publishing: false,
+          save_image: false,
+          studies: ["MAExp@tv-basicstudies", "RSI@tv-basicstudies"],
+          container_id: "tv_chart_container"
+        });
+      }
 
-    # Keep latest 40 signals
-    db["signals"] = signals[:40]
-    save_signals(db)
-    print(f"Scan complete. New signals: {new_count}")
+      if (shouldScroll) {
+        document.getElementById("chartSection").scrollIntoView({ behavior: "smooth" });
+      }
+    }
 
+    function copyVal(val, el) {
+      navigator.clipboard.writeText(val);
+      const orig = el.querySelector('b').innerText;
+      el.querySelector('b').innerText = 'Copied!';
+      setTimeout(() => el.querySelector('b').innerText = orig, 900);
+    }
 
-if __name__ == "__main__":
-    main()
+    let firstChartLoaded = false;
+
+    async function loadSignals() {
+      try {
+        const res = await fetch('./signals.json?t=' + Date.now());
+        const data = await res.json();
+        document.getElementById('lastUpdated').innerText =
+          `Last Cloud Scan: ${data.updated_at || 'Live'} • Click any price box to copy`;
+
+        const list = data.signals || [];
+        const active = list.filter(s => s.status === 'ACTIVE').length;
+        const wins = list.filter(s => s.status.includes('TP')).length;
+        document.getElementById('activeCount').innerText = active;
+        document.getElementById('winCount').innerText = wins;
+
+        if (!firstChartLoaded) {
+          firstChartLoaded = true;
+          const initialPair = (list[0] && TV_SYMBOLS[list[0].pair]) ? list[0].pair : "BTC/USD";
+          loadChart(initialPair, false);
+        }
+
+        const grid = document.getElementById('signalGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
+            Waiting for next 15M high-probability setup...
+          </div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(s => {
+          const stClass = s.status.includes('TP2') ? 'TP2' : s.status.includes('TP1') ? 'TP1' : s.status.includes('SL') ? 'SL' : '';
+          const unit = s.pair === 'BTC/USD' ? 'pts' : 'p';
+          return `
+            <div class="card">
+              <div class="card-top">
+                <div><span class="pair">${s.pair}</span><span class="tf">${s.timeframe}</span></div>
+                <span class="badge ${s.type}">${s.type === 'BUY' ? '▲ BUY' : '▼ SELL'}</span>
+              </div>
+              <div class="levels">
+                <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY PRICE</span><b>${s.entry}</b></div>
+                <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${s.pips_sl}${unit})</span><b>${s.sl}</b></div>
+                <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${s.pips_tp1}${unit})</span><b>${s.tp1}</b></div>
+                <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (1:3 R:R)</span><b>${s.tp2}</b></div>
+              </div>
+              <div class="reason">${s.reason} • Strength: <b>${s.confidence}%</b></div>
+              <div class="footer-row">
+                <span>${s.created_at}</span>
+                <button class="chart-link-btn" onclick="loadChart('${s.pair}', true)">📊 Chart</button>
+                <span class="status-pill ${stClass}">${s.status}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        if (!firstChartLoaded) {
+          firstChartLoaded = true;
+          loadChart("BTC/USD", false);
+        }
+        console.error(e);
+      }
+    }
+
+    renderPairTabs();
+    loadSignals();
+    setInterval(loadSignals, 60000);
+  </script>
+</body>
+</html>
