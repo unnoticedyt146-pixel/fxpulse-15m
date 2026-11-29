@@ -232,7 +232,6 @@
     function drawCandlestickChart(x, y, w, h, isBuy, progress) {
       roundRect(x, y, w, h, 28, "rgba(9, 15, 29, 0.96)", "#1e293b", 2.5);
 
-      // Chart Header
       ctx.textAlign = "left";
       ctx.fillStyle = "#94a3b8";
       ctx.font = "700 24px system-ui, sans-serif";
@@ -245,12 +244,10 @@
       const plotTop = y + 75;
       const plotH = h - 105;
 
-      // Price Level Y Positions (normalized 0 = top, 1 = bottom)
       const slY = isBuy ? plotTop + plotH * 0.84 : plotTop + plotH * 0.16;
       const entryY = plotTop + plotH * 0.50;
       const tp1Y = isBuy ? plotTop + plotH * 0.16 : plotTop + plotH * 0.84;
 
-      // Dashed Horizontal Lines: SL, Entry, TP1
       const lines = [
         { yy: slY, color: "#ef4444", label: `SL ${currentSig.sl}` },
         { yy: entryY, color: "#38bdf8", label: `ENTRY ${currentSig.entry}` },
@@ -275,15 +272,14 @@
         ctx.fillText(ln.label, x + w - 114, ln.yy + 7);
       });
 
-      // 14 Candles Simulation leading to Entry & TP1 Hit
       const stepsBuy = [
         [0.78, 0.72], [0.73, 0.65], [0.66, 0.58], [0.59, 0.52],
-        [0.53, 0.57], [0.57, 0.62], [0.62, 0.54], [0.54, 0.49], // EMA pullback + entry at idx 7
+        [0.53, 0.57], [0.57, 0.62], [0.62, 0.54], [0.54, 0.49],
         [0.49, 0.41], [0.41, 0.34], [0.34, 0.26], [0.26, 0.19], [0.19, 0.13], [0.14, 0.11]
       ];
       const stepsSell = [
         [0.22, 0.28], [0.27, 0.35], [0.34, 0.42], [0.41, 0.48],
-        [0.47, 0.43], [0.43, 0.38], [0.38, 0.46], [0.46, 0.51], // EMA rejection + entry at idx 7
+        [0.47, 0.43], [0.43, 0.38], [0.38, 0.46], [0.46, 0.51],
         [0.51, 0.59], [0.59, 0.66], [0.66, 0.74], [0.74, 0.81], [0.81, 0.87], [0.86, 0.89]
       ];
 
@@ -295,7 +291,6 @@
       const slotW = candleAreaW / totalCandles;
       const bodyW = Math.max(18, slotW * 0.56);
 
-      // Draw EMA20 Smooth Curve
       ctx.beginPath();
       ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
       ctx.lineWidth = 4;
@@ -308,7 +303,6 @@
       }
       ctx.stroke();
 
-      // Draw Candlesticks
       for (let i = 0; i < visibleCount; i++) {
         const [oN, cN] = raw[i];
         const oY = plotTop + plotH * oN;
@@ -317,7 +311,6 @@
         const col = bull ? "#10b981" : "#ef4444";
         const cx = x + 36 + i * slotW + slotW / 2;
 
-        // Wick
         ctx.strokeStyle = col;
         ctx.lineWidth = 3.5;
         ctx.beginPath();
@@ -325,14 +318,12 @@
         ctx.lineTo(cx, Math.max(oY, cY) + 18);
         ctx.stroke();
 
-        // Body
         const topB = Math.min(oY, cY);
         const hB = Math.max(10, Math.abs(cY - oY));
         ctx.fillStyle = col;
         ctx.fillRect(cx - bodyW / 2, topB, bodyW, hB);
       }
 
-      // TP1 HIT Celebration Pill when candles cross TP1
       if (progress >= 0.72) {
         const pop = easeOut((progress - 0.72) * 4);
         ctx.save();
@@ -353,7 +344,6 @@
       const unit = getUnit(s.pair);
       const hook = document.getElementById("hookStyle").value;
 
-      // Background
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
       bgGrad.addColorStop(0, "#050811");
       bgGrad.addColorStop(0.5, "#0a1122");
@@ -361,14 +351,12 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Top Pill
       roundRect(300, 85, 480, 58, 29, "rgba(15, 23, 42, 0.95)", "#38bdf8", 2.5);
       ctx.fillStyle = "#38bdf8";
       ctx.font = "800 28px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("⚡ FXPULSE 15M AI TERMINAL", W / 2, 123);
 
-      // Viral Headline
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 50px system-ui, sans-serif";
       let h1 = "15M TARGET SMASHED!";
@@ -384,10 +372,8 @@
       ctx.fillStyle = mainColor;
       ctx.fillText(h2, W / 2, 286);
 
-      // Animated Candlestick Chart Box
       drawCandlestickChart(65, 330, W - 130, 580, isBuy, progress);
 
-      // Compact Signal Levels Grid
       const cardY = 940;
       roundRect(65, cardY, W - 130, 620, 30, "rgba(15, 23, 42, 0.95)", "#334155", 2.5);
 
@@ -421,7 +407,6 @@
         ctx.fillText(item.val, item.gx + 26, item.gy + 114);
       });
 
-      // Setup Strength Bar
       ctx.textAlign = "left";
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "700 26px system-ui, sans-serif";
@@ -429,7 +414,6 @@
       roundRect(110, cardY + 545, W - 220, 20, 10, "#1e293b", null);
       roundRect(110, cardY + 545, Math.max(24, (W - 220) * (s.confidence / 100)), 20, 10, mainColor, null);
 
-      // Bottom CTA
       roundRect(65, 1595, W - 130, 215, 28, "rgba(56, 189, 248, 0.12)", "#38bdf8", 2.5);
       ctx.textAlign = "center";
       ctx.fillStyle = "#ffffff";
@@ -472,7 +456,6 @@
         osc.start(now);
         osc.stop(now + 0.45);
 
-        // Play celebratory chime around 8.5s when TP1 hits
         if (step === 17 && !chimePlayed) {
           chimePlayed = true;
           [523.25, 659.25, 783.99].forEach((freq, idx) => {
