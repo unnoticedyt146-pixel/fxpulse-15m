@@ -12,7 +12,7 @@ import yfinance as yf
 # ==========================================
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "@FXPulse15MSignals").strip()
-SITE_URL = "https://fxpulse-15m.pages.dev"
+SITE_URL = "https://fxpulse15m.pages.dev"
 
 # Optional: Free Personal WhatsApp Alert (CallMeBot)
 WHATSAPP_PHONE = os.getenv("WHATSAPP_PHONE", "").strip()
