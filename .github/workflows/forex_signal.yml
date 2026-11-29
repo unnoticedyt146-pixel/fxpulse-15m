@@ -1,33 +1,44 @@
-name: Forex 15M Signal Bot
+name: FXPulse 15M Auto Scanner & Video Bot
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  scan-market:
+  scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install yfinance pandas requests
-      - name: Run 15M Forex & BTC Scanner
+          python-version: "3.11"
+
+      - name: Install FFmpeg & Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install --upgrade pip
+          pip install yfinance pandas requests pillow
+
+      - name: Run 15M Scanner & Auto Video Generator
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
         run: python bot.py
+
       - name: Commit updated signals.json
         run: |
           git config user.name "FXPulse Bot"
-          git config user.email "bot@users.noreply.github.com"
+          git config user.email "bot@fxpulse15m.pages.dev"
           git add signals.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update 15M signals" && git push)
+          git diff --staged --quiet || git commit -m "Update 15M signals"
+          git push
