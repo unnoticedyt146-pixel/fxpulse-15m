@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FXPulse 15M — Live Forex & Gold Signal Terminal</title>
+  <title>FXPulse 15M — Live Forex, Gold & BTC Signal Terminal</title>
   <style>
     :root {
       --bg: #070b14;
@@ -105,8 +105,8 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>FXPulse <span>15M</span> — Live Forex & Gold Signals</h1>
-        <p id="lastUpdated">Scanning London & NY 15M Confluence Setups...</p>
+        <h1>FXPulse <span>15M</span> — Live Forex, Gold &amp; BTC Signals</h1>
+        <p id="lastUpdated">Scanning 24/7 BTC &amp; London/NY 15M Confluence Setups...</p>
       </div>
       <a class="tg-btn" id="tgChannelBtn" href="https://t.me/FXPulse15MSignals" target="_blank" rel="noopener">
         Instant Telegram Alerts
@@ -123,7 +123,7 @@
     <!-- Live TradingView 15M Chart -->
     <section class="chart-section" id="chartSection">
       <div class="chart-bar">
-        <div class="chart-title">Live 15M Chart: <span id="activeChartPair">USD/CAD</span></div>
+        <div class="chart-title">Live 15M Chart: <span id="activeChartPair">BTC/USD</span></div>
         <div class="pair-tabs" id="pairTabs"></div>
       </div>
       <div id="tv_chart_container"></div>
@@ -138,16 +138,17 @@
     document.getElementById("tgChannelBtn").href = MY_TELEGRAM_CHANNEL;
 
     const TV_SYMBOLS = {
-      "USD/CAD": "FX:USDCAD",
+      "BTC/USD": "COINBASE:BTCUSD",
       "XAU/USD": "OANDA:XAUUSD",
       "EUR/USD": "FX:EURUSD",
       "GBP/USD": "FX:GBPUSD",
       "USD/JPY": "FX:USDJPY",
       "AUD/USD": "FX:AUDUSD",
+      "USD/CAD": "FX:USDCAD",
       "GBP/JPY": "FX:GBPJPY"
     };
 
-    let currentPair = "USD/CAD";
+    let currentPair = "BTC/USD";
 
     function renderPairTabs() {
       const tabs = document.getElementById("pairTabs");
@@ -213,20 +214,21 @@
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
-          const initialPair = (list[0] && TV_SYMBOLS[list[0].pair]) ? list[0].pair : "USD/CAD";
+          const initialPair = (list[0] && TV_SYMBOLS[list[0].pair]) ? list[0].pair : "BTC/USD";
           loadChart(initialPair, false);
         }
 
         const grid = document.getElementById('signalGrid');
         if (!list.length) {
           grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
-            Waiting for next London/NY 15M high-probability setup...
+            Waiting for next 15M high-probability setup...
           </div>`;
           return;
         }
 
         grid.innerHTML = list.map(s => {
           const stClass = s.status.includes('TP2') ? 'TP2' : s.status.includes('TP1') ? 'TP1' : s.status.includes('SL') ? 'SL' : '';
+          const unit = s.pair === 'BTC/USD' ? 'pts' : 'p';
           return `
             <div class="card">
               <div class="card-top">
@@ -235,8 +237,8 @@
               </div>
               <div class="levels">
                 <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY PRICE</span><b>${s.entry}</b></div>
-                <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${s.pips_sl}p)</span><b>${s.sl}</b></div>
-                <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${s.pips_tp1}p)</span><b>${s.tp1}</b></div>
+                <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${s.pips_sl}${unit})</span><b>${s.sl}</b></div>
+                <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${s.pips_tp1}${unit})</span><b>${s.tp1}</b></div>
                 <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (1:3 R:R)</span><b>${s.tp2}</b></div>
               </div>
               <div class="reason">${s.reason} • Strength: <b>${s.confidence}%</b></div>
@@ -251,7 +253,7 @@
       } catch (e) {
         if (!firstChartLoaded) {
           firstChartLoaded = true;
-          loadChart("USD/CAD", false);
+          loadChart("BTC/USD", false);
         }
         console.error(e);
       }
