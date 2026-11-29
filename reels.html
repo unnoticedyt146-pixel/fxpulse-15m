@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FXPulse 15M — Auto Shorts & Reels Video Studio</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --buy: #10b981;
+      --sell: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    header h1 { font-size: 1.4rem; }
+    header h1 span { color: var(--accent); }
+    .back-btn {
+      background: #1e293b; color: var(--text); text-decoration: none;
+      padding: 9px 15px; border-radius: 9px; font-size: 0.86rem; font-weight: 700;
+    }
+    .studio {
+      display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start;
+    }
+    @media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+    select, input, textarea {
+      width: 100%; background: #090f1d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; font-size: 0.9rem;
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .btn {
+      flex: 1; border: none; border-radius: 10px; padding: 12px 16px; font-size: 0.92rem;
+      font-weight: 800; cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-preview { background: #1e293b; color: var(--accent); border: 1px solid #334155; }
+    .btn-render { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; }
+
+    .status-bar {
+      margin-top: 12px; font-size: 0.84rem; color: var(--accent); font-weight: 600; min-height: 20px;
+    }
+
+    .caption-box {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .copy-mini {
+      background: #1e293b; color: var(--accent); border: none; padding: 5px 10px;
+      border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; float: right;
+    }
+
+    .preview-wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    canvas {
+      width: 100%; max-width: 315px; aspect-ratio: 9 / 16;
+      border-radius: 16px; border: 2px solid #334155; background: #050811;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    .res-tag { margin-top: 10px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>FXPulse <span>15M</span> — Auto Shorts &amp; Reels Video Studio</h1>
+        <p style="color:var(--muted);font-size:0.86rem;margin-top:3px;">1-Click 1080×1920 Vertical Video Generator from Live Signals</p>
+      </div>
+      <a class="back-btn" href="./index.html">← Back to Terminal</a>
+    </header>
+
+    <div class="studio">
+      <!-- Left Controls -->
+      <div class="panel">
+        <div class="field">
+          <label>1. Select Live Signal (Auto-Loaded)</label>
+          <select id="signalSelect" onchange="onSignalChange()"></select>
+        </div>
+
+        <div class="field">
+          <label>2. Video Hook Style (US/UK Viral Angle)</label>
+          <select id="hookStyle" onchange="updateCopyBoxes(); drawFrame(1);">
+            <option value="ALERT">🚨 Live 15M Signal Alert ("Free 24/7 AI Scanner Caught This...")</option>
+            <option value="PROFIT">✅ TP1 / Profit Proof ("Another 15M Target Smashed!")</option>
+            <option value="SNIPER">🎯 High-Confluence Setup ("86% Strength 15M Setup Live Now")</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>3. Background Audio</label>
+          <select id="audioMode">
+            <option value="ON">🔊 Subtle Fintech Pulse Beat (Included in Export)</option>
+            <option value="OFF">🔇 Silent (Add Trending Sound in YouTube/FB App)</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-preview" id="previewBtn" onclick="startAnimation(false)">▶ Preview 12s</button>
+          <button class="btn btn-render" id="renderBtn" onclick="startAnimation(true)">⬇ Generate &amp; Download Video</button>
+        </div>
+        <div class="status-bar" id="statusText">Ready — Select a signal and click Generate &amp; Download.</div>
+
+        <!-- Ready-to-Copy Social Captions -->
+        <div class="caption-box">
+          <div class="field">
+            <label>Shorts / Reels Title &amp; Hashtags <button class="copy-mini" onclick="copyField('viralCaption', this)">Copy</button></label>
+            <textarea id="viralCaption" rows="3" readonly></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>First Comment (Post 15 Mins After Upload &amp; Pin) <button class="copy-mini" onclick="copyField('pinnedComment', this)">Copy</button></label>
+            <textarea id="pinnedComment" rows="2" readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 9:16 Canvas Preview -->
+      <div class="preview-wrap">
+        <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+        <div class="res-tag">Output: 1080 × 1920 px (9:16 Vertical • 12 Seconds • 30 FPS)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("reelCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = 1080, H = 1920;
+
+    let signals = [];
+    let currentSig = {
+      pair: "BNB/USD",
+      timeframe: "15M",
+      type: "SELL",
+      entry: 545.02,
+      sl: 547.51,
+      tp1: 540.05,
+      tp2: 537.56,
+      pips_sl: 24.9,
+      pips_tp1: 49.7,
+      confidence: 86,
+      reason: "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
+      status: "ACTIVE"
+    };
+
+    let animId = null;
+
+    function getUnit(pair) {
+      return /(BTC|ETH|SOL|XRP|BNB|NAS100|US30)/.test(pair) ? "pts" : "pips";
+    }
+
+    async function loadSignals() {
+      try {
+        const res = await fetch("./signals.json?t=" + Date.now());
+        const data = await res.json();
+        if (data.signals && data.signals.length) {
+          signals = data.signals;
+        }
+      } catch (e) {
+        console.warn("Using fallback sample signal:", e);
+      }
+      if (!signals.length) signals = [currentSig];
+
+      const sel = document.getElementById("signalSelect");
+      sel.innerHTML = signals.map((s, idx) =>
+        `<option value="${idx}">${s.pair} — ${s.type} (${s.status}) • ${s.confidence}%</option>`
+      ).join("");
+      currentSig = signals[0];
+      updateCopyBoxes();
+      drawFrame(1);
+    }
+
+    function onSignalChange() {
+      const idx = parseInt(document.getElementById("signalSelect").value, 10) || 0;
+      currentSig = signals[idx];
+      updateCopyBoxes();
+      drawFrame(1);
+    }
+
+    function updateCopyBoxes() {
+      const s = currentSig;
+      const unit = getUnit(s.pair);
+      const cleanTag = s.pair.replace("/", "");
+      const hook = document.getElementById("hookStyle").value;
+
+      let title = "";
+      if (hook === "PROFIT") {
+        title = `✅ ${s.pair} 15M Target Hit (+${s.pips_tp1} ${unit})! Free 24/7 AI Scanner 🔥`;
+      } else if (hook === "SNIPER") {
+        title = `🎯 ${s.confidence}% Confluence ${s.pair} ${s.type} Setup (15M Live Chart)`;
+      } else {
+        title = `🚨 Free 24/7 AI Scanner caught this ${s.pair} ${s.type} (+${s.pips_tp1} ${unit} Target)!`;
+      }
+
+      document.getElementById("viralCaption").value =
+        `${title}\n\n#${cleanTag} #TradingSignals #CryptoTrading #ForexSignals #DayTrading #PriceAction`;
+
+      document.getElementById("pinnedComment").value =
+        `📊 Live 15M Charts & Free 20-Pair Auto Signals 👉 https://fxpulse-15m.pages.dev\n📲 Telegram Alerts: @FXPulse15MSignals`;
+    }
+
+    function copyField(id, btn) {
+      const el = document.getElementById(id);
+      navigator.clipboard.writeText(el.value);
+      const old = btn.innerText;
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = old, 1000);
+    }
+
+    function roundRect(x, y, w, h, r, fill, stroke, lineWidth = 2) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.lineWidth = lineWidth; ctx.strokeStyle = stroke; ctx.stroke(); }
+    }
+
+    function easeOut(t) {
+      return 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+    }
+
+    function drawFrame(progress) {
+      const s = currentSig;
+      const isBuy = s.type === "BUY";
+      const mainColor = isBuy ? "#10b981" : "#ef4444";
+      const unit = getUnit(s.pair);
+      const hook = document.getElementById("hookStyle").value;
+
+      // 1. Deep Obsidian Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#050811");
+      bgGrad.addColorStop(0.5, "#0a1122");
+      bgGrad.addColorStop(1, "#050811");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Grid
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+      ctx.lineWidth = 2;
+      for (let gx = 0; gx < W; gx += 90) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 90) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Animated Glowing Pulse Wave in Background
+      ctx.beginPath();
+      ctx.strokeStyle = isBuy ? "rgba(16, 185, 129, 0.22)" : "rgba(239, 68, 68, 0.22)";
+      ctx.lineWidth = 6;
+      for (let x = 60; x <= W - 60; x += 18) {
+        const norm = (x - 60) / (W - 120);
+        const trend = isBuy ? (1 - norm) * 260 : norm * 260;
+        const wave = Math.sin(norm * 10 + progress * 12) * 35;
+        const y = 370 + trend + wave;
+        if (x === 60) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // 2. Top Brand Pill
+      roundRect(310, 110, 460, 64, 32, "rgba(15, 23, 42, 0.9)", "#38bdf8", 3);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "800 30px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("⚡ FXPULSE 15M AI TERMINAL", W / 2, 152);
+
+      // 3. Viral Hook Headline
+      const hookAnim = easeOut(progress * 5);
+      ctx.save();
+      ctx.globalAlpha = hookAnim;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 54px system-ui, sans-serif";
+      let line1 = "FREE 24/7 AI SCANNER";
+      let line2 = `CAUGHT THIS ${s.pair} ${s.type}!`;
+      if (hook === "PROFIT") {
+        line1 = "15M TARGET SMASHED!";
+        line2 = `+${s.pips_tp1} ${unit.toUpperCase()} ON ${s.pair}`;
+      } else if (hook === "SNIPER") {
+        line1 = `${s.confidence}% CONFLUENCE SETUP`;
+        line2 = `${s.pair} 15M LIVE ALERT`;
+      }
+      ctx.fillText(line1, W / 2, 265);
+      ctx.fillStyle = mainColor;
+      ctx.fillText(line2, W / 2, 335);
+      ctx.restore();
+
+      // 4. Main Signal Card
+      const cardY = 420;
+      roundRect(70, cardY, W - 140, 1080, 36, "rgba(15, 23, 42, 0.94)", "#334155", 3);
+
+      // Pair Name & Direction Badge
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "900 66px system-ui, sans-serif";
+      ctx.fillText(s.pair, 125, cardY + 115);
+
+      roundRect(125, cardY + 140, 130, 44, 12, "#1e293b", null);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "800 26px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("15M TF", 190, cardY + 170);
+
+      // BUY / SELL Badge
+      roundRect(W - 350, cardY + 60, 225, 86, 20, isBuy ? "rgba(16,185,129,0.2)" : "rgba(239,68,68,0.2)", mainColor, 3);
+      ctx.fillStyle = mainColor;
+      ctx.font = "900 42px system-ui, sans-serif";
+      ctx.fillText(isBuy ? "▲ BUY" : "▼ SELL", W - 237, cardY + 117);
+
+      // 5. Price Boxes (Staggered Entrance)
+      const boxes = [
+        { label: "🎯 ENTRY PRICE", val: `${s.entry}`, color: "#38bdf8", border: "#38bdf8", delay: 0.12 },
+        { label: `🛑 STOP LOSS (-${s.pips_sl} ${unit})`, val: `${s.sl}`, color: "#ef4444", border: "#ef4444", delay: 0.24 },
+        { label: `✅ TAKE PROFIT 1 (+${s.pips_tp1} ${unit})`, val: `${s.tp1}`, color: "#10b981", border: "#10b981", delay: 0.36 },
+        { label: "🚀 TAKE PROFIT 2 (1:3 R:R)", val: `${s.tp2}`, color: "#10b981", border: "#10b981", delay: 0.48 }
+      ];
+
+      boxes.forEach((b, i) => {
+        const t = easeOut((progress - b.delay) * 4.5);
+        const by = cardY + 235 + i * 165;
+        ctx.save();
+        ctx.globalAlpha = t;
+        ctx.translate(0, (1 - t) * 28);
+        roundRect(120, by, W - 240, 140, 22, "#090f1d", b.border, 2.5);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 27px system-ui, sans-serif";
+        ctx.fillText(b.label, 155, by + 50);
+
+        ctx.fillStyle = b.color;
+        ctx.font = "900 50px ui-monospace, monospace";
+        ctx.fillText(b.val, 155, by + 112);
+        ctx.restore();
+      });
+
+      // 6. Setup Strength Bar & Confluence
+      const barY = cardY + 915;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "700 28px system-ui, sans-serif";
+      ctx.fillText(`📊 Setup Strength: ${s.confidence}%`, 125, barY);
+
+      roundRect(125, barY + 20, W - 250, 22, 11, "#1e293b", null);
+      const fillW = ((W - 250) * (s.confidence / 100)) * easeOut(progress * 2);
+      roundRect(125, barY + 20, Math.max(24, fillW), 22, 11, mainColor, null);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 25px system-ui, sans-serif";
+      const shortReason = s.reason.length > 56 ? s.reason.slice(0, 56) + "..." : s.reason;
+      ctx.fillText(`💡 ${shortReason}`, 125, barY + 85);
+
+      // 7. Bottom Call to Action Banner
+      roundRect(70, 1555, W - 140, 230, 30, "rgba(56, 189, 248, 0.12)", "#38bdf8", 3);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 38px system-ui, sans-serif";
+      ctx.fillText("GET FREE 20-PAIR LIVE ALERTS", W / 2, 1625);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "800 36px system-ui, sans-serif";
+      ctx.fillText("🌐 fxpulse-15m.pages.dev", W / 2, 1685);
+
+      ctx.fillStyle = "#10b981";
+      ctx.font = "800 32px system-ui, sans-serif";
+      ctx.fillText("📲 Telegram: @FXPulse15MSignals", W / 2, 1740);
+    }
+
+    function createPulseAudioStream() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const actx = new AudioCtx();
+      const dest = actx.createMediaStreamDestination();
+      const master = actx.createGain();
+      master.gain.value = 0.14;
+      master.connect(dest);
+
+      const notes = [110, 130.81, 146.83, 164.81, 146.83, 130.81];
+      let step = 0;
+      const interval = setInterval(() => {
+        if (actx.state === "closed") { clearInterval(interval); return; }
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const g = actx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.35, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now);
+        osc.stop(now + 0.45);
+        step++;
+      }, 500);
+
+      return {
+        stream: dest.stream,
+        stop: () => { clearInterval(interval); actx.close(); }
+      };
+    }
+
+    function startAnimation(shouldRecord) {
+      if (animId) cancelAnimationFrame(animId);
+      const duration = 12000; // 12 seconds
+      const startTime = performance.now();
+      const statusEl = document.getElementById("statusText");
+      const previewBtn = document.getElementById("previewBtn");
+      const renderBtn = document.getElementById("renderBtn");
+
+      let recorder = null;
+      let audioCtrl = null;
+      let chunks = [];
+      let ext = "webm";
+
+      if (shouldRecord) {
+        previewBtn.disabled = true;
+        renderBtn.disabled = true;
+
+        const videoStream = canvas.captureStream(30);
+        const tracks = [...videoStream.getVideoTracks()];
+
+        if (document.getElementById("audioMode").value === "ON") {
+          try {
+            audioCtrl = createPulseAudioStream();
+            tracks.push(...audioCtrl.stream.getAudioTracks());
+          } catch (e) { console.warn("Audio skipped:", e); }
+        }
+
+        const combinedStream = new MediaStream(tracks);
+        const mimeTypes = [
+          "video/mp4;codecs=avc1,mp4a.40.2",
+          "video/mp4",
+          "video/webm;codecs=vp9,opus",
+          "video/webm"
+        ];
+        const chosenMime = mimeTypes.find(t => MediaRecorder.isTypeSupported(t)) || "";
+        if (chosenMime.includes("mp4")) ext = "mp4";
+
+        recorder = chosenMime
+          ? new MediaRecorder(combinedStream, { mimeType: chosenMime, videoBitsPerSecond: 5000000 })
+          : new MediaRecorder(combinedStream);
+
+        recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          if (audioCtrl) audioCtrl.stop();
+          const blob = new Blob(chunks, { type: chosenMime || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const cleanPair = currentSig.pair.replace("/", "-");
+          a.href = url;
+          a.download = `FXPulse-${cleanPair}-15M.${ext}`;
+          a.click();
+          statusEl.innerText = `✅ Downloaded FXPulse-${cleanPair}-15M.${ext}! Ready for Shorts & Reels.`;
+          previewBtn.disabled = false;
+          renderBtn.disabled = false;
+        };
+        recorder.start();
+      } else {
+        statusEl.innerText = "▶ Playing 12-second preview...";
+      }
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        drawFrame(progress);
+
+        if (shouldRecord) {
+          const secLeft = Math.max(0, Math.ceil((duration - elapsed) / 1000));
+          statusEl.innerText = `⏳ Rendering Full HD 9:16 Video... ${secLeft}s remaining`;
+        }
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(tick);
+        } else {
+          if (recorder && recorder.state !== "inactive") recorder.stop();
+          else statusEl.innerText = "Preview finished. Click Generate & Download to save video.";
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    }
+
+    loadSignals();
+  </script>
+</body>
+</html>
