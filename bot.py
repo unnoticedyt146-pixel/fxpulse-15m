@@ -12,6 +12,7 @@ import yfinance as yf
 # ==========================================
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "@FXPulse15MSignals").strip()
+SITE_URL = "https://fxpulse-15m.pages.dev"
 
 # Optional: Free Personal WhatsApp Alert (CallMeBot)
 WHATSAPP_PHONE = os.getenv("WHATSAPP_PHONE", "").strip()
@@ -269,10 +270,18 @@ def main():
                     f"🚀 <b>Take Profit 2:</b> <code>{sig['tp2']}</code>\n\n"
                     f"📊 <b>Setup Strength:</b> {sig['confidence']}%\n"
                     f"💡 <b>Confluence:</b> {safe_reason}\n"
-                    f"⏰ {sig['created_at']}"
+                    f"⏰ {sig['created_at']}\n\n"
+                    f"📈 <b>Live 15M Chart &amp; Targets:</b> {SITE_URL}"
                 )
                 send_telegram(msg)
-                send_whatsapp(msg.replace("<b>", "*").replace("</b>", "*").replace("<code>", "").replace("</code>", ""))
+                clean_wa = (
+                    msg.replace("<b>", "*")
+                    .replace("</b>", "*")
+                    .replace("<code>", "")
+                    .replace("</code>", "")
+                    .replace("&amp;", "&")
+                )
+                send_whatsapp(clean_wa)
         except Exception as e:
             print(f"Error scanning {pair_name}: {e}")
 
