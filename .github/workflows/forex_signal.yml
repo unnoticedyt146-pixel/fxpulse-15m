@@ -49,7 +49,7 @@ jobs:
           git add signals.json
           if [ -f backtest.json ]; then git add backtest.json; fi
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update 15m regime signals & performance [skip ci]"
+            git commit -m "chore: update 15m regime signals & performance"
             git pull --rebase origin main
             git push
           fi
