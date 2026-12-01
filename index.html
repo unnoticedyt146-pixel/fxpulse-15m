@@ -49,7 +49,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
     }
     .stat-box small { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
-    .stat-box strong { display: block; font-size: 1.28rem; margin-top: 4px; }
+    .stat-box strong { display: block; font-size: 1.24rem; margin-top: 4px; }
 
     /* Live Chart Section */
     .chart-section {
@@ -78,10 +78,10 @@
     }
     #tv_chart_container { height: 440px; width: 100%; border-radius: 10px; overflow: hidden; }
 
-    /* Risk Calculator Panel */
-    .risk-panel {
+    /* Risk Calculator & Analytics Panels */
+    .risk-panel, .matrix-section {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 20px;
+      padding: 16px; margin-bottom: 20px; overflow-x: auto;
     }
     .panel-header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -105,7 +105,7 @@
 
     /* Upgraded Signal Cards */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 22px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
@@ -146,7 +146,7 @@
       color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; gap: 8px;
     }
     .chart-link-btn {
-      background: #1e293b; color: var(--accent); border: none; padding: 4px 10px;
+      background: #1e293b; color: var(--accent); border: none; padding: 5px 10px;
       border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
     .chart-link-btn:hover { background: #334155; }
@@ -155,11 +155,6 @@
     .status-pill.SL { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
     .status-pill.EXPIRED { background: rgba(245, 158, 11, 0.2); color: var(--wait); }
 
-    /* 20-Pair Regime & WAIT Matrix */
-    .matrix-section {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-top: 22px; overflow-x: auto;
-    }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
@@ -167,6 +162,15 @@
     .dec-pill.BUY, .dec-pill.ACTIVE { background: rgba(16, 185, 129, 0.16); color: var(--buy); }
     .dec-pill.SELL { background: rgba(239, 68, 68, 0.16); color: var(--sell); }
     .dec-pill.WAIT { background: rgba(245, 158, 11, 0.15); color: var(--wait); }
+
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sub-tab-btn {
+      background: #090f1d; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .sub-tab-btn.active {
+      background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent);
+    }
 
     footer {
       text-align: center; color: var(--muted); font-size: 0.78rem;
@@ -188,9 +192,9 @@
 
     <div class="stats">
       <div class="stat-box"><small>Active Signals</small><strong id="activeCount">0</strong></div>
-      <div class="stat-box"><small>Closed Win Rate</small><strong id="winRateStat" style="color:var(--buy)">0%</strong></div>
-      <div class="stat-box"><small>Profit Factor / Avg R</small><strong id="pfStat">0.00 / 0.0R</strong></div>
-      <div class="stat-box"><small>Monitored Markets</small><strong>20 Pairs (15M)</strong></div>
+      <div class="stat-box"><small>Closed Live Win Rate</small><strong id="winRateStat" style="color:var(--buy)">0%</strong></div>
+      <div class="stat-box"><small>Profit Factor / Expectancy</small><strong id="pfStat">0.00 / 0.0R</strong></div>
+      <div class="stat-box"><small>Max DD / Streak (W/L)</small><strong id="ddStat">0.0R • 0/0</strong></div>
       <div class="stat-box"><small>Risk Standard</small><strong>0.5% Risk • 1:2 R:R</strong></div>
     </div>
 
@@ -276,6 +280,67 @@
       </table>
     </section>
 
+    <!-- Persistent Performance & Out-of-Sample Backtest Analytics -->
+    <section class="matrix-section">
+      <div class="panel-header">
+        <h2>Verified Signal Performance &amp; Walk-Forward Backtest Report</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="btMeta">70% In-Sample / 30% Out-of-Sample • Spread &amp; Slippage Modeled</span>
+          <button class="chart-link-btn" onclick="exportSignalsCsv()">⬇ Export CSV</button>
+        </div>
+      </div>
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="tabBtnOos" onclick="switchPerfTab('OOS')">Out-of-Sample Backtest (Strategy &amp; Pair)</button>
+        <button class="sub-tab-btn" id="tabBtnLive" onclick="switchPerfTab('LIVE')">Live Closed Signal Breakdown</button>
+      </div>
+      <div id="perfTabOos">
+        <table style="margin-bottom:16px;">
+          <thead>
+            <tr>
+              <th>Strategy Engine</th>
+              <th>In-Sample Trades</th>
+              <th>Out-of-Sample Trades</th>
+              <th>OOS Win Rate</th>
+              <th>OOS Profit Factor</th>
+              <th>OOS Expectancy</th>
+              <th>OOS Max DD</th>
+            </tr>
+          </thead>
+          <tbody id="btStrategyBody"></tbody>
+        </table>
+        <table>
+          <thead>
+            <tr>
+              <th>Pair</th>
+              <th>Spread+Slippage</th>
+              <th>OOS Setups</th>
+              <th>OOS Win Rate</th>
+              <th>OOS Profit Factor</th>
+              <th>OOS Expectancy</th>
+              <th>OOS Max DD</th>
+            </tr>
+          </thead>
+          <tbody id="btPairBody"></tbody>
+        </table>
+      </div>
+      <div id="perfTabLive" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension (Strategy / Regime / Pair)</th>
+              <th>Closed Trades</th>
+              <th>Win Rate</th>
+              <th>Profit Factor</th>
+              <th>Expectancy (Avg R)</th>
+              <th>Max Drawdown</th>
+              <th>Max Streak (W/L)</th>
+            </tr>
+          </thead>
+          <tbody id="livePerfBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Adsterra Banner 300x250 -->
     <div class="ad-slot" id="ad-bottom-banner">
       <script>
@@ -327,6 +392,27 @@
 
     let currentCategory = "ALL";
     let currentPair = "BTC/USD";
+    let cachedSignals = [];
+
+    function switchPerfTab(tab) {
+      document.getElementById("perfTabOos").style.display = tab === "OOS" ? "block" : "none";
+      document.getElementById("perfTabLive").style.display = tab === "LIVE" ? "block" : "none";
+      document.getElementById("tabBtnOos").classList.toggle("active", tab === "OOS");
+      document.getElementById("tabBtnLive").classList.toggle("active", tab === "LIVE");
+    }
+
+    function exportSignalsCsv() {
+      if (!cachedSignals.length) return;
+      const headers = ["id", "pair", "type", "strategy", "regime", "score", "entry", "sl", "tp1", "tp2", "status", "r_multiple", "created_at", "exit_time"];
+      const rows = [headers.join(",")].concat(
+        cachedSignals.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      );
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `fxpulse15m_signals_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
 
     function recalcRisk() {
       const bal = parseFloat(document.getElementById("calcBalance").value) || 0;
@@ -435,11 +521,13 @@
           `Last Cloud Scan: ${data.updated_at || 'Live'} • BTC Bias: ${data.btc_bias || 'N/A'} • Click price to copy`;
 
         const list = data.signals || [];
+        cachedSignals = list;
         const perf = data.performance || {};
         const active = list.filter(s => s.status === 'ACTIVE').length;
         document.getElementById('activeCount').innerText = active;
         document.getElementById('winRateStat').innerText = `${perf.win_rate ?? 0}% (${perf.closed_trades ?? 0} closed)`;
         document.getElementById('pfStat').innerText = `${perf.profit_factor ?? 0} / ${perf.avg_r ?? 0}R`;
+        document.getElementById('ddStat').innerText = `${perf.max_drawdown_r ?? 0}R • ${perf.max_consec_wins ?? 0}/${perf.max_consec_losses ?? 0}`;
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
@@ -453,7 +541,7 @@
             WAIT / NO TRADE across all 20 pairs — awaiting score ≥ 70/100 setup with minimum 1:2 R:R.
           </div>`;
         } else {
-          grid.innerHTML = list.map(s => {
+          grid.innerHTML = list.slice(0, 18).map(s => {
             const st = s.status || 'ACTIVE';
             const stClass = st.includes('TP2') ? 'TP2' : st.includes('TP1') ? 'TP1' : st.includes('SL') || st.includes('STOP') ? 'SL' : st.includes('EXPIRED') ? 'EXPIRED' : '';
             const unit = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].unit) ? PAIR_CONFIG[s.pair].unit : 'p';
@@ -497,7 +585,7 @@
           }).join('');
         }
 
-        // Render 20-Pair Live Regime & WAIT Table
+        // 20-Pair Live Regime & WAIT Table
         const scanRows = data.market_scan || [];
         const tbody = document.getElementById('regimeTableBody');
         if (scanRows.length) {
@@ -512,6 +600,30 @@
             </tr>
           `).join('');
         }
+
+        // Live Breakdown Table
+        const liveRows = [];
+        const pushGroup = (label, obj) => {
+          Object.entries(obj || {}).forEach(([k, v]) => {
+            liveRows.push(`
+              <tr>
+                <td><strong>[${label}]</strong> ${k}</td>
+                <td>${v.closed_trades}</td>
+                <td>${v.win_rate}%</td>
+                <td>${v.profit_factor}</td>
+                <td>${v.expectancy}R</td>
+                <td>${v.max_drawdown_r}R</td>
+                <td>${v.max_consec_wins}W / ${v.max_consec_losses}L</td>
+              </tr>
+            `);
+          });
+        };
+        pushGroup("Strategy", perf.by_strategy);
+        pushGroup("Regime", perf.by_regime);
+        pushGroup("Pair", perf.by_pair);
+        document.getElementById("livePerfBody").innerHTML = liveRows.length
+          ? liveRows.join("")
+          : `<tr><td colspan="7" style="color:var(--muted)">No closed live trades recorded yet — unclosed signals are excluded from win/loss metrics.</td></tr>`;
       } catch (e) {
         if (!firstChartLoaded) {
           firstChartLoaded = true;
@@ -521,9 +633,48 @@
       }
     }
 
+    async function loadBacktestReport() {
+      try {
+        const res = await fetch('./backtest.json?t=' + Date.now());
+        if (!res.ok) throw new Error("Backtest report pending first run");
+        const bt = await res.json();
+        document.getElementById("btMeta").innerText = `Updated: ${bt.generated_at} • ${bt.methodology}`;
+
+        const stRows = (bt.by_strategy || []).map(item => `
+          <tr>
+            <td><strong>${item.strategy}</strong></td>
+            <td>${item.in_sample.trades} (${item.in_sample.win_rate}%)</td>
+            <td><strong>${item.out_of_sample.trades}</strong></td>
+            <td style="color:var(--buy)"><strong>${item.out_of_sample.win_rate}%</strong></td>
+            <td>${item.out_of_sample.profit_factor}</td>
+            <td>${item.out_of_sample.expectancy}R</td>
+            <td>${item.out_of_sample.max_drawdown_r}R</td>
+          </tr>
+        `).join("");
+        document.getElementById("btStrategyBody").innerHTML = stRows;
+
+        const pRows = (bt.by_pair || []).map(p => `
+          <tr>
+            <td><strong>${p.pair}</strong></td>
+            <td>${p.spread_slippage_model}</td>
+            <td>${p.oos_setups}</td>
+            <td>${p.oos_win_rate}%</td>
+            <td>${p.oos_profit_factor}</td>
+            <td>${p.oos_expectancy_r}R</td>
+            <td>${p.oos_max_dd_r}R</td>
+          </tr>
+        `).join("");
+        document.getElementById("btPairBody").innerHTML = pRows;
+      } catch (e) {
+        document.getElementById("btStrategyBody").innerHTML =
+          `<tr><td colspan="7" style="color:var(--muted)">Walk-forward backtest report will populate automatically after the next GitHub Actions run.</td></tr>`;
+      }
+    }
+
     recalcRisk();
     renderPairTabs();
     loadSignals();
+    loadBacktestReport();
     setInterval(loadSignals, 60000);
   </script>
 
