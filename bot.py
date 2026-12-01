@@ -10,7 +10,7 @@ import yfinance as yf
 from PIL import Image, ImageDraw, ImageFont
 
 # ==========================================
-# CONFIGURATION & ALIGNED 20-PAIR WATCHLIST
+# CONFIGURATION & RISK EXPOSURE CAPS
 # ==========================================
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
@@ -19,6 +19,10 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 SIGNALS_FILE = "signals.json"
 LIVE_URL = "https://fxpulse15m.pages.dev"
 SIGNAL_EXPIRY_HOURS = 4
+
+MAX_OPEN_POSITIONS = 4         # Max 4 concurrent active signals (4 * 0.5% = 2.0% total exposure)
+MAX_CURRENCY_EXPOSURE = 2      # Max 2 active trades sharing any single currency (e.g., JPY, USD)
+MAX_NEW_SIGNALS_PER_RUN = 2    # Prevent Telegram flood in a single 15m scan
 
 PAIRS = {
     # Crypto (24/7)
@@ -47,6 +51,41 @@ PAIRS = {
     "EUR/GBP": {"yf": "EURGBP=X", "bybit": None,       "cat": "FOREX"},
     "AUD/JPY": {"yf": "AUDJPY=X", "bybit": None,       "cat": "FOREX"},
 }
+
+
+# ==========================================
+# CORRELATION & EXPOSURE HELPERS
+# ==========================================
+def get_pair_currencies(pair: str, cat: str) -> list[str]:
+    if cat == "FOREX" and "/" in pair:
+        return pair.split("/")
+    if pair in ("XAU/USD", "XAG/USD"):
+        return [pair.split("/")[0], "USD"]
+    if pair in ("US30", "NAS100"):
+        return ["US_INDEX", "USD"]
+    if cat == "CRYPTO" and "/" in pair:
+        return [pair.split("/")[0], "CRYPTO_MKT"]
+    return [pair]
+
+
+def check_exposure_allowed(pair: str, cat: str, active_signals: list) -> tuple[bool, str]:
+    if len(active_signals) >= MAX_OPEN_POSITIONS:
+        return False, f"Max open positions limit reached ({len(active_signals)}/{MAX_OPEN_POSITIONS})"
+
+    counts = {}
+    for s in active_signals:
+        s_pair = s.get("pair", "")
+        s_cat = PAIRS.get(s_pair, {}).get("cat", "FOREX")
+        for cur in get_pair_currencies(s_pair, s_cat):
+            counts[cur] = counts.get(cur, 0) + 1
+
+    for cur in get_pair_currencies(pair, cat):
+        if cur != "USD" and counts.get(cur, 0) >= MAX_CURRENCY_EXPOSURE:
+            return False, f"Max correlated exposure reached for {cur} ({counts[cur]} active)"
+        if cur == "USD" and counts.get("USD", 0) >= 3:
+            return False, f"Max USD exposure reached ({counts['USD']} active)"
+
+    return True, "Within risk exposure limits"
 
 
 # ==========================================
@@ -86,8 +125,7 @@ def fetch_bybit_ohlcv(symbol: str, interval_min: str, limit: int = 200) -> pd.Da
         resp = requests.get(url, params=params, timeout=12)
         if resp.status_code != 200:
             return pd.DataFrame()
-        data = resp.json()
-        rows = data.get("result", {}).get("list", [])
+        rows = resp.json().get("result", {}).get("list", [])
         if not rows:
             return pd.DataFrame()
         records = []
@@ -109,7 +147,6 @@ def fetch_bybit_ohlcv(symbol: str, interval_min: str, limit: int = 200) -> pd.Da
 
 
 def fetch_crypto_derivatives(symbol: str) -> dict:
-    """Fetches real-time funding rate, open interest & 24h turnover from Bybit V5. Never fabricates missing data."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     info = {
         "exchange": "Bybit Linear",
@@ -140,7 +177,6 @@ def fetch_crypto_derivatives(symbol: str) -> dict:
 
 
 def get_market_feeds(pair: str, cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, str, dict]:
-    """Returns (df_1h, df_15m, df_5m, data_source_label, extra_context)."""
     if cfg["cat"] == "CRYPTO" and cfg["bybit"]:
         df_1h = fetch_bybit_ohlcv(cfg["bybit"], "60", 220)
         df_15m = fetch_bybit_ohlcv(cfg["bybit"], "15", 220)
@@ -219,7 +255,7 @@ def get_decimals(price: float) -> int:
 
 
 # ==========================================
-# FOREX SESSION, CURRENCY STRENGTH & BTC BIAS
+# FOREX SESSION & CURRENCY STRENGTH
 # ==========================================
 def get_forex_session_context(cat: str) -> tuple[str, bool, str]:
     now_utc = datetime.now(timezone.utc)
@@ -380,8 +416,6 @@ def evaluate_pair(
 
     df_1h = compute_indicators(df_1h)
     df_15m = compute_indicators(df_15m)
-    if len(df_5m) >= 30:
-        df_5m = compute_indicators(df_5m)
 
     df_4h = df_1h.resample("4h").agg({
         "Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"
@@ -452,14 +486,14 @@ def evaluate_pair(
     bear_fvg = any(float(df_15m["High"].iloc[i]) < float(df_15m["Low"].iloc[i - 2]) for i in range(len(df_15m) - 8, len(df_15m) - 1))
 
     # ==========================================================
-    # STRATEGY A: TREND CONTINUATION (Trending Market)
+    # STRATEGY A: TREND CONTINUATION
     # ==========================================================
     if route == "TREND_CONTINUATION":
         strategy_name = "Strategy A: Trend Continuation"
         if bias_1h == "BUY" and bias_15m == "BUY":
             direction = "BUY"
             pts_structure = 18
-            confirmations.append("1H & 15M Bullish HH/HL Structure")
+            confirmations.append("1H & 15M Bullish EMA Trend Alignment")
             if bias_4h == "BUY":
                 pts_trend = 15
                 confirmations.append("4H Macro Trend Aligned")
@@ -467,9 +501,12 @@ def evaluate_pair(
                 pts_trend = 7
                 conflicts.append("4H Counter-Trend Pullback")
 
-            if abs(price - ema20) <= 1.2 * atr or bull_fvg:
+            if bull_fvg:
                 pts_zone = 10
-                confirmations.append("Bullish FVG / EMA20 Discount Pullback")
+                confirmations.append("Bullish FVG Retest Zone")
+            elif abs(price - ema20) <= 1.2 * atr:
+                pts_zone = 9
+                confirmations.append("EMA20 Discount Pullback Zone")
             else:
                 pts_zone = 3
                 conflicts.append("Price slightly extended from EMA20")
@@ -503,7 +540,7 @@ def evaluate_pair(
         elif bias_1h == "SELL" and bias_15m == "SELL":
             direction = "SELL"
             pts_structure = 18
-            confirmations.append("1H & 15M Bearish LH/LL Structure")
+            confirmations.append("1H & 15M Bearish EMA Trend Alignment")
             if bias_4h == "SELL":
                 pts_trend = 15
                 confirmations.append("4H Macro Trend Aligned")
@@ -511,9 +548,12 @@ def evaluate_pair(
                 pts_trend = 7
                 conflicts.append("4H Counter-Trend Bounce")
 
-            if abs(price - ema20) <= 1.2 * atr or bear_fvg:
+            if bear_fvg:
                 pts_zone = 10
-                confirmations.append("Bearish FVG / EMA20 Premium Pullback")
+                confirmations.append("Bearish FVG Retest Zone")
+            elif abs(price - ema20) <= 1.2 * atr:
+                pts_zone = 9
+                confirmations.append("EMA20 Premium Pullback Zone")
             else:
                 pts_zone = 3
                 conflicts.append("Price slightly extended from EMA20")
@@ -545,7 +585,7 @@ def evaluate_pair(
             invalidation_reason = f"15M candle close above LH ({sl})"
 
     # ==========================================================
-    # STRATEGY B: LIQUIDITY REVERSAL (Ranging / High Volatility)
+    # STRATEGY B: LIQUIDITY REVERSAL
     # ==========================================================
     elif route == "LIQUIDITY_REVERSAL":
         strategy_name = "Strategy B: Liquidity Reversal"
@@ -617,7 +657,7 @@ def evaluate_pair(
             invalidation_reason = f"New high above sweep wick ({sl})"
 
     # ==========================================================
-    # STRATEGY C: RANGE BREAKOUT (Breakout Market)
+    # STRATEGY C: RANGE BREAKOUT
     # ==========================================================
     elif route == "RANGE_BREAKOUT":
         strategy_name = "Strategy C: Range Breakout"
@@ -698,9 +738,10 @@ def evaluate_pair(
                 conflicts.append(f"Diverges from BTC Direction ({btc_bias})")
         else:
             pts_context = 5
-    else:
+
+    elif cfg["cat"] == "FOREX" and "/" in pair:
         pts_volume = 7 if session_name in ("London / NY Overlap", "London Session", "New York Session") else 4
-        base_c, quote_c = (pair.split("/") if "/" in pair else (pair[:3], "USD"))
+        base_c, quote_c = pair.split("/")
         b_str = currency_strength.get(base_c, 0.0)
         q_str = currency_strength.get(quote_c, 0.0)
         if (direction == "BUY" and b_str >= q_str) or (direction == "SELL" and b_str <= q_str):
@@ -709,6 +750,12 @@ def evaluate_pair(
         else:
             pts_context = 2
             conflicts.append(f"Currency strength divergence ({base_c} vs {quote_c})")
+
+    else:
+        # Metals & Indices (XAU/USD, XAG/USD, US30, NAS100)
+        pts_volume = 7 if session_name in ("London / NY Overlap", "London Session", "New York Session") else 4
+        pts_context = 5 if bias_4h == direction else 3
+        confirmations.append(f"{session_name} Institutional Flow")
 
     total_score = min(100, pts_structure + pts_trend + pts_liquidity + pts_bos + pts_zone + pts_momentum + pts_volume + pts_context)
 
@@ -992,7 +1039,7 @@ def send_telegram_update(msg: str):
 
 
 # ==========================================
-# PERSISTENT HISTORY, LIFECYCLE & PERFORMANCE
+# FULL CANDLE-BY-CANDLE LIFECYCLE TRACKER
 # ==========================================
 def load_database() -> dict:
     if not os.path.exists(SIGNALS_FILE):
@@ -1024,67 +1071,85 @@ def update_signal_lifecycles(signals: list) -> list:
         if not cfg:
             continue
 
-        exp_str = sig.get("expires_at")
-        if exp_str:
+        created_dt = None
+        if sig.get("created_at"):
             try:
-                exp_dt = datetime.strptime(exp_str, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+                created_dt = datetime.strptime(sig["created_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+            except Exception:
+                created_dt = None
+
+        df_15m = fetch_bybit_ohlcv(cfg["bybit"], "15", 40) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "2d")
+        if not df_15m.empty:
+            # Inspect EVERY candle since signal creation so no mid-interval TP/SL hit is ever missed
+            if created_dt is not None:
+                df_check = df_15m[df_15m.index >= (created_dt - timedelta(minutes=15))]
+            else:
+                df_check = df_15m.iloc[-4:]
+
+            direction = sig.get("type")
+            sl = float(sig["sl"])
+            tp1 = float(sig["tp1"])
+            tp2 = float(sig["tp2"])
+
+            for ts, row in df_check.iterrows():
+                hi = float(row["High"])
+                lo = float(row["Low"])
+                hit_time = ts.strftime("%Y-%m-%d %H:%M UTC")
+
+                if direction == "BUY":
+                    if lo <= sl:
+                        sig["status"] = "STOP LOSS HIT"
+                        sig["exit_time"] = hit_time
+                        sig["r_multiple"] = -1.0
+                        send_telegram_update(f"🛑 <b>STOP LOSS HIT — {pair} BUY</b> (-1.0R)")
+                        break
+                    elif hi >= tp2:
+                        sig["status"] = "TP2 HIT"
+                        sig["exit_time"] = hit_time
+                        sig["r_multiple"] = 3.0
+                        send_telegram_update(f"🚀 <b>TP2 HIT — {pair} BUY</b> (+3.0R)")
+                        break
+                    elif hi >= tp1:
+                        sig["status"] = "TP1 HIT"
+                        sig["exit_time"] = hit_time
+                        sig["r_multiple"] = 2.0
+                        send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} BUY</b> (+2.0R)")
+                        break
+                elif direction == "SELL":
+                    if hi >= sl:
+                        sig["status"] = "STOP LOSS HIT"
+                        sig["exit_time"] = hit_time
+                        sig["r_multiple"] = -1.0
+                        send_telegram_update(f"🛑 <b>STOP LOSS HIT — {pair} SELL</b> (-1.0R)")
+                        break
+                    elif lo <= tp2:
+                        sig["status"] = "TP2 HIT"
+                        sig["exit_time"] = hit_time
+                        sig["r_multiple"] = 3.0
+                        send_telegram_update(f"🚀 <b>TP2 HIT — {pair} SELL</b> (+3.0R)")
+                        break
+                    elif lo <= tp1:
+                        sig["status"] = "TP1 HIT"
+                        sig["exit_time"] = hit_time
+                        sig["r_multiple"] = 2.0
+                        send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} SELL</b> (+2.0R)")
+                        break
+
+        # Check Expiry if still ACTIVE
+        if sig.get("status") == "ACTIVE" and sig.get("expires_at"):
+            try:
+                exp_dt = datetime.strptime(sig["expires_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
                 if now_utc >= exp_dt:
                     sig["status"] = "EXPIRED"
                     sig["exit_time"] = now_str
                     sig["r_multiple"] = 0.0
-                    continue
             except Exception:
                 pass
-
-        df_15m = fetch_bybit_ohlcv(cfg["bybit"], "15", 20) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "2d")
-        if df_15m.empty:
-            continue
-
-        hi = float(df_15m["High"].iloc[-1])
-        lo = float(df_15m["Low"].iloc[-1])
-        direction = sig.get("type")
-        sl = float(sig["sl"])
-        tp1 = float(sig["tp1"])
-        tp2 = float(sig["tp2"])
-
-        if direction == "BUY":
-            if lo <= sl:
-                sig["status"] = "STOP LOSS HIT"
-                sig["exit_time"] = now_str
-                sig["r_multiple"] = -1.0
-                send_telegram_update(f"🛑 <b>STOP LOSS HIT — {pair} BUY</b> (-1.0R)")
-            elif hi >= tp2:
-                sig["status"] = "TP2 HIT"
-                sig["exit_time"] = now_str
-                sig["r_multiple"] = 3.0
-                send_telegram_update(f"🚀 <b>TP2 HIT — {pair} BUY</b> (+3.0R)")
-            elif hi >= tp1:
-                sig["status"] = "TP1 HIT"
-                sig["exit_time"] = now_str
-                sig["r_multiple"] = 2.0
-                send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} BUY</b> (+2.0R)")
-        elif direction == "SELL":
-            if hi >= sl:
-                sig["status"] = "STOP LOSS HIT"
-                sig["exit_time"] = now_str
-                sig["r_multiple"] = -1.0
-                send_telegram_update(f"🛑 <b>STOP LOSS HIT — {pair} SELL</b> (-1.0R)")
-            elif lo <= tp2:
-                sig["status"] = "TP2 HIT"
-                sig["exit_time"] = now_str
-                sig["r_multiple"] = 3.0
-                send_telegram_update(f"🚀 <b>TP2 HIT — {pair} SELL</b> (+3.0R)")
-            elif lo <= tp1:
-                sig["status"] = "TP1 HIT"
-                sig["exit_time"] = now_str
-                sig["r_multiple"] = 2.0
-                send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} SELL</b> (+2.0R)")
 
     return signals
 
 
 def compute_performance_stats(signals: list) -> dict:
-    # Strictly exclude unclosed trades (ACTIVE, PENDING, EXPIRED, CANCELLED)
     closed = [s for s in signals if s.get("status") in ("TP1 HIT", "TP2 HIT", "SL HIT", "STOP LOSS HIT")]
 
     def calc_bucket(items: list) -> dict:
@@ -1141,12 +1206,9 @@ def compute_performance_stats(signals: list) -> dict:
     by_pair = {}
     by_regime = {}
     for s in closed:
-        st_name = s.get("strategy", "Unknown")
-        p_name = s.get("pair", "Unknown")
-        rg_name = s.get("regime", "Unknown")
-        by_strategy.setdefault(st_name, []).append(s)
-        by_pair.setdefault(p_name, []).append(s)
-        by_regime.setdefault(rg_name, []).append(s)
+        by_strategy.setdefault(s.get("strategy", "Unknown"), []).append(s)
+        by_pair.setdefault(s.get("pair", "Unknown"), []).append(s)
+        by_regime.setdefault(s.get("regime", "Unknown"), []).append(s)
 
     overall = calc_bucket(closed)
     overall["by_strategy"] = {k: calc_bucket(v) for k, v in by_strategy.items()}
@@ -1175,7 +1237,8 @@ def main():
                 fx_returns[p] = (float(df_tmp["Close"].iloc[-1]) - float(df_tmp["Close"].iloc[-6])) / float(df_tmp["Close"].iloc[-6]) * 100
     currency_strength = compute_currency_strength(fx_returns)
 
-    active_pairs = {s.get("pair") for s in signals if s.get("status") == "ACTIVE"}
+    active_signals = [s for s in signals if s.get("status") == "ACTIVE"]
+    active_pairs = {s.get("pair") for s in active_signals}
     market_scan = []
     new_signals = 0
 
@@ -1192,9 +1255,35 @@ def main():
             })
             continue
 
+        # Check Portfolio & Correlated Currency Exposure Caps
+        exp_ok, exp_reason = check_exposure_allowed(pair, cfg["cat"], active_signals)
+        if not exp_ok:
+            market_scan.append({
+                "pair": pair,
+                "category": cfg["cat"],
+                "decision": "WAIT",
+                "regime": "Risk Guard",
+                "strategy": "Exposure Filter",
+                "score": 0,
+                "wait_reason": exp_reason,
+            })
+            continue
+
         result = evaluate_pair(pair, cfg, btc_bias, currency_strength)
 
         if result["decision"] in ("BUY", "SELL"):
+            if new_signals >= MAX_NEW_SIGNALS_PER_RUN:
+                market_scan.append({
+                    "pair": pair,
+                    "category": cfg["cat"],
+                    "decision": "WAIT",
+                    "regime": result["regime"],
+                    "strategy": result["strategy"],
+                    "score": result["score"],
+                    "wait_reason": "Cycle cap reached — queued for next 15m scan",
+                })
+                continue
+
             approved, adj_score, ai_note = verify_with_groq(result)
             if not approved:
                 market_scan.append({
@@ -1214,6 +1303,7 @@ def main():
 
             clean_sig = {k: v for k, v in result.items() if k != "sparkline"}
             signals.insert(0, clean_sig)
+            active_signals.append(clean_sig)
             send_telegram_signal(result)
             new_signals += 1
 
@@ -1226,7 +1316,7 @@ def main():
                 "score": adj_score,
                 "wait_reason": result["reason"],
             })
-            time.sleep(1.5)
+            time.sleep(2)
         else:
             market_scan.append({
                 "pair": pair,
@@ -1251,7 +1341,7 @@ def main():
     with open(SIGNALS_FILE, "w", encoding="utf-8") as f:
         json.dump(out_db, f, indent=2)
 
-    print(f"Scan complete ({now_utc_str}) | New Actionable Signals: {new_signals} | Pairs Evaluated: {len(market_scan)}")
+    print(f"Scan complete ({now_utc_str}) | New Actionable Signals: {new_signals} | Active Open: {len(active_signals)}")
 
 
 if __name__ == "__main__":
