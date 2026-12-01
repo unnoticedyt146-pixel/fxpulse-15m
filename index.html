@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FXPulse 15M — Live Crypto, Forex, Gold & Indices Terminal</title>
+  <title>FXPulse 15M — Multi-Market Crypto, Forex, Gold & Indices Terminal</title>
   <style>
     :root {
       --bg: #070b14;
@@ -13,6 +13,7 @@
       --muted: #94a3b8;
       --buy: #10b981;
       --sell: #ef4444;
+      --wait: #f59e0b;
       --accent: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -41,14 +42,14 @@
     }
 
     .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px; margin-bottom: 20px;
     }
     .stat-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
     }
-    .stat-box small { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
-    .stat-box strong { display: block; font-size: 1.35rem; margin-top: 4px; }
+    .stat-box small { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .stat-box strong { display: block; font-size: 1.28rem; margin-top: 4px; }
 
     /* Live Chart Section */
     .chart-section {
@@ -66,9 +67,7 @@
       background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
       padding: 5px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
-    .cat-btn.active {
-      background: var(--accent); color: #070b14; border-color: var(--accent);
-    }
+    .cat-btn.active { background: var(--accent); color: #070b14; border-color: var(--accent); }
     .pair-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .pair-tab {
       background: #090f1d; color: var(--muted); border: 1px solid var(--border);
@@ -79,45 +78,96 @@
     }
     #tv_chart_container { height: 440px; width: 100%; border-radius: 10px; overflow: hidden; }
 
+    /* Risk Calculator Panel */
+    .risk-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 20px;
+    }
+    .panel-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .panel-header h2 { font-size: 1rem; color: var(--text); }
+    .panel-header span { font-size: 0.78rem; color: var(--muted); }
+    .risk-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;
+    }
+    .risk-field label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .risk-field input, .risk-field select {
+      width: 100%; background: #090f1d; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.88rem; font-weight: 700;
+    }
+    .risk-out {
+      background: #090f1d; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    }
+    .risk-out small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .risk-out b { font-size: 1rem; color: var(--accent); font-family: ui-monospace, monospace; }
+
+    /* Upgraded Signal Cards */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
       transition: transform 0.15s;
     }
     .card:hover { transform: translateY(-2px); border-color: #334155; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .pair { font-size: 1.2rem; font-weight: 800; }
-    .tf { font-size: 0.75rem; background: #1e293b; color: var(--accent); padding: 3px 8px; border-radius: 6px; margin-left: 6px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 8px; }
+    .pair { font-size: 1.18rem; font-weight: 800; }
+    .tf { font-size: 0.74rem; background: #1e293b; color: var(--accent); padding: 3px 8px; border-radius: 6px; margin-left: 6px; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: #090f1d; border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .tag-pill.score { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
     .badge {
-      padding: 5px 12px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px;
+      padding: 5px 12px; border-radius: 8px; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.5px;
     }
     .badge.BUY { background: rgba(16, 185, 129, 0.16); color: var(--buy); border: 1px solid rgba(16, 185, 129, 0.4); }
     .badge.SELL { background: rgba(239, 68, 68, 0.16); color: var(--sell); border: 1px solid rgba(239, 68, 68, 0.4); }
-    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .lvl {
-      background: #090f1d; border: 1px solid var(--border); border-radius: 9px; padding: 10px;
-      cursor: pointer;
+      background: #090f1d; border: 1px solid var(--border); border-radius: 9px; padding: 10px; cursor: pointer;
     }
     .lvl:hover { border-color: var(--accent); }
-    .lvl span { display: block; font-size: 0.74rem; color: var(--muted); }
-    .lvl b { font-size: 1.02rem; font-family: ui-monospace, monospace; }
+    .lvl span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .lvl b { font-size: 1rem; font-family: ui-monospace, monospace; }
     .lvl.sl b { color: var(--sell); }
     .lvl.tp b { color: var(--buy); }
-    .reason { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .detail-box {
+      background: #090f1d; border: 1px solid var(--border); border-radius: 9px; padding: 10px;
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; line-height: 1.45;
+    }
+    .detail-box div + div { margin-top: 5px; }
+    .detail-box strong { color: #e2e8f0; }
     .footer-row {
-      display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 0.75rem;
       color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; gap: 8px;
     }
     .chart-link-btn {
       background: #1e293b; color: var(--accent); border: none; padding: 4px 10px;
-      border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
     .chart-link-btn:hover { background: #334155; }
     .status-pill { font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #1e293b; color: #e2e8f0; }
     .status-pill.TP1, .status-pill.TP2 { background: rgba(16, 185, 129, 0.2); color: var(--buy); }
     .status-pill.SL { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
+    .status-pill.EXPIRED { background: rgba(245, 158, 11, 0.2); color: var(--wait); }
+
+    /* 20-Pair Regime & WAIT Matrix */
+    .matrix-section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-top: 22px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+    .dec-pill { font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; }
+    .dec-pill.BUY, .dec-pill.ACTIVE { background: rgba(16, 185, 129, 0.16); color: var(--buy); }
+    .dec-pill.SELL { background: rgba(239, 68, 68, 0.16); color: var(--sell); }
+    .dec-pill.WAIT { background: rgba(245, 158, 11, 0.15); color: var(--wait); }
+
     footer {
       text-align: center; color: var(--muted); font-size: 0.78rem;
       margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
@@ -128,8 +178,8 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>FXPulse <span>15M</span> — 20-Pair Crypto, Forex, Gold &amp; Indices</h1>
-        <p id="lastUpdated">Scanning 24/7 Crypto &amp; London/NY 15M Confluence Setups...</p>
+        <h1>FXPulse <span>15M</span> — Multi-Market Crypto, Forex, Gold &amp; Indices</h1>
+        <p id="lastUpdated">Scanning Market Regimes &amp; Multi-Timeframe Confluence...</p>
       </div>
       <a class="tg-btn" id="tgChannelBtn" href="https://t.me/FXPulse15MSignals" target="_blank" rel="noopener">
         Instant Telegram Alerts
@@ -138,9 +188,10 @@
 
     <div class="stats">
       <div class="stat-box"><small>Active Signals</small><strong id="activeCount">0</strong></div>
-      <div class="stat-box"><small>Completed Wins (TP1/TP2)</small><strong id="winCount" style="color:var(--buy)">0</strong></div>
-      <div class="stat-box"><small>Monitored Pairs</small><strong>20 Pairs (15M)</strong></div>
-      <div class="stat-box"><small>Risk : Reward</small><strong>1:2 &amp; 1:3 ATR</strong></div>
+      <div class="stat-box"><small>Closed Win Rate</small><strong id="winRateStat" style="color:var(--buy)">0%</strong></div>
+      <div class="stat-box"><small>Profit Factor / Avg R</small><strong id="pfStat">0.00 / 0.0R</strong></div>
+      <div class="stat-box"><small>Monitored Markets</small><strong>20 Pairs (15M)</strong></div>
+      <div class="stat-box"><small>Risk Standard</small><strong>0.5% Risk • 1:2 R:R</strong></div>
     </div>
 
     <!-- Live TradingView 15M Chart -->
@@ -158,6 +209,44 @@
       <div id="tv_chart_container"></div>
     </section>
 
+    <!-- Position Size & Risk Management Calculator -->
+    <section class="risk-panel">
+      <div class="panel-header">
+        <h2>Discipline Risk &amp; Position Size Calculator</h2>
+        <span>Default: 0.5% Risk/Trade • 1.0% Max Daily Loss • No Martingale</span>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-field">
+          <label>Account Balance (USD)</label>
+          <input type="number" id="calcBalance" value="500" min="10" oninput="recalcRisk()" />
+        </div>
+        <div class="risk-field">
+          <label>Risk Per Trade (%)</label>
+          <input type="number" id="calcRiskPct" value="0.5" step="0.1" min="0.1" max="5" oninput="recalcRisk()" />
+        </div>
+        <div class="risk-field">
+          <label>Stop Loss Distance (Pips / Pts)</label>
+          <input type="number" id="calcSlDist" value="15" step="0.1" min="0.1" oninput="recalcRisk()" />
+        </div>
+        <div class="risk-field">
+          <label>Market Type</label>
+          <select id="calcMarketType" onchange="recalcRisk()">
+            <option value="FOREX">Forex Standard ($10/pip/lot)</option>
+            <option value="GOLD">Gold XAU/USD ($100/pt/lot)</option>
+            <option value="CRYPTO">Crypto / Index ($1/pt/unit)</option>
+          </select>
+        </div>
+        <div class="risk-out">
+          <small>Max Risk / Daily Cap</small>
+          <b id="outRiskUsd">$2.50 / $5.00</b>
+        </div>
+        <div class="risk-out">
+          <small>Recommended Size</small>
+          <b id="outLotSize">0.02 Lots</b>
+        </div>
+      </div>
+    </section>
+
     <!-- Adsterra Native Banner -->
     <div class="ad-native-wrap" id="ad-native-banner">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f45f14823aa7c59cfbecc98280325242"></script>
@@ -165,6 +254,27 @@
     </div>
 
     <div class="grid" id="signalGrid"></div>
+
+    <!-- 20-Pair Live Market Regime & WAIT Engine Diagnostics -->
+    <section class="matrix-section">
+      <div class="panel-header">
+        <h2>20-Pair Live Market Regime &amp; Smart WAIT Diagnostics</h2>
+        <span>Transparent decisions — never forces trades in unclear markets</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>Decision</th>
+            <th>Market Regime</th>
+            <th>Active Strategy</th>
+            <th>Score</th>
+            <th>Analysis / WAIT Reason</th>
+          </tr>
+        </thead>
+        <tbody id="regimeTableBody"></tbody>
+      </table>
+    </section>
 
     <!-- Adsterra Banner 300x250 -->
     <div class="ad-slot" id="ad-bottom-banner">
@@ -181,7 +291,7 @@
     </div>
 
     <footer>
-      FXPulse 15M Algorithmic Market Scanner • Educational &amp; Technical Analysis Only
+      FXPulse 15M Multi-Market Quantitative Analysis Terminal • Score reflects confluence, not win probability • Educational &amp; Technical Research Only
     </footer>
   </div>
 
@@ -191,20 +301,17 @@
     document.getElementById("tgChannelBtn").href = MY_TELEGRAM_CHANNEL;
 
     const PAIR_CONFIG = {
-      // Crypto (24/7)
       "BTC/USD": { tv: "COINBASE:BTCUSD",    cat: "CRYPTO",         unit: "pts" },
       "ETH/USD": { tv: "COINBASE:ETHUSD",    cat: "CRYPTO",         unit: "pts" },
       "SOL/USD": { tv: "COINBASE:SOLUSD",    cat: "CRYPTO",         unit: "pts" },
       "XRP/USD": { tv: "BITSTAMP:XRPUSD",    cat: "CRYPTO",         unit: "pts" },
       "BNB/USD": { tv: "BINANCE:BNBUSDT",    cat: "CRYPTO",         unit: "pts" },
 
-      // Metals & Indices
       "XAU/USD": { tv: "OANDA:XAUUSD",       cat: "METALS_INDICES", unit: "p" },
       "XAG/USD": { tv: "OANDA:XAGUSD",       cat: "METALS_INDICES", unit: "p" },
       "NAS100":  { tv: "OANDA:NAS100USD",    cat: "METALS_INDICES", unit: "pts" },
       "US30":    { tv: "OANDA:US30USD",      cat: "METALS_INDICES", unit: "pts" },
 
-      // Forex Majors & Crosses
       "EUR/USD": { tv: "FX:EURUSD",          cat: "FOREX",          unit: "p" },
       "GBP/USD": { tv: "FX:GBPUSD",          cat: "FOREX",          unit: "p" },
       "USD/JPY": { tv: "FX:USDJPY",          cat: "FOREX",          unit: "p" },
@@ -220,6 +327,45 @@
 
     let currentCategory = "ALL";
     let currentPair = "BTC/USD";
+
+    function recalcRisk() {
+      const bal = parseFloat(document.getElementById("calcBalance").value) || 0;
+      const riskPct = parseFloat(document.getElementById("calcRiskPct").value) || 0.5;
+      const slDist = parseFloat(document.getElementById("calcSlDist").value) || 1;
+      const mType = document.getElementById("calcMarketType").value;
+
+      const riskUsd = bal * (riskPct / 100);
+      const dailyMaxUsd = bal * 0.01;
+      document.getElementById("outRiskUsd").innerText = `$${riskUsd.toFixed(2)} / $${dailyMaxUsd.toFixed(2)}`;
+
+      if (mType === "FOREX") {
+        const lots = Math.max(0.01, riskUsd / (slDist * 10));
+        document.getElementById("outLotSize").innerText = `${lots.toFixed(2)} Lots`;
+      } else if (mType === "GOLD") {
+        const lots = Math.max(0.01, riskUsd / (slDist * 100));
+        document.getElementById("outLotSize").innerText = `${lots.toFixed(2)} Lots`;
+      } else {
+        const units = riskUsd / slDist;
+        document.getElementById("outLotSize").innerText = `${units.toFixed(3)} Units`;
+      }
+    }
+
+    function applyCardToCalc(pair, slDist) {
+      const cat = PAIR_CONFIG[pair]?.cat || "FOREX";
+      if (pair === "XAU/USD" || pair === "XAG/USD") {
+        document.getElementById("calcMarketType").value = "GOLD";
+        document.getElementById("calcSlDist").value = slDist;
+      } else if (cat === "FOREX") {
+        document.getElementById("calcMarketType").value = "FOREX";
+        const pips = pair.includes("JPY") ? (slDist * 100) : (slDist * 10000);
+        document.getElementById("calcSlDist").value = Math.max(1, pips.toFixed(1));
+      } else {
+        document.getElementById("calcMarketType").value = "CRYPTO";
+        document.getElementById("calcSlDist").value = slDist;
+      }
+      recalcRisk();
+      document.querySelector(".risk-panel").scrollIntoView({ behavior: "smooth" });
+    }
 
     function setCategory(cat) {
       currentCategory = cat;
@@ -286,13 +432,14 @@
         const res = await fetch('./signals.json?t=' + Date.now());
         const data = await res.json();
         document.getElementById('lastUpdated').innerText =
-          `Last Cloud Scan: ${data.updated_at || 'Live'} • Click any price box to copy`;
+          `Last Cloud Scan: ${data.updated_at || 'Live'} • BTC Bias: ${data.btc_bias || 'N/A'} • Click price to copy`;
 
         const list = data.signals || [];
+        const perf = data.performance || {};
         const active = list.filter(s => s.status === 'ACTIVE').length;
-        const wins = list.filter(s => s.status.includes('TP')).length;
         document.getElementById('activeCount').innerText = active;
-        document.getElementById('winCount').innerText = wins;
+        document.getElementById('winRateStat').innerText = `${perf.win_rate ?? 0}% (${perf.closed_trades ?? 0} closed)`;
+        document.getElementById('pfStat').innerText = `${perf.profit_factor ?? 0} / ${perf.avg_r ?? 0}R`;
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
@@ -303,35 +450,68 @@
         const grid = document.getElementById('signalGrid');
         if (!list.length) {
           grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
-            Waiting for next 15M high-probability setup across 20 pairs...
+            WAIT / NO TRADE across all 20 pairs — awaiting score ≥ 70/100 setup with minimum 1:2 R:R.
           </div>`;
-          return;
+        } else {
+          grid.innerHTML = list.map(s => {
+            const st = s.status || 'ACTIVE';
+            const stClass = st.includes('TP2') ? 'TP2' : st.includes('TP1') ? 'TP1' : st.includes('SL') || st.includes('STOP') ? 'SL' : st.includes('EXPIRED') ? 'EXPIRED' : '';
+            const unit = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].unit) ? PAIR_CONFIG[s.pair].unit : 'p';
+            const score = s.score || s.confidence || 75;
+            const regime = s.regime || 'Trending';
+            const strategy = s.strategy || 'Multi-Timeframe SMC';
+            const confs = Array.isArray(s.confirmations) ? s.confirmations.join(' • ') : (s.reason || '');
+            const conflicts = Array.isArray(s.conflicts) ? s.conflicts.join(' • ') : 'None';
+
+            return `
+              <div class="card">
+                <div class="card-top">
+                  <div><span class="pair">${s.pair}</span><span class="tf">${s.timeframe || '15M'}</span></div>
+                  <span class="badge ${s.type}">${s.type === 'BUY' ? '▲ BUY' : '▼ SELL'}</span>
+                </div>
+                <div class="meta-tags">
+                  <span class="tag-pill">${regime}</span>
+                  <span class="tag-pill">${strategy}</span>
+                  <span class="tag-pill score">Score: ${score}/100</span>
+                </div>
+                <div class="levels">
+                  <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY ZONE</span><b>${s.entry}</b></div>
+                  <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${s.pips_sl}${unit})</span><b>${s.sl}</b></div>
+                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${s.pips_tp1}${unit} • 1:2)</span><b>${s.tp1}</b></div>
+                  <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
+                </div>
+                <div class="detail-box">
+                  <div><strong>Confirmations:</strong> ${confs}</div>
+                  <div><strong>Conflicts:</strong> ${conflicts}</div>
+                  <div><strong>Invalidation:</strong> ${s.invalidation_reason || ('Break beyond ' + s.sl)}</div>
+                  <div><strong>Source:</strong> ${s.data_source || 'Market Feed'} • <strong>Expires:</strong> ${s.expires_at || '4H'}</div>
+                </div>
+                <div class="footer-row">
+                  <span>${s.created_at}</span>
+                  <button class="chart-link-btn" onclick="applyCardToCalc('${s.pair}', ${s.pips_sl})">⚖️ Size</button>
+                  <button class="chart-link-btn" onclick="loadChart('${s.pair}', true)">📊 Chart</button>
+                  <span class="status-pill ${stClass}">${st}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
         }
 
-        grid.innerHTML = list.map(s => {
-          const stClass = s.status.includes('TP2') ? 'TP2' : s.status.includes('TP1') ? 'TP1' : s.status.includes('SL') ? 'SL' : '';
-          const unit = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].unit) ? PAIR_CONFIG[s.pair].unit : 'p';
-          return `
-            <div class="card">
-              <div class="card-top">
-                <div><span class="pair">${s.pair}</span><span class="tf">${s.timeframe}</span></div>
-                <span class="badge ${s.type}">${s.type === 'BUY' ? '▲ BUY' : '▼ SELL'}</span>
-              </div>
-              <div class="levels">
-                <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY PRICE</span><b>${s.entry}</b></div>
-                <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${s.pips_sl}${unit})</span><b>${s.sl}</b></div>
-                <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${s.pips_tp1}${unit})</span><b>${s.tp1}</b></div>
-                <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (1:3 R:R)</span><b>${s.tp2}</b></div>
-              </div>
-              <div class="reason">${s.reason} • Strength: <b>${s.confidence}%</b></div>
-              <div class="footer-row">
-                <span>${s.created_at}</span>
-                <button class="chart-link-btn" onclick="loadChart('${s.pair}', true)">📊 Chart</button>
-                <span class="status-pill ${stClass}">${s.status}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
+        // Render 20-Pair Live Regime & WAIT Table
+        const scanRows = data.market_scan || [];
+        const tbody = document.getElementById('regimeTableBody');
+        if (scanRows.length) {
+          tbody.innerHTML = scanRows.map(r => `
+            <tr>
+              <td><strong>${r.pair}</strong></td>
+              <td><span class="dec-pill ${r.decision}">${r.decision}</span></td>
+              <td>${r.regime}</td>
+              <td>${r.strategy}</td>
+              <td><b>${r.score}/100</b></td>
+              <td style="color:var(--muted)">${r.wait_reason}</td>
+            </tr>
+          `).join('');
+        }
       } catch (e) {
         if (!firstChartLoaded) {
           firstChartLoaded = true;
@@ -341,6 +521,7 @@
       }
     }
 
+    recalcRisk();
     renderPairTabs();
     loadSignals();
     setInterval(loadSignals, 60000);
