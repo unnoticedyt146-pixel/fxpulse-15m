@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-01 13:59 UTC",
-  "btc_bias": "BUY",
+  "updated_at": "2026-12-01 14:18 UTC",
+  "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.183,
-    "EUR": -0.05,
-    "GBP": -0.192,
-    "JPY": 0.041,
-    "AUD": -0.05,
-    "CAD": -0.044,
-    "CHF": -0.614,
-    "NZD": 0.038
+    "USD": 0.242,
+    "EUR": -0.125,
+    "GBP": -0.238,
+    "JPY": 0.086,
+    "AUD": -0.074,
+    "CAD": -0.042,
+    "CHF": -0.675,
+    "NZD": -0.087
   },
   "performance": {
-    "closed_trades": 10,
-    "win_rate": 10.0,
-    "profit_factor": 0.22,
-    "avg_r": -0.7,
-    "expectancy": -0.7,
-    "max_drawdown_r": 7.0,
+    "closed_trades": 12,
+    "win_rate": 8.3,
+    "profit_factor": 0.18,
+    "avg_r": -0.75,
+    "expectancy": -0.75,
+    "max_drawdown_r": 9.0,
     "max_consec_wins": 1,
-    "max_consec_losses": 6,
+    "max_consec_losses": 7,
     "by_strategy": {
       "Strategy A: Trend Continuation": {
-        "closed_trades": 4,
-        "win_rate": 25.0,
-        "profit_factor": 0.67,
-        "avg_r": -0.25,
-        "expectancy": -0.25,
-        "max_drawdown_r": 3.0,
+        "closed_trades": 6,
+        "win_rate": 16.7,
+        "profit_factor": 0.4,
+        "avg_r": -0.5,
+        "expectancy": -0.5,
+        "max_drawdown_r": 4.0,
         "max_consec_wins": 1,
-        "max_consec_losses": 3
+        "max_consec_losses": 4
       },
       "Unknown": {
         "closed_trades": 6,
@@ -63,6 +63,16 @@
         "max_consec_wins": 0,
         "max_consec_losses": 1
       },
+      "AUD/USD": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
       "EUR/USD": {
         "closed_trades": 1,
         "win_rate": 0.0,
@@ -81,6 +91,16 @@
         "expectancy": 0.5,
         "max_drawdown_r": 1.0,
         "max_consec_wins": 1,
+        "max_consec_losses": 1
+      },
+      "XAU/USD": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
         "max_consec_losses": 1
       },
       "ETH/USD": {
@@ -126,14 +146,14 @@
     },
     "by_regime": {
       "Trending Market": {
-        "closed_trades": 4,
-        "win_rate": 25.0,
-        "profit_factor": 0.67,
-        "avg_r": -0.25,
-        "expectancy": -0.25,
-        "max_drawdown_r": 3.0,
+        "closed_trades": 6,
+        "win_rate": 16.7,
+        "profit_factor": 0.4,
+        "avg_r": -0.5,
+        "expectancy": -0.5,
+        "max_drawdown_r": 4.0,
         "max_consec_wins": 1,
-        "max_consec_losses": 3
+        "max_consec_losses": 4
       },
       "Unknown": {
         "closed_trades": 6,
@@ -196,11 +216,11 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "XAG/USD",
@@ -236,7 +256,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "GBP/USD",
@@ -245,7 +265,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "USD/JPY",
@@ -259,11 +279,11 @@
     {
       "pair": "AUD/USD",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "USD/CAD",
@@ -272,7 +292,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "GBP/JPY",
@@ -281,7 +301,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "EUR/JPY",
@@ -290,7 +310,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "USD/CHF",
@@ -299,7 +319,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "NZD/USD",
@@ -308,7 +328,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "EUR/GBP",
@@ -317,7 +337,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (12/4)"
+      "wait_reason": "Max open positions limit reached (10/4)"
     },
     {
       "pair": "AUD/JPY",
@@ -520,8 +540,10 @@
       "session": "London Session",
       "created_at": "2026-12-01 11:49 UTC",
       "expires_at": "2026-12-01 15:49 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+      "status": "STOP LOSS HIT",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
+      "exit_time": "2026-12-01 14:00 UTC",
+      "r_multiple": -1.0
     },
     {
       "id": "USDJPY_202612011149",
@@ -753,8 +775,10 @@
       "session": "London Session",
       "created_at": "2026-12-01 11:48 UTC",
       "expires_at": "2026-12-01 15:48 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+      "status": "STOP LOSS HIT",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
+      "exit_time": "2026-12-01 14:00 UTC",
+      "r_multiple": -1.0
     },
     {
       "id": "BNBUSD_202612011148",
