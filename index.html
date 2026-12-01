@@ -105,7 +105,7 @@
 
     /* Upgraded Signal Cards */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 16px; margin-bottom: 22px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
@@ -141,15 +141,22 @@
     }
     .detail-box div + div { margin-top: 5px; }
     .detail-box strong { color: #e2e8f0; }
+    .candle-highlight {
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 6px; padding: 5px 8px; color: #e0f2fe;
+    }
     .footer-row {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 0.75rem;
-      color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; gap: 8px;
+      color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; gap: 6px;
     }
     .chart-link-btn {
-      background: #1e293b; color: var(--accent); border: none; padding: 5px 10px;
-      border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      background: #1e293b; color: var(--accent); border: none; padding: 5px 9px;
+      border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
     .chart-link-btn:hover { background: #334155; }
+    .chart-link-btn.candle-btn {
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4);
+    }
     .status-pill { font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #1e293b; color: #e2e8f0; }
     .status-pill.TP1, .status-pill.TP2 { background: rgba(16, 185, 129, 0.2); color: var(--buy); }
     .status-pill.SL { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
@@ -170,6 +177,30 @@
     }
     .sub-tab-btn.active {
       background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent);
+    }
+
+    /* Signal Candle Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
+      z-index: 9999; justify-content: center; align-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card); border: 1px solid #334155; border-radius: 16px;
+      width: 100%; max-width: 820px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .modal-close {
+      background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+      padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    #signal_candle_chart { height: 360px; width: 100%; border-radius: 10px; overflow: hidden; }
+    .modal-meta {
+      margin-top: 10px; font-size: 0.8rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
     }
 
     footer {
@@ -360,7 +391,23 @@
     </footer>
   </div>
 
+  <!-- Exact Signal Candle Inspector Modal -->
+  <div class="modal-backdrop" id="candleModal" onclick="if(event.target===this) closeCandleModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle" style="font-size:1.05rem;">Signal Candle Inspector</h3>
+          <small id="modalSub" style="color:var(--muted);">Exact 15M Trigger Candle + Entry / SL / TP Levels</small>
+        </div>
+        <button class="modal-close" onclick="closeCandleModal()">✕ Close</button>
+      </div>
+      <div id="signal_candle_chart"></div>
+      <div class="modal-meta" id="modalFooter"></div>
+    </div>
+  </div>
+
   <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <script>
     const MY_TELEGRAM_CHANNEL = "https://t.me/FXPulse15MSignals";
     document.getElementById("tgChannelBtn").href = MY_TELEGRAM_CHANNEL;
@@ -393,6 +440,100 @@
     let currentCategory = "ALL";
     let currentPair = "BTC/USD";
     let cachedSignals = [];
+    let activeLwChart = null;
+
+    function openCandleModal(idx) {
+      const s = cachedSignals[idx];
+      if (!s) return;
+      const modal = document.getElementById("candleModal");
+      const container = document.getElementById("signal_candle_chart");
+      container.innerHTML = "";
+      if (activeLwChart) {
+        activeLwChart.remove();
+        activeLwChart = null;
+      }
+
+      document.getElementById("modalTitle").innerText = `${s.pair} (${s.type}) — Exact 15M Signal Candle`;
+      document.getElementById("modalSub").innerText =
+        `Trigger Candle: ${s.signal_candle_time || s.created_at} • ${s.strategy} • Status: ${s.status}`;
+
+      const ohlcTxt = s.signal_candle_ohlc
+        ? `O: ${s.signal_candle_ohlc.open} | H: ${s.signal_candle_ohlc.high} | L: ${s.signal_candle_ohlc.low} | C: ${s.signal_candle_ohlc.close}`
+        : `Entry: ${s.entry}`;
+      document.getElementById("modalFooter").innerHTML = `
+        <span><strong>Candle OHLC:</strong> ${ohlcTxt}</span>
+        <span><strong>Entry:</strong> ${s.entry} • <strong style="color:var(--sell)">SL:</strong> ${s.sl} • <strong style="color:var(--buy)">TP1:</strong> ${s.tp1}</span>
+      `;
+
+      modal.classList.add("open");
+
+      if (!Array.isArray(s.candles) || !s.candles.length || typeof LightweightCharts === "undefined") {
+        container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--muted);">
+          Candle snapshot not stored for this legacy signal — new signals automatically attach full 15M candle markers.
+        </div>`;
+        return;
+      }
+
+      const decimals = String(s.entry).includes(".") ? String(s.entry).split(".")[1].length : 2;
+      const chart = LightweightCharts.createChart(container, {
+        width: container.clientWidth,
+        height: 360,
+        layout: { background: { color: "#090f1d" }, textColor: "#cbd5e1" },
+        grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
+        timeScale: { timeVisible: true, secondsVisible: false, borderColor: "#1e293b" },
+        rightPriceScale: { borderColor: "#1e293b" },
+      });
+      activeLwChart = chart;
+
+      const candleSeries = chart.addCandlestickSeries({
+        upColor: "#10b981",
+        downColor: "#ef4444",
+        borderVisible: false,
+        wickUpColor: "#10b981",
+        wickDownColor: "#ef4444",
+        priceFormat: { type: "price", precision: decimals, minMove: Math.pow(10, -decimals) },
+      });
+
+      const formatted = s.candles.map(c => ({
+        time: c.t,
+        open: c.o,
+        high: c.h,
+        low: c.l,
+        close: c.c,
+      }));
+      candleSeries.setData(formatted);
+
+      // Highlight exact trigger candle with arrow marker
+      const triggerTime = s.signal_candle_unix || formatted[formatted.length - 2]?.time;
+      if (triggerTime) {
+        const isBuy = s.type === "BUY";
+        candleSeries.setMarkers([
+          {
+            time: triggerTime,
+            position: isBuy ? "belowBar" : "aboveBar",
+            color: isBuy ? "#10b981" : "#ef4444",
+            shape: isBuy ? "arrowUp" : "arrowDown",
+            text: `${s.type} SIGNAL CANDLE`,
+          },
+        ]);
+      }
+
+      // Price lines for Entry, SL, TP1, TP2
+      candleSeries.createPriceLine({ price: Number(s.entry), color: "#38bdf8", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "ENTRY" });
+      candleSeries.createPriceLine({ price: Number(s.sl), color: "#ef4444", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "STOP LOSS" });
+      candleSeries.createPriceLine({ price: Number(s.tp1), color: "#10b981", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1:2)" });
+      candleSeries.createPriceLine({ price: Number(s.tp2), color: "#34d399", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "TP2" });
+
+      chart.timeScale().fitContent();
+    }
+
+    function closeCandleModal() {
+      document.getElementById("candleModal").classList.remove("open");
+      if (activeLwChart) {
+        activeLwChart.remove();
+        activeLwChart = null;
+      }
+    }
 
     function switchPerfTab(tab) {
       document.getElementById("perfTabOos").style.display = tab === "OOS" ? "block" : "none";
@@ -403,7 +544,7 @@
 
     function exportSignalsCsv() {
       if (!cachedSignals.length) return;
-      const headers = ["id", "pair", "type", "strategy", "regime", "score", "entry", "sl", "tp1", "tp2", "status", "r_multiple", "created_at", "exit_time"];
+      const headers = ["id", "pair", "type", "strategy", "regime", "score", "signal_candle_time", "entry", "sl", "tp1", "tp2", "status", "r_multiple", "created_at", "exit_time"];
       const rows = [headers.join(",")].concat(
         cachedSignals.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","))
       );
@@ -541,7 +682,7 @@
             WAIT / NO TRADE across all 20 pairs — awaiting score ≥ 70/100 setup with minimum 1:2 R:R.
           </div>`;
         } else {
-          grid.innerHTML = list.slice(0, 18).map(s => {
+          grid.innerHTML = list.slice(0, 18).map((s, idx) => {
             const st = s.status || 'ACTIVE';
             const stClass = st.includes('TP2') ? 'TP2' : st.includes('TP1') ? 'TP1' : st.includes('SL') || st.includes('STOP') ? 'SL' : st.includes('EXPIRED') ? 'EXPIRED' : '';
             const cat = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].cat) ? PAIR_CONFIG[s.pair].cat : 'FOREX';
@@ -559,6 +700,10 @@
             const strategy = s.strategy || 'Multi-Timeframe SMC';
             const confs = Array.isArray(s.confirmations) ? s.confirmations.join(' • ') : (s.reason || '');
             const conflicts = Array.isArray(s.conflicts) ? s.conflicts.join(' • ') : 'None';
+            const candleTime = s.signal_candle_time || s.created_at;
+            const ohlcLine = s.signal_candle_ohlc
+              ? ` (O:${s.signal_candle_ohlc.open} H:${s.signal_candle_ohlc.high} L:${s.signal_candle_ohlc.low} C:${s.signal_candle_ohlc.close})`
+              : '';
 
             return `
               <div class="card">
@@ -578,6 +723,7 @@
                   <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
                 </div>
                 <div class="detail-box">
+                  <div class="candle-highlight"><strong>🕯️ Signal Candle:</strong> ${candleTime}${ohlcLine}</div>
                   <div><strong>Confirmations:</strong> ${confs}</div>
                   <div><strong>Conflicts:</strong> ${conflicts}</div>
                   <div><strong>Invalidation:</strong> ${s.invalidation_reason || ('Break beyond ' + s.sl)}</div>
@@ -585,8 +731,9 @@
                 </div>
                 <div class="footer-row">
                   <span>${s.created_at}</span>
+                  <button class="chart-link-btn candle-btn" onclick="openCandleModal(${idx})">🕯️ Candle</button>
                   <button class="chart-link-btn" onclick="applyCardToCalc('${s.pair}', ${s.pips_sl})">⚖️ Size</button>
-                  <button class="chart-link-btn" onclick="loadChart('${s.pair}', true)">📊 Chart</button>
+                  <button class="chart-link-btn" onclick="loadChart('${s.pair}', true)">📊 TV</button>
                   <span class="status-pill ${stClass}">${st}</span>
                 </div>
               </div>
@@ -594,7 +741,6 @@
           }).join('');
         }
 
-        // 20-Pair Live Regime & WAIT Table
         const scanRows = data.market_scan || [];
         const tbody = document.getElementById('regimeTableBody');
         if (scanRows.length) {
@@ -610,7 +756,6 @@
           `).join('');
         }
 
-        // Live Breakdown Table
         const liveRows = [];
         const pushGroup = (label, obj) => {
           Object.entries(obj || {}).forEach(([k, v]) => {
