@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-01 16:49 UTC",
+  "updated_at": "2026-12-01 17:47 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": 0.364,
-    "EUR": -0.242,
-    "GBP": -0.093,
-    "JPY": -0.108,
-    "AUD": -0.094,
-    "CAD": 0.064,
-    "CHF": -0.654,
-    "NZD": -0.331
+    "USD": 0.361,
+    "EUR": -0.182,
+    "GBP": -0.076,
+    "JPY": -0.147,
+    "AUD": -0.087,
+    "CAD": -0.117,
+    "CHF": -0.535,
+    "NZD": -0.336
   },
   "performance": {
     "closed_trades": 17,
@@ -224,7 +224,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SOL/USD",
@@ -233,7 +233,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XRP/USD",
@@ -251,34 +251,34 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 80,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bearish EMA Trend Alignment + 4H Macro Trend Aligned + Bearish FVG Retest Zone"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 48,
-      "wait_reason": "In Trending Market, awaiting clear trigger/retest confirmation"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 72,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish EMA Trend Alignment + 4H Macro Trend Aligned + Bullish FVG Retest Zone"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "US30",
@@ -672,9 +672,37 @@
         {
           "t": 1796143500,
           "o": 27390.81,
-          "h": 27447.37,
+          "h": 27465.12,
           "l": 27389.56,
-          "c": 27447.37
+          "c": 27399.41
+        },
+        {
+          "t": 1796144400,
+          "o": 27403.83,
+          "h": 27419.05,
+          "l": 27374.91,
+          "c": 27379.29
+        },
+        {
+          "t": 1796145300,
+          "o": 27377.73,
+          "h": 27429.67,
+          "l": 27368.99,
+          "c": 27417.67
+        },
+        {
+          "t": 1796146200,
+          "o": 27424.07,
+          "h": 27459.59,
+          "l": 27392.98,
+          "c": 27437.09
+        },
+        {
+          "t": 1796147100,
+          "o": 27436.77,
+          "h": 27455.21,
+          "l": 27427.31,
+          "c": 27455.21
         }
       ],
       "created_at": "2026-12-01 16:49 UTC",
@@ -726,7 +754,7 @@
       "candles": [
         {
           "t": 1796112000,
-          "o": 3676.4,
+          "o": 3676.0,
           "h": 3678.4,
           "l": 3667.0,
           "c": 3670.7
@@ -754,7 +782,7 @@
         },
         {
           "t": 1796115600,
-          "o": 3674.2,
+          "o": 3674.7,
           "h": 3682.6,
           "l": 3674.0,
           "c": 3681.3
@@ -790,13 +818,13 @@
         {
           "t": 1796120100,
           "o": 3679.8,
-          "h": 3681.5,
+          "h": 3681.2,
           "l": 3676.9,
-          "c": 3681.5
+          "c": 3681.1
         },
         {
           "t": 1796121000,
-          "o": 3680.8,
+          "o": 3680.9,
           "h": 3683.2,
           "l": 3675.8,
           "c": 3678.4
@@ -810,7 +838,7 @@
         },
         {
           "t": 1796122800,
-          "o": 3679.7,
+          "o": 3679.5,
           "h": 3687.9,
           "l": 3678.4,
           "c": 3684.7
@@ -834,7 +862,7 @@
           "o": 3695.0,
           "h": 3695.3,
           "l": 3685.0,
-          "c": 3686.2
+          "c": 3685.8
         },
         {
           "t": 1796126400,
@@ -855,7 +883,7 @@
           "o": 3692.2,
           "h": 3704.2,
           "l": 3690.4,
-          "c": 3691.8
+          "c": 3691.7
         },
         {
           "t": 1796129100,
@@ -866,14 +894,14 @@
         },
         {
           "t": 1796130000,
-          "o": 3690.2,
+          "o": 3690.1,
           "h": 3696.0,
           "l": 3688.8,
           "c": 3691.3
         },
         {
           "t": 1796130900,
-          "o": 3691.2,
+          "o": 3691.0,
           "h": 3691.6,
           "l": 3677.6,
           "c": 3679.7
@@ -887,24 +915,24 @@
         },
         {
           "t": 1796132700,
-          "o": 3672.8,
+          "o": 3672.9,
           "h": 3677.0,
           "l": 3668.5,
           "c": 3669.8
         },
         {
           "t": 1796133600,
-          "o": 3669.3,
+          "o": 3669.4,
           "h": 3670.7,
           "l": 3661.6,
-          "c": 3665.4
+          "c": 3665.1
         },
         {
           "t": 1796134500,
           "o": 3665.5,
           "h": 3671.4,
           "l": 3661.7,
-          "c": 3663.3
+          "c": 3662.9
         },
         {
           "t": 1796135400,
@@ -915,7 +943,7 @@
         },
         {
           "t": 1796136300,
-          "o": 3659.6,
+          "o": 3659.2,
           "h": 3679.3,
           "l": 3659.2,
           "c": 3677.4
@@ -925,32 +953,32 @@
           "o": 3677.4,
           "h": 3677.4,
           "l": 3642.3,
-          "c": 3646.7
+          "c": 3646.6
         },
         {
           "t": 1796138100,
           "o": 3646.5,
           "h": 3647.8,
           "l": 3632.2,
-          "c": 3643.0
+          "c": 3642.5
         },
         {
           "t": 1796139000,
-          "o": 3643.0,
+          "o": 3643.1,
           "h": 3643.5,
           "l": 3631.8,
-          "c": 3635.8
+          "c": 3635.5
         },
         {
           "t": 1796139900,
           "o": 3635.5,
           "h": 3637.9,
           "l": 3629.5,
-          "c": 3630.6
+          "c": 3630.5
         },
         {
           "t": 1796140800,
-          "o": 3630.4,
+          "o": 3630.3,
           "h": 3632.2,
           "l": 3623.6,
           "c": 3625.7
@@ -964,10 +992,38 @@
         },
         {
           "t": 1796142600,
-          "o": 3627.3,
-          "h": 3633.1,
+          "o": 3627.5,
+          "h": 3637.2,
           "l": 3625.2,
-          "c": 3631.0
+          "c": 3633.6
+        },
+        {
+          "t": 1796143500,
+          "o": 3634.3,
+          "h": 3637.5,
+          "l": 3629.0,
+          "c": 3635.7
+        },
+        {
+          "t": 1796144400,
+          "o": 3635.4,
+          "h": 3639.0,
+          "l": 3630.2,
+          "c": 3635.4
+        },
+        {
+          "t": 1796145300,
+          "o": 3635.6,
+          "h": 3635.6,
+          "l": 3624.5,
+          "c": 3632.1
+        },
+        {
+          "t": 1796146200,
+          "o": 3632.0,
+          "h": 3632.3,
+          "l": 3627.6,
+          "c": 3629.9
         }
       ],
       "created_at": "2026-12-01 16:49 UTC",
