@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-12-01 12:28 UTC",
+  "updated_at": "2026-12-01 13:59 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": -0.008,
-    "EUR": 0.053,
-    "GBP": -0.022,
-    "JPY": -0.068,
-    "AUD": 0.175,
-    "CAD": -0.054,
-    "CHF": -0.215,
-    "NZD": 0.153
+    "USD": 0.183,
+    "EUR": -0.05,
+    "GBP": -0.192,
+    "JPY": 0.041,
+    "AUD": -0.05,
+    "CAD": -0.044,
+    "CHF": -0.614,
+    "NZD": 0.038
   },
   "performance": {
-    "closed_trades": 7,
-    "win_rate": 14.3,
-    "profit_factor": 0.33,
-    "avg_r": -0.57,
-    "expectancy": -0.57,
-    "max_drawdown_r": 6.0,
+    "closed_trades": 10,
+    "win_rate": 10.0,
+    "profit_factor": 0.22,
+    "avg_r": -0.7,
+    "expectancy": -0.7,
+    "max_drawdown_r": 7.0,
     "max_consec_wins": 1,
     "max_consec_losses": 6,
     "by_strategy": {
       "Strategy A: Trend Continuation": {
-        "closed_trades": 1,
-        "win_rate": 100.0,
-        "profit_factor": 2.0,
-        "avg_r": 2.0,
-        "expectancy": 2.0,
-        "max_drawdown_r": 0.0,
+        "closed_trades": 4,
+        "win_rate": 25.0,
+        "profit_factor": 0.67,
+        "avg_r": -0.25,
+        "expectancy": -0.25,
+        "max_drawdown_r": 3.0,
         "max_consec_wins": 1,
-        "max_consec_losses": 0
+        "max_consec_losses": 3
       },
       "Unknown": {
         "closed_trades": 6,
@@ -43,6 +43,36 @@
       }
     },
     "by_pair": {
+      "EUR/JPY": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
+      "GBP/JPY": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
+      "EUR/USD": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
       "US30": {
         "closed_trades": 2,
         "win_rate": 50.0,
@@ -96,14 +126,14 @@
     },
     "by_regime": {
       "Trending Market": {
-        "closed_trades": 1,
-        "win_rate": 100.0,
-        "profit_factor": 2.0,
-        "avg_r": 2.0,
-        "expectancy": 2.0,
-        "max_drawdown_r": 0.0,
+        "closed_trades": 4,
+        "win_rate": 25.0,
+        "profit_factor": 0.67,
+        "avg_r": -0.25,
+        "expectancy": -0.25,
+        "max_drawdown_r": 3.0,
         "max_consec_wins": 1,
-        "max_consec_losses": 0
+        "max_consec_losses": 3
       },
       "Unknown": {
         "closed_trades": 6,
@@ -193,15 +223,6 @@
     {
       "pair": "US30",
       "category": "METALS_INDICES",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 78,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
-    },
-    {
-      "pair": "EUR/USD",
-      "category": "FOREX",
       "decision": "ACTIVE",
       "regime": "Active Trade",
       "strategy": "Managing Open Position",
@@ -209,13 +230,22 @@
       "wait_reason": "Position currently active on dashboard"
     },
     {
+      "pair": "EUR/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
+    },
+    {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 35.8, ATR Ratio 1.38x) \u2014 awaiting structure"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "USD/JPY",
@@ -239,55 +269,55 @@
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 25.6, ATR Ratio 1.11x) \u2014 awaiting structure"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 27.6, ATR Ratio 1.3x) \u2014 awaiting structure"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 48,
-      "wait_reason": "In Ranging Market, awaiting clear trigger/retest confirmation"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 69,
-      "wait_reason": "Score 69/100 below 70 threshold (Counter to 1H EMA50 slope (Reversal play), Currency strength divergence (EUR vs GBP))"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (12/4)"
     },
     {
       "pair": "AUD/JPY",
@@ -411,8 +441,10 @@
       "session": "London Session",
       "created_at": "2026-12-01 11:49 UTC",
       "expires_at": "2026-12-01 15:49 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+      "status": "STOP LOSS HIT",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
+      "exit_time": "2026-12-01 13:30 UTC",
+      "r_multiple": -1.0
     },
     {
       "id": "GBPJPY_202612011149",
@@ -448,8 +480,10 @@
       "session": "London Session",
       "created_at": "2026-12-01 11:49 UTC",
       "expires_at": "2026-12-01 15:49 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+      "status": "STOP LOSS HIT",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
+      "exit_time": "2026-12-01 13:00 UTC",
+      "r_multiple": -1.0
     },
     {
       "id": "AUDUSD_202612011149",
@@ -561,8 +595,10 @@
       "session": "London Session",
       "created_at": "2026-12-01 11:48 UTC",
       "expires_at": "2026-12-01 15:48 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+      "status": "STOP LOSS HIT",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
+      "exit_time": "2026-12-01 12:45 UTC",
+      "r_multiple": -1.0
     },
     {
       "id": "US30_202612011148",
