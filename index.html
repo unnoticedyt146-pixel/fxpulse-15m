@@ -372,8 +372,8 @@
       "XRP/USD": { tv: "BITSTAMP:XRPUSD",    cat: "CRYPTO",         unit: "pts" },
       "BNB/USD": { tv: "BINANCE:BNBUSDT",    cat: "CRYPTO",         unit: "pts" },
 
-      "XAU/USD": { tv: "OANDA:XAUUSD",       cat: "METALS_INDICES", unit: "p" },
-      "XAG/USD": { tv: "OANDA:XAGUSD",       cat: "METALS_INDICES", unit: "p" },
+      "XAU/USD": { tv: "OANDA:XAUUSD",       cat: "METALS_INDICES", unit: "pts" },
+      "XAG/USD": { tv: "OANDA:XAGUSD",       cat: "METALS_INDICES", unit: "pts" },
       "NAS100":  { tv: "OANDA:NAS100USD",    cat: "METALS_INDICES", unit: "pts" },
       "US30":    { tv: "OANDA:US30USD",      cat: "METALS_INDICES", unit: "pts" },
 
@@ -544,7 +544,16 @@
           grid.innerHTML = list.slice(0, 18).map(s => {
             const st = s.status || 'ACTIVE';
             const stClass = st.includes('TP2') ? 'TP2' : st.includes('TP1') ? 'TP1' : st.includes('SL') || st.includes('STOP') ? 'SL' : st.includes('EXPIRED') ? 'EXPIRED' : '';
-            const unit = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].unit) ? PAIR_CONFIG[s.pair].unit : 'p';
+            const cat = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].cat) ? PAIR_CONFIG[s.pair].cat : 'FOREX';
+            const fmtDist = (raw) => {
+              const val = parseFloat(raw) || 0;
+              if (cat === 'FOREX') {
+                const pips = s.pair.includes('JPY') ? (val * 100) : (val * 10000);
+                return `${pips.toFixed(1)}p`;
+              }
+              return `${val.toFixed(2)} pts`;
+            };
+
             const score = s.score || s.confidence || 75;
             const regime = s.regime || 'Trending';
             const strategy = s.strategy || 'Multi-Timeframe SMC';
@@ -564,8 +573,8 @@
                 </div>
                 <div class="levels">
                   <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY ZONE</span><b>${s.entry}</b></div>
-                  <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${s.pips_sl}${unit})</span><b>${s.sl}</b></div>
-                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${s.pips_tp1}${unit} • 1:2)</span><b>${s.tp1}</b></div>
+                  <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${fmtDist(s.pips_sl)})</span><b>${s.sl}</b></div>
+                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${fmtDist(s.pips_tp1)} • 1:2)</span><b>${s.tp1}</b></div>
                   <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
                 </div>
                 <div class="detail-box">
