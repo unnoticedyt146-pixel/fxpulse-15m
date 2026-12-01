@@ -20,9 +20,9 @@ SIGNALS_FILE = "signals.json"
 LIVE_URL = "https://fxpulse15m.pages.dev"
 SIGNAL_EXPIRY_HOURS = 4
 
-MAX_OPEN_POSITIONS = 4         # Max 4 concurrent active signals (4 * 0.5% = 2.0% total exposure)
-MAX_CURRENCY_EXPOSURE = 2      # Max 2 active trades sharing any single currency (e.g., JPY, USD)
-MAX_NEW_SIGNALS_PER_RUN = 2    # Prevent Telegram flood in a single 15m scan
+MAX_OPEN_POSITIONS = 4
+MAX_CURRENCY_EXPOSURE = 2
+MAX_NEW_SIGNALS_PER_RUN = 2
 
 PAIRS = {
     # Crypto (24/7)
@@ -125,7 +125,8 @@ def fetch_bybit_ohlcv(symbol: str, interval_min: str, limit: int = 200) -> pd.Da
         resp = requests.get(url, params=params, timeout=12)
         if resp.status_code != 200:
             return pd.DataFrame()
-        rows = resp.json().get("result", {}).get("list", [])
+        data = resp.json()
+        rows = data.get("result", {}).get("list", [])
         if not rows:
             return pd.DataFrame()
         records = []
@@ -424,6 +425,8 @@ def evaluate_pair(
     regime_info = detect_market_regime(df_15m)
     route = regime_info["strategy_route"]
 
+    # Exact closed 15M candle (-2) that triggered the setup
+    signal_candle_ts = df_15m.index[-2]
     c_closed = df_15m.iloc[-2]
     c_prev = df_15m.iloc[-3]
     price = float(df_15m["Close"].iloc[-1])
@@ -752,7 +755,6 @@ def evaluate_pair(
             conflicts.append(f"Currency strength divergence ({base_c} vs {quote_c})")
 
     else:
-        # Metals & Indices (XAU/USD, XAG/USD, US30, NAS100)
         pts_volume = 7 if session_name in ("London / NY Overlap", "London Session", "New York Session") else 4
         pts_context = 5 if bias_4h == direction else 3
         confirmations.append(f"{session_name} Institutional Flow")
@@ -792,6 +794,26 @@ def evaluate_pair(
     expires_at = (now_utc + timedelta(hours=SIGNAL_EXPIRY_HOURS)).strftime("%Y-%m-%d %H:%M UTC")
     sparkline = [float(x) for x in df_15m["Close"].iloc[-24:].tolist()]
 
+    # Save exact Signal Candle timestamp, OHLC, and surrounding 35 candles for visual inspection
+    signal_candle_time = signal_candle_ts.strftime("%Y-%m-%d %H:%M UTC")
+    signal_candle_unix = int(signal_candle_ts.timestamp())
+    signal_candle_ohlc = {
+        "open": round(float(c_closed["Open"]), decimals),
+        "high": round(float(c_closed["High"]), decimals),
+        "low": round(float(c_closed["Low"]), decimals),
+        "close": round(float(c_closed["Close"]), decimals),
+    }
+    candles_window = [
+        {
+            "t": int(ts.timestamp()),
+            "o": round(float(r["Open"]), decimals),
+            "h": round(float(r["High"]), decimals),
+            "l": round(float(r["Low"]), decimals),
+            "c": round(float(r["Close"]), decimals),
+        }
+        for ts, r in df_15m.iloc[-35:].iterrows()
+    ]
+
     return {
         "id": f"{pair.replace('/', '')}_{now_utc.strftime('%Y%m%d%H%M')}",
         "pair": pair,
@@ -817,6 +839,10 @@ def evaluate_pair(
         "invalidation_reason": invalidation_reason,
         "data_source": data_source,
         "session": session_name,
+        "signal_candle_time": signal_candle_time,
+        "signal_candle_unix": signal_candle_unix,
+        "signal_candle_ohlc": signal_candle_ohlc,
+        "candles": candles_window,
         "created_at": now_str,
         "expires_at": expires_at,
         "status": "ACTIVE",
@@ -832,7 +858,7 @@ def verify_with_groq(setup: dict) -> tuple[bool, int, str]:
     if not GROQ_API_KEY:
         return True, setup["score"], "Verified by Multi-Regime Quantitative Engine"
 
-    payload_view = {k: v for k, v in setup.items() if k not in ("sparkline", "id")}
+    payload_view = {k: v for k, v in setup.items() if k not in ("sparkline", "id", "candles")}
     prompt = (
         "You are a Senior Quantitative Forex & Crypto Risk Analyst. "
         "Review this candidate setup (Regime, Strategy, Score, Confirmations, Conflicts, 1:2 R:R). "
@@ -984,7 +1010,8 @@ def send_telegram_signal(sig: dict):
 
     caption_text = (
         f"{emoji} <b>{sig['type']} — {sig['pair']} (15M)</b>\n"
-        f"🧭 <b>Regime:</b> {sig['regime']} | <b>{sig['strategy']}</b>\n\n"
+        f"🧭 <b>Regime:</b> {sig['regime']} | <b>{sig['strategy']}</b>\n"
+        f"🕯️ <b>Signal Candle:</b> <code>{sig.get('signal_candle_time', sig['created_at'])}</code>\n\n"
         f"🎯 <b>Entry Zone:</b> <code>{sig['entry']}</code>\n"
         f"🛑 <b>Stop Loss:</b> <code>{sig['sl']}</code> (-{sig['pips_sl']})\n"
         f"✅ <b>Take Profit 1 (1:2 R:R):</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']})\n"
@@ -994,7 +1021,7 @@ def send_telegram_signal(sig: dict):
         f"⚠️ <b>Conflicts:</b> {', '.join(sig['conflicts'][:2])}\n"
         f"❌ <b>Invalidation:</b> {sig['invalidation_reason']}\n"
         f"⏳ <b>Expires:</b> {sig['expires_at']} | <b>Source:</b> {sig['data_source']}\n\n"
-        f"📈 <b>Live Terminal & Risk Calculator:</b> {LIVE_URL}"
+        f"📈 <b>Inspect Exact Candle & Risk Calculator:</b> {LIVE_URL}"
     )
 
     requests.post(
@@ -1078,9 +1105,24 @@ def update_signal_lifecycles(signals: list) -> list:
             except Exception:
                 created_dt = None
 
-        df_15m = fetch_bybit_ohlcv(cfg["bybit"], "15", 40) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "2d")
+        df_15m = fetch_bybit_ohlcv(cfg["bybit"], "15", 60) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "2d")
         if not df_15m.empty:
-            # Inspect EVERY candle since signal creation so no mid-interval TP/SL hit is ever missed
+            decimals = get_decimals(float(sig["entry"]))
+            # Append newer candles to signal's visual chart window so user sees post-signal movement
+            if isinstance(sig.get("candles"), list) and sig["candles"]:
+                existing_map = {c["t"]: c for c in sig["candles"]}
+                for ts, r in df_15m.iloc[-40:].iterrows():
+                    t_sec = int(ts.timestamp())
+                    if t_sec >= sig["candles"][0]["t"]:
+                        existing_map[t_sec] = {
+                            "t": t_sec,
+                            "o": round(float(r["Open"]), decimals),
+                            "h": round(float(r["High"]), decimals),
+                            "l": round(float(r["Low"]), decimals),
+                            "c": round(float(r["Close"]), decimals),
+                        }
+                sig["candles"] = [existing_map[k] for k in sorted(existing_map.keys())][-70:]
+
             if created_dt is not None:
                 df_check = df_15m[df_15m.index >= (created_dt - timedelta(minutes=15))]
             else:
@@ -1135,7 +1177,6 @@ def update_signal_lifecycles(signals: list) -> list:
                         send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} SELL</b> (+2.0R)")
                         break
 
-        # Check Expiry if still ACTIVE
         if sig.get("status") == "ACTIVE" and sig.get("expires_at"):
             try:
                 exp_dt = datetime.strptime(sig["expires_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
@@ -1255,7 +1296,6 @@ def main():
             })
             continue
 
-        # Check Portfolio & Correlated Currency Exposure Caps
         exp_ok, exp_reason = check_exposure_allowed(pair, cfg["cat"], active_signals)
         if not exp_ok:
             market_scan.append({
@@ -1328,14 +1368,21 @@ def main():
                 "wait_reason": result.get("wait_reason", "Awaiting valid setup"),
             })
 
+    # Keep candle arrays on top 40 signals to keep signals.json fast and lightweight
+    trimmed_signals = []
+    for idx, s in enumerate(signals[:500]):
+        if idx >= 40 and "candles" in s:
+            s = {k: v for k, v in s.items() if k != "candles"}
+        trimmed_signals.append(s)
+
     now_utc_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out_db = {
         "updated_at": now_utc_str,
         "btc_bias": btc_bias,
         "currency_strength": currency_strength,
-        "performance": compute_performance_stats(signals),
+        "performance": compute_performance_stats(trimmed_signals),
         "market_scan": market_scan,
-        "signals": signals[:500],
+        "signals": trimmed_signals,
     }
 
     with open(SIGNALS_FILE, "w", encoding="utf-8") as f:
