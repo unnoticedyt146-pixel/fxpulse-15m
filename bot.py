@@ -48,17 +48,6 @@ PAIRS = {
     "AUD/JPY": {"yf": "AUDJPY=X", "bybit": None,       "cat": "FOREX"},
 }
 
-SCORE_WEIGHTS = {
-    "structure": 20,
-    "trend": 15,
-    "liquidity": 15,
-    "bos_choch": 15,
-    "entry_zone": 10,
-    "momentum": 10,
-    "volume": 10,
-    "context": 5,
-}
-
 
 # ==========================================
 # DATA QUALITY, VALIDATION & SEPARATE FEEDS
@@ -69,7 +58,6 @@ def validate_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     df = df[["Open", "High", "Low", "Close", "Volume"]].copy()
     df = df.dropna(subset=["Open", "High", "Low", "Close"])
     df = df[~df.index.duplicated(keep="last")].sort_index()
-    # Filter impossible zero/negative prices
     df = df[(df["Open"] > 0) & (df["High"] >= df["Low"]) & (df["Close"] > 0)]
     return df
 
@@ -177,7 +165,6 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     df["EMA50"] = df["Close"].ewm(span=50, adjust=False).mean()
     df["EMA200"] = df["Close"].ewm(span=200, adjust=False).mean()
 
-    # True Range & ATR (14)
     prev_close = df["Close"].shift(1)
     tr = pd.concat([
         df["High"] - df["Low"],
@@ -187,28 +174,24 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     df["ATR"] = tr.rolling(14).mean()
     df["ATR_MA50"] = df["ATR"].rolling(50).mean()
 
-    # RSI (14)
     delta = df["Close"].diff()
     gain = delta.clip(lower=0).rolling(14).mean()
     loss = (-delta.clip(upper=0)).rolling(14).mean()
     rs = gain / loss.replace(0, 1e-9)
     df["RSI"] = 100 - (100 / (1 + rs))
 
-    # MACD (12, 26, 9)
     ema12 = df["Close"].ewm(span=12, adjust=False).mean()
     ema26 = df["Close"].ewm(span=26, adjust=False).mean()
     df["MACD"] = ema12 - ema26
     df["MACD_SIGNAL"] = df["MACD"].ewm(span=9, adjust=False).mean()
     df["MACD_HIST"] = df["MACD"] - df["MACD_SIGNAL"]
 
-    # Bollinger Bands (20, 2)
     bb_mid = df["Close"].rolling(20).mean()
     bb_std = df["Close"].rolling(20).std()
     df["BB_UPPER"] = bb_mid + 2 * bb_std
     df["BB_LOWER"] = bb_mid - 2 * bb_std
     df["BB_WIDTH"] = (df["BB_UPPER"] - df["BB_LOWER"]) / bb_mid.replace(0, 1e-9)
 
-    # ADX (14)
     up_move = df["High"].diff()
     down_move = -df["Low"].diff()
     plus_dm = up_move.where((up_move > down_move) & (up_move > 0), 0.0)
@@ -219,7 +202,6 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     dx = (100 * (plus_di - minus_di).abs() / (plus_di + minus_di).replace(0, 1e-9))
     df["ADX"] = dx.ewm(alpha=1 / 14, adjust=False).mean()
 
-    # Rolling VWAP (24 bars)
     tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
     vol = df["Volume"].replace(0, 1)
     df["VWAP"] = (tp * vol).rolling(24).sum() / vol.rolling(24).sum()
@@ -245,7 +227,6 @@ def get_forex_session_context(cat: str) -> tuple[str, bool, str]:
         return "24/7 Global Crypto", True, "Active 24/7 liquidity"
 
     h = now_utc.hour
-    # Daily rollover window (21:00 - 22:30 UTC): high spread risk
     if h == 21 or (h == 22 and now_utc.minute < 30):
         return "Daily Rollover", False, "Wide rollover spreads — trading paused"
     if 13 <= h < 17:
@@ -258,7 +239,6 @@ def get_forex_session_context(cat: str) -> tuple[str, bool, str]:
 
 
 def compute_currency_strength(pair_returns: dict) -> dict:
-    """Computes relative strength across major currencies from 1H returns."""
     scores = {c: [] for c in ("USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "NZD")}
     for pair, ret in pair_returns.items():
         if "/" not in pair:
@@ -274,7 +254,6 @@ def compute_currency_strength(pair_returns: dict) -> dict:
 # INTELLIGENT MARKET REGIME DETECTION
 # ==========================================
 def detect_market_regime(df_15m: pd.DataFrame) -> dict:
-    # Use last closed candle (-2) for indicator stability
     c = df_15m.iloc[-2]
     adx = float(c["ADX"]) if not math.isnan(c["ADX"]) else 18.0
     atr = float(c["ATR"])
@@ -287,12 +266,10 @@ def detect_market_regime(df_15m: pd.DataFrame) -> dict:
     close = float(c["Close"])
     ema20 = float(c["EMA20"])
     ema50 = float(c["EMA50"])
-    ema200 = float(c["EMA200"])
 
     box_high = float(df_15m["High"].iloc[-22:-2].max())
     box_low = float(df_15m["Low"].iloc[-22:-2].min())
 
-    # 1. Abnormal Volatility Spike
     if atr_ratio > 2.2:
         return {
             "regime": "HIGH_VOLATILITY",
@@ -302,7 +279,6 @@ def detect_market_regime(df_15m: pd.DataFrame) -> dict:
             "strategy_route": "LIQUIDITY_REVERSAL",
         }
 
-    # 2. Breakout Detection (BB expansion + decisive close beyond 20-bar box)
     if (close > box_high or close < box_low) and atr_ratio >= 1.15 and bb_w >= bb_w_prev * 1.08:
         return {
             "regime": "BREAKOUT",
@@ -312,7 +288,6 @@ def detect_market_regime(df_15m: pd.DataFrame) -> dict:
             "strategy_route": "RANGE_BREAKOUT",
         }
 
-    # 3. Dead / Low Volatility
     if atr_ratio < 0.60 and adx < 18:
         return {
             "regime": "LOW_VOLATILITY",
@@ -322,7 +297,6 @@ def detect_market_regime(df_15m: pd.DataFrame) -> dict:
             "strategy_route": "WAIT",
         }
 
-    # 4. Trending Market
     ema_bull = close > ema20 > ema50
     ema_bear = close < ema20 < ema50
     if adx >= 22.0 and (ema_bull or ema_bear):
@@ -334,7 +308,6 @@ def detect_market_regime(df_15m: pd.DataFrame) -> dict:
             "strategy_route": "TREND_CONTINUATION",
         }
 
-    # 5. Ranging Market (clean horizontal boundaries, low ADX)
     if adx < 21.0 and 0.65 <= atr_ratio <= 1.45:
         return {
             "regime": "RANGING",
@@ -344,7 +317,6 @@ def detect_market_regime(df_15m: pd.DataFrame) -> dict:
             "strategy_route": "LIQUIDITY_REVERSAL",
         }
 
-    # 6. Unclear / Choppy Market
     return {
         "regime": "CHOPPY",
         "label": "Unclear / Choppy",
@@ -369,7 +341,6 @@ def evaluate_pair(
 
     df_1h, df_15m, df_5m, data_source, extra_ctx = get_market_feeds(pair, cfg)
 
-    # Smart NO-TRADE Guard 1: Data Quality & Completeness
     if len(df_1h) < 80 or len(df_15m) < 80:
         return {
             "pair": pair,
@@ -382,7 +353,6 @@ def evaluate_pair(
             "updated_at": now_str,
         }
 
-    # Stale candle validation (> 45 mins old)
     last_candle_age = (now_utc - df_15m.index[-1]).total_seconds() / 60.0
     if last_candle_age > 45 and cfg["cat"] == "CRYPTO":
         return {
@@ -396,7 +366,6 @@ def evaluate_pair(
             "updated_at": now_str,
         }
 
-    # Smart NO-TRADE Guard 2: Session / Spread Protection
     if not session_ok:
         return {
             "pair": pair,
@@ -414,7 +383,6 @@ def evaluate_pair(
     if len(df_5m) >= 30:
         df_5m = compute_indicators(df_5m)
 
-    # Derive 4H structure from 1H
     df_4h = df_1h.resample("4h").agg({
         "Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"
     }).dropna()
@@ -422,7 +390,6 @@ def evaluate_pair(
     regime_info = detect_market_regime(df_15m)
     route = regime_info["strategy_route"]
 
-    # Closed candle (-2) & live reference (-1)
     c_closed = df_15m.iloc[-2]
     c_prev = df_15m.iloc[-3]
     price = float(df_15m["Close"].iloc[-1])
@@ -441,12 +408,10 @@ def evaluate_pair(
 
     decimals = get_decimals(price)
 
-    # Multi-Timeframe Weighted Direction (4H: 40%, 1H: 35%, 15M: 25%)
     bias_4h = "BUY" if len(df_4h) > 5 and float(df_4h["Close"].iloc[-1]) > float(df_4h["Close"].iloc[-6]) else "SELL"
     bias_1h = "BUY" if float(df_1h["Close"].iloc[-2]) > float(df_1h["EMA50"].iloc[-2]) else "SELL"
     bias_15m = "BUY" if float(c_closed["Close"]) > float(c_closed["EMA50"]) else "SELL"
 
-    # Smart NO-TRADE Guard 3: Choppy or Low Volatility Regime
     if route == "WAIT":
         return {
             "pair": pair,
@@ -482,9 +447,7 @@ def evaluate_pair(
     macd_hist = float(c_closed["MACD_HIST"])
     macd_prev = float(c_prev["MACD_HIST"])
     ema20 = float(c_closed["EMA20"])
-    vwap = float(c_closed["VWAP"])
 
-    # Detect FVG on 15M
     bull_fvg = any(float(df_15m["Low"].iloc[i]) > float(df_15m["High"].iloc[i - 2]) for i in range(len(df_15m) - 8, len(df_15m) - 1))
     bear_fvg = any(float(df_15m["High"].iloc[i]) < float(df_15m["Low"].iloc[i - 2]) for i in range(len(df_15m) - 8, len(df_15m) - 1))
 
@@ -504,7 +467,6 @@ def evaluate_pair(
                 pts_trend = 7
                 conflicts.append("4H Counter-Trend Pullback")
 
-            # Pullback to EMA20 / VWAP / Bullish FVG
             if abs(price - ema20) <= 1.2 * atr or bull_fvg:
                 pts_zone = 10
                 confirmations.append("Bullish FVG / EMA20 Discount Pullback")
@@ -512,7 +474,6 @@ def evaluate_pair(
                 pts_zone = 3
                 conflicts.append("Price slightly extended from EMA20")
 
-            # 15M BOS above recent swing high
             swing_hi = float(df_15m["High"].iloc[-12:-3].max())
             if float(df_15m["High"].iloc[-4:-1].max()) >= swing_hi:
                 pts_bos = 14
@@ -593,7 +554,6 @@ def evaluate_pair(
         recent_low = float(df_15m["Low"].iloc[-10:-1].min())
         recent_high = float(df_15m["High"].iloc[-10:-1].max())
 
-        # Bullish Liquidity Sweep & Reclaim
         if recent_low <= prior_low + 0.25 * atr and price > prior_low and float(c_closed["Close"]) > float(c_closed["Open"]):
             direction = "BUY"
             pts_liquidity = 15
@@ -625,7 +585,6 @@ def evaluate_pair(
             invalidation_price = sl
             invalidation_reason = f"New low below sweep wick ({sl})"
 
-        # Bearish Liquidity Sweep & Reclaim
         elif recent_high >= prior_high - 0.25 * atr and price < prior_high and float(c_closed["Close"]) < float(c_closed["Open"]):
             direction = "SELL"
             pts_liquidity = 15
@@ -668,7 +627,6 @@ def evaluate_pair(
         body_c = abs(close_c - float(c_closed["Open"]))
         range_c = max(float(c_closed["High"] - c_closed["Low"]), 1e-9)
 
-        # Bullish Breakout with strong body close (>55% body) to filter fakeouts
         if close_c > box_high and (body_c / range_c) >= 0.55:
             direction = "BUY"
             pts_bos = 15
@@ -741,7 +699,6 @@ def evaluate_pair(
         else:
             pts_context = 5
     else:
-        # Forex: Never treat tick volume as centralized volume; use session + currency strength
         pts_volume = 7 if session_name in ("London / NY Overlap", "London Session", "New York Session") else 4
         base_c, quote_c = (pair.split("/") if "/" in pair else (pair[:3], "USD"))
         b_str = currency_strength.get(base_c, 0.0)
@@ -755,7 +712,6 @@ def evaluate_pair(
 
     total_score = min(100, pts_structure + pts_trend + pts_liquidity + pts_bos + pts_zone + pts_momentum + pts_volume + pts_context)
 
-    # Smart NO-TRADE Guard 4: R:R Verification (Minimum 1:2)
     sl_dist = abs(price - sl)
     tp1_dist = abs(tp1 - price)
     rr_val = round(tp1_dist / sl_dist, 2) if sl_dist > 0 else 0.0
@@ -771,7 +727,6 @@ def evaluate_pair(
             "updated_at": now_str,
         }
 
-    # Smart NO-TRADE Guard 5: 100-Point Scoring Threshold (< 70 => WAIT)
     if total_score < 70:
         return {
             "pair": pair,
@@ -830,10 +785,7 @@ def verify_with_groq(setup: dict) -> tuple[bool, int, str]:
     if not GROQ_API_KEY:
         return True, setup["score"], "Verified by Multi-Regime Quantitative Engine"
 
-    payload_view = {
-        k: v for k, v in setup.items()
-        if k not in ("sparkline", "id")
-    }
+    payload_view = {k: v for k, v in setup.items() if k not in ("sparkline", "id")}
     prompt = (
         "You are a Senior Quantitative Forex & Crypto Risk Analyst. "
         "Review this candidate setup (Regime, Strategy, Score, Confirmations, Conflicts, 1:2 R:R). "
@@ -1072,7 +1024,6 @@ def update_signal_lifecycles(signals: list) -> list:
         if not cfg:
             continue
 
-        # Check Expiry
         exp_str = sig.get("expires_at")
         if exp_str:
             try:
@@ -1133,50 +1084,75 @@ def update_signal_lifecycles(signals: list) -> list:
 
 
 def compute_performance_stats(signals: list) -> dict:
-    # Strictly exclude unclosed (ACTIVE, PENDING, EXPIRED, CANCELLED) trades from win/loss stats
+    # Strictly exclude unclosed trades (ACTIVE, PENDING, EXPIRED, CANCELLED)
     closed = [s for s in signals if s.get("status") in ("TP1 HIT", "TP2 HIT", "SL HIT", "STOP LOSS HIT")]
-    if not closed:
+
+    def calc_bucket(items: list) -> dict:
+        if not items:
+            return {
+                "closed_trades": 0,
+                "win_rate": 0.0,
+                "profit_factor": 0.0,
+                "avg_r": 0.0,
+                "expectancy": 0.0,
+                "max_drawdown_r": 0.0,
+                "max_consec_wins": 0,
+                "max_consec_losses": 0,
+            }
+        wins = 0
+        gross_win_r = 0.0
+        gross_loss_r = 0.0
+        equity = peak = max_dd = 0.0
+        cw = cl = max_cw = max_cl = 0
+
+        for s in reversed(items):
+            st = s.get("status", "")
+            r_val = float(s.get("r_multiple", 2.0 if "TP1" in st else (3.0 if "TP2" in st else -1.0)))
+            if r_val > 0:
+                wins += 1
+                gross_win_r += r_val
+                cw += 1
+                cl = 0
+                max_cw = max(max_cw, cw)
+            else:
+                gross_loss_r += abs(r_val)
+                cl += 1
+                cw = 0
+                max_cl = max(max_cl, cl)
+            equity += r_val
+            peak = max(peak, equity)
+            max_dd = max(max_dd, peak - equity)
+
+        total = len(items)
+        pf = round(gross_win_r / gross_loss_r, 2) if gross_loss_r > 0 else round(gross_win_r, 2)
+        avg_r = round((gross_win_r - gross_loss_r) / total, 2)
         return {
-            "closed_trades": 0,
-            "win_rate": 0.0,
-            "profit_factor": 0.0,
-            "avg_r": 0.0,
-            "expectancy": 0.0,
-            "max_drawdown_r": 0.0,
+            "closed_trades": total,
+            "win_rate": round((wins / total) * 100, 1),
+            "profit_factor": pf,
+            "avg_r": avg_r,
+            "expectancy": avg_r,
+            "max_drawdown_r": round(max_dd, 2),
+            "max_consec_wins": max_cw,
+            "max_consec_losses": max_cl,
         }
 
-    wins = 0
-    gross_win_r = 0.0
-    gross_loss_r = 0.0
-    equity = 0.0
-    peak = 0.0
-    max_dd = 0.0
+    by_strategy = {}
+    by_pair = {}
+    by_regime = {}
+    for s in closed:
+        st_name = s.get("strategy", "Unknown")
+        p_name = s.get("pair", "Unknown")
+        rg_name = s.get("regime", "Unknown")
+        by_strategy.setdefault(st_name, []).append(s)
+        by_pair.setdefault(p_name, []).append(s)
+        by_regime.setdefault(rg_name, []).append(s)
 
-    for s in reversed(closed):
-        st = s.get("status", "")
-        r_val = float(s.get("r_multiple", 2.0 if "TP1" in st else (3.0 if "TP2" in st else -1.0)))
-        if r_val > 0:
-            wins += 1
-            gross_win_r += r_val
-        else:
-            gross_loss_r += abs(r_val)
-        equity += r_val
-        peak = max(peak, equity)
-        max_dd = max(max_dd, peak - equity)
-
-    total = len(closed)
-    win_rate = round((wins / total) * 100, 1)
-    profit_factor = round(gross_win_r / gross_loss_r, 2) if gross_loss_r > 0 else round(gross_win_r, 2)
-    avg_r = round((gross_win_r - gross_loss_r) / total, 2)
-
-    return {
-        "closed_trades": total,
-        "win_rate": win_rate,
-        "profit_factor": profit_factor,
-        "avg_r": avg_r,
-        "expectancy": avg_r,
-        "max_drawdown_r": round(max_dd, 2),
-    }
+    overall = calc_bucket(closed)
+    overall["by_strategy"] = {k: calc_bucket(v) for k, v in by_strategy.items()}
+    overall["by_pair"] = {k: calc_bucket(v) for k, v in by_pair.items()}
+    overall["by_regime"] = {k: calc_bucket(v) for k, v in by_regime.items()}
+    return overall
 
 
 # ==========================================
@@ -1186,7 +1162,6 @@ def main():
     db = load_database()
     signals = update_signal_lifecycles(db["signals"])
 
-    # 1. Macro Context: BTC Market Direction & Forex Currency Strength
     btc_1h = fetch_bybit_ohlcv("BTCUSDT", "60", 60)
     if btc_1h.empty:
         btc_1h = fetch_yfinance_ohlcv("BTC-USD", "1h", "7d")
@@ -1270,7 +1245,7 @@ def main():
         "currency_strength": currency_strength,
         "performance": compute_performance_stats(signals),
         "market_scan": market_scan,
-        "signals": signals[:60],
+        "signals": signals[:500],
     }
 
     with open(SIGNALS_FILE, "w", encoding="utf-8") as f:
