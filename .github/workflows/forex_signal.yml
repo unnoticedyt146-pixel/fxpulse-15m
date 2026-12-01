@@ -2,7 +2,7 @@ name: FXPulse 15M Auto Scanner & Video Bot
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,42 +14,42 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install FFmpeg & Python packages
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-          pip install --upgrade pip
-          pip install yfinance pandas requests pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install --quiet yfinance pandas requests Pillow
 
       - name: Run 15M Scanner & Auto Video Generator
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
-          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
         run: python bot.py
 
       - name: Run Out-of-Sample Walk-Forward Backtest (Initial or Daily 00:00 UTC)
         run: |
-          CURRENT_HOUR=$(date -u +%H)
-          CURRENT_MIN=$(date -u +%M)
-          if [ ! -f backtest.json ] || { [ "$CURRENT_HOUR" = "00" ] && [ "$CURRENT_MIN" -lt "15" ]; }; then
+          HOUR=$(date -u +%H)
+          if [ ! -f backtest.json ] || [ "$HOUR" = "00" ]; then
             python backtest.py
           fi
 
       - name: Commit updated signals.json & backtest.json
         run: |
-          git config user.name "FXPulse Bot"
-          git config user.email "bot@fxpulse15m.pages.dev"
+          git config --local user.email "action@github.com"
+          git config --local user.name "FXPulse Quant Bot"
           git add signals.json
-          [ -f backtest.json ] && git add backtest.json
-          git diff --staged --quiet || git commit -m "Update SMC AI signals & performance analytics"
-          git pull --rebase origin main || true
-          git push
+          if [ -f backtest.json ]; then git add backtest.json; fi
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update 15m regime signals & performance [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
