@@ -36,10 +36,20 @@ jobs:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
         run: python bot.py
 
-      - name: Commit updated signals.json
+      - name: Run Out-of-Sample Walk-Forward Backtest (Initial or Daily 00:00 UTC)
+        run: |
+          CURRENT_HOUR=$(date -u +%H)
+          CURRENT_MIN=$(date -u +%M)
+          if [ ! -f backtest.json ] || { [ "$CURRENT_HOUR" = "00" ] && [ "$CURRENT_MIN" -lt "15" ]; }; then
+            python backtest.py
+          fi
+
+      - name: Commit updated signals.json & backtest.json
         run: |
           git config user.name "FXPulse Bot"
           git config user.email "bot@fxpulse15m.pages.dev"
           git add signals.json
-          git diff --staged --quiet || git commit -m "Update SMC AI signals"
+          [ -f backtest.json ] && git add backtest.json
+          git diff --staged --quiet || git commit -m "Update SMC AI signals & performance analytics"
+          git pull --rebase origin main || true
           git push
