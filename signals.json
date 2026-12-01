@@ -1,96 +1,194 @@
 {
-  "updated_at": "2026-12-01 11:49 UTC",
+  "updated_at": "2026-12-01 12:28 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": -0.147,
-    "EUR": 0.164,
-    "GBP": 0.054,
-    "JPY": -0.089,
-    "AUD": 0.223,
-    "CAD": 0.027,
-    "CHF": 0.074,
-    "NZD": 0.185
+    "USD": -0.008,
+    "EUR": 0.053,
+    "GBP": -0.022,
+    "JPY": -0.068,
+    "AUD": 0.175,
+    "CAD": -0.054,
+    "CHF": -0.215,
+    "NZD": 0.153
   },
   "performance": {
-    "closed_trades": 6,
-    "win_rate": 0.0,
-    "profit_factor": 0.0,
-    "avg_r": -1.0,
-    "expectancy": -1.0,
-    "max_drawdown_r": 6.0
+    "closed_trades": 7,
+    "win_rate": 14.3,
+    "profit_factor": 0.33,
+    "avg_r": -0.57,
+    "expectancy": -0.57,
+    "max_drawdown_r": 6.0,
+    "max_consec_wins": 1,
+    "max_consec_losses": 6,
+    "by_strategy": {
+      "Strategy A: Trend Continuation": {
+        "closed_trades": 1,
+        "win_rate": 100.0,
+        "profit_factor": 2.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 0
+      },
+      "Unknown": {
+        "closed_trades": 6,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 6.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 6
+      }
+    },
+    "by_pair": {
+      "US30": {
+        "closed_trades": 2,
+        "win_rate": 50.0,
+        "profit_factor": 2.0,
+        "avg_r": 0.5,
+        "expectancy": 0.5,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 1
+      },
+      "ETH/USD": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
+      "BNB/USD": {
+        "closed_trades": 2,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 2.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 2
+      },
+      "XRP/USD": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
+      "BTC/USD": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      }
+    },
+    "by_regime": {
+      "Trending Market": {
+        "closed_trades": 1,
+        "win_rate": 100.0,
+        "profit_factor": 2.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 0
+      },
+      "Unknown": {
+        "closed_trades": 6,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 6.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 6
+      }
+    }
   },
   "market_scan": [
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 78,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 74,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 70,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 86,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 86,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 78,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "US30",
@@ -104,11 +202,11 @@
     {
       "pair": "EUR/USD",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 72,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "GBP/USD",
@@ -117,25 +215,25 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 39.4, ATR Ratio 1.46x) \u2014 awaiting structure"
+      "wait_reason": "Unclear / Choppy (ADX 35.8, ATR Ratio 1.38x) \u2014 awaiting structure"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 83,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 78,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "USD/CAD",
@@ -144,25 +242,25 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 25.8, ATR Ratio 1.14x) \u2014 awaiting structure"
+      "wait_reason": "Unclear / Choppy (ADX 25.6, ATR Ratio 1.11x) \u2014 awaiting structure"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 72,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 78,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "USD/CHF",
@@ -171,7 +269,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 30.3, ATR Ratio 1.35x) \u2014 awaiting structure"
+      "wait_reason": "Unclear / Choppy (ADX 27.6, ATR Ratio 1.3x) \u2014 awaiting structure"
     },
     {
       "pair": "NZD/USD",
@@ -186,22 +284,60 @@
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 38,
-      "wait_reason": "Unclear / Choppy (ADX 16.4, ATR Ratio 1.47x) \u2014 awaiting structure"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 69,
+      "wait_reason": "Score 69/100 below 70 threshold (Counter to 1H EMA50 slope (Reversal play), Currency strength divergence (EUR vs GBP))"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 78,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     }
   ],
   "signals": [
+    {
+      "id": "US30_202612011227",
+      "pair": "US30",
+      "category": "METALS_INDICES",
+      "timeframe": "15M",
+      "type": "BUY",
+      "decision": "BUY",
+      "strategy": "Strategy A: Trend Continuation",
+      "regime": "Trending Market",
+      "score": 78,
+      "confidence": 78,
+      "entry": 50798.69,
+      "sl": 50692.91,
+      "pips_sl": 105.78,
+      "tp1": 51010.25,
+      "pips_tp1": 211.56,
+      "tp2": 51116.04,
+      "rr_ratio": "1:2",
+      "reason": "[Trending Market \u2022 Strategy A: Trend Continuation] 1H & 15M Bullish HH/HL Structure + 4H Macro Trend Aligned + Bullish FVG / EMA20 Discount Pullback",
+      "confirmations": [
+        "1H & 15M Bullish HH/HL Structure",
+        "4H Macro Trend Aligned",
+        "Bullish FVG / EMA20 Discount Pullback",
+        "RSI (59.7) & MACD Momentum Rising",
+        "London Session + Currency Strength (US3 vs USD)"
+      ],
+      "conflicts": [
+        "No major conflicting factors"
+      ],
+      "invalidation_price": 50692.91,
+      "invalidation_reason": "15M candle close below HL (50692.91)",
+      "data_source": "Yahoo Finance Feed (^DJI)",
+      "session": "London Session",
+      "created_at": "2026-12-01 12:27 UTC",
+      "expires_at": "2026-12-01 16:27 UTC",
+      "status": "ACTIVE",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+    },
     {
       "id": "AUDJPY_202612011149",
       "pair": "AUD/JPY",
@@ -463,8 +599,10 @@
       "session": "London Session",
       "created_at": "2026-12-01 11:48 UTC",
       "expires_at": "2026-12-01 15:48 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed"
+      "status": "TP1 HIT",
+      "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
+      "exit_time": "2026-12-01 12:27 UTC",
+      "r_multiple": 2.0
     },
     {
       "id": "NAS100_202612011148",
