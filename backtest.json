@@ -1,42 +1,42 @@
 {
   "engine_version": "V1.0-Audit",
-  "generated_at": "2026-12-02 18:07 UTC",
+  "generated_at": "2026-12-02 18:23 UTC",
   "methodology": "V1.0-Audit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 47,
-      "win_rate": 12.8,
+      "trades": 48,
+      "win_rate": 12.5,
       "profit_factor": 0.29,
       "expectancy": -0.62,
       "max_drawdown_r": 39.0
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 47,
-      "win_rate": 14.9,
-      "profit_factor": 0.35,
-      "expectancy": -0.55,
-      "max_drawdown_r": 29.0
+      "trades": 48,
+      "win_rate": 14.6,
+      "profit_factor": 0.34,
+      "expectancy": -0.56,
+      "max_drawdown_r": 30.0
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 47,
-      "win_rate": 21.3,
-      "profit_factor": 0.54,
-      "expectancy": -0.36,
-      "max_drawdown_r": 19.0
+      "trades": 48,
+      "win_rate": 20.8,
+      "profit_factor": 0.53,
+      "expectancy": -0.38,
+      "max_drawdown_r": 18.0
     }
   ],
   "by_strategy": [
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 62,
-        "win_rate": 24.2,
-        "profit_factor": 0.64,
-        "expectancy": -0.27,
-        "max_drawdown_r": 25.0
+        "trades": 64,
+        "win_rate": 23.4,
+        "profit_factor": 0.61,
+        "expectancy": -0.3,
+        "max_drawdown_r": 27.0
       },
       "out_of_sample": {
         "trades": 32,
@@ -148,11 +148,11 @@
     {
       "pair": "AUD/USD",
       "spread_slippage_model": "1.2p Spread + 0.8p Slip + 0.5p Comm",
-      "oos_setups": 5,
+      "oos_setups": 6,
       "oos_win_rate": 0.0,
       "oos_profit_factor": 0.0,
       "oos_expectancy_r": -1.0,
-      "oos_max_dd_r": 5.0
+      "oos_max_dd_r": 6.0
     },
     {
       "pair": "USD/CAD",
