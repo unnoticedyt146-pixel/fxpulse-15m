@@ -11,34 +11,32 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg & Python packages
+      - name: Install dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install --quiet yfinance pandas requests Pillow
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install requests pandas yfinance pillow
 
-      - name: Run 15M Scanner & Auto Video Generator
+      - name: Run 15M Live Scanner (V1.0 Engine)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python bot.py
 
-      - name: Run Out-of-Sample Walk-Forward Backtest (Initial or Daily 00:00 UTC)
+      - name: Run Walk-Forward Backtest (Manual or Every 6 Hours)
+        if: github.event_name == 'workflow_dispatch' || (github.event.schedule == '*/15 * * * *' && contains(fromJSON('["00","06","12","18"]'), format('{0:HH}', github.event.repository.updated_at)))
         run: |
-          HOUR=$(date -u +%H)
-          if [ ! -f backtest.json ] || [ "$HOUR" = "00" ]; then
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ] || [ ! -f backtest.json ]; then
             python backtest.py
           fi
 
@@ -50,6 +48,7 @@ jobs:
           if [ -f backtest.json ]; then git add backtest.json; fi
           if ! git diff --staged --quiet; then
             git commit -m "chore: update 15m regime signals & performance"
-            git pull --rebase origin main
-            git push
+            git fetch origin main
+            git merge -X ours origin/main --no-edit || true
+            git push origin HEAD:main
           fi
