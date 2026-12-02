@@ -2,7 +2,7 @@ name: FXPulse 15M Auto Scanner & Video Bot
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,10 +33,10 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python bot.py
 
-      - name: Run Walk-Forward Backtest (Manual or Every 6 Hours)
-        if: github.event_name == 'workflow_dispatch' || (github.event.schedule == '*/15 * * * *' && contains(fromJSON('["00","06","12","18"]'), format('{0:HH}', github.event.repository.updated_at)))
+      - name: Run Walk-Forward Backtest (Every 6 Hours or Manual)
         run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ] || [ ! -f backtest.json ]; then
+          CURRENT_HOUR=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ ! -f backtest.json ] || [ "$CURRENT_HOUR" = "00" ] || [ "$CURRENT_HOUR" = "06" ] || [ "$CURRENT_HOUR" = "12" ] || [ "$CURRENT_HOUR" = "18" ]; then
             python backtest.py
           fi
 
