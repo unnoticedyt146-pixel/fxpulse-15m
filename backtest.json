@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "generated_at": "2026-12-02 10:41 UTC",
+  "generated_at": "2026-12-02 18:07 UTC",
   "methodology": "V1.0-Audit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -32,17 +32,17 @@
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 60,
-        "win_rate": 23.3,
-        "profit_factor": 0.61,
-        "expectancy": -0.3,
+        "trades": 62,
+        "win_rate": 24.2,
+        "profit_factor": 0.64,
+        "expectancy": -0.27,
         "max_drawdown_r": 25.0
       },
       "out_of_sample": {
         "trades": 32,
-        "win_rate": 21.9,
-        "profit_factor": 0.56,
-        "expectancy": -0.34,
+        "win_rate": 18.8,
+        "profit_factor": 0.46,
+        "expectancy": -0.44,
         "max_drawdown_r": 16.0
       }
     },
@@ -56,10 +56,10 @@
         "max_drawdown_r": 46.0
       },
       "out_of_sample": {
-        "trades": 17,
-        "win_rate": 5.9,
+        "trades": 18,
+        "win_rate": 5.6,
         "profit_factor": 0.12,
-        "expectancy": -0.82,
+        "expectancy": -0.83,
         "max_drawdown_r": 16.0
       }
     },
@@ -170,7 +170,7 @@
       "oos_win_rate": 20.0,
       "oos_profit_factor": 0.5,
       "oos_expectancy_r": -0.4,
-      "oos_max_dd_r": 4.0
+      "oos_max_dd_r": 3.0
     },
     {
       "pair": "EUR/JPY",
@@ -179,7 +179,7 @@
       "oos_win_rate": 33.3,
       "oos_profit_factor": 1.0,
       "oos_expectancy_r": 0.0,
-      "oos_max_dd_r": 1.0
+      "oos_max_dd_r": 2.0
     },
     {
       "pair": "USD/CHF",
