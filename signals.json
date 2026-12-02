@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 20:15 UTC",
+  "updated_at": "2026-12-02 20:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.052,
@@ -299,7 +299,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.7, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.7, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "US30",
@@ -377,10 +377,10 @@
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
+      "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 8.4, ATR 0.6x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 8.3, ATR 0.56x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
@@ -407,7 +407,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 10.8, ATR 0.62x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 10.1, ATR 0.61x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -711,9 +711,16 @@
         {
           "t": 1796241600,
           "o": 3689.0,
-          "h": 3691.6,
+          "h": 3693.7,
           "l": 3689.0,
-          "c": 3690.1
+          "c": 3691.9
+        },
+        {
+          "t": 1796242500,
+          "o": 3691.5,
+          "h": 3692.2,
+          "l": 3689.7,
+          "c": 3690.3
         }
       ],
       "id": "XAUUSD_202612021948",
