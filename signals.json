@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 23:01 UTC",
+  "updated_at": "2026-12-02 23:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.003,
@@ -242,10 +242,10 @@
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.8, ATR 0.96x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
@@ -253,26 +253,26 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "score": 58,
+      "wait_reason": "Entry extended 2.53x ATR from Active FVG (71.37-71.45) (> 1.0x ATR limit)"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 0.9315, awaiting body-close CHoCH above 0.9375"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.7, ATR 1.03x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "XAU/USD",
@@ -287,10 +287,10 @@
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 24.0, ATR 0.51x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -314,10 +314,10 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 20.9, ATR 0.5x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
@@ -326,7 +326,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 0.55x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 23.1, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -344,7 +344,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 11.8, ATR 0.52x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 10.6, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -379,26 +379,26 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 0.84831, awaiting body-close CHoCH above 0.8494"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.5, ATR 0.59x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 49.5, ATR 0.97x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -542,35 +542,35 @@
         },
         {
           "t": 1796220000,
-          "o": 3686.5,
+          "o": 3686.1,
           "h": 3688.6,
           "l": 3674.9,
           "c": 3675.1
         },
         {
           "t": 1796220900,
-          "o": 3675.0,
+          "o": 3675.2,
           "h": 3678.2,
           "l": 3671.0,
           "c": 3671.6
         },
         {
           "t": 1796221800,
-          "o": 3672.0,
+          "o": 3672.2,
           "h": 3677.4,
           "l": 3670.4,
           "c": 3677.1
         },
         {
           "t": 1796222700,
-          "o": 3677.1,
+          "o": 3677.0,
           "h": 3691.6,
           "l": 3677.0,
           "c": 3684.4
         },
         {
           "t": 1796223600,
-          "o": 3684.2,
+          "o": 3684.3,
           "h": 3685.0,
           "l": 3674.1,
           "c": 3677.8
@@ -580,11 +580,11 @@
           "o": 3678.2,
           "h": 3681.7,
           "l": 3661.9,
-          "c": 3665.6
+          "c": 3665.8
         },
         {
           "t": 1796225400,
-          "o": 3666.1,
+          "o": 3666.4,
           "h": 3674.9,
           "l": 3663.1,
           "c": 3674.4
@@ -598,7 +598,7 @@
         },
         {
           "t": 1796227200,
-          "o": 3675.7,
+          "o": 3675.5,
           "h": 3678.8,
           "l": 3672.8,
           "c": 3673.3
@@ -612,7 +612,7 @@
         },
         {
           "t": 1796229000,
-          "o": 3670.8,
+          "o": 3670.9,
           "h": 3673.7,
           "l": 3665.8,
           "c": 3668.0
@@ -626,7 +626,7 @@
         },
         {
           "t": 1796230800,
-          "o": 3672.7,
+          "o": 3672.5,
           "h": 3673.1,
           "l": 3664.8,
           "c": 3666.4
@@ -640,7 +640,7 @@
         },
         {
           "t": 1796232600,
-          "o": 3672.1,
+          "o": 3672.0,
           "h": 3678.5,
           "l": 3671.2,
           "c": 3678.5
@@ -654,10 +654,10 @@
         },
         {
           "t": 1796234400,
-          "o": 3680.9,
+          "o": 3680.6,
           "h": 3682.3,
           "l": 3678.2,
-          "c": 3680.7
+          "c": 3680.8
         },
         {
           "t": 1796235300,
@@ -668,7 +668,7 @@
         },
         {
           "t": 1796236200,
-          "o": 3679.2,
+          "o": 3679.1,
           "h": 3683.0,
           "l": 3678.7,
           "c": 3681.1
@@ -682,7 +682,7 @@
         },
         {
           "t": 1796238000,
-          "o": 3679.8,
+          "o": 3679.6,
           "h": 3687.7,
           "l": 3679.4,
           "c": 3687.7
@@ -717,14 +717,14 @@
         },
         {
           "t": 1796242500,
-          "o": 3691.5,
+          "o": 3691.6,
           "h": 3692.2,
           "l": 3689.7,
           "c": 3691.6
         },
         {
           "t": 1796243400,
-          "o": 3691.5,
+          "o": 3691.7,
           "h": 3695.6,
           "l": 3691.2,
           "c": 3692.9
@@ -763,6 +763,20 @@
           "h": 3688.0,
           "l": 3684.2,
           "c": 3686.1
+        },
+        {
+          "t": 1796252400,
+          "o": 3686.5,
+          "h": 3687.8,
+          "l": 3682.1,
+          "c": 3682.5
+        },
+        {
+          "t": 1796253300,
+          "o": 3682.5,
+          "h": 3684.4,
+          "l": 3680.6,
+          "c": 3681.8
         }
       ],
       "id": "XAUUSD_202612021948",
