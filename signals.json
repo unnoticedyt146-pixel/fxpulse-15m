@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 22:01 UTC",
+  "updated_at": "2026-12-02 22:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.071,
@@ -235,8 +235,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Liquidity swept below 59161.51, awaiting body-close CHoCH above 59672.28"
     },
     {
       "pair": "ETH/USD",
@@ -245,7 +245,7 @@
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
       "score": 56,
-      "wait_reason": "Liquidity swept below 1655.05, awaiting body-close CHoCH above 1676.56"
+      "wait_reason": "Liquidity swept below 1655.05, awaiting body-close CHoCH above 1676.26"
     },
     {
       "pair": "SOL/USD",
@@ -253,8 +253,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Liquidity swept below 71.63, awaiting body-close CHoCH above 72.71"
     },
     {
       "pair": "XRP/USD",
@@ -263,7 +263,7 @@
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
       "score": 56,
-      "wait_reason": "Liquidity swept below 0.9315, awaiting body-close CHoCH above 0.9428"
+      "wait_reason": "Liquidity swept below 0.9315, awaiting body-close CHoCH above 0.9416"
     },
     {
       "pair": "BNB/USD",
@@ -762,7 +762,7 @@
           "o": 3686.3,
           "h": 3688.0,
           "l": 3684.2,
-          "c": 3687.6
+          "c": 3686.1
         }
       ],
       "id": "XAUUSD_202612021948",
