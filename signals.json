@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 13:36 UTC",
+  "updated_at": "2026-12-02 13:47 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.096,
@@ -225,7 +225,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 0.78x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.1, ATR 0.82x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
@@ -249,10 +249,10 @@
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.8, ATR 0.6x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 9.1, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
@@ -260,8 +260,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "score": 58,
+      "wait_reason": "Entry extended 4.02x ATR from Active FVG (3656.9-3657.1) (> 1.0x ATR limit)"
     },
     {
       "pair": "XAG/USD",
@@ -306,7 +306,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 17.1, ATR 1.59x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 16.0, ATR 1.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -315,7 +315,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 41.2, ATR 1.66x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 40.6, ATR 1.57x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -332,8 +332,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Liquidity swept below 1.4241, awaiting body-close CHoCH above 1.426"
     },
     {
       "pair": "GBP/JPY",
@@ -342,7 +342,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 46.3, ATR 1.66x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 44.5, ATR 1.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -351,7 +351,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 41.5, ATR 1.61x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 40.4, ATR 1.51x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -366,19 +366,19 @@
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 1.17x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "AUD/JPY",
@@ -387,7 +387,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.8, ATR 1.07x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 31.2, ATR 1.03x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -793,13 +793,22 @@
           "h": 0.83405,
           "l": 0.83374,
           "c": 0.83383
+        },
+        {
+          "t": 1796218200,
+          "o": 0.83382,
+          "h": 0.8341,
+          "l": 0.83379,
+          "c": 0.83399
         }
       ],
       "id": "EURGBP_202612020944",
       "created_at": "2026-12-02 09:44 UTC",
       "expires_at": "2026-12-02 13:44 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "EXPIRED",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-02 13:47 UTC",
+      "r_multiple": 0.0
     },
     {
       "id": "NAS100_202612011649",
