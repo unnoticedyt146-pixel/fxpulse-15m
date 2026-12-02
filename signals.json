@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 18:16 UTC",
+  "updated_at": "2026-12-02 18:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.069,
@@ -286,11 +286,11 @@
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "NAS100",
@@ -317,7 +317,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Entry extended 1.22x ATR from Active FVG (1.0851-1.0853) (> 1.0x ATR limit)"
+      "wait_reason": "Entry extended 1.32x ATR from Active FVG (1.0851-1.0853) (> 1.0x ATR limit)"
     },
     {
       "pair": "GBP/USD",
@@ -325,8 +325,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 1.3012, awaiting body-close CHoCH above 1.3017"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "USD/JPY",
@@ -394,11 +394,11 @@
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "AUD/JPY",
@@ -799,6 +799,13 @@
           "h": 0.54336,
           "l": 0.54309,
           "c": 0.5433
+        },
+        {
+          "t": 1796235300,
+          "o": 0.54324,
+          "h": 0.54324,
+          "l": 0.54304,
+          "c": 0.54304
         }
       ],
       "id": "NZDUSD_202612021446",
@@ -1201,13 +1208,22 @@
           "h": 0.83293,
           "l": 0.83274,
           "c": 0.83282
+        },
+        {
+          "t": 1796235300,
+          "o": 0.83281,
+          "h": 0.8329,
+          "l": 0.83273,
+          "c": 0.83285
         }
       ],
       "id": "EURGBP_202612021430",
       "created_at": "2026-12-02 14:30 UTC",
       "expires_at": "2026-12-02 18:30 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "EXPIRED",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-02 18:31 UTC",
+      "r_multiple": 0.0
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1600,16 +1616,25 @@
         {
           "t": 1796234400,
           "o": 44.8,
-          "h": 44.81,
+          "h": 44.845,
           "l": 44.705,
-          "c": 44.78
+          "c": 44.77
+        },
+        {
+          "t": 1796235300,
+          "o": 44.775,
+          "h": 44.785,
+          "l": 44.715,
+          "c": 44.75
         }
       ],
       "id": "XAGUSD_202612021430",
       "created_at": "2026-12-02 14:30 UTC",
       "expires_at": "2026-12-02 18:30 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "EXPIRED",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-02 18:31 UTC",
+      "r_multiple": 0.0
     },
     {
       "engine_version": "V1.0-Audit",
