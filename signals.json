@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 18:31 UTC",
+  "updated_at": "2026-12-02 18:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.069,
@@ -316,8 +316,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Entry extended 1.32x ATR from Active FVG (1.0851-1.0853) (> 1.0x ATR limit)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "GBP/USD",
@@ -806,6 +806,13 @@
           "h": 0.54324,
           "l": 0.54304,
           "c": 0.54304
+        },
+        {
+          "t": 1796236200,
+          "o": 0.54315,
+          "h": 0.54315,
+          "l": 0.54304,
+          "c": 0.54307
         }
       ],
       "id": "NZDUSD_202612021446",
