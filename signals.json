@@ -1,16 +1,16 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 22:46 UTC",
+  "updated_at": "2026-12-02 23:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": -0.071,
-    "EUR": -0.03,
-    "GBP": 0.024,
-    "JPY": 0.04,
-    "AUD": 0.042,
-    "CAD": 0.026,
-    "CHF": 0.109,
-    "NZD": 0.136
+    "USD": -0.003,
+    "EUR": -0.047,
+    "GBP": -0.022,
+    "JPY": 0.082,
+    "AUD": -0.066,
+    "CAD": -0.015,
+    "CHF": 0.089,
+    "NZD": -0.043
   },
   "performance": {
     "closed_trades": 18,
@@ -235,8 +235,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 59161.51, awaiting body-close CHoCH above 59463.19"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "ETH/USD",
@@ -251,10 +251,10 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.7, ATR 0.96x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "XRP/USD",
@@ -262,8 +262,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Liquidity swept below 0.9315, awaiting body-close CHoCH above 0.9375"
     },
     {
       "pair": "BNB/USD",
@@ -314,10 +314,10 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.7, ATR 0.46x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "GBP/USD",
@@ -326,7 +326,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.9, ATR 0.54x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -344,7 +344,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 12.3, ATR 0.5x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 11.8, ATR 0.52x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -361,8 +361,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 44,
-      "wait_reason": "1H & 15M EMA alignment conflicted"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "EUR/JPY",
@@ -379,8 +379,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Liquidity swept below 0.84831, awaiting body-close CHoCH above 0.8494"
     },
     {
       "pair": "NZD/USD",
@@ -389,7 +389,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.3, ATR 0.51x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 9.5, ATR 0.59x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
@@ -406,8 +406,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Liquidity swept below 106.705, awaiting body-close CHoCH above 106.869"
     }
   ],
   "signals": [
