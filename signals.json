@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 19:18 UTC",
+  "updated_at": "2026-12-02 19:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.123,
@@ -280,8 +280,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "score": 58,
+      "wait_reason": "Entry extended 2.77x ATR from Active FVG (3672.3-3675.1) (> 1.0x ATR limit)"
     },
     {
       "pair": "XAG/USD",
@@ -299,7 +299,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.0, ATR 0.75x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.4, ATR 0.7x) \u2014 awaiting clear regime"
     },
     {
       "pair": "US30",
@@ -350,10 +350,10 @@
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 1.11x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "GBP/JPY",
