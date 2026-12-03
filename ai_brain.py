@@ -1,370 +1,371 @@
-import sqlite3
+import os
 import json
-import time
-import functools
-from types import MappingProxyType
+import sqlite3
 from datetime import datetime, timezone
-
-DB_PATH = "brain_memory.db"
-STATE_PATH = "brain_state.json"
-
-# Layer 1 Lock: Immutable In-Memory Configuration
-_RAW_LIVE_CONFIG = {
-    "mode": "OBSERVE_ONLY",
-    "champion_version": "V1.0-Audit",
-    "challenger_version": "V1.1-ExitGuard-Shadow",
-    "max_risk_per_trade_pct": 0.5,
-    "max_daily_loss_pct": 1.0,
-    "unfilled_expiry_hours": 4,
-    "active_horizon_hours": 24,
-    "allow_live_rule_mutation": False
-}
-IMMUTABLE_LIVE_CONFIG = MappingProxyType(_RAW_LIVE_CONFIG)
+from typing import Any
 
 
-def db_retry(max_attempts: int = 5, base_delay: float = 0.15):
-    """Exponential backoff retry decorator for SQLite concurrency locks."""
-    def decorator(func):
-        @functools.wraps(func)
-        def wrapper(*args, **kwargs):
-            for attempt in range(max_attempts):
-                try:
-                    return func(*args, **kwargs)
-                except sqlite3.OperationalError as e:
-                    if "locked" in str(e).lower() and attempt < max_attempts - 1:
-                        time.sleep(base_delay * (2 ** attempt))
-                        continue
-                    raise
-        return wrapper
-    return decorator
+def _utc_now_str() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 
-class RiskGuardian:
-    """Defense-in-Depth Permission & Safety Guard."""
-    def __init__(self, config=IMMUTABLE_LIVE_CONFIG):
-        self._config = config
-
-    @property
-    def config(self):
-        return self._config
-
-    def assert_read_only_mode(self):
-        if self._config.get("mode") != "OBSERVE_ONLY" or self._config.get("allow_live_rule_mutation"):
-            raise PermissionError("RiskGuardian Violation: Live rule mutation is strictly prohibited.")
-
-    def mutate_live_strategy(self, *args, **kwargs):
-        """Explicitly blocked mutation endpoint."""
-        raise PermissionError("RiskGuardian Lock: AI Brain cannot modify live strategy, SL, TP, or risk limits.")
+def _safe_float(val: Any, default: float = 0.0) -> float:
+    if val is None or val == "":
+        return default
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return default
 
 
 class FXPulseAIBrain:
-    def __init__(self, db_path: str = DB_PATH):
+    """
+    FXPulse 15M Self-Learning Brain & Transactional Outbox (V1.1).
+    Operates in OBSERVE_ONLY mode during initial 30-day observation window.
+    """
+
+    def __init__(
+        self,
+        db_path: str = "fxpulse_brain.db",
+        state_path: str = "brain_state.json",
+        learning_mode: str = "OBSERVE_ONLY",
+        max_outbox_retries: int = 4,
+    ):
         self.db_path = db_path
-        self.guardian = RiskGuardian()
+        self.state_path = state_path
+        self.learning_mode = learning_mode
+        self.max_outbox_retries = max_outbox_retries
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path, timeout=10.0, isolation_level=None)
+        conn = sqlite3.connect(self.db_path, timeout=30)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA journal_mode=WAL;")
-        conn.execute("PRAGMA synchronous=NORMAL;")
-        conn.execute("PRAGMA busy_timeout=5000;")
         conn.execute("PRAGMA foreign_keys=ON;")
         return conn
 
-    @db_retry()
-    def _init_db(self):
-        conn = self._connect()
-        try:
-            conn.execute("BEGIN IMMEDIATE;")
-            # 1. Main Trades Memory Table
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS trades (
-                    signal_id TEXT PRIMARY KEY,
+    def _init_db(self) -> None:
+        with self._connect() as conn:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS signals_memory (
+                    id TEXT PRIMARY KEY,
                     symbol TEXT NOT NULL,
-                    asset_class TEXT,
-                    direction TEXT NOT NULL,
-                    strategy TEXT,
-                    regime TEXT,
-                    session TEXT,
-                    score REAL,
-                    entry REAL NOT NULL,
-                    sl REAL NOT NULL,
-                    tp1 REAL NOT NULL,
-                    tp2 REAL NOT NULL,
-                    invalidation_level REAL,
-                    status TEXT NOT NULL DEFAULT 'PENDING',
-                    entry_filled INTEGER DEFAULT 0,
-                    post_exit_watch INTEGER DEFAULT 0,
-                    realized_r REAL DEFAULT 0.0,
-                    mfe_r REAL DEFAULT 0.0,
-                    mae_r REAL DEFAULT 0.0,
-                    missed_tp1 INTEGER DEFAULT 0,
-                    missed_tp2 INTEGER DEFAULT 0,
-                    exit_decision TEXT DEFAULT 'HOLD',
+                    category TEXT NOT NULL DEFAULT 'FOREX',
+                    direction TEXT NOT NULL DEFAULT 'BUY',
+                    strategy TEXT NOT NULL DEFAULT 'Strategy A',
+                    regime TEXT NOT NULL DEFAULT 'Trending',
+                    session TEXT NOT NULL DEFAULT 'Unknown',
+                    score REAL NOT NULL DEFAULT 70.0,
+                    entry REAL NOT NULL DEFAULT 0.0,
+                    sl REAL NOT NULL DEFAULT 0.0,
+                    tp1 REAL NOT NULL DEFAULT 0.0,
+                    tp2 REAL NOT NULL DEFAULT 0.0,
+                    invalidation_level REAL NOT NULL DEFAULT 0.0,
+                    status TEXT NOT NULL DEFAULT 'ACTIVE',
+                    exit_decision TEXT NOT NULL DEFAULT 'HOLD',
+                    realized_r REAL NOT NULL DEFAULT 0.0,
+                    mfe_r REAL NOT NULL DEFAULT 0.0,
+                    mae_r REAL NOT NULL DEFAULT 0.0,
+                    missed_tp1 INTEGER NOT NULL DEFAULT 0,
+                    missed_tp2 INTEGER NOT NULL DEFAULT 0,
+                    post_exit_watch INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL,
-                    filled_at TEXT,
-                    closed_at TEXT
-                )
-            """)
+                    closed_at TEXT,
+                    updated_at TEXT NOT NULL
+                );
 
-            # 2. Deduplicated Structural Exit Events
-            conn.execute("""
+                CREATE TABLE IF NOT EXISTS mistake_reports (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    signal_id TEXT NOT NULL,
+                    outcome_category TEXT NOT NULL,
+                    tags_json TEXT NOT NULL,
+                    summary TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (signal_id) REFERENCES signals_memory(id)
+                );
+
                 CREATE TABLE IF NOT EXISTS exit_events (
-                    event_id TEXT PRIMARY KEY,
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                     signal_id TEXT NOT NULL,
                     event_type TEXT NOT NULL,
                     decision TEXT NOT NULL,
-                    unrealized_r REAL,
-                    reasons_json TEXT,
-                    trigger_candle_json TEXT,
+                    unrealized_r REAL NOT NULL DEFAULT 0.0,
+                    reasons_json TEXT NOT NULL,
                     created_at TEXT NOT NULL,
-                    FOREIGN KEY (signal_id) REFERENCES trades(signal_id)
-                )
-            """)
+                    UNIQUE(signal_id, event_type),
+                    FOREIGN KEY (signal_id) REFERENCES signals_memory(id)
+                );
 
-            # 3. Transactional Outbox for At-Least-Once Telegram Delivery
-            conn.execute("""
                 CREATE TABLE IF NOT EXISTS telegram_outbox (
                     event_id TEXT PRIMARY KEY,
                     signal_id TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
                     payload_text TEXT NOT NULL,
                     status TEXT NOT NULL DEFAULT 'PENDING',
-                    retry_count INTEGER DEFAULT 0,
-                    max_retries INTEGER DEFAULT 3,
+                    attempts INTEGER NOT NULL DEFAULT 0,
                     last_error TEXT,
                     created_at TEXT NOT NULL,
-                    updated_at TEXT NOT NULL
+                    sent_at TEXT,
+                    FOREIGN KEY (signal_id) REFERENCES signals_memory(id)
+                );
+                """
+            )
+
+    def record_new_signal(self, sig: dict) -> None:
+        if not isinstance(sig, dict):
+            return
+
+        symbol = sig.get("symbol") or sig.get("pair")
+        if not symbol:
+            raise KeyError("Missing 'symbol' or 'pair' in signal payload")
+        direction = sig.get("direction") or sig.get("type") or "BUY"
+
+        sig_id = str(sig.get("id") or f"{str(symbol).replace('/', '')}_{_utc_now_str()}")
+        now_str = _utc_now_str()
+        created_at = str(sig.get("created_at") or sig.get("timestamp") or now_str)
+
+        entry = _safe_float(sig.get("entry"))
+        sl = _safe_float(sig.get("sl"))
+        tp1 = _safe_float(sig.get("tp1"))
+        tp2 = _safe_float(sig.get("tp2"))
+        inv_level = _safe_float(sig.get("invalidation_level") or sig.get("invalidation_price"), sl)
+
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO signals_memory (
+                    id, symbol, category, direction, strategy, regime, session, score,
+                    entry, sl, tp1, tp2, invalidation_level, status, exit_decision,
+                    realized_r, mfe_r, mae_r, missed_tp1, missed_tp2, post_exit_watch,
+                    created_at, closed_at, updated_at
+                ) VALUES (
+                    ?, ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?
                 )
-            """)
+                ON CONFLICT(id) DO UPDATE SET
+                    symbol = COALESCE(excluded.symbol, signals_memory.symbol),
+                    direction = COALESCE(excluded.direction, signals_memory.direction),
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    sig_id,
+                    str(symbol),
+                    str(sig.get("category") or "FOREX"),
+                    str(direction),
+                    str(sig.get("strategy") or "Strategy A"),
+                    str(sig.get("regime") or "Trending"),
+                    str(sig.get("session") or "Unknown"),
+                    _safe_float(sig.get("score"), 70.0),
+                    entry,
+                    sl,
+                    tp1,
+                    tp2,
+                    inv_level,
+                    str(sig.get("status") or "ACTIVE"),
+                    str(sig.get("exit_decision") or "HOLD"),
+                    _safe_float(sig.get("r_multiple") or sig.get("realized_r"), 0.0),
+                    _safe_float(sig.get("mfe_r"), 0.0),
+                    _safe_float(sig.get("mae_r"), 0.0),
+                    int(sig.get("missed_tp1") or 0),
+                    int(sig.get("missed_tp2") or 0),
+                    int(sig.get("post_exit_watch") or 0),
+                    created_at,
+                    sig.get("exit_time") or sig.get("closed_at"),
+                    now_str,
+                ),
+            )
 
-            # 4. Post-Trade Learning & Mistake Reports
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS learning_reports (
-                    signal_id TEXT PRIMARY KEY,
-                    outcome_category TEXT NOT NULL,
-                    mistake_tags_json TEXT,
-                    summary TEXT,
-                    created_at TEXT NOT NULL,
-                    FOREIGN KEY (signal_id) REFERENCES trades(signal_id)
-                )
-            """)
+    def update_trade_lifecycle(self, signal_id: str, updates: dict, report: dict | None = None) -> None:
+        if not signal_id or not isinstance(updates, dict):
+            return
 
-            # 5. Layer 2 Lock: Database-Level Read-Only Live Config Table
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS live_config (
-                    config_key TEXT PRIMARY KEY,
-                    config_value TEXT NOT NULL,
-                    locked INTEGER NOT NULL DEFAULT 1
-                )
-            """)
-            conn.execute("""
-                INSERT OR IGNORE INTO live_config (config_key, config_value, locked)
-                VALUES ('mode', 'OBSERVE_ONLY', 1), ('champion_version', 'V1.0-Audit', 1)
-            """)
-            conn.execute("""
-                CREATE TRIGGER IF NOT EXISTS prevent_live_config_update
-                BEFORE UPDATE ON live_config
-                BEGIN
-                    SELECT RAISE(ABORT, 'RiskGuardian DB Lock: UPDATE on live_config is forbidden');
-                END;
-            """)
-            conn.execute("""
-                CREATE TRIGGER IF NOT EXISTS prevent_live_config_delete
-                BEFORE DELETE ON live_config
-                BEGIN
-                    SELECT RAISE(ABORT, 'RiskGuardian DB Lock: DELETE on live_config is forbidden');
-                END;
-            """)
-            conn.execute("COMMIT;")
-        except Exception:
-            conn.execute("ROLLBACK;")
-            raise
-        finally:
-            conn.close()
+        allowed_cols = {
+            "status",
+            "exit_decision",
+            "realized_r",
+            "mfe_r",
+            "mae_r",
+            "missed_tp1",
+            "missed_tp2",
+            "post_exit_watch",
+            "closed_at",
+        }
+        set_clauses = []
+        params: list[Any] = []
 
-    @db_retry()
-    def record_new_signal(self, sig: dict):
-        self.guardian.assert_read_only_mode()
-        conn = self._connect()
-        try:
-            conn.execute("BEGIN IMMEDIATE;")
-            conn.execute("""
-                INSERT OR IGNORE INTO trades (
-                    signal_id, symbol, asset_class, direction, strategy, regime,
-                    session, score, entry, sl, tp1, tp2, invalidation_level,
-                    status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?)
-            """, (
-                sig["id"], sig["symbol"], sig.get("category", "Forex"),
-                sig["direction"], sig.get("strategy", "Strategy A"),
-                sig.get("regime", "Trending"), sig.get("session", "Unknown"),
-                float(sig.get("score", 70)), float(sig["entry"]), float(sig["sl"]),
-                float(sig["tp1"]), float(sig["tp2"]),
-                float(sig.get("invalidation_level", sig["sl"])),
-                sig.get("timestamp", datetime.now(timezone.utc).isoformat())
-            ))
-            conn.execute("COMMIT;")
-        except Exception:
-            conn.execute("ROLLBACK;")
-            raise
-        finally:
-            conn.close()
+        for k, v in updates.items():
+            if k in allowed_cols:
+                set_clauses.append(f"{k} = ?")
+                if k in ("realized_r", "mfe_r", "mae_r"):
+                    params.append(_safe_float(v, 0.0))
+                elif k in ("missed_tp1", "missed_tp2", "post_exit_watch"):
+                    params.append(int(bool(v)))
+                else:
+                    params.append(v)
 
-    @db_retry()
-    def record_exit_event_with_outbox(self, signal_id: str, event_type: str, exit_eval: dict, telegram_msg: str | None = None):
-        """
-        Atomically writes to exit_events and telegram_outbox in a single BEGIN IMMEDIATE transaction.
-        Duplicate event_ids are safely ignored via INSERT OR IGNORE.
-        """
+        now_str = _utc_now_str()
+        set_clauses.append("updated_at = ?")
+        params.append(now_str)
+        params.append(signal_id)
+
+        with self._connect() as conn:
+            conn.execute(
+                f"UPDATE signals_memory SET {', '.join(set_clauses)} WHERE id = ?",
+                params,
+            )
+
+            if report and isinstance(report, dict):
+                existing = conn.execute(
+                    "SELECT id FROM mistake_reports WHERE signal_id = ? AND outcome_category = ?",
+                    (signal_id, str(report.get("outcome_category") or "UNKNOWN")),
+                ).fetchone()
+                if not existing:
+                    conn.execute(
+                        """
+                        INSERT INTO mistake_reports (
+                            signal_id, outcome_category, tags_json, summary, created_at
+                        ) VALUES (?, ?, ?, ?, ?)
+                        """,
+                        (
+                            signal_id,
+                            str(report.get("outcome_category") or "UNKNOWN"),
+                            json.dumps(report.get("tags") or []),
+                            str(report.get("summary") or signal_id),
+                            now_str,
+                        ),
+                    )
+
+    def record_exit_event_with_outbox(
+        self,
+        signal_id: str,
+        event_type: str,
+        exit_eval: dict,
+        telegram_text: str | None = None,
+    ) -> bool:
+        now_str = _utc_now_str()
+        decision = str(exit_eval.get("decision") or event_type)
+        unrealized_r = _safe_float(exit_eval.get("unrealized_r"), 0.0)
+        reasons_json = json.dumps(exit_eval.get("reasons") or [])
         event_id = f"{signal_id}:{event_type}"
-        now = datetime.now(timezone.utc).isoformat()
-        conn = self._connect()
-        try:
-            conn.execute("BEGIN IMMEDIATE;")
-            cur = conn.execute("""
+
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
                 INSERT OR IGNORE INTO exit_events (
-                    event_id, signal_id, event_type, decision, unrealized_r,
-                    reasons_json, trigger_candle_json, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """, (
-                event_id, signal_id, event_type, exit_eval["decision"],
-                float(exit_eval.get("unrealized_r", 0.0)),
-                json.dumps(exit_eval.get("reasons", [])),
-                json.dumps(exit_eval.get("trigger_candle", {})),
-                now
-            ))
-
-            # Queue Telegram message ONLY if this specific event_id was newly inserted
-            if cur.rowcount == 1 and telegram_msg:
-                conn.execute("""
+                    signal_id, event_type, decision, unrealized_r, reasons_json, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (signal_id, event_type, decision, unrealized_r, reasons_json, now_str),
+            )
+            inserted = cur.rowcount > 0
+            if inserted and telegram_text:
+                conn.execute(
+                    """
                     INSERT OR IGNORE INTO telegram_outbox (
-                        event_id, signal_id, payload_text, status, retry_count, max_retries, created_at, updated_at
-                    ) VALUES (?, ?, ?, 'PENDING', 0, 3, ?, ?)
-                """, (event_id, signal_id, telegram_msg, now, now))
+                        event_id, signal_id, event_type, payload_text, status, attempts, created_at
+                    ) VALUES (?, ?, ?, ?, 'PENDING', 0, ?)
+                    """,
+                    (event_id, signal_id, event_type, telegram_text, now_str),
+                )
+            return inserted
 
-            conn.execute("COMMIT;")
-        except Exception:
-            conn.execute("ROLLBACK;")
-            raise
-        finally:
-            conn.close()
-
-    @db_retry()
-    def update_trade_lifecycle(self, signal_id: str, updates: dict, report: dict | None = None):
-        """Updates MFE, MAE, status, missed TP flags, and optional post-trade learning report."""
-        conn = self._connect()
-        try:
-            conn.execute("BEGIN IMMEDIATE;")
-            fields = ", ".join(f"{k} = ?" for k in updates.keys())
-            values = list(updates.values()) + [signal_id]
-            conn.execute(f"UPDATE trades SET {fields} WHERE signal_id = ?", values)
-
-            if report:
-                conn.execute("""
-                    INSERT OR REPLACE INTO learning_reports (
-                        signal_id, outcome_category, mistake_tags_json, summary, created_at
-                    ) VALUES (?, ?, ?, ?, ?)
-                """, (
-                    signal_id,
-                    report["outcome_category"],
-                    json.dumps(report.get("tags", [])),
-                    report.get("summary", ""),
-                    datetime.now(timezone.utc).isoformat()
-                ))
-            conn.execute("COMMIT;")
-        except Exception:
-            conn.execute("ROLLBACK;")
-            raise
-        finally:
-            conn.close()
-
-    @db_retry()
-    def claim_pending_outbox_messages(self) -> list[dict]:
-        """Transitions PENDING/retryable FAILED rows to SENDING before external Telegram API call."""
-        now = datetime.now(timezone.utc).isoformat()
-        conn = self._connect()
-        try:
-            conn.execute("BEGIN IMMEDIATE;")
-            rows = conn.execute("""
-                SELECT event_id, signal_id, payload_text, retry_count
+    def claim_pending_outbox_messages(self, limit: int = 20) -> list[dict]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT event_id, signal_id, event_type, payload_text, attempts
                 FROM telegram_outbox
-                WHERE status IN ('PENDING', 'FAILED') AND retry_count < max_retries
-            """).fetchall()
+                WHERE status = 'PENDING' AND attempts < ?
+                ORDER BY created_at ASC
+                LIMIT ?
+                """,
+                (self.max_outbox_retries, limit),
+            ).fetchall()
+
+            claimed = []
             for r in rows:
-                conn.execute("""
+                conn.execute(
+                    """
                     UPDATE telegram_outbox
-                    SET status = 'SENDING', retry_count = retry_count + 1, updated_at = ?
+                    SET status = 'SENDING', attempts = attempts + 1
                     WHERE event_id = ?
-                """, (now, r["event_id"]))
-            conn.execute("COMMIT;")
-            return [dict(r) for r in rows]
-        except Exception:
-            conn.execute("ROLLBACK;")
-            raise
-        finally:
-            conn.close()
+                    """,
+                    (r["event_id"],),
+                )
+                claimed.append(dict(r))
+            return claimed
 
-    @db_retry()
-    def mark_outbox_result(self, event_id: str, success: bool, error_msg: str = ""):
-        now = datetime.now(timezone.utc).isoformat()
-        status = "SENT" if success else "FAILED"
-        conn = self._connect()
-        try:
-            conn.execute("BEGIN IMMEDIATE;")
-            conn.execute("""
-                UPDATE telegram_outbox
-                SET status = ?, last_error = ?, updated_at = ?
-                WHERE event_id = ?
-            """, (status, error_msg[:300], now, event_id))
-            conn.execute("COMMIT;")
-        except Exception:
-            conn.execute("ROLLBACK;")
-            raise
-        finally:
-            conn.close()
+    def mark_outbox_result(self, event_id: str, success: bool, error_msg: str = "") -> None:
+        now_str = _utc_now_str()
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT attempts FROM telegram_outbox WHERE event_id = ?",
+                (event_id,),
+            ).fetchone()
+            attempts = int(row["attempts"]) if row else 1
 
-    def export_dashboard_state(self):
-        conn = self._connect()
-        try:
-            trades = conn.execute("SELECT * FROM trades").fetchall()
-            reports = conn.execute("SELECT * FROM learning_reports").fetchall()
-        finally:
-            conn.close()
+            if success:
+                conn.execute(
+                    """
+                    UPDATE telegram_outbox
+                    SET status = 'SENT', sent_at = ?, last_error = NULL
+                    WHERE event_id = ?
+                    """,
+                    (now_str, event_id),
+                )
+            else:
+                next_status = "FAILED" if attempts >= self.max_outbox_retries else "PENDING"
+                conn.execute(
+                    """
+                    UPDATE telegram_outbox
+                    SET status = ?, last_error = ?
+                    WHERE event_id = ?
+                    """,
+                    (next_status, error_msg[:240], event_id),
+                )
 
-        closed = [t for t in trades if t["status"] in ("TP1_HIT", "TP2_HIT", "SL_HIT", "EXIT_RECOMMENDED", "TIME_EXIT_RECOMMENDED")]
-        mistakes = [r for r in reports if r["outcome_category"] in ("LOSS", "PREMATURE_EXIT")]
-
-        strat_perf = {}
-        session_perf = {}
-        for t in closed:
-            st = t["strategy"] or "Unknown"
-            sess = t["session"] or "Unknown"
-            r_val = float(t["realized_r"] or 0.0)
-            strat_perf.setdefault(st, {"trades": 0, "total_r": 0.0, "avg_mfe": 0.0, "avg_mae": 0.0})
-            strat_perf[st]["trades"] += 1
-            strat_perf[st]["total_r"] = round(strat_perf[st]["total_r"] + r_val, 2)
-
-            session_perf.setdefault(sess, {"trades": 0, "total_r": 0.0})
-            session_perf[sess]["trades"] += 1
-            session_perf[sess]["total_r"] = round(session_perf[sess]["total_r"] + r_val, 2)
+    def export_dashboard_state(self) -> dict:
+        with self._connect() as conn:
+            total_mem = conn.execute("SELECT COUNT(*) AS c FROM signals_memory").fetchone()["c"]
+            closed_rows = conn.execute(
+                """
+                SELECT * FROM signals_memory
+                WHERE status IN ('TP1_HIT', 'TP2_HIT', 'SL_HIT', 'EXIT_RECOMMENDED', 'TIME_EXIT_RECOMMENDED')
+                """
+            ).fetchall()
+            missed_tp = conn.execute(
+                "SELECT COALESCE(SUM(missed_tp1), 0) AS m1, COALESCE(SUM(missed_tp2), 0) AS m2 FROM signals_memory"
+            ).fetchone()
+            mistake_cnt = conn.execute("SELECT COUNT(*) AS c FROM mistake_reports").fetchone()["c"]
+            recent_reports = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT signal_id, outcome_category, tags_json, summary, created_at FROM mistake_reports ORDER BY id DESC LIMIT 10"
+                ).fetchall()
+            ]
 
         state = {
-            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "learning_mode": self.guardian.config["mode"],
-            "champion_version": self.guardian.config["champion_version"],
-            "challenger_version": self.guardian.config["challenger_version"],
+            "engine_version": "V1.1",
+            "learning_mode": self.learning_mode,
+            "updated_at": _utc_now_str(),
             "metrics": {
-                "total_memorized": len(trades),
-                "closed_analyzed": len(closed),
-                "mistakes_investigated": len(mistakes),
-                "missed_tp1_count": sum(int(t["missed_tp1"] or 0) for t in trades),
-                "missed_tp2_count": sum(int(t["missed_tp2"] or 0) for t in trades)
+                "total_memorized": int(total_mem),
+                "closed_analyzed": len(closed_rows),
+                "mistakes_investigated": int(mistake_cnt),
+                "missed_tp1_count": int(missed_tp["m1"] or 0),
+                "missed_tp2_count": int(missed_tp["m2"] or 0),
             },
-            "strategy_performance": strat_perf,
-            "session_performance": session_perf,
-            "recent_reports": [dict(r) for r in reports[-6:]]
+            "recent_reports": recent_reports,
         }
-        with open(STATE_PATH, "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=2)
+
+        if self.state_path:
+            parent = os.path.dirname(self.state_path)
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            with open(self.state_path, "w", encoding="utf-8") as f:
+                json.dump(state, f, indent=2)
+
         return state
