@@ -1,16 +1,16 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-02 23:45 UTC",
-  "btc_bias": "SELL",
+  "updated_at": "2026-12-03 00:01 UTC",
+  "btc_bias": "BUY",
   "currency_strength": {
-    "USD": -0.003,
-    "EUR": -0.047,
+    "USD": 0.032,
+    "EUR": -0.122,
     "GBP": -0.022,
-    "JPY": 0.082,
-    "AUD": -0.066,
-    "CAD": -0.015,
-    "CHF": 0.089,
-    "NZD": -0.043
+    "JPY": 0.043,
+    "AUD": 0.044,
+    "CAD": -0.045,
+    "CHF": -0.021,
+    "NZD": 0.016
   },
   "performance": {
     "closed_trades": 18,
@@ -233,55 +233,55 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 14.9, ATR 0.64x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Entry extended 1.74x ATR from Active FVG (71.06-71.25) (> 1.0x ATR limit)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.6, ATR 0.67x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -290,7 +290,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.8, ATR 0.54x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 23.6, ATR 0.56x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -314,19 +314,19 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.7, ATR 0.52x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.4, ATR 0.53x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "USD/JPY",
@@ -341,10 +341,10 @@
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 11.0, ATR 0.56x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "USD/CAD",
@@ -361,8 +361,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
     },
     {
       "pair": "EUR/JPY",
@@ -377,37 +377,37 @@
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 8.3, ATR 0.49x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 9.7, ATR 0.64x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 49.1, ATR 0.97x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 9.4, ATR 0.57x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -542,35 +542,35 @@
         },
         {
           "t": 1796220000,
-          "o": 3686.5,
+          "o": 3686.1,
           "h": 3688.6,
           "l": 3674.9,
           "c": 3675.1
         },
         {
           "t": 1796220900,
-          "o": 3675.0,
+          "o": 3675.2,
           "h": 3678.2,
           "l": 3671.0,
           "c": 3671.6
         },
         {
           "t": 1796221800,
-          "o": 3672.0,
+          "o": 3672.2,
           "h": 3677.4,
           "l": 3670.4,
           "c": 3677.1
         },
         {
           "t": 1796222700,
-          "o": 3677.1,
+          "o": 3677.0,
           "h": 3691.6,
           "l": 3677.0,
           "c": 3684.4
         },
         {
           "t": 1796223600,
-          "o": 3684.2,
+          "o": 3684.3,
           "h": 3685.0,
           "l": 3674.1,
           "c": 3677.8
@@ -580,11 +580,11 @@
           "o": 3678.2,
           "h": 3681.7,
           "l": 3661.9,
-          "c": 3665.6
+          "c": 3665.8
         },
         {
           "t": 1796225400,
-          "o": 3666.1,
+          "o": 3666.4,
           "h": 3674.9,
           "l": 3663.1,
           "c": 3674.4
@@ -598,7 +598,7 @@
         },
         {
           "t": 1796227200,
-          "o": 3675.7,
+          "o": 3675.5,
           "h": 3678.8,
           "l": 3672.8,
           "c": 3673.3
@@ -612,7 +612,7 @@
         },
         {
           "t": 1796229000,
-          "o": 3670.8,
+          "o": 3670.9,
           "h": 3673.7,
           "l": 3665.8,
           "c": 3668.0
@@ -626,7 +626,7 @@
         },
         {
           "t": 1796230800,
-          "o": 3672.7,
+          "o": 3672.5,
           "h": 3673.1,
           "l": 3664.8,
           "c": 3666.4
@@ -640,7 +640,7 @@
         },
         {
           "t": 1796232600,
-          "o": 3672.1,
+          "o": 3672.0,
           "h": 3678.5,
           "l": 3671.2,
           "c": 3678.5
@@ -654,10 +654,10 @@
         },
         {
           "t": 1796234400,
-          "o": 3680.9,
+          "o": 3680.6,
           "h": 3682.3,
           "l": 3678.2,
-          "c": 3680.7
+          "c": 3680.8
         },
         {
           "t": 1796235300,
@@ -668,7 +668,7 @@
         },
         {
           "t": 1796236200,
-          "o": 3679.2,
+          "o": 3679.1,
           "h": 3683.0,
           "l": 3678.7,
           "c": 3681.1
@@ -682,7 +682,7 @@
         },
         {
           "t": 1796238000,
-          "o": 3679.8,
+          "o": 3679.6,
           "h": 3687.7,
           "l": 3679.4,
           "c": 3687.7
@@ -717,14 +717,14 @@
         },
         {
           "t": 1796242500,
-          "o": 3691.5,
+          "o": 3691.6,
           "h": 3692.2,
           "l": 3689.7,
           "c": 3691.6
         },
         {
           "t": 1796243400,
-          "o": 3691.5,
+          "o": 3691.7,
           "h": 3695.6,
           "l": 3691.2,
           "c": 3692.9
@@ -766,8 +766,8 @@
         },
         {
           "t": 1796252400,
-          "o": 3687.1,
-          "h": 3688.5,
+          "o": 3686.5,
+          "h": 3687.8,
           "l": 3682.1,
           "c": 3682.5
         },
@@ -780,17 +780,26 @@
         },
         {
           "t": 1796254200,
-          "o": 3678.8,
+          "o": 3678.7,
           "h": 3679.4,
           "l": 3671.5,
-          "c": 3674.0
+          "c": 3675.6
+        },
+        {
+          "t": 1796255100,
+          "o": 3675.9,
+          "h": 3677.5,
+          "l": 3669.4,
+          "c": 3669.9
         }
       ],
       "id": "XAUUSD_202612021948",
       "created_at": "2026-12-02 19:48 UTC",
       "expires_at": "2026-12-02 23:48 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "EXPIRED",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-03 00:01 UTC",
+      "r_multiple": 0.0
     },
     {
       "engine_version": "V1.0-Audit",
