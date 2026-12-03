@@ -7,7 +7,12 @@ import yfinance as yf
 from strategy_engine import (
     PAIRS,
     ENGINE_VERSION,
+    EXIT_ENGINE_VERSION,
+    UNFILLED_EXPIRY_HOURS,
+    ACTIVE_HORIZON_HOURS,
     evaluate_market_snapshot,
+    evaluate_trade_exit,
+    evaluate_post_exit_missed_tp,
     get_execution_friction,
 )
 
@@ -65,7 +70,8 @@ def simulate_pair_chronological(pair: str, cfg: dict) -> list[dict]:
         df_15m = fetch_hist_yf(cfg["yf"], "15m", "30d")
         df_1h = fetch_hist_yf(cfg["yf"], "1h", "60d")
 
-    if len(df_15m) < 250 or len(df_1h) < 120:
+    max_horizon_bars = int((ACTIVE_HORIZON_HOURS * 60) / 15) + 4  # 96 + buffer = 100 bars
+    if len(df_15m) < 260 or len(df_1h) < 120:
         return []
 
     trades = []
@@ -73,7 +79,7 @@ def simulate_pair_chronological(pair: str, cfg: dict) -> list[dict]:
     total_bars = len(df_15m)
 
     # Step bar-by-bar chronologically (Zero Look-Ahead Bias)
-    for i in range(120, total_bars - 18):
+    for i in range(120, total_bars - max_horizon_bars):
         if i < cooldown_until_idx:
             continue
 
@@ -114,62 +120,113 @@ def simulate_pair_chronological(pair: str, cfg: dict) -> list[dict]:
             fill_entry = next_open + total_friction
             sl = fill_entry - sl_dist
             tp1 = fill_entry + (2.0 * sl_dist)
+            tp2 = fill_entry + (3.0 * sl_dist)
         else:
             fill_entry = next_open - total_friction
             sl = fill_entry + sl_dist
             tp1 = fill_entry - (2.0 * sl_dist)
+            tp2 = fill_entry - (3.0 * sl_dist)
 
-        # Walk forward up to 16 candles (4 hours) using Conservative SL-First Rule
-        outcome_r = 0.0
+        created_ts = df_15m.index[i]
+        trade_state = {
+            "signal_id": f"BT_{pair}_{created_ts.strftime('%Y%m%d%H%M')}",
+            "direction": direction,
+            "entry": fill_entry,
+            "sl": sl,
+            "tp1": tp1,
+            "tp2": tp2,
+            "invalidation_level": sl,
+            "created_at": created_ts.isoformat(),
+            "entry_filled": 0,
+            "filled_at": None,
+            "mfe_r": 0.0,
+            "mae_r": 0.0,
+            "status": "PENDING",
+        }
+
+        end_bar = min(i + 1 + max_horizon_bars, total_bars)
+        final_eval = None
         exit_idx = i + 1
-        for f_idx in range(i + 1, min(i + 17, total_bars)):
-            bar = df_15m.iloc[f_idx]
-            hi = float(bar["High"])
-            lo = float(bar["Low"])
+
+        for f_idx in range(i + 1, end_bar):
             exit_idx = f_idx
+            eval_clock = df_15m.index[f_idx] + pd.Timedelta(minutes=15)
+            ev = evaluate_trade_exit(trade_state, df_15m.iloc[:f_idx + 1], eval_clock)
+            trade_state["entry_filled"] = 1 if ev.get("entry_filled") else 0
+            if ev.get("filled_at"):
+                trade_state["filled_at"] = ev["filled_at"]
+            trade_state["mfe_r"] = ev.get("mfe_r", trade_state["mfe_r"])
+            trade_state["mae_r"] = ev.get("mae_r", trade_state["mae_r"])
+            trade_state["status"] = ev.get("status", trade_state["status"])
 
-            if direction == "BUY":
-                if lo <= sl:          # Checked FIRST: conservative assumption if both SL & TP touched
-                    outcome_r = -1.0
-                    break
-                elif hi >= tp1:
-                    outcome_r = 2.0
-                    break
-            else:
-                if hi >= sl:          # Checked FIRST: conservative assumption if both SL & TP touched
-                    outcome_r = -1.0
-                    break
-                elif lo <= tp1:
-                    outcome_r = 2.0
-                    break
+            if ev["decision"] in ("EXPIRED", "TP1_HIT", "TP2_HIT", "SL_HIT", "EXIT_RECOMMENDED", "TIME_EXIT_RECOMMENDED"):
+                final_eval = ev
+                break
 
-        if outcome_r != 0.0:
-            trades.append({
-                "timestamp": df_15m.index[i].isoformat(),
-                "bar_index": i,
-                "pair": pair,
-                "strategy": sig["strategy"],
-                "r": outcome_r,
-            })
+        if not final_eval:
+            continue
+
+        decision = final_eval["decision"]
+        if decision == "EXPIRED":
+            # Unfilled after 4h -> excluded from win/loss trade stats
             cooldown_until_idx = exit_idx + 1
+            continue
+
+        r_val = float(final_eval.get("unrealized_r", 0.0))
+        horizon_end_clock = created_ts + pd.Timedelta(hours=ACTIVE_HORIZON_HOURS)
+        post_slice = df_15m[df_15m.index <= horizon_end_clock]
+        missed_info = evaluate_post_exit_missed_tp(
+            {
+                **trade_state,
+                "closed_at": df_15m.index[exit_idx].isoformat(),
+            },
+            post_slice,
+            horizon_end_clock,
+        )
+
+        trades.append({
+            "timestamp": created_ts.isoformat(),
+            "bar_index": i,
+            "pair": pair,
+            "strategy": sig["strategy"],
+            "decision": decision,
+            "outcome_type": final_eval.get("outcome_type", "OPEN"),
+            "r": r_val,
+            "mfe_r": missed_info["mfe_r"],
+            "mae_r": missed_info["mae_r"],
+            "missed_tp1": missed_info["missed_tp1"],
+            "missed_tp2": missed_info["missed_tp2"],
+        })
+        cooldown_until_idx = exit_idx + 1
 
     return trades
 
 
 def summarize_trades(items: list[dict]) -> dict:
-    if not items:
-        return {"trades": 0, "win_rate": 0.0, "profit_factor": 0.0, "expectancy": 0.0, "max_drawdown_r": 0.0}
-    wins = sum(1 for t in items if t["r"] > 0)
-    gw = sum(t["r"] for t in items if t["r"] > 0)
-    gl = sum(abs(t["r"]) for t in items if t["r"] < 0)
+    # Exclude TIMEOUT from forced WIN/LOSS win-rate calculation; report timeouts separately
+    actionable = [t for t in items if t.get("outcome_type") != "TIMEOUT"]
+    timeouts = sum(1 for t in items if t.get("outcome_type") == "TIMEOUT")
+    if not actionable:
+        return {
+            "trades": 0,
+            "timeouts": timeouts,
+            "win_rate": 0.0,
+            "profit_factor": 0.0,
+            "expectancy": 0.0,
+            "max_drawdown_r": 0.0,
+        }
+    wins = sum(1 for t in actionable if t["r"] > 0)
+    gw = sum(t["r"] for t in actionable if t["r"] > 0)
+    gl = sum(abs(t["r"]) for t in actionable if t["r"] < 0)
     eq = peak = dd = 0.0
-    for t in items:
+    for t in actionable:
         eq += t["r"]
         peak = max(peak, eq)
         dd = max(dd, peak - eq)
-    n = len(items)
+    n = len(actionable)
     return {
         "trades": n,
+        "timeouts": timeouts,
         "win_rate": round((wins / n) * 100, 1),
         "profit_factor": round(gw / gl, 2) if gl > 0 else round(gw, 2),
         "expectancy": round((gw - gl) / n, 2),
@@ -197,6 +254,7 @@ def main():
             "pair": pair,
             "spread_slippage_model": friction["label"],
             "oos_setups": oos_stats["trades"],
+            "oos_timeouts": oos_stats["timeouts"],
             "oos_win_rate": oos_stats["win_rate"],
             "oos_profit_factor": oos_stats["profit_factor"],
             "oos_expectancy_r": oos_stats["expectancy"],
@@ -237,8 +295,9 @@ def main():
 
     report = {
         "engine_version": ENGINE_VERSION,
+        "exit_engine_version": EXIT_ENGINE_VERSION,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "methodology": f"{ENGINE_VERSION} • Chronological 70/30 Split + 3-Fold Walk-Forward • Next-Bar Open + Spread/Slippage/Comm • Conservative SL-First",
+        "methodology": f"{ENGINE_VERSION}/{EXIT_ENGINE_VERSION} • Chronological 70/30 Split + 3-Fold Walk-Forward • {UNFILLED_EXPIRY_HOURS}h Unfilled Exp / {ACTIVE_HORIZON_HOURS}h Active Horizon • Next-Bar Open + Spread/Slippage/Comm • Conservative SL-First",
         "walk_forward_folds": wf_windows,
         "by_strategy": by_strategy,
         "by_pair": by_pair_rows,
@@ -247,7 +306,7 @@ def main():
     with open(BACKTEST_FILE, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
-    print(f"[{ENGINE_VERSION}] Backtest saved | Total Trades: {len(all_trades)} | OOS Trades: {len(oos_global)}")
+    print(f"[{ENGINE_VERSION}/{EXIT_ENGINE_VERSION}] Backtest saved | Total Trades: {len(all_trades)} | OOS Trades: {len(oos_global)}")
 
 
 if __name__ == "__main__":
