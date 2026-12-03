@@ -489,14 +489,16 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
 
         sig_id = sig.get("id") or f"{pair.replace('/', '')}_{sig.get('created_at', now_str)}"
         sig["id"] = sig_id
+        direction_val = str(sig.get("direction") or sig.get("type") or "BUY").upper()
+        sig["direction"] = direction_val
 
         brain.record_new_signal({
             "id": sig_id,
             "symbol": pair,
             "pair": pair,
             "category": cfg["cat"],
-            "direction": sig.get("type", "BUY"),
-            "type": sig.get("type", "BUY"),
+            "direction": direction_val,
+            "type": direction_val,
             "strategy": sig.get("strategy", "Strategy A"),
             "regime": sig.get("regime", "Trending"),
             "session": sig.get("session", "Unknown"),
@@ -537,7 +539,11 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             sig["candles"] = [existing_map[k] for k in sorted(existing_map.keys())][-70:]
 
         if not is_open_or_pending and post_exit_watch:
-            watch_res = evaluate_post_exit_missed_tp(sig, df_15m, now_utc)
+            trade_watch_ctx = {
+                **sig,
+                "direction": direction_val,
+            }
+            watch_res = evaluate_post_exit_missed_tp(trade_watch_ctx, df_15m, now_utc)
             sig["mfe_r"] = watch_res["mfe_r"]
             sig["mae_r"] = watch_res["mae_r"]
             sig["missed_tp1"] = watch_res["missed_tp1"]
@@ -554,7 +560,7 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
 
         trade_ctx = {
             "signal_id": sig_id,
-            "direction": sig.get("type", "BUY"),
+            "direction": direction_val,
             "entry": sig["entry"],
             "sl": sig["sl"],
             "tp1": sig["tp1"],
@@ -599,7 +605,7 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             sig["post_exit_watch"] = 1
             reasons_txt = "; ".join(ev.get("reasons", []))
             alert_msg = (
-                f"⚠️ <b>EXIT RECOMMENDED ({EXIT_ENGINE_VERSION}) — {pair} {sig.get('type')}</b>\n"
+                f"⚠️ <b>EXIT RECOMMENDED ({EXIT_ENGINE_VERSION}) — {pair} {direction_val}</b>\n"
                 f"📉 <b>Unrealized R:</b> <code>{r_val:+.2f}R</code> | <b>MFE:</b> {sig['mfe_r']:+.2f}R\n"
                 f"🔍 <b>Reasons:</b> {reasons_txt}\n"
                 f"👁️ 24h Post-Exit Missed TP watch active."
@@ -628,7 +634,7 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             sig["post_exit_watch"] = 0
             reasons_txt = "; ".join(ev.get("reasons", []))
             alert_msg = (
-                f"⏱️ <b>TIME EXIT RECOMMENDED ({ACTIVE_HORIZON_HOURS}h) — {pair} {sig.get('type')}</b>\n"
+                f"⏱️ <b>TIME EXIT RECOMMENDED ({ACTIVE_HORIZON_HOURS}h) — {pair} {direction_val}</b>\n"
                 f"📌 <b>Outcome:</b> TIMEOUT | <b>Unrealized R:</b> <code>{r_val:+.2f}R</code>\n"
                 f"ℹ️ {reasons_txt}"
             )
