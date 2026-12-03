@@ -1,30 +1,30 @@
 {
   "engine_version": "V1.0-Audit",
-  "generated_at": "2026-12-03 00:55 UTC",
+  "generated_at": "2026-12-03 06:11 UTC",
   "methodology": "V1.0-Audit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 47,
-      "win_rate": 6.4,
+      "trades": 46,
+      "win_rate": 6.5,
       "profit_factor": 0.14,
-      "expectancy": -0.81,
+      "expectancy": -0.8,
       "max_drawdown_r": 39.0
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 47,
-      "win_rate": 14.9,
-      "profit_factor": 0.35,
-      "expectancy": -0.55,
-      "max_drawdown_r": 33.0
+      "trades": 46,
+      "win_rate": 15.2,
+      "profit_factor": 0.36,
+      "expectancy": -0.54,
+      "max_drawdown_r": 31.0
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 47,
-      "win_rate": 21.3,
-      "profit_factor": 0.54,
-      "expectancy": -0.36,
+      "trades": 46,
+      "win_rate": 21.7,
+      "profit_factor": 0.56,
+      "expectancy": -0.35,
       "max_drawdown_r": 17.0
     }
   ],
@@ -49,11 +49,11 @@
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 50,
+        "trades": 49,
         "win_rate": 2.0,
         "profit_factor": 0.04,
         "expectancy": -0.94,
-        "max_drawdown_r": 47.0
+        "max_drawdown_r": 46.0
       },
       "out_of_sample": {
         "trades": 16,
