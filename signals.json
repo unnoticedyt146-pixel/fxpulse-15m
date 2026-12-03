@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-03 19:30 UTC",
+  "updated_at": "2026-12-03 19:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.025,
@@ -330,10 +330,10 @@
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.2, ATR 0.59x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -375,19 +375,19 @@
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.8, ATR 0.64x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -405,7 +405,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.1, ATR 0.64x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 19.0, ATR 0.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -414,7 +414,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.8, ATR 0.62x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.6, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -813,6 +813,13 @@
           "h": 0.8516,
           "l": 0.85132,
           "c": 0.85147
+        },
+        {
+          "t": 1796326200,
+          "o": 0.85147,
+          "h": 0.85153,
+          "l": 0.8513,
+          "c": 0.85147
         }
       ],
       "id": "USDCHF_202612031701",
@@ -1196,6 +1203,13 @@
           "h": 160.728,
           "l": 160.679,
           "c": 160.697
+        },
+        {
+          "t": 1796326200,
+          "o": 160.7,
+          "h": 160.71,
+          "l": 160.674,
+          "c": 160.699
         }
       ],
       "id": "USDJPY_202612031701",
@@ -1656,7 +1670,14 @@
           "o": 3785.2,
           "h": 3786.3,
           "l": 3779.3,
-          "c": 3781.7
+          "c": 3780.2
+        },
+        {
+          "t": 1796326200,
+          "o": 3780.9,
+          "h": 3782.5,
+          "l": 3778.7,
+          "c": 3779.6
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -2457,6 +2478,13 @@
           "h": 106.553,
           "l": 106.51,
           "c": 106.523
+        },
+        {
+          "t": 1796326200,
+          "o": 106.522,
+          "h": 106.547,
+          "l": 106.497,
+          "c": 106.534
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -2851,13 +2879,6 @@
         "close": 160.478
       },
       "candles": [
-        {
-          "t": 1796263200,
-          "o": 160.841,
-          "h": 160.871,
-          "l": 160.781,
-          "c": 160.784
-        },
         {
           "t": 1796264100,
           "o": 160.786,
@@ -3340,6 +3361,13 @@
           "h": 160.728,
           "l": 160.679,
           "c": 160.697
+        },
+        {
+          "t": 1796326200,
+          "o": 160.7,
+          "h": 160.71,
+          "l": 160.674,
+          "c": 160.699
         }
       ],
       "id": "USDJPY_202612031031",
