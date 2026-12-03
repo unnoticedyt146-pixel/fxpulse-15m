@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 07:31 UTC",
+  "updated_at": "2026-12-03 07:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.148,
@@ -236,7 +236,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ETH/USD",
@@ -263,7 +263,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "BNB/USD",
@@ -272,52 +272,52 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.8, ATR 1.55x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.3, ATR 0.58x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 30.6, ATR 0.54x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.8, ATR 0.84x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/USD",
@@ -331,11 +331,11 @@
     {
       "pair": "USD/JPY",
       "category": "FOREX",
-      "decision": "SELL",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 77,
-      "wait_reason": "[Ranging Market \u2022 Strategy B: Liquidity Reversal] True Buy-Side Sweep (> 160.984) + Body-Close CHoCH + Reversal Momentum Confirmed (RSI 56.5)"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active on dashboard"
     },
     {
       "pair": "AUD/USD",
@@ -699,6 +699,13 @@
           "h": 160.887,
           "l": 160.839,
           "c": 160.857
+        },
+        {
+          "t": 1796283000,
+          "o": 160.859,
+          "h": 160.902,
+          "l": 160.844,
+          "c": 160.874
         }
       ],
       "id": "USDJPY_202612030731",
@@ -1635,6 +1642,13 @@
           "h": 1.2978,
           "l": 1.2972,
           "c": 1.2976
+        },
+        {
+          "t": 1796283000,
+          "o": 1.2976,
+          "h": 1.2981,
+          "l": 1.2976,
+          "c": 1.2979
         }
       ],
       "id": "GBPUSD_202612030601",
