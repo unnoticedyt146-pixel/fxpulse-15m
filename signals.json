@@ -1,28 +1,38 @@
 {
   "engine_version": "V1.0-Audit",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-03 14:16 UTC",
+  "updated_at": "2026-12-03 16:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.031,
-    "EUR": -0.15,
-    "GBP": 0.003,
-    "JPY": 0.224,
-    "AUD": -0.319,
-    "CAD": -0.053,
-    "CHF": 0.095,
-    "NZD": -0.081
+    "USD": 0.14,
+    "EUR": -0.006,
+    "GBP": 0.049,
+    "JPY": -0.095,
+    "AUD": -0.11,
+    "CAD": 0.017,
+    "CHF": -0.231,
+    "NZD": -0.297
   },
   "performance": {
-    "closed_trades": 22,
-    "win_rate": 27.3,
-    "profit_factor": 0.86,
-    "avg_r": -0.09,
-    "expectancy": -0.09,
+    "closed_trades": 24,
+    "win_rate": 25.0,
+    "profit_factor": 0.81,
+    "avg_r": -0.13,
+    "expectancy": -0.13,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 2,
     "max_consec_losses": 8,
     "by_strategy": {
+      "Strategy A: Trend Continuation": {
+        "closed_trades": 14,
+        "win_rate": 28.6,
+        "profit_factor": 1.11,
+        "avg_r": 0.06,
+        "expectancy": 0.06,
+        "max_drawdown_r": 4.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 4
+      },
       "Strategy B: Liquidity Reversal": {
         "closed_trades": 2,
         "win_rate": 100.0,
@@ -32,16 +42,6 @@
         "max_drawdown_r": 0.0,
         "max_consec_wins": 2,
         "max_consec_losses": 0
-      },
-      "Strategy A: Trend Continuation": {
-        "closed_trades": 12,
-        "win_rate": 33.3,
-        "profit_factor": 1.27,
-        "avg_r": 0.16,
-        "expectancy": 0.16,
-        "max_drawdown_r": 4.0,
-        "max_consec_wins": 2,
-        "max_consec_losses": 4
       },
       "Strategy C: Range Breakout": {
         "closed_trades": 2,
@@ -65,6 +65,26 @@
       }
     },
     "by_pair": {
+      "XAU/USD": {
+        "closed_trades": 2,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -0.54,
+        "expectancy": -0.54,
+        "max_drawdown_r": 1.07,
+        "max_consec_wins": 0,
+        "max_consec_losses": 2
+      },
+      "AUD/JPY": {
+        "closed_trades": 2,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 2.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 2
+      },
       "AUD/USD": {
         "closed_trades": 2,
         "win_rate": 50.0,
@@ -115,16 +135,6 @@
         "max_consec_wins": 2,
         "max_consec_losses": 1
       },
-      "AUD/JPY": {
-        "closed_trades": 1,
-        "win_rate": 0.0,
-        "profit_factor": 0.0,
-        "avg_r": -1.0,
-        "expectancy": -1.0,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 0,
-        "max_consec_losses": 1
-      },
       "EUR/JPY": {
         "closed_trades": 1,
         "win_rate": 0.0,
@@ -156,16 +166,6 @@
         "max_consec_losses": 0
       },
       "XAG/USD": {
-        "closed_trades": 1,
-        "win_rate": 0.0,
-        "profit_factor": 0.0,
-        "avg_r": -1.0,
-        "expectancy": -1.0,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 0,
-        "max_consec_losses": 1
-      },
-      "XAU/USD": {
         "closed_trades": 1,
         "win_rate": 0.0,
         "profit_factor": 0.0,
@@ -217,6 +217,16 @@
       }
     },
     "by_regime": {
+      "Trending Market": {
+        "closed_trades": 14,
+        "win_rate": 28.6,
+        "profit_factor": 1.11,
+        "avg_r": 0.06,
+        "expectancy": 0.06,
+        "max_drawdown_r": 4.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 4
+      },
       "Ranging Market": {
         "closed_trades": 2,
         "win_rate": 100.0,
@@ -226,16 +236,6 @@
         "max_drawdown_r": 0.0,
         "max_consec_wins": 2,
         "max_consec_losses": 0
-      },
-      "Trending Market": {
-        "closed_trades": 12,
-        "win_rate": 33.3,
-        "profit_factor": 1.27,
-        "avg_r": 0.16,
-        "expectancy": 0.16,
-        "max_drawdown_r": 4.0,
-        "max_consec_wins": 2,
-        "max_consec_losses": 4
       },
       "Breakout Market": {
         "closed_trades": 2,
@@ -310,137 +310,137 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 81,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close BUY BOS (4 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (3767.0-3771.9)"
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 34.1, ATR 1.17x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 29.6, ATR 1.18x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.4, ATR 1.17x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 31.7, ATR 1.16x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 32.6, ATR 1.23x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 1.45x ATR from Active FVG (0.85095-0.85116) (> 1.0x ATR limit)"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 30.6, ATR 1.14x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -533,7 +533,7 @@
         },
         {
           "t": 1796281200,
-          "o": 3707.6,
+          "o": 3707.8,
           "h": 3715.4,
           "l": 3692.3,
           "c": 3694.0
@@ -547,7 +547,7 @@
         },
         {
           "t": 1796283000,
-          "o": 3691.8,
+          "o": 3692.0,
           "h": 3693.7,
           "l": 3686.9,
           "c": 3688.8
@@ -557,11 +557,11 @@
           "o": 3688.1,
           "h": 3689.6,
           "l": 3683.8,
-          "c": 3689.6
+          "c": 3689.1
         },
         {
           "t": 1796284800,
-          "o": 3689.1,
+          "o": 3689.0,
           "h": 3691.0,
           "l": 3683.2,
           "c": 3683.2
@@ -571,7 +571,7 @@
           "o": 3683.6,
           "h": 3684.4,
           "l": 3678.4,
-          "c": 3681.4
+          "c": 3681.3
         },
         {
           "t": 1796286600,
@@ -582,35 +582,35 @@
         },
         {
           "t": 1796287500,
-          "o": 3680.5,
+          "o": 3680.7,
           "h": 3682.9,
           "l": 3675.8,
           "c": 3677.1
         },
         {
           "t": 1796288400,
-          "o": 3677.0,
+          "o": 3677.3,
           "h": 3683.0,
           "l": 3676.8,
           "c": 3683.0
         },
         {
           "t": 1796289300,
-          "o": 3682.5,
+          "o": 3682.8,
           "h": 3690.5,
           "l": 3679.8,
-          "c": 3690.1
+          "c": 3690.3
         },
         {
           "t": 1796290200,
           "o": 3689.8,
-          "h": 3699.6,
+          "h": 3699.5,
           "l": 3686.6,
-          "c": 3699.6
+          "c": 3699.4
         },
         {
           "t": 1796291100,
-          "o": 3699.8,
+          "o": 3699.9,
           "h": 3726.8,
           "l": 3698.4,
           "c": 3724.3
@@ -631,7 +631,7 @@
         },
         {
           "t": 1796293800,
-          "o": 3743.7,
+          "o": 3743.9,
           "h": 3754.0,
           "l": 3742.1,
           "c": 3750.0
@@ -645,45 +645,45 @@
         },
         {
           "t": 1796295600,
-          "o": 3761.5,
+          "o": 3761.2,
           "h": 3770.0,
           "l": 3753.3,
           "c": 3767.9
         },
         {
           "t": 1796296500,
-          "o": 3768.0,
+          "o": 3767.5,
           "h": 3774.0,
           "l": 3762.6,
-          "c": 3762.7
+          "c": 3762.8
         },
         {
           "t": 1796297400,
-          "o": 3763.3,
+          "o": 3762.9,
           "h": 3763.3,
           "l": 3746.4,
-          "c": 3759.5
+          "c": 3759.2
         },
         {
           "t": 1796298300,
-          "o": 3759.4,
+          "o": 3759.1,
           "h": 3768.3,
           "l": 3758.8,
-          "c": 3763.5
+          "c": 3763.6
         },
         {
           "t": 1796299200,
-          "o": 3763.3,
+          "o": 3763.2,
           "h": 3767.0,
           "l": 3751.0,
           "c": 3754.4
         },
         {
           "t": 1796300100,
-          "o": 3754.5,
+          "o": 3754.9,
           "h": 3783.2,
           "l": 3754.5,
-          "c": 3775.3
+          "c": 3775.6
         },
         {
           "t": 1796301000,
@@ -718,21 +718,91 @@
           "o": 3794.1,
           "h": 3796.0,
           "l": 3782.3,
-          "c": 3787.5
+          "c": 3787.4
         },
         {
           "t": 1796305500,
           "o": 3786.9,
           "h": 3788.7,
           "l": 3774.6,
-          "c": 3775.3
+          "c": 3775.7
         },
         {
           "t": 1796306400,
-          "o": 3775.2,
+          "o": 3774.9,
           "h": 3779.6,
-          "l": 3768.7,
-          "c": 3776.3
+          "l": 3760.6,
+          "c": 3767.3
+        },
+        {
+          "t": 1796307300,
+          "o": 3766.6,
+          "h": 3777.3,
+          "l": 3763.9,
+          "c": 3776.7
+        },
+        {
+          "t": 1796308200,
+          "o": 3776.5,
+          "h": 3796.0,
+          "l": 3773.3,
+          "c": 3783.2
+        },
+        {
+          "t": 1796309100,
+          "o": 3783.9,
+          "h": 3792.6,
+          "l": 3778.5,
+          "c": 3788.1
+        },
+        {
+          "t": 1796310000,
+          "o": 3787.3,
+          "h": 3797.7,
+          "l": 3780.0,
+          "c": 3794.1
+        },
+        {
+          "t": 1796310900,
+          "o": 3793.8,
+          "h": 3795.8,
+          "l": 3781.0,
+          "c": 3787.5
+        },
+        {
+          "t": 1796311800,
+          "o": 3787.0,
+          "h": 3794.0,
+          "l": 3780.0,
+          "c": 3789.1
+        },
+        {
+          "t": 1796312700,
+          "o": 3789.3,
+          "h": 3790.0,
+          "l": 3774.3,
+          "c": 3774.7
+        },
+        {
+          "t": 1796313600,
+          "o": 3774.7,
+          "h": 3793.2,
+          "l": 3774.1,
+          "c": 3784.1
+        },
+        {
+          "t": 1796314500,
+          "o": 3783.5,
+          "h": 3787.4,
+          "l": 3773.2,
+          "c": 3776.2
+        },
+        {
+          "t": 1796315400,
+          "o": 3775.8,
+          "h": 3776.5,
+          "l": 3770.6,
+          "c": 3772.1
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -740,14 +810,22 @@
       "direction": "BUY",
       "created_at": "2026-12-03 14:16 UTC",
       "expires_at": "2026-12-03 18:16 UTC",
-      "status": "ACTIVE",
+      "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.348,
+      "mae_r": -0.099,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "post_exit_watch": 1,
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-03T14:16:00+00:00",
+      "exit_decision": "EXIT_RECOMMENDED",
+      "exit_reasons": [
+        "Closed below 15M EMA20",
+        "Bearish momentum shift (RSI/MACD)"
+      ],
+      "exit_time": "2026-12-03 16:45 UTC",
+      "r_multiple": -0.074
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1227,7 +1305,7 @@
         },
         {
           "t": 1796287500,
-          "o": 106.494,
+          "o": 106.495,
           "h": 106.512,
           "l": 106.355,
           "c": 106.459
@@ -1255,7 +1333,7 @@
         },
         {
           "t": 1796291100,
-          "o": 106.347,
+          "o": 106.343,
           "h": 106.4,
           "l": 106.278,
           "c": 106.3
@@ -1286,7 +1364,7 @@
           "o": 106.467,
           "h": 106.479,
           "l": 106.41,
-          "c": 106.432
+          "c": 106.433
         },
         {
           "t": 1796295600,
@@ -1378,6 +1456,76 @@
           "h": 106.126,
           "l": 106.04,
           "c": 106.106
+        },
+        {
+          "t": 1796307300,
+          "o": 106.108,
+          "h": 106.14,
+          "l": 106.077,
+          "c": 106.114
+        },
+        {
+          "t": 1796308200,
+          "o": 106.11,
+          "h": 106.375,
+          "l": 106.107,
+          "c": 106.25
+        },
+        {
+          "t": 1796309100,
+          "o": 106.255,
+          "h": 106.372,
+          "l": 106.202,
+          "c": 106.264
+        },
+        {
+          "t": 1796310000,
+          "o": 106.26,
+          "h": 106.339,
+          "l": 106.215,
+          "c": 106.327
+        },
+        {
+          "t": 1796310900,
+          "o": 106.323,
+          "h": 106.493,
+          "l": 106.312,
+          "c": 106.462
+        },
+        {
+          "t": 1796311800,
+          "o": 106.465,
+          "h": 106.467,
+          "l": 106.314,
+          "c": 106.386
+        },
+        {
+          "t": 1796312700,
+          "o": 106.39,
+          "h": 106.466,
+          "l": 106.369,
+          "c": 106.404
+        },
+        {
+          "t": 1796313600,
+          "o": 106.405,
+          "h": 106.584,
+          "l": 106.398,
+          "c": 106.503
+        },
+        {
+          "t": 1796314500,
+          "o": 106.497,
+          "h": 106.58,
+          "l": 106.492,
+          "c": 106.575
+        },
+        {
+          "t": 1796315400,
+          "o": 106.568,
+          "h": 106.594,
+          "l": 106.524,
+          "c": 106.543
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -1385,19 +1533,21 @@
       "direction": "SELL",
       "created_at": "2026-12-03 13:00 UTC",
       "expires_at": "2026-12-03 17:00 UTC",
-      "status": "ACTIVE",
+      "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.136,
-      "mae_r": -0.189,
+      "mae_r": -1.023,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-03T13:00:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "SL_HIT",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
-      ]
+        "Stop Loss hit (conservative same-candle SL-first check)"
+      ],
+      "exit_time": "2026-12-03 16:45 UTC",
+      "r_multiple": -1.0
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1722,7 +1872,8 @@
       "status": "TP1 HIT",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 12:15 UTC",
-      "r_multiple": 2.0
+      "r_multiple": 2.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1963,7 +2114,7 @@
           "o": 160.838,
           "h": 160.859,
           "l": 160.636,
-          "c": 160.678
+          "c": 160.685
         },
         {
           "t": 1796287500,
@@ -1977,7 +2128,7 @@
           "o": 160.681,
           "h": 160.787,
           "l": 160.625,
-          "c": 160.744
+          "c": 160.741
         },
         {
           "t": 1796289300,
@@ -2118,6 +2269,76 @@
           "h": 160.514,
           "l": 160.404,
           "c": 160.506
+        },
+        {
+          "t": 1796307300,
+          "o": 160.501,
+          "h": 160.552,
+          "l": 160.469,
+          "c": 160.476
+        },
+        {
+          "t": 1796308200,
+          "o": 160.473,
+          "h": 160.722,
+          "l": 160.4,
+          "c": 160.594
+        },
+        {
+          "t": 1796309100,
+          "o": 160.59,
+          "h": 160.684,
+          "l": 160.531,
+          "c": 160.574
+        },
+        {
+          "t": 1796310000,
+          "o": 160.59,
+          "h": 160.672,
+          "l": 160.498,
+          "c": 160.606
+        },
+        {
+          "t": 1796310900,
+          "o": 160.597,
+          "h": 160.703,
+          "l": 160.595,
+          "c": 160.69
+        },
+        {
+          "t": 1796311800,
+          "o": 160.697,
+          "h": 160.703,
+          "l": 160.597,
+          "c": 160.662
+        },
+        {
+          "t": 1796312700,
+          "o": 160.667,
+          "h": 160.736,
+          "l": 160.596,
+          "c": 160.708
+        },
+        {
+          "t": 1796313600,
+          "o": 160.709,
+          "h": 160.822,
+          "l": 160.676,
+          "c": 160.789
+        },
+        {
+          "t": 1796314500,
+          "o": 160.782,
+          "h": 160.923,
+          "l": 160.782,
+          "c": 160.909
+        },
+        {
+          "t": 1796315400,
+          "o": 160.905,
+          "h": 160.966,
+          "l": 160.889,
+          "c": 160.916
         }
       ],
       "id": "USDJPY_202612031031",
@@ -2128,7 +2349,7 @@
       "entry_filled": 1,
       "filled_at": "2026-12-03T10:31:00+00:00",
       "mfe_r": 0.504,
-      "mae_r": -0.082,
+      "mae_r": -0.871,
       "exit_decision": "EXIT_RECOMMENDED",
       "exit_reasons": [
         "Bullish micro-structure break",
@@ -2137,7 +2358,10 @@
       ],
       "exit_time": "2026-12-03 14:16 UTC",
       "r_multiple": -0.066,
-      "post_exit_watch": 1
+      "post_exit_watch": 1,
+      "direction": "SELL",
+      "missed_tp1": 0,
+      "missed_tp2": 0
     },
     {
       "engine_version": "V1.0-Audit",
@@ -2435,7 +2659,8 @@
       "created_at": "2026-12-03 10:31 UTC",
       "expires_at": "2026-12-03 14:31 UTC",
       "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -2746,7 +2971,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 10:30 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -3114,7 +3340,8 @@
       "status": "TP1 HIT",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 09:45 UTC",
-      "r_multiple": 2.0
+      "r_multiple": 2.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -3415,7 +3642,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 10:31 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -3715,7 +3943,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 10:31 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -4126,7 +4355,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 10:01 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -4607,7 +4837,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 06:45 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -5088,7 +5319,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 06:01 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -5569,7 +5801,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 06:01 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -5870,7 +6103,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 05:45 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -6260,7 +6494,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-03 00:01 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -6679,7 +6914,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-02 19:01 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -7090,7 +7326,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-02 18:31 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -7501,7 +7738,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-02 18:31 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -7812,7 +8050,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-02 14:30 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "SELL"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -8223,7 +8462,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-02 18:16 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "engine_version": "V1.0-Audit",
@@ -8642,7 +8882,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "exit_time": "2026-12-02 13:47 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "id": "NAS100_202612011649",
@@ -9048,7 +9289,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-02 09:44 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "XAUUSD_202612011649",
@@ -9588,7 +9830,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-02 09:44 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "SELL"
     },
     {
       "id": "XRPUSD_202612011629",
@@ -9885,7 +10128,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-02 09:44 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "BTCUSD_202612011629",
@@ -10180,7 +10424,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-02 09:44 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "US30_202612011227",
@@ -10220,7 +10465,8 @@
       "status": "TP1 HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 15:45 UTC",
-      "r_multiple": 2.0
+      "r_multiple": 2.0,
+      "direction": "BUY"
     },
     {
       "id": "AUDJPY_202612011149",
@@ -10260,7 +10506,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 15:00 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "EURJPY_202612011149",
@@ -10300,7 +10547,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 13:30 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "GBPJPY_202612011149",
@@ -10339,7 +10587,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 13:00 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "AUDUSD_202612011149",
@@ -10379,7 +10628,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 14:00 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "USDJPY_202612011149",
@@ -10419,7 +10669,8 @@
       "status": "TP1 HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 15:30 UTC",
-      "r_multiple": 2.0
+      "r_multiple": 2.0,
+      "direction": "BUY"
     },
     {
       "id": "EURUSD_202612011148",
@@ -10458,7 +10709,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 12:45 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "US30_202612011148",
@@ -10498,7 +10750,8 @@
       "status": "TP1 HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 12:27 UTC",
-      "r_multiple": 2.0
+      "r_multiple": 2.0,
+      "direction": "BUY"
     },
     {
       "id": "NAS100_202612011148",
@@ -10538,7 +10791,8 @@
       "status": "TP2 HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 14:45 UTC",
-      "r_multiple": 3.0
+      "r_multiple": 3.0,
+      "direction": "BUY"
     },
     {
       "id": "XAGUSD_202612011148",
@@ -10579,7 +10833,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 14:00 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "XAUUSD_202612011148",
@@ -10620,7 +10875,8 @@
       "status": "STOP LOSS HIT",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 14:00 UTC",
-      "r_multiple": -1.0
+      "r_multiple": -1.0,
+      "direction": "BUY"
     },
     {
       "id": "BNBUSD_202612011148",
@@ -10659,7 +10915,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 16:29 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "XRPUSD_202612011148",
@@ -10699,7 +10956,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 16:29 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "SOLUSD_202612011147",
@@ -10739,7 +10997,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 16:29 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "ETHUSD_202612011147",
@@ -10780,7 +11039,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 16:29 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "BTCUSD_202612011147",
@@ -10820,7 +11080,8 @@
       "status": "EXPIRED",
       "ai_verdict": "Multi-Regime Quantitative Engine Confirmed",
       "exit_time": "2026-12-01 16:29 UTC",
-      "r_multiple": 0.0
+      "r_multiple": 0.0,
+      "direction": "BUY"
     },
     {
       "id": "US30_1796027359",
@@ -10837,7 +11098,8 @@
       "reason": "Uptrend (EMA 50 > 200) + EMA20 Pullback Bounce + RSI Momentum",
       "status": "SL HIT",
       "candle_time": "2026-11-30 03:00:00-05:00",
-      "created_at": "2026-11-30 08:29 UTC"
+      "created_at": "2026-11-30 08:29 UTC",
+      "direction": "BUY"
     },
     {
       "id": "ETHUSD_1796005131",
@@ -10854,7 +11116,8 @@
       "reason": "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
       "status": "SL HIT",
       "candle_time": "2026-11-30 02:00:00+00:00",
-      "created_at": "2026-11-30 02:18 UTC"
+      "created_at": "2026-11-30 02:18 UTC",
+      "direction": "SELL"
     },
     {
       "id": "BNBUSD_1795985229",
@@ -10871,7 +11134,8 @@
       "reason": "Uptrend (EMA 50 > 200) + EMA20 Pullback Bounce + RSI Momentum",
       "status": "SL HIT",
       "candle_time": "2026-11-29 20:30:00+00:00",
-      "created_at": "2026-11-29 20:47 UTC"
+      "created_at": "2026-11-29 20:47 UTC",
+      "direction": "BUY"
     },
     {
       "id": "BNBUSD_1795956990",
@@ -10888,7 +11152,8 @@
       "reason": "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
       "status": "SL HIT",
       "candle_time": "2026-11-29 12:30:00+00:00",
-      "created_at": "2026-11-29 12:56 UTC"
+      "created_at": "2026-11-29 12:56 UTC",
+      "direction": "SELL"
     },
     {
       "id": "XRPUSD_1795956989",
@@ -10905,7 +11170,8 @@
       "reason": "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
       "status": "SL HIT",
       "candle_time": "2026-11-29 12:30:00+00:00",
-      "created_at": "2026-11-29 12:56 UTC"
+      "created_at": "2026-11-29 12:56 UTC",
+      "direction": "SELL"
     },
     {
       "id": "BTCUSD_1795956571",
@@ -10922,7 +11188,8 @@
       "reason": "Downtrend (EMA 50 < 200) + EMA20 Rejection + RSI Momentum",
       "status": "SL HIT",
       "candle_time": "2026-11-29 12:30:00+00:00",
-      "created_at": "2026-11-29 12:49 UTC"
+      "created_at": "2026-11-29 12:49 UTC",
+      "direction": "SELL"
     }
   ]
 }
