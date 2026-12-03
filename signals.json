@@ -1,16 +1,16 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 00:45 UTC",
-  "btc_bias": "BUY",
+  "updated_at": "2026-12-03 01:01 UTC",
+  "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.032,
-    "EUR": -0.122,
-    "GBP": -0.022,
-    "JPY": 0.043,
-    "AUD": 0.044,
-    "CAD": -0.045,
-    "CHF": -0.021,
-    "NZD": 0.016
+    "USD": 0.011,
+    "EUR": -0.035,
+    "GBP": -0.013,
+    "JPY": 0.086,
+    "AUD": -0.153,
+    "CAD": -0.027,
+    "CHF": 0.064,
+    "NZD": -0.005
   },
   "performance": {
     "closed_trades": 18,
@@ -253,8 +253,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 44,
-      "wait_reason": "1H & 15M EMA alignment conflicted"
+      "score": 55,
+      "wait_reason": "Rejected: Entry extension 2.02x ATR exceeds 1.0x ATR limit"
     },
     {
       "pair": "XRP/USD",
@@ -281,7 +281,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 24.2, ATR 0.75x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 24.1, ATR 0.82x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -290,7 +290,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.5, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 24.9, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -326,16 +326,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.3, ATR 0.59x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 19.8, ATR 0.59x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 44,
-      "wait_reason": "1H & 15M EMA alignment conflicted"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 42.2, ATR 0.69x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -361,8 +361,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 44,
-      "wait_reason": "1H & 15M EMA alignment conflicted"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "EUR/JPY",
@@ -380,16 +380,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 11.0, ATR 0.53x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 10.3, ATR 0.59x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 12.7, ATR 0.61x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
@@ -398,7 +398,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 37.0, ATR 0.48x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 34.6, ATR 0.48x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
