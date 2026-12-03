@@ -490,12 +490,13 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
         sig_id = sig.get("id") or f"{pair.replace('/', '')}_{sig.get('created_at', now_str)}"
         sig["id"] = sig_id
 
-        # Ensure signal is registered in AI Brain SQLite memory
         brain.record_new_signal({
             "id": sig_id,
             "symbol": pair,
+            "pair": pair,
             "category": cfg["cat"],
             "direction": sig.get("type", "BUY"),
+            "type": sig.get("type", "BUY"),
             "strategy": sig.get("strategy", "Strategy A"),
             "regime": sig.get("regime", "Trending"),
             "session": sig.get("session", "Unknown"),
@@ -535,7 +536,6 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
                     }
             sig["candles"] = [existing_map[k] for k in sorted(existing_map.keys())][-70:]
 
-        # If already closed/exited, track 24h post-exit MFE/MAE & Missed TP1/TP2
         if not is_open_or_pending and post_exit_watch:
             watch_res = evaluate_post_exit_missed_tp(sig, df_15m, now_utc)
             sig["mfe_r"] = watch_res["mfe_r"]
@@ -552,7 +552,6 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             })
             continue
 
-        # Evaluate active/pending trade via shared V1.1 exit engine
         trade_ctx = {
             "signal_id": sig_id,
             "direction": sig.get("type", "BUY"),
@@ -593,7 +592,6 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             )
 
         elif decision == "EXIT_RECOMMENDED":
-            # First Exit Alert once per trade via Transactional Outbox
             r_val = float(ev.get("unrealized_r", 0.0))
             sig["status"] = "EXIT_RECOMMENDED"
             sig["exit_time"] = now_str
@@ -622,7 +620,6 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             )
 
         elif decision == "TIME_EXIT_RECOMMENDED":
-            # 24h active horizon reached -> TIMEOUT (not auto-marked WIN or LOSS)
             r_val = float(ev.get("unrealized_r", 0.0))
             sig["status"] = "TIME_EXIT_RECOMMENDED"
             sig["outcome_type"] = "TIMEOUT"
@@ -690,7 +687,6 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
 
 
 def compute_performance_stats(signals: list) -> dict:
-    # Note: EXPIRED and TIMEOUT (TIME_EXIT_RECOMMENDED) are tracked separately, not forced as WIN/LOSS
     closed = [s for s in signals if s.get("status") in ("TP1 HIT", "TP2 HIT", "SL HIT", "STOP LOSS HIT", "TP1_HIT", "TP2_HIT", "SL_HIT", "EXIT_RECOMMENDED")]
 
     def calc_bucket(items: list) -> dict:
@@ -857,6 +853,8 @@ def main():
 
             sig_id = f"{pair.replace('/', '')}_{now_utc.strftime('%Y%m%d%H%M')}"
             result["id"] = sig_id
+            result["symbol"] = pair
+            result["direction"] = result["type"]
             result["created_at"] = now_utc_str
             result["expires_at"] = (now_utc + timedelta(hours=SIGNAL_EXPIRY_HOURS)).strftime("%Y-%m-%d %H:%M UTC")
             result["status"] = "ACTIVE"
