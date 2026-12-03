@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.0-Audit",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-03 14:01 UTC",
+  "updated_at": "2026-12-03 14:16 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.031,
@@ -14,11 +14,11 @@
     "NZD": -0.081
   },
   "performance": {
-    "closed_trades": 21,
-    "win_rate": 28.6,
-    "profit_factor": 0.87,
-    "avg_r": -0.1,
-    "expectancy": -0.1,
+    "closed_trades": 22,
+    "win_rate": 27.3,
+    "profit_factor": 0.86,
+    "avg_r": -0.09,
+    "expectancy": -0.09,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 2,
     "max_consec_losses": 8,
@@ -33,6 +33,16 @@
         "max_consec_wins": 2,
         "max_consec_losses": 0
       },
+      "Strategy A: Trend Continuation": {
+        "closed_trades": 12,
+        "win_rate": 33.3,
+        "profit_factor": 1.27,
+        "avg_r": 0.16,
+        "expectancy": 0.16,
+        "max_drawdown_r": 4.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 4
+      },
       "Strategy C: Range Breakout": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -42,16 +52,6 @@
         "max_drawdown_r": 2.0,
         "max_consec_wins": 0,
         "max_consec_losses": 2
-      },
-      "Strategy A: Trend Continuation": {
-        "closed_trades": 11,
-        "win_rate": 36.4,
-        "profit_factor": 1.29,
-        "avg_r": 0.18,
-        "expectancy": 0.18,
-        "max_drawdown_r": 4.0,
-        "max_consec_wins": 2,
-        "max_consec_losses": 4
       },
       "Unknown": {
         "closed_trades": 6,
@@ -75,6 +75,16 @@
         "max_consec_wins": 1,
         "max_consec_losses": 1
       },
+      "USD/JPY": {
+        "closed_trades": 3,
+        "win_rate": 66.7,
+        "profit_factor": 60.61,
+        "avg_r": 1.31,
+        "expectancy": 1.31,
+        "max_drawdown_r": 0.07,
+        "max_consec_wins": 2,
+        "max_consec_losses": 1
+      },
       "EUR/GBP": {
         "closed_trades": 1,
         "win_rate": 0.0,
@@ -84,16 +94,6 @@
         "max_drawdown_r": 1.0,
         "max_consec_wins": 0,
         "max_consec_losses": 1
-      },
-      "USD/JPY": {
-        "closed_trades": 2,
-        "win_rate": 100.0,
-        "profit_factor": 4.0,
-        "avg_r": 2.0,
-        "expectancy": 2.0,
-        "max_drawdown_r": 0.0,
-        "max_consec_wins": 2,
-        "max_consec_losses": 0
       },
       "EUR/USD": {
         "closed_trades": 2,
@@ -227,6 +227,16 @@
         "max_consec_wins": 2,
         "max_consec_losses": 0
       },
+      "Trending Market": {
+        "closed_trades": 12,
+        "win_rate": 33.3,
+        "profit_factor": 1.27,
+        "avg_r": 0.16,
+        "expectancy": 0.16,
+        "max_drawdown_r": 4.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 4
+      },
       "Breakout Market": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -236,16 +246,6 @@
         "max_drawdown_r": 2.0,
         "max_consec_wins": 0,
         "max_consec_losses": 2
-      },
-      "Trending Market": {
-        "closed_trades": 11,
-        "win_rate": 36.4,
-        "profit_factor": 1.29,
-        "avg_r": 0.18,
-        "expectancy": 0.18,
-        "max_drawdown_r": 4.0,
-        "max_consec_wins": 2,
-        "max_consec_losses": 4
       },
       "Unknown": {
         "closed_trades": 6,
@@ -269,7 +269,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "ETH/USD",
@@ -287,7 +287,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "XRP/USD",
@@ -305,16 +305,16 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "decision": "BUY",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 81,
+      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close BUY BOS (4 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (3767.0-3771.9)"
     },
     {
       "pair": "XAG/USD",
@@ -364,11 +364,11 @@
     {
       "pair": "USD/JPY",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/USD",
@@ -444,6 +444,311 @@
     }
   ],
   "signals": [
+    {
+      "engine_version": "V1.0-Audit",
+      "pair": "XAU/USD",
+      "category": "METALS_INDICES",
+      "timeframe": "15M",
+      "type": "BUY",
+      "decision": "BUY",
+      "strategy": "Strategy A: Trend Continuation",
+      "regime": "Trending Market",
+      "score": 81,
+      "confidence": 81,
+      "ref_close": 3776.3,
+      "entry": 3776.6,
+      "sl": 3716.02,
+      "pips_sl": 60.58,
+      "tp1": 3897.76,
+      "pips_tp1": 121.16,
+      "tp2": 3958.34,
+      "rr_ratio": "1:2",
+      "atr_closed": 16.17,
+      "entry_extension_atr": 0.42,
+      "execution_cost_model": "$0.36 Spread + $0.24 Slip + $0.07 Comm",
+      "reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close BUY BOS (4 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (3767.0-3771.9)",
+      "confirmations": [
+        "Body-Close BUY BOS (4 bars ago) + Pullback",
+        "Closed 4H & 1H Macro Trend Aligned",
+        "Pullback into Unmitigated Active FVG (3767.0-3771.9)",
+        "London / NY Overlap Institutional Flow"
+      ],
+      "conflicts": [
+        "Momentum confirmation still mild"
+      ],
+      "invalidation_price": 3716.02,
+      "invalidation_reason": "15M candle close below HL (3716.02)",
+      "data_source": "Yahoo Finance Feed (GC=F)",
+      "session": "London / NY Overlap",
+      "signal_candle_time": "2026-12-03 14:00 UTC",
+      "signal_candle_unix": 1796306400,
+      "signal_candle_ohlc": {
+        "open": 3775.2,
+        "high": 3779.6,
+        "low": 3768.7,
+        "close": 3776.3
+      },
+      "candles": [
+        {
+          "t": 1796275800,
+          "o": 3671.7,
+          "h": 3681.4,
+          "l": 3670.5,
+          "c": 3676.0
+        },
+        {
+          "t": 1796276700,
+          "o": 3675.5,
+          "h": 3683.3,
+          "l": 3675.1,
+          "c": 3675.3
+        },
+        {
+          "t": 1796277600,
+          "o": 3675.5,
+          "h": 3681.0,
+          "l": 3670.2,
+          "c": 3677.3
+        },
+        {
+          "t": 1796278500,
+          "o": 3677.1,
+          "h": 3693.7,
+          "l": 3676.9,
+          "c": 3690.4
+        },
+        {
+          "t": 1796279400,
+          "o": 3690.3,
+          "h": 3712.3,
+          "l": 3688.1,
+          "c": 3707.6
+        },
+        {
+          "t": 1796280300,
+          "o": 3707.6,
+          "h": 3716.2,
+          "l": 3702.4,
+          "c": 3707.3
+        },
+        {
+          "t": 1796281200,
+          "o": 3707.6,
+          "h": 3715.4,
+          "l": 3692.3,
+          "c": 3694.0
+        },
+        {
+          "t": 1796282100,
+          "o": 3693.7,
+          "h": 3696.8,
+          "l": 3690.1,
+          "c": 3692.0
+        },
+        {
+          "t": 1796283000,
+          "o": 3691.8,
+          "h": 3693.7,
+          "l": 3686.9,
+          "c": 3688.8
+        },
+        {
+          "t": 1796283900,
+          "o": 3688.1,
+          "h": 3689.6,
+          "l": 3683.8,
+          "c": 3689.6
+        },
+        {
+          "t": 1796284800,
+          "o": 3689.1,
+          "h": 3691.0,
+          "l": 3683.2,
+          "c": 3683.2
+        },
+        {
+          "t": 1796285700,
+          "o": 3683.6,
+          "h": 3684.4,
+          "l": 3678.4,
+          "c": 3681.4
+        },
+        {
+          "t": 1796286600,
+          "o": 3681.7,
+          "h": 3681.8,
+          "l": 3672.3,
+          "c": 3680.4
+        },
+        {
+          "t": 1796287500,
+          "o": 3680.5,
+          "h": 3682.9,
+          "l": 3675.8,
+          "c": 3677.1
+        },
+        {
+          "t": 1796288400,
+          "o": 3677.0,
+          "h": 3683.0,
+          "l": 3676.8,
+          "c": 3683.0
+        },
+        {
+          "t": 1796289300,
+          "o": 3682.5,
+          "h": 3690.5,
+          "l": 3679.8,
+          "c": 3690.1
+        },
+        {
+          "t": 1796290200,
+          "o": 3689.8,
+          "h": 3699.6,
+          "l": 3686.6,
+          "c": 3699.6
+        },
+        {
+          "t": 1796291100,
+          "o": 3699.8,
+          "h": 3726.8,
+          "l": 3698.4,
+          "c": 3724.3
+        },
+        {
+          "t": 1796292000,
+          "o": 3724.8,
+          "h": 3751.0,
+          "l": 3723.3,
+          "c": 3740.7
+        },
+        {
+          "t": 1796292900,
+          "o": 3741.1,
+          "h": 3753.8,
+          "l": 3739.4,
+          "c": 3744.4
+        },
+        {
+          "t": 1796293800,
+          "o": 3743.7,
+          "h": 3754.0,
+          "l": 3742.1,
+          "c": 3750.0
+        },
+        {
+          "t": 1796294700,
+          "o": 3749.8,
+          "h": 3766.4,
+          "l": 3749.0,
+          "c": 3761.8
+        },
+        {
+          "t": 1796295600,
+          "o": 3761.5,
+          "h": 3770.0,
+          "l": 3753.3,
+          "c": 3767.9
+        },
+        {
+          "t": 1796296500,
+          "o": 3768.0,
+          "h": 3774.0,
+          "l": 3762.6,
+          "c": 3762.7
+        },
+        {
+          "t": 1796297400,
+          "o": 3763.3,
+          "h": 3763.3,
+          "l": 3746.4,
+          "c": 3759.5
+        },
+        {
+          "t": 1796298300,
+          "o": 3759.4,
+          "h": 3768.3,
+          "l": 3758.8,
+          "c": 3763.5
+        },
+        {
+          "t": 1796299200,
+          "o": 3763.3,
+          "h": 3767.0,
+          "l": 3751.0,
+          "c": 3754.4
+        },
+        {
+          "t": 1796300100,
+          "o": 3754.5,
+          "h": 3783.2,
+          "l": 3754.5,
+          "c": 3775.3
+        },
+        {
+          "t": 1796301000,
+          "o": 3776.0,
+          "h": 3786.2,
+          "l": 3771.9,
+          "c": 3780.2
+        },
+        {
+          "t": 1796301900,
+          "o": 3780.4,
+          "h": 3785.3,
+          "l": 3774.5,
+          "c": 3780.5
+        },
+        {
+          "t": 1796302800,
+          "o": 3779.9,
+          "h": 3803.6,
+          "l": 3777.5,
+          "c": 3798.6
+        },
+        {
+          "t": 1796303700,
+          "o": 3798.7,
+          "h": 3801.0,
+          "l": 3781.2,
+          "c": 3794.0
+        },
+        {
+          "t": 1796304600,
+          "o": 3794.1,
+          "h": 3796.0,
+          "l": 3782.3,
+          "c": 3787.5
+        },
+        {
+          "t": 1796305500,
+          "o": 3786.9,
+          "h": 3788.7,
+          "l": 3774.6,
+          "c": 3775.3
+        },
+        {
+          "t": 1796306400,
+          "o": 3775.2,
+          "h": 3779.6,
+          "l": 3768.7,
+          "c": 3776.3
+        }
+      ],
+      "id": "XAUUSD_202612031416",
+      "symbol": "XAU/USD",
+      "direction": "BUY",
+      "created_at": "2026-12-03 14:16 UTC",
+      "expires_at": "2026-12-03 18:16 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+    },
     {
       "engine_version": "V1.0-Audit",
       "pair": "ETH/USD",
@@ -922,7 +1227,7 @@
         },
         {
           "t": 1796287500,
-          "o": 106.495,
+          "o": 106.494,
           "h": 106.512,
           "l": 106.355,
           "c": 106.459
@@ -950,7 +1255,7 @@
         },
         {
           "t": 1796291100,
-          "o": 106.343,
+          "o": 106.347,
           "h": 106.4,
           "l": 106.278,
           "c": 106.3
@@ -981,7 +1286,7 @@
           "o": 106.467,
           "h": 106.479,
           "l": 106.41,
-          "c": 106.433
+          "c": 106.432
         },
         {
           "t": 1796295600,
@@ -1066,6 +1371,13 @@
           "h": 106.08,
           "l": 106.015,
           "c": 106.048
+        },
+        {
+          "t": 1796306400,
+          "o": 106.044,
+          "h": 106.126,
+          "l": 106.04,
+          "c": 106.106
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -1651,7 +1963,7 @@
           "o": 160.838,
           "h": 160.859,
           "l": 160.636,
-          "c": 160.685
+          "c": 160.678
         },
         {
           "t": 1796287500,
@@ -1665,7 +1977,7 @@
           "o": 160.681,
           "h": 160.787,
           "l": 160.625,
-          "c": 160.741
+          "c": 160.744
         },
         {
           "t": 1796289300,
@@ -1799,21 +2111,33 @@
           "h": 160.444,
           "l": 160.361,
           "c": 160.428
+        },
+        {
+          "t": 1796306400,
+          "o": 160.424,
+          "h": 160.514,
+          "l": 160.404,
+          "c": 160.506
         }
       ],
       "id": "USDJPY_202612031031",
       "created_at": "2026-12-03 10:31 UTC",
       "expires_at": "2026-12-03 14:31 UTC",
-      "status": "ACTIVE",
+      "status": "EXIT_RECOMMENDED",
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "entry_filled": 1,
       "filled_at": "2026-12-03T10:31:00+00:00",
       "mfe_r": 0.504,
       "mae_r": -0.082,
-      "exit_decision": "WARNING",
+      "exit_decision": "EXIT_RECOMMENDED",
       "exit_reasons": [
+        "Bullish micro-structure break",
+        "Closed above 15M EMA20",
         "Bullish momentum shift (RSI/MACD)"
-      ]
+      ],
+      "exit_time": "2026-12-03 14:16 UTC",
+      "r_multiple": -0.066,
+      "post_exit_watch": 1
     },
     {
       "engine_version": "V1.0-Audit",
