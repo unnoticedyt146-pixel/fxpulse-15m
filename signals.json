@@ -1,27 +1,37 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 09:45 UTC",
+  "updated_at": "2026-12-03 10:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": -0.02,
-    "EUR": 0.017,
-    "GBP": -0.065,
-    "JPY": 0.067,
-    "AUD": -0.006,
-    "CAD": -0.036,
-    "CHF": 0.17,
-    "NZD": -0.103
+    "USD": -0.198,
+    "EUR": 0.011,
+    "GBP": -0.097,
+    "JPY": 0.24,
+    "AUD": 0.008,
+    "CAD": 0.084,
+    "CHF": 0.436,
+    "NZD": 0.146
   },
   "performance": {
-    "closed_trades": 18,
-    "win_rate": 22.2,
-    "profit_factor": 0.64,
-    "avg_r": -0.28,
-    "expectancy": -0.28,
+    "closed_trades": 19,
+    "win_rate": 26.3,
+    "profit_factor": 0.79,
+    "avg_r": -0.16,
+    "expectancy": -0.16,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 2,
     "max_consec_losses": 8,
     "by_strategy": {
+      "Strategy B: Liquidity Reversal": {
+        "closed_trades": 1,
+        "win_rate": 100.0,
+        "profit_factor": 2.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 0
+      },
       "Strategy C: Range Breakout": {
         "closed_trades": 1,
         "win_rate": 0.0,
@@ -54,6 +64,16 @@
       }
     },
     "by_pair": {
+      "USD/JPY": {
+        "closed_trades": 2,
+        "win_rate": 100.0,
+        "profit_factor": 4.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 0
+      },
       "EUR/USD": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -113,16 +133,6 @@
         "max_drawdown_r": 1.0,
         "max_consec_wins": 0,
         "max_consec_losses": 1
-      },
-      "USD/JPY": {
-        "closed_trades": 1,
-        "win_rate": 100.0,
-        "profit_factor": 2.0,
-        "avg_r": 2.0,
-        "expectancy": 2.0,
-        "max_drawdown_r": 0.0,
-        "max_consec_wins": 1,
-        "max_consec_losses": 0
       },
       "NAS100": {
         "closed_trades": 1,
@@ -196,6 +206,16 @@
       }
     },
     "by_regime": {
+      "Ranging Market": {
+        "closed_trades": 1,
+        "win_rate": 100.0,
+        "profit_factor": 2.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 0
+      },
       "Breakout Market": {
         "closed_trades": 1,
         "win_rate": 0.0,
@@ -236,7 +256,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "ETH/USD",
@@ -263,7 +283,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "BNB/USD",
@@ -272,142 +292,142 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.3, ATR 0.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 30.6, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 39.4, ATR 1.44x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 25.1, ATR 1.42x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     }
   ],
   "signals": [
@@ -762,13 +782,22 @@
           "h": 160.654,
           "l": 160.48,
           "c": 160.493
+        },
+        {
+          "t": 1796291100,
+          "o": 160.497,
+          "h": 160.548,
+          "l": 160.296,
+          "c": 160.327
         }
       ],
       "id": "USDJPY_202612030731",
       "created_at": "2026-12-03 07:31 UTC",
       "expires_at": "2026-12-03 11:31 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "TP1 HIT",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-03 09:45 UTC",
+      "r_multiple": 2.0
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1761,13 +1790,22 @@
           "h": 1.2968,
           "l": 1.2963,
           "c": 1.2968
+        },
+        {
+          "t": 1796291100,
+          "o": 1.2969,
+          "h": 1.2973,
+          "l": 1.2966,
+          "c": 1.2973
         }
       ],
       "id": "GBPUSD_202612030601",
       "created_at": "2026-12-03 06:01 UTC",
       "expires_at": "2026-12-03 10:01 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "EXPIRED",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-03 10:01 UTC",
+      "r_multiple": 0.0
     },
     {
       "engine_version": "V1.0-Audit",
