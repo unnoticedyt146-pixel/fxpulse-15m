@@ -5,11 +5,17 @@ import pandas as pd
 # V1.0 EXPERIMENTAL STRATEGY PARAMETERS
 # ==========================================
 ENGINE_VERSION = "V1.0-Audit"
+EXIT_ENGINE_VERSION = "V1.1-ExitGuard"
 MAX_ENTRY_EXTENSION_ATR = 1.0   # Max distance from EMA20 or Active FVG Zone
 PULLBACK_WINDOW_CANDLES = 6     # Max closed 15M candles after BOS to wait for pullback
 MIN_BOS_DISPLACEMENT_ATR = 0.55 # Minimum body-close breakout beyond swing level
 MIN_RR_RATIO = 1.95             # Minimum 1:2 R:R threshold
 MIN_CONFLUENCE_SCORE = 70       # Minimum 70/100 score threshold
+
+# V1.1 Lifecycle Constants
+UNFILLED_EXPIRY_HOURS = 4
+ACTIVE_HORIZON_HOURS = 24
+BAR_MINUTES_15M = 15
 
 PAIRS = {
     # Crypto (24/7)
@@ -905,4 +911,351 @@ def evaluate_market_snapshot(
         "recent_15_candles": recent_15_ohlc,
         "candles": candles_window,
         "sparkline": [float(x) for x in df_15m["Close"].iloc[-24:].tolist()],
+    }
+
+
+# ==========================================
+# V1.1 EXIT, EXPIRY & MFE/MAE ENGINE
+# ==========================================
+def _compute_r_multiple(direction: str, entry: float, sl: float, price: float) -> float:
+    risk = abs(entry - sl)
+    if risk <= 1e-12:
+        return 0.0
+    if direction == "BUY":
+        return round((price - entry) / risk, 3)
+    return round((entry - price) / risk, 3)
+
+
+def evaluate_trade_exit(trade: dict, df_15m_raw: pd.DataFrame, now_utc: pd.Timestamp) -> dict:
+    """
+    Deterministic V1.1 trade lifecycle & smart exit evaluator (used by Live & Backtest).
+    Enforces:
+      - Two-Stage Expiry: 4h unfilled -> EXPIRED; 24h active -> TIME_EXIT_RECOMMENDED (TIMEOUT)
+      - Conservative same-candle SL-first rule when tick data is unavailable
+      - Smart Early Exit: WARNING (1 weakness) vs EXIT_RECOMMENDED (structural invalidation or >=2 confirmations)
+    """
+    df_15m = get_closed_candles(df_15m_raw, now_utc, BAR_MINUTES_15M)
+    if df_15m is None or df_15m.empty:
+        return {
+            "decision": "HOLD",
+            "status": trade.get("status", "PENDING"),
+            "outcome_type": "OPEN",
+            "unrealized_r": 0.0,
+            "mfe_r": float(trade.get("mfe_r", 0.0) or 0.0),
+            "mae_r": float(trade.get("mae_r", 0.0) or 0.0),
+            "reasons": ["Waiting for closed 15M candle data"],
+            "entry_filled": bool(trade.get("entry_filled", 0)),
+        }
+
+    df_15m = compute_indicators(df_15m)
+    direction = trade["direction"]
+    entry = float(trade["entry"])
+    sl = float(trade["sl"])
+    tp1 = float(trade["tp1"])
+    tp2 = float(trade["tp2"])
+    invalidation = float(trade.get("invalidation_level") or sl)
+
+    created_ts = pd.Timestamp(trade["created_at"])
+    if created_ts.tzinfo is None:
+        created_ts = created_ts.tz_localize("UTC")
+    else:
+        created_ts = created_ts.tz_convert("UTC")
+
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.tz_localize("UTC")
+    else:
+        now_utc = now_utc.tz_convert("UTC")
+
+    unfilled_deadline = created_ts + pd.Timedelta(hours=UNFILLED_EXPIRY_HOURS)
+    horizon_deadline = created_ts + pd.Timedelta(hours=ACTIVE_HORIZON_HOURS)
+
+    entry_filled = bool(trade.get("entry_filled", 0))
+    filled_ts_raw = trade.get("filled_at")
+    filled_ts = None
+    if filled_ts_raw:
+        filled_ts = pd.Timestamp(filled_ts_raw)
+        filled_ts = filled_ts.tz_localize("UTC") if filled_ts.tzinfo is None else filled_ts.tz_convert("UTC")
+
+    # Candles since signal creation
+    post_signal = df_15m[df_15m.index >= created_ts]
+
+    # Stage 1: Check if entry has triggered prior to 4h expiry window
+    if not entry_filled:
+        check_df = post_signal[post_signal.index <= unfilled_deadline]
+        for ts, row in check_df.iterrows():
+            lo = float(row["Low"])
+            hi = float(row["High"])
+            if lo <= entry <= hi:
+                entry_filled = True
+                filled_ts = ts
+                break
+
+        if not entry_filled:
+            if now_utc >= unfilled_deadline:
+                return {
+                    "decision": "EXPIRED",
+                    "status": "EXPIRED",
+                    "outcome_type": "EXPIRED",
+                    "unrealized_r": 0.0,
+                    "mfe_r": 0.0,
+                    "mae_r": 0.0,
+                    "entry_filled": False,
+                    "reasons": [f"Entry not triggered within {UNFILLED_EXPIRY_HOURS}h window"],
+                    "trigger_candle": {"time": df_15m.index[-1].isoformat(), "close": float(df_15m["Close"].iloc[-1])},
+                }
+            return {
+                "decision": "HOLD",
+                "status": "PENDING",
+                "outcome_type": "PENDING",
+                "unrealized_r": 0.0,
+                "mfe_r": 0.0,
+                "mae_r": 0.0,
+                "entry_filled": False,
+                "reasons": [f"Awaiting entry fill ({UNFILLED_EXPIRY_HOURS}h expiry window active)"],
+            }
+
+    # Stage 2: Active trade monitoring up to 24h horizon from signal creation
+    active_start = filled_ts if filled_ts is not None else created_ts
+    active_df = df_15m[(df_15m.index >= active_start) & (df_15m.index <= horizon_deadline)]
+
+    mfe_r = float(trade.get("mfe_r", 0.0) or 0.0)
+    mae_r = float(trade.get("mae_r", 0.0) or 0.0)
+
+    for ts, row in active_df.iterrows():
+        lo = float(row["Low"])
+        hi = float(row["High"])
+        cl = float(row["Close"])
+
+        # Update MFE / MAE on every closed candle
+        if direction == "BUY":
+            bar_fav_r = _compute_r_multiple("BUY", entry, sl, hi)
+            bar_adv_r = _compute_r_multiple("BUY", entry, sl, lo)
+            sl_hit = lo <= sl
+            tp1_hit = hi >= tp1
+            tp2_hit = hi >= tp2
+        else:
+            bar_fav_r = _compute_r_multiple("SELL", entry, sl, lo)
+            bar_adv_r = _compute_r_multiple("SELL", entry, sl, hi)
+            sl_hit = hi >= sl
+            tp1_hit = lo <= tp1
+            tp2_hit = lo <= tp2
+
+        mfe_r = max(mfe_r, bar_fav_r)
+        mae_r = min(mae_r, bar_adv_r)
+
+        # Conservative same-candle rule: SL checked first if both SL and TP touched in same bar
+        if sl_hit:
+            return {
+                "decision": "SL_HIT",
+                "status": "SL_HIT",
+                "outcome_type": "LOSS",
+                "unrealized_r": -1.0,
+                "exit_price": sl,
+                "mfe_r": mfe_r,
+                "mae_r": min(mae_r, -1.0),
+                "entry_filled": True,
+                "filled_at": active_start.isoformat(),
+                "reasons": ["Stop Loss hit (conservative same-candle SL-first check)"],
+                "trigger_candle": {"time": ts.isoformat(), "open": float(row["Open"]), "high": hi, "low": lo, "close": cl},
+            }
+
+        if tp2_hit:
+            r_tp2 = _compute_r_multiple(direction, entry, sl, tp2)
+            return {
+                "decision": "TP2_HIT",
+                "status": "TP2_HIT",
+                "outcome_type": "WIN",
+                "unrealized_r": r_tp2,
+                "exit_price": tp2,
+                "mfe_r": max(mfe_r, r_tp2),
+                "mae_r": mae_r,
+                "entry_filled": True,
+                "filled_at": active_start.isoformat(),
+                "reasons": ["TP2 target reached"],
+                "trigger_candle": {"time": ts.isoformat(), "open": float(row["Open"]), "high": hi, "low": lo, "close": cl},
+            }
+
+        if tp1_hit:
+            r_tp1 = _compute_r_multiple(direction, entry, sl, tp1)
+            return {
+                "decision": "TP1_HIT",
+                "status": "TP1_HIT",
+                "outcome_type": "WIN",
+                "unrealized_r": r_tp1,
+                "exit_price": tp1,
+                "mfe_r": max(mfe_r, r_tp1),
+                "mae_r": mae_r,
+                "entry_filled": True,
+                "filled_at": active_start.isoformat(),
+                "reasons": ["TP1 target reached"],
+                "trigger_candle": {"time": ts.isoformat(), "open": float(row["Open"]), "high": hi, "low": lo, "close": cl},
+            }
+
+    # Evaluate latest closed candle for smart early exit signals (WARNING / EXIT_RECOMMENDED)
+    latest = active_df.iloc[-1] if not active_df.empty else df_15m.iloc[-1]
+    latest_ts = active_df.index[-1] if not active_df.empty else df_15m.index[-1]
+    close_val = float(latest["Close"])
+    ema20_val = float(latest["EMA20"]) if not math.isnan(latest["EMA20"]) else close_val
+    rsi_val = float(latest["RSI"]) if not math.isnan(latest["RSI"]) else 50.0
+    macd_h = float(latest["MACD_HIST"]) if not math.isnan(latest["MACD_HIST"]) else 0.0
+    atr_val = float(latest["ATR"]) if not math.isnan(latest["ATR"]) and latest["ATR"] > 0 else abs(entry - sl) * 0.2
+
+    curr_r = _compute_r_multiple(direction, entry, sl, close_val)
+    exit_reasons = []
+    weakness_reasons = []
+    structural_break = False
+
+    if direction == "BUY":
+        if close_val < invalidation:
+            structural_break = True
+            exit_reasons.append(f"Closed candle below invalidation ({invalidation})")
+        if close_val < ema20_val:
+            weakness_reasons.append("Closed below 15M EMA20")
+        if rsi_val < 38.0 or macd_h < 0:
+            weakness_reasons.append("Bearish momentum shift (RSI/MACD)")
+        if len(active_df) >= 6:
+            recent_swing_lo = float(active_df["Low"].iloc[-6:-1].min())
+            if close_val < recent_swing_lo - 0.25 * atr_val:
+                exit_reasons.append("Bearish micro-structure break")
+    else:
+        if close_val > invalidation:
+            structural_break = True
+            exit_reasons.append(f"Closed candle above invalidation ({invalidation})")
+        if close_val > ema20_val:
+            weakness_reasons.append("Closed above 15M EMA20")
+        if rsi_val > 62.0 or macd_h > 0:
+            weakness_reasons.append("Bullish momentum shift (RSI/MACD)")
+        if len(active_df) >= 6:
+            recent_swing_hi = float(active_df["High"].iloc[-6:-1].max())
+            if close_val > recent_swing_hi + 0.25 * atr_val:
+                exit_reasons.append("Bullish micro-structure break")
+
+    all_confirmations = exit_reasons + weakness_reasons
+    trigger_payload = {
+        "time": latest_ts.isoformat(),
+        "open": float(latest["Open"]),
+        "high": float(latest["High"]),
+        "low": float(latest["Low"]),
+        "close": close_val,
+    }
+
+    if structural_break or len(all_confirmations) >= 2:
+        return {
+            "decision": "EXIT_RECOMMENDED",
+            "status": "EXIT_RECOMMENDED",
+            "outcome_type": "EARLY_EXIT",
+            "unrealized_r": curr_r,
+            "exit_price": close_val,
+            "mfe_r": mfe_r,
+            "mae_r": mae_r,
+            "entry_filled": True,
+            "filled_at": active_start.isoformat(),
+            "reasons": all_confirmations,
+            "trigger_candle": trigger_payload,
+        }
+
+    # Check 24h active monitoring horizon timeout (never auto-marked WIN or LOSS)
+    if now_utc >= horizon_deadline:
+        return {
+            "decision": "TIME_EXIT_RECOMMENDED",
+            "status": "TIME_EXIT_RECOMMENDED",
+            "outcome_type": "TIMEOUT",
+            "unrealized_r": curr_r,
+            "exit_price": close_val,
+            "mfe_r": mfe_r,
+            "mae_r": mae_r,
+            "entry_filled": True,
+            "filled_at": active_start.isoformat(),
+            "reasons": [f"{ACTIVE_HORIZON_HOURS}h active horizon reached without TP/SL hit (TIMEOUT)"],
+            "trigger_candle": trigger_payload,
+        }
+
+    if len(weakness_reasons) == 1:
+        return {
+            "decision": "WARNING",
+            "status": "ACTIVE",
+            "outcome_type": "OPEN",
+            "unrealized_r": curr_r,
+            "mfe_r": mfe_r,
+            "mae_r": mae_r,
+            "entry_filled": True,
+            "filled_at": active_start.isoformat(),
+            "reasons": weakness_reasons,
+            "trigger_candle": trigger_payload,
+        }
+
+    return {
+        "decision": "HOLD",
+        "status": "ACTIVE",
+        "outcome_type": "OPEN",
+        "unrealized_r": curr_r,
+        "mfe_r": mfe_r,
+        "mae_r": mae_r,
+        "entry_filled": True,
+        "filled_at": active_start.isoformat(),
+        "reasons": ["Trade structure intact within 24h horizon"],
+        "trigger_candle": trigger_payload,
+    }
+
+
+def evaluate_post_exit_missed_tp(trade: dict, df_15m_raw: pd.DataFrame, now_utc: pd.Timestamp) -> dict:
+    """
+    Tracks MFE, MAE, and whether TP1/TP2 was subsequently reached within the full
+    24-hour monitoring horizon from signal creation—even after early exit or SL.
+    Applies conservative assumption if SL and TP occur in the same candle without tick data.
+    """
+    df_15m = get_closed_candles(df_15m_raw, now_utc, BAR_MINUTES_15M)
+    created_ts = pd.Timestamp(trade["created_at"])
+    created_ts = created_ts.tz_localize("UTC") if created_ts.tzinfo is None else created_ts.tz_convert("UTC")
+    horizon_deadline = created_ts + pd.Timedelta(hours=ACTIVE_HORIZON_HOURS)
+
+    closed_ts_raw = trade.get("closed_at")
+    watch_from = created_ts
+    if closed_ts_raw:
+        c_ts = pd.Timestamp(closed_ts_raw)
+        watch_from = c_ts.tz_localize("UTC") if c_ts.tzinfo is None else c_ts.tz_convert("UTC")
+
+    window = df_15m[(df_15m.index >= watch_from) & (df_15m.index <= horizon_deadline)]
+    direction = trade["direction"]
+    entry = float(trade["entry"])
+    sl = float(trade["sl"])
+    tp1 = float(trade["tp1"])
+    tp2 = float(trade["tp2"])
+
+    mfe_r = float(trade.get("mfe_r", 0.0) or 0.0)
+    mae_r = float(trade.get("mae_r", 0.0) or 0.0)
+    missed_tp1 = int(trade.get("missed_tp1", 0) or 0)
+    missed_tp2 = int(trade.get("missed_tp2", 0) or 0)
+
+    for _, row in window.iterrows():
+        hi = float(row["High"])
+        lo = float(row["Low"])
+        if direction == "BUY":
+            mfe_r = max(mfe_r, _compute_r_multiple("BUY", entry, sl, hi))
+            mae_r = min(mae_r, _compute_r_multiple("BUY", entry, sl, lo))
+            sl_touched = lo <= sl
+            tp1_touched = hi >= tp1
+            tp2_touched = hi >= tp2
+        else:
+            mfe_r = max(mfe_r, _compute_r_multiple("SELL", entry, sl, lo))
+            mae_r = min(mae_r, _compute_r_multiple("SELL", entry, sl, hi))
+            sl_touched = hi >= sl
+            tp1_touched = lo <= tp1
+            tp2_touched = lo <= tp2
+
+        # Conservative rule: if SL and TP both touched in same candle, assume SL happened first
+        if sl_touched:
+            continue
+        if tp1_touched:
+            missed_tp1 = 1
+        if tp2_touched:
+            missed_tp2 = 1
+
+    still_watching = now_utc < horizon_deadline
+    return {
+        "mfe_r": mfe_r,
+        "mae_r": mae_r,
+        "missed_tp1": missed_tp1,
+        "missed_tp2": missed_tp2,
+        "post_exit_watch": 1 if still_watching else 0,
     }

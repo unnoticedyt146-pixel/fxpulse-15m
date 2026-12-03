@@ -1,213 +1,370 @@
 import sqlite3
 import json
-import os
+import time
+import functools
+from types import MappingProxyType
 from datetime import datetime, timezone
 
 DB_PATH = "brain_memory.db"
 STATE_PATH = "brain_state.json"
 
-# HARD-CODED RISK GUARDIAN (AI cannot modify these)
-RISK_GUARDIAN_LIMITS = {
-    "mode": "OBSERVE_ONLY",          # Locked for initial 30-day data collection
-    "human_approval_required": True,
+# Layer 1 Lock: Immutable In-Memory Configuration
+_RAW_LIVE_CONFIG = {
+    "mode": "OBSERVE_ONLY",
+    "champion_version": "V1.0-Audit",
+    "challenger_version": "V1.1-ExitGuard-Shadow",
     "max_risk_per_trade_pct": 0.5,
     "max_daily_loss_pct": 1.0,
-    "allow_martingale": False,
-    "allow_live_rule_mutation": False,
-    "champion_version": "V1.0-Audit",
-    "challenger_version": "V1.1-ExitGuard-Shadow"
+    "unfilled_expiry_hours": 4,
+    "active_horizon_hours": 24,
+    "allow_live_rule_mutation": False
 }
+IMMUTABLE_LIVE_CONFIG = MappingProxyType(_RAW_LIVE_CONFIG)
+
+
+def db_retry(max_attempts: int = 5, base_delay: float = 0.15):
+    """Exponential backoff retry decorator for SQLite concurrency locks."""
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(max_attempts):
+                try:
+                    return func(*args, **kwargs)
+                except sqlite3.OperationalError as e:
+                    if "locked" in str(e).lower() and attempt < max_attempts - 1:
+                        time.sleep(base_delay * (2 ** attempt))
+                        continue
+                    raise
+        return wrapper
+    return decorator
+
+
+class RiskGuardian:
+    """Defense-in-Depth Permission & Safety Guard."""
+    def __init__(self, config=IMMUTABLE_LIVE_CONFIG):
+        self._config = config
+
+    @property
+    def config(self):
+        return self._config
+
+    def assert_read_only_mode(self):
+        if self._config.get("mode") != "OBSERVE_ONLY" or self._config.get("allow_live_rule_mutation"):
+            raise PermissionError("RiskGuardian Violation: Live rule mutation is strictly prohibited.")
+
+    def mutate_live_strategy(self, *args, **kwargs):
+        """Explicitly blocked mutation endpoint."""
+        raise PermissionError("RiskGuardian Lock: AI Brain cannot modify live strategy, SL, TP, or risk limits.")
+
 
 class FXPulseAIBrain:
     def __init__(self, db_path: str = DB_PATH):
         self.db_path = db_path
+        self.guardian = RiskGuardian()
         self._init_db()
 
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path, timeout=10.0, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL;")
+        conn.execute("PRAGMA synchronous=NORMAL;")
+        conn.execute("PRAGMA busy_timeout=5000;")
+        conn.execute("PRAGMA foreign_keys=ON;")
+        return conn
+
+    @db_retry()
     def _init_db(self):
-        with sqlite3.connect(self.db_path) as conn:
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            # 1. Main Trades Memory Table
             conn.execute("""
-                CREATE TABLE IF NOT EXISTS trade_memory (
+                CREATE TABLE IF NOT EXISTS trades (
                     signal_id TEXT PRIMARY KEY,
-                    symbol TEXT,
+                    symbol TEXT NOT NULL,
                     asset_class TEXT,
-                    direction TEXT,
+                    direction TEXT NOT NULL,
                     strategy TEXT,
                     regime TEXT,
                     session TEXT,
                     score REAL,
-                    entry REAL,
-                    sl REAL,
-                    tp1 REAL,
-                    tp2 REAL,
-                    status TEXT,
+                    entry REAL NOT NULL,
+                    sl REAL NOT NULL,
+                    tp1 REAL NOT NULL,
+                    tp2 REAL NOT NULL,
+                    invalidation_level REAL,
+                    status TEXT NOT NULL DEFAULT 'PENDING',
+                    entry_filled INTEGER DEFAULT 0,
+                    post_exit_watch INTEGER DEFAULT 0,
                     realized_r REAL DEFAULT 0.0,
                     mfe_r REAL DEFAULT 0.0,
                     mae_r REAL DEFAULT 0.0,
+                    missed_tp1 INTEGER DEFAULT 0,
+                    missed_tp2 INTEGER DEFAULT 0,
                     exit_decision TEXT DEFAULT 'HOLD',
-                    exit_reasons TEXT,
-                    mistake_tags TEXT,
-                    mistake_summary TEXT,
-                    created_at TEXT,
+                    created_at TEXT NOT NULL,
+                    filled_at TEXT,
                     closed_at TEXT
                 )
             """)
-            conn.commit()
 
-    def record_signal(self, sig: dict):
-        with sqlite3.connect(self.db_path) as conn:
+            # 2. Deduplicated Structural Exit Events
             conn.execute("""
-                INSERT OR IGNORE INTO trade_memory (
+                CREATE TABLE IF NOT EXISTS exit_events (
+                    event_id TEXT PRIMARY KEY,
+                    signal_id TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
+                    decision TEXT NOT NULL,
+                    unrealized_r REAL,
+                    reasons_json TEXT,
+                    trigger_candle_json TEXT,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (signal_id) REFERENCES trades(signal_id)
+                )
+            """)
+
+            # 3. Transactional Outbox for At-Least-Once Telegram Delivery
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS telegram_outbox (
+                    event_id TEXT PRIMARY KEY,
+                    signal_id TEXT NOT NULL,
+                    payload_text TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'PENDING',
+                    retry_count INTEGER DEFAULT 0,
+                    max_retries INTEGER DEFAULT 3,
+                    last_error TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                )
+            """)
+
+            # 4. Post-Trade Learning & Mistake Reports
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS learning_reports (
+                    signal_id TEXT PRIMARY KEY,
+                    outcome_category TEXT NOT NULL,
+                    mistake_tags_json TEXT,
+                    summary TEXT,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (signal_id) REFERENCES trades(signal_id)
+                )
+            """)
+
+            # 5. Layer 2 Lock: Database-Level Read-Only Live Config Table
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS live_config (
+                    config_key TEXT PRIMARY KEY,
+                    config_value TEXT NOT NULL,
+                    locked INTEGER NOT NULL DEFAULT 1
+                )
+            """)
+            conn.execute("""
+                INSERT OR IGNORE INTO live_config (config_key, config_value, locked)
+                VALUES ('mode', 'OBSERVE_ONLY', 1), ('champion_version', 'V1.0-Audit', 1)
+            """)
+            conn.execute("""
+                CREATE TRIGGER IF NOT EXISTS prevent_live_config_update
+                BEFORE UPDATE ON live_config
+                BEGIN
+                    SELECT RAISE(ABORT, 'RiskGuardian DB Lock: UPDATE on live_config is forbidden');
+                END;
+            """)
+            conn.execute("""
+                CREATE TRIGGER IF NOT EXISTS prevent_live_config_delete
+                BEFORE DELETE ON live_config
+                BEGIN
+                    SELECT RAISE(ABORT, 'RiskGuardian DB Lock: DELETE on live_config is forbidden');
+                END;
+            """)
+            conn.execute("COMMIT;")
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
+
+    @db_retry()
+    def record_new_signal(self, sig: dict):
+        self.guardian.assert_read_only_mode()
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            conn.execute("""
+                INSERT OR IGNORE INTO trades (
                     signal_id, symbol, asset_class, direction, strategy, regime,
-                    session, score, entry, sl, tp1, tp2, status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    session, score, entry, sl, tp1, tp2, invalidation_level,
+                    status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?)
             """, (
-                sig.get("id"),
-                sig.get("symbol"),
-                sig.get("category", "Forex"),
-                sig.get("direction"),
-                sig.get("strategy", "Strategy A"),
-                sig.get("regime", "Trending"),
-                sig.get("session", "Unknown"),
-                float(sig.get("score", 70)),
-                float(sig.get("entry", 0)),
-                float(sig.get("sl", 0)),
-                float(sig.get("tp1", 0)),
-                float(sig.get("tp2", 0)),
-                sig.get("status", "PENDING"),
+                sig["id"], sig["symbol"], sig.get("category", "Forex"),
+                sig["direction"], sig.get("strategy", "Strategy A"),
+                sig.get("regime", "Trending"), sig.get("session", "Unknown"),
+                float(sig.get("score", 70)), float(sig["entry"]), float(sig["sl"]),
+                float(sig["tp1"]), float(sig["tp2"]),
+                float(sig.get("invalidation_level", sig["sl"])),
                 sig.get("timestamp", datetime.now(timezone.utc).isoformat())
             ))
-            conn.commit()
+            conn.execute("COMMIT;")
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
 
-    def update_excursion_and_status(self, sig: dict):
-        """Updates MFE, MAE, status, and runs post-trade mistake analysis when closed."""
-        sig_id = sig.get("id")
-        status = sig.get("status", "ACTIVE")
-        realized_r = float(sig.get("realized_r", 0.0))
-        mfe_r = float(sig.get("mfe_r", 0.0))
-        mae_r = float(sig.get("mae_r", 0.0))
-        exit_decision = sig.get("exit_decision", "HOLD")
-        exit_reasons = json.dumps(sig.get("exit_reasons", []))
-
-        mistake_tags = []
-        mistake_summary = ""
-        closed_at = None
-
-        if status in ("TP1_HIT", "TP2_HIT", "SL_HIT", "EXPIRED", "CLOSED_EARLY"):
-            closed_at = datetime.now(timezone.utc).isoformat()
-            mistake_tags, mistake_summary = self.analyze_completed_trade(sig, mfe_r, mae_r, realized_r)
-
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute("""
-                UPDATE trade_memory
-                SET status = ?, realized_r = ?, mfe_r = ?, mae_r = ?,
-                    exit_decision = ?, exit_reasons = ?, mistake_tags = ?,
-                    mistake_summary = ?, closed_at = COALESCE(closed_at, ?)
-                WHERE signal_id = ?
+    @db_retry()
+    def record_exit_event_with_outbox(self, signal_id: str, event_type: str, exit_eval: dict, telegram_msg: str | None = None):
+        """
+        Atomically writes to exit_events and telegram_outbox in a single BEGIN IMMEDIATE transaction.
+        Duplicate event_ids are safely ignored via INSERT OR IGNORE.
+        """
+        event_id = f"{signal_id}:{event_type}"
+        now = datetime.now(timezone.utc).isoformat()
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            cur = conn.execute("""
+                INSERT OR IGNORE INTO exit_events (
+                    event_id, signal_id, event_type, decision, unrealized_r,
+                    reasons_json, trigger_candle_json, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (
-                status, realized_r, mfe_r, mae_r, exit_decision, exit_reasons,
-                json.dumps(mistake_tags), mistake_summary, closed_at, sig_id
+                event_id, signal_id, event_type, exit_eval["decision"],
+                float(exit_eval.get("unrealized_r", 0.0)),
+                json.dumps(exit_eval.get("reasons", [])),
+                json.dumps(exit_eval.get("trigger_candle", {})),
+                now
             ))
-            conn.commit()
 
-    def analyze_completed_trade(self, sig: dict, mfe_r: float, mae_r: float, realized_r: float):
-        """Deterministic Post-Trade Mistake Analyzer (Zero AI token cost)."""
-        tags = []
-        notes = []
-        status = sig.get("status")
-        session = sig.get("session", "")
+            # Queue Telegram message ONLY if this specific event_id was newly inserted
+            if cur.rowcount == 1 and telegram_msg:
+                conn.execute("""
+                    INSERT OR IGNORE INTO telegram_outbox (
+                        event_id, signal_id, payload_text, status, retry_count, max_retries, created_at, updated_at
+                    ) VALUES (?, ?, ?, 'PENDING', 0, 3, ?, ?)
+                """, (event_id, signal_id, telegram_msg, now, now))
 
-        if status == "SL_HIT":
-            if mfe_r >= 1.0:
-                tags.append("REVERSAL_BEFORE_TP")
-                notes.append(f"Reached +{round(mfe_r, 2)}R before reversing to SL; candidate for partial/BE protection.")
-            elif mfe_r < 0.2:
-                tags.append("IMMEDIATE_REJECTION_OR_LATE_ENTRY")
-                notes.append("Minimal favorable move (<0.2R); entry likely chased or false BOS.")
-            if "Asian" in session:
-                tags.append("ASIAN_SESSION_CHOP")
-                notes.append("Loss occurred during low-liquidity Asian session.")
-            if sig.get("exit_decision") == "EXIT_RECOMMENDED":
-                tags.append("EARLY_EXIT_SIGNAL_VALIDATED")
-                notes.append("Smart Exit Protection warned before full SL hit.")
+            conn.execute("COMMIT;")
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
 
-        elif status in ("TP1_HIT", "TP2_HIT"):
-            if sig.get("exit_decision") == "EXIT_RECOMMENDED":
-                tags.append("PREMATURE_EXIT_WARNING")
-                notes.append("Early exit triggered on a trade that eventually reached TP.")
-            else:
-                tags.append("CLEAN_EXECUTION")
-                notes.append(f"Clean structural follow-through (MAE: -{round(mae_r, 2)}R).")
+    @db_retry()
+    def update_trade_lifecycle(self, signal_id: str, updates: dict, report: dict | None = None):
+        """Updates MFE, MAE, status, missed TP flags, and optional post-trade learning report."""
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            fields = ", ".join(f"{k} = ?" for k in updates.keys())
+            values = list(updates.values()) + [signal_id]
+            conn.execute(f"UPDATE trades SET {fields} WHERE signal_id = ?", values)
 
-        elif status == "EXPIRED":
-            tags.append("UNFILLED_PULLBACK")
-            notes.append("Price did not retrace to entry zone within 4h window.")
+            if report:
+                conn.execute("""
+                    INSERT OR REPLACE INTO learning_reports (
+                        signal_id, outcome_category, mistake_tags_json, summary, created_at
+                    ) VALUES (?, ?, ?, ?, ?)
+                """, (
+                    signal_id,
+                    report["outcome_category"],
+                    json.dumps(report.get("tags", [])),
+                    report.get("summary", ""),
+                    datetime.now(timezone.utc).isoformat()
+                ))
+            conn.execute("COMMIT;")
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
 
-        return tags, " ".join(notes) if notes else "Standard trade outcome logged."
+    @db_retry()
+    def claim_pending_outbox_messages(self) -> list[dict]:
+        """Transitions PENDING/retryable FAILED rows to SENDING before external Telegram API call."""
+        now = datetime.now(timezone.utc).isoformat()
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            rows = conn.execute("""
+                SELECT event_id, signal_id, payload_text, retry_count
+                FROM telegram_outbox
+                WHERE status IN ('PENDING', 'FAILED') AND retry_count < max_retries
+            """).fetchall()
+            for r in rows:
+                conn.execute("""
+                    UPDATE telegram_outbox
+                    SET status = 'SENDING', retry_count = retry_count + 1, updated_at = ?
+                    WHERE event_id = ?
+                """, (now, r["event_id"]))
+            conn.execute("COMMIT;")
+            return [dict(r) for r in rows]
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
+
+    @db_retry()
+    def mark_outbox_result(self, event_id: str, success: bool, error_msg: str = ""):
+        now = datetime.now(timezone.utc).isoformat()
+        status = "SENT" if success else "FAILED"
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            conn.execute("""
+                UPDATE telegram_outbox
+                SET status = ?, last_error = ?, updated_at = ?
+                WHERE event_id = ?
+            """, (status, error_msg[:300], now, event_id))
+            conn.execute("COMMIT;")
+        except Exception:
+            conn.execute("ROLLBACK;")
+            raise
+        finally:
+            conn.close()
 
     def export_dashboard_state(self):
-        """Generates brain_state.json for the FXPulse AI Brain dashboard section."""
-        with sqlite3.connect(self.db_path) as conn:
-            conn.row_factory = sqlite3.Row
-            rows = conn.execute("SELECT * FROM trade_memory").fetchall()
+        conn = self._connect()
+        try:
+            trades = conn.execute("SELECT * FROM trades").fetchall()
+            reports = conn.execute("SELECT * FROM learning_reports").fetchall()
+        finally:
+            conn.close()
 
-        total_tracked = len(rows)
-        closed_trades = [r for r in rows if r["status"] in ("TP1_HIT", "TP2_HIT", "SL_HIT", "CLOSED_EARLY")]
-        mistakes_investigated = sum(1 for r in closed_trades if r["status"] == "SL_HIT")
+        closed = [t for t in trades if t["status"] in ("TP1_HIT", "TP2_HIT", "SL_HIT", "EXIT_RECOMMENDED", "TIME_EXIT_RECOMMENDED")]
+        mistakes = [r for r in reports if r["outcome_category"] in ("LOSS", "PREMATURE_EXIT")]
 
-        # Strategy & Session Aggregation
-        strat_stats = {}
-        session_stats = {}
-        mistake_counts = {}
+        strat_perf = {}
+        session_perf = {}
+        for t in closed:
+            st = t["strategy"] or "Unknown"
+            sess = t["session"] or "Unknown"
+            r_val = float(t["realized_r"] or 0.0)
+            strat_perf.setdefault(st, {"trades": 0, "total_r": 0.0, "avg_mfe": 0.0, "avg_mae": 0.0})
+            strat_perf[st]["trades"] += 1
+            strat_perf[st]["total_r"] = round(strat_perf[st]["total_r"] + r_val, 2)
 
-        for r in closed_trades:
-            st = r["strategy"] or "Unknown"
-            sess = r["session"] or "Unknown"
-            r_val = float(r["realized_r"] or 0.0)
-            win = 1 if r_val > 0 else 0
-
-            strat_stats.setdefault(st, {"trades": 0, "wins": 0, "total_r": 0.0})
-            strat_stats[st]["trades"] += 1
-            strat_stats[st]["wins"] += win
-            strat_stats[st]["total_r"] = round(strat_stats[st]["total_r"] + r_val, 2)
-
-            session_stats.setdefault(sess, {"trades": 0, "wins": 0, "total_r": 0.0})
-            session_stats[sess]["trades"] += 1
-            session_stats[sess]["wins"] += win
-            session_stats[sess]["total_r"] = round(session_stats[sess]["total_r"] + r_val, 2)
-
-            for tag in json.loads(r["mistake_tags"] or "[]"):
-                mistake_counts[tag] = mistake_counts.get(tag, 0) + 1
-
-        best_strat = max(strat_stats.items(), key=lambda x: x[1]["total_r"])[0] if strat_stats else "Collecting Data (30d)"
-        weakest_strat = min(strat_stats.items(), key=lambda x: x[1]["total_r"])[0] if strat_stats else "Collecting Data (30d)"
+            session_perf.setdefault(sess, {"trades": 0, "total_r": 0.0})
+            session_perf[sess]["trades"] += 1
+            session_perf[sess]["total_r"] = round(session_perf[sess]["total_r"] + r_val, 2)
 
         state = {
             "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "learning_mode": RISK_GUARDIAN_LIMITS["mode"],
-            "guardian": RISK_GUARDIAN_LIMITS,
+            "learning_mode": self.guardian.config["mode"],
+            "champion_version": self.guardian.config["champion_version"],
+            "challenger_version": self.guardian.config["challenger_version"],
             "metrics": {
-                "total_signals_memorized": total_tracked,
-                "closed_trades_analyzed": len(closed_trades),
-                "mistakes_investigated": mistakes_investigated,
-                "best_strategy": best_strat,
-                "weakest_strategy": weakest_strat,
-                "target_sample_size": 100
+                "total_memorized": len(trades),
+                "closed_analyzed": len(closed),
+                "mistakes_investigated": len(mistakes),
+                "missed_tp1_count": sum(int(t["missed_tp1"] or 0) for t in trades),
+                "missed_tp2_count": sum(int(t["missed_tp2"] or 0) for t in trades)
             },
-            "strategy_performance": strat_stats,
-            "session_performance": session_stats,
-            "mistake_breakdown": mistake_counts,
-            "recent_lessons": [
-                {
-                    "symbol": r["symbol"],
-                    "direction": r["direction"],
-                    "status": r["status"],
-                    "realized_r": r["realized_r"],
-                    "summary": r["mistake_summary"]
-                }
-                for r in reversed(closed_trades[-6:])
-            ]
+            "strategy_performance": strat_perf,
+            "session_performance": session_perf,
+            "recent_reports": [dict(r) for r in reports[-6:]]
         }
-
         with open(STATE_PATH, "w", encoding="utf-8") as f:
             json.dump(state, f, indent=2)
         return state
