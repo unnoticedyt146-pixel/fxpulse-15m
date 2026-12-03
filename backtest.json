@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "generated_at": "2026-12-03 12:22 UTC",
+  "generated_at": "2026-12-03 12:42 UTC",
   "methodology": "V1.0-Audit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {

@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 12:15 UTC",
+  "updated_at": "2026-12-03 12:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.095,
@@ -13,15 +13,25 @@
     "NZD": -0.005
   },
   "performance": {
-    "closed_trades": 20,
-    "win_rate": 25.0,
-    "profit_factor": 0.73,
-    "avg_r": -0.2,
-    "expectancy": -0.2,
+    "closed_trades": 21,
+    "win_rate": 28.6,
+    "profit_factor": 0.87,
+    "avg_r": -0.1,
+    "expectancy": -0.1,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 2,
     "max_consec_losses": 8,
     "by_strategy": {
+      "Strategy B: Liquidity Reversal": {
+        "closed_trades": 2,
+        "win_rate": 100.0,
+        "profit_factor": 4.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 0
+      },
       "Strategy C: Range Breakout": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -31,16 +41,6 @@
         "max_drawdown_r": 2.0,
         "max_consec_wins": 0,
         "max_consec_losses": 2
-      },
-      "Strategy B: Liquidity Reversal": {
-        "closed_trades": 1,
-        "win_rate": 100.0,
-        "profit_factor": 2.0,
-        "avg_r": 2.0,
-        "expectancy": 2.0,
-        "max_drawdown_r": 0.0,
-        "max_consec_wins": 1,
-        "max_consec_losses": 0
       },
       "Strategy A: Trend Continuation": {
         "closed_trades": 11,
@@ -64,6 +64,16 @@
       }
     },
     "by_pair": {
+      "AUD/USD": {
+        "closed_trades": 2,
+        "win_rate": 50.0,
+        "profit_factor": 2.0,
+        "avg_r": 0.5,
+        "expectancy": 0.5,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 1
+      },
       "EUR/GBP": {
         "closed_trades": 1,
         "win_rate": 0.0,
@@ -125,16 +135,6 @@
         "max_consec_losses": 1
       },
       "GBP/JPY": {
-        "closed_trades": 1,
-        "win_rate": 0.0,
-        "profit_factor": 0.0,
-        "avg_r": -1.0,
-        "expectancy": -1.0,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 0,
-        "max_consec_losses": 1
-      },
-      "AUD/USD": {
         "closed_trades": 1,
         "win_rate": 0.0,
         "profit_factor": 0.0,
@@ -216,6 +216,16 @@
       }
     },
     "by_regime": {
+      "Ranging Market": {
+        "closed_trades": 2,
+        "win_rate": 100.0,
+        "profit_factor": 4.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 0
+      },
       "Breakout Market": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -225,16 +235,6 @@
         "max_drawdown_r": 2.0,
         "max_consec_wins": 0,
         "max_consec_losses": 2
-      },
-      "Ranging Market": {
-        "closed_trades": 1,
-        "win_rate": 100.0,
-        "profit_factor": 2.0,
-        "avg_r": 2.0,
-        "expectancy": 2.0,
-        "max_drawdown_r": 0.0,
-        "max_consec_wins": 1,
-        "max_consec_losses": 0
       },
       "Trending Market": {
         "closed_trades": 11,
@@ -263,28 +263,28 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 1.74x ATR from Active FVG (53160.83-53402.02) (> 1.0x ATR limit)"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 2.22x ATR from Active FVG (1546.79-1552.29) (> 1.0x ATR limit)"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 1.81x ATR from Active FVG (64.6-64.68) (> 1.0x ATR limit)"
     },
     {
       "pair": "XRP/USD",
@@ -299,10 +299,10 @@
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 1.67x ATR from Active FVG (514.0-516.5) (> 1.0x ATR limit)"
     },
     {
       "pair": "XAU/USD",
@@ -344,19 +344,19 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.9, ATR 1.4x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.7, ATR 1.31x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -370,11 +370,11 @@
     {
       "pair": "AUD/USD",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active on dashboard"
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 2.39x ATR from Active FVG (0.66203-0.66309) (> 1.0x ATR limit)"
     },
     {
       "pair": "USD/CAD",
@@ -425,19 +425,19 @@
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.6, ATR 1.28x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Entry extended 1.6x ATR from Active FVG (106.19-106.337) (> 1.0x ATR limit)"
     }
   ],
   "signals": [
@@ -749,13 +749,22 @@
           "h": 0.6619,
           "l": 0.66107,
           "c": 0.66107
+        },
+        {
+          "t": 1796300100,
+          "o": 0.66063,
+          "h": 0.66138,
+          "l": 0.66063,
+          "c": 0.66138
         }
       ],
       "id": "AUDUSD_202612031130",
       "created_at": "2026-12-03 11:30 UTC",
       "expires_at": "2026-12-03 15:30 UTC",
-      "status": "ACTIVE",
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "status": "TP1 HIT",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "exit_time": "2026-12-03 12:15 UTC",
+      "r_multiple": 2.0
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1095,6 +1104,13 @@
           "h": 160.428,
           "l": 160.299,
           "c": 160.34
+        },
+        {
+          "t": 1796300100,
+          "o": 160.339,
+          "h": 160.45,
+          "l": 160.313,
+          "c": 160.412
         }
       ],
       "id": "USDJPY_202612031031",
