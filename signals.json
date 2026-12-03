@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 02:15 UTC",
+  "updated_at": "2026-12-03 02:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.099,
@@ -290,7 +290,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Entry extended 3.01x ATR from EMA20 (44.808) (> 1.0x ATR limit)"
+      "wait_reason": "Entry extended 1.44x ATR from Active FVG (45.065-45.5) (> 1.0x ATR limit)"
     },
     {
       "pair": "NAS100",
@@ -343,8 +343,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 69,
-      "wait_reason": "Score 69/100 below 70 threshold (Closed 4H Candle Counter-Trend, Downward momentum confirmation mild)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "USD/CAD",
@@ -385,32 +385,329 @@
     {
       "pair": "NZD/USD",
       "category": "FOREX",
-      "decision": "WAIT",
+      "decision": "SELL",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Entry extended 1.66x ATR from Active FVG (0.54165-0.54174) (> 1.0x ATR limit)"
+      "score": 78,
+      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (4 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (0.54107-0.54124)"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 27.1, ATR 0.62x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 44,
-      "wait_reason": "1H & 15M EMA alignment conflicted"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     }
   ],
   "signals": [
+    {
+      "engine_version": "V1.0-Audit",
+      "pair": "NZD/USD",
+      "category": "FOREX",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "strategy": "Strategy A: Trend Continuation",
+      "regime": "Trending Market",
+      "score": 78,
+      "confidence": 78,
+      "ref_close": 0.54107,
+      "entry": 0.54097,
+      "sl": 0.54333,
+      "pips_sl": 0.00236,
+      "tp1": 0.53625,
+      "pips_tp1": 0.00472,
+      "tp2": 0.53389,
+      "rr_ratio": "1:2",
+      "atr_closed": 0.00033,
+      "entry_extension_atr": 0.27,
+      "execution_cost_model": "1.2p Spread + 0.8p Slip + 0.5p Comm",
+      "reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (4 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (0.54107-0.54124)",
+      "confirmations": [
+        "Body-Close SELL BOS (4 bars ago) + Pullback",
+        "Closed 4H & 1H Macro Trend Aligned",
+        "Pullback into Unmitigated Active FVG (0.54107-0.54124)",
+        "Asian Session + Currency Strength (NZD vs USD)"
+      ],
+      "conflicts": [
+        "Downward momentum confirmation mild"
+      ],
+      "invalidation_price": 0.54333,
+      "invalidation_reason": "15M candle close above LH (0.54333)",
+      "data_source": "Yahoo Finance Feed (NZDUSD=X)",
+      "session": "Asian Session",
+      "signal_candle_time": "2026-12-03 02:30 UTC",
+      "signal_candle_unix": 1796265000,
+      "signal_candle_ohlc": {
+        "open": 0.54101,
+        "high": 0.54115,
+        "low": 0.54101,
+        "close": 0.54107
+      },
+      "candles": [
+        {
+          "t": 1796225400,
+          "o": 0.54268,
+          "h": 0.54298,
+          "l": 0.54268,
+          "c": 0.54298
+        },
+        {
+          "t": 1796226300,
+          "o": 0.54301,
+          "h": 0.54301,
+          "l": 0.54286,
+          "c": 0.54292
+        },
+        {
+          "t": 1796227200,
+          "o": 0.54295,
+          "h": 0.54309,
+          "l": 0.54259,
+          "c": 0.54259
+        },
+        {
+          "t": 1796228100,
+          "o": 0.54251,
+          "h": 0.54251,
+          "l": 0.54227,
+          "c": 0.54251
+        },
+        {
+          "t": 1796229000,
+          "o": 0.54262,
+          "h": 0.54262,
+          "l": 0.54233,
+          "c": 0.54233
+        },
+        {
+          "t": 1796229900,
+          "o": 0.5423,
+          "h": 0.54245,
+          "l": 0.5423,
+          "c": 0.54233
+        },
+        {
+          "t": 1796230800,
+          "o": 0.5423,
+          "h": 0.54277,
+          "l": 0.5423,
+          "c": 0.54274
+        },
+        {
+          "t": 1796231700,
+          "o": 0.54262,
+          "h": 0.54262,
+          "l": 0.54236,
+          "c": 0.54251
+        },
+        {
+          "t": 1796232600,
+          "o": 0.54253,
+          "h": 0.54298,
+          "l": 0.54253,
+          "c": 0.54298
+        },
+        {
+          "t": 1796233500,
+          "o": 0.54318,
+          "h": 0.54318,
+          "l": 0.54295,
+          "c": 0.54312
+        },
+        {
+          "t": 1796234400,
+          "o": 0.54309,
+          "h": 0.54336,
+          "l": 0.54309,
+          "c": 0.5433
+        },
+        {
+          "t": 1796235300,
+          "o": 0.54324,
+          "h": 0.54324,
+          "l": 0.54304,
+          "c": 0.54304
+        },
+        {
+          "t": 1796236200,
+          "o": 0.54315,
+          "h": 0.54315,
+          "l": 0.54304,
+          "c": 0.54307
+        },
+        {
+          "t": 1796237100,
+          "o": 0.54295,
+          "h": 0.54295,
+          "l": 0.54277,
+          "c": 0.54283
+        },
+        {
+          "t": 1796238000,
+          "o": 0.5428,
+          "h": 0.54298,
+          "l": 0.5428,
+          "c": 0.54298
+        },
+        {
+          "t": 1796238900,
+          "o": 0.54301,
+          "h": 0.54301,
+          "l": 0.54295,
+          "c": 0.54298
+        },
+        {
+          "t": 1796239800,
+          "o": 0.54301,
+          "h": 0.54304,
+          "l": 0.54292,
+          "c": 0.54292
+        },
+        {
+          "t": 1796240700,
+          "o": 0.54295,
+          "h": 0.54298,
+          "l": 0.54286,
+          "c": 0.54295
+        },
+        {
+          "t": 1796241600,
+          "o": 0.54298,
+          "h": 0.54309,
+          "l": 0.54298,
+          "c": 0.54309
+        },
+        {
+          "t": 1796242500,
+          "o": 0.54309,
+          "h": 0.54309,
+          "l": 0.54301,
+          "c": 0.54301
+        },
+        {
+          "t": 1796243400,
+          "o": 0.54301,
+          "h": 0.54309,
+          "l": 0.54301,
+          "c": 0.54309
+        },
+        {
+          "t": 1796244300,
+          "o": 0.54304,
+          "h": 0.54307,
+          "l": 0.54295,
+          "c": 0.54298
+        },
+        {
+          "t": 1796245200,
+          "o": 0.54292,
+          "h": 0.54292,
+          "l": 0.54283,
+          "c": 0.54286
+        },
+        {
+          "t": 1796246100,
+          "o": 0.54292,
+          "h": 0.54304,
+          "l": 0.54292,
+          "c": 0.54304
+        },
+        {
+          "t": 1796256000,
+          "o": 0.54309,
+          "h": 0.54318,
+          "l": 0.54289,
+          "c": 0.54298
+        },
+        {
+          "t": 1796256900,
+          "o": 0.54283,
+          "h": 0.54286,
+          "l": 0.54268,
+          "c": 0.54268
+        },
+        {
+          "t": 1796257800,
+          "o": 0.54265,
+          "h": 0.54274,
+          "l": 0.54248,
+          "c": 0.54274
+        },
+        {
+          "t": 1796258700,
+          "o": 0.54274,
+          "h": 0.5428,
+          "l": 0.5423,
+          "c": 0.5423
+        },
+        {
+          "t": 1796259600,
+          "o": 0.54221,
+          "h": 0.54221,
+          "l": 0.5418,
+          "c": 0.5418
+        },
+        {
+          "t": 1796260500,
+          "o": 0.54189,
+          "h": 0.54192,
+          "l": 0.54174,
+          "c": 0.5418
+        },
+        {
+          "t": 1796261400,
+          "o": 0.54186,
+          "h": 0.54186,
+          "l": 0.54142,
+          "c": 0.54142
+        },
+        {
+          "t": 1796262300,
+          "o": 0.54148,
+          "h": 0.54165,
+          "l": 0.54124,
+          "c": 0.54165
+        },
+        {
+          "t": 1796263200,
+          "o": 0.54154,
+          "h": 0.54154,
+          "l": 0.5411,
+          "c": 0.54121
+        },
+        {
+          "t": 1796264100,
+          "o": 0.54107,
+          "h": 0.54107,
+          "l": 0.54072,
+          "c": 0.54101
+        },
+        {
+          "t": 1796265000,
+          "o": 0.54101,
+          "h": 0.54115,
+          "l": 0.54101,
+          "c": 0.54107
+        }
+      ],
+      "id": "NZDUSD_202612030245",
+      "created_at": "2026-12-03 02:45 UTC",
+      "expires_at": "2026-12-03 06:45 UTC",
+      "status": "ACTIVE",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+    },
     {
       "engine_version": "V1.0-Audit",
       "pair": "GBP/USD",
@@ -707,6 +1004,20 @@
           "h": 1.2999,
           "l": 1.2995,
           "c": 1.2996
+        },
+        {
+          "t": 1796264100,
+          "o": 1.2995,
+          "h": 1.2995,
+          "l": 1.2987,
+          "c": 1.2989
+        },
+        {
+          "t": 1796265000,
+          "o": 1.2989,
+          "h": 1.2992,
+          "l": 1.2987,
+          "c": 1.2987
         }
       ],
       "id": "GBPUSD_202612030200",
@@ -1011,6 +1322,20 @@
           "h": 1.0837,
           "l": 1.0833,
           "c": 1.0833
+        },
+        {
+          "t": 1796264100,
+          "o": 1.0833,
+          "h": 1.0833,
+          "l": 1.0828,
+          "c": 1.0831
+        },
+        {
+          "t": 1796265000,
+          "o": 1.0831,
+          "h": 1.0833,
+          "l": 1.083,
+          "c": 1.0831
         }
       ],
       "id": "EURUSD_202612030200",
