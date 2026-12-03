@@ -11,10 +11,16 @@ from PIL import Image, ImageDraw, ImageFont
 from strategy_engine import (
     PAIRS,
     ENGINE_VERSION,
+    EXIT_ENGINE_VERSION,
+    UNFILLED_EXPIRY_HOURS,
+    ACTIVE_HORIZON_HOURS,
     evaluate_market_snapshot,
+    evaluate_trade_exit,
+    evaluate_post_exit_missed_tp,
     get_closed_candles,
     get_decimals,
 )
+from ai_brain import FXPulseAIBrain
 
 # ==========================================
 # CONFIGURATION & RISK EXPOSURE CAPS
@@ -25,7 +31,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 
 SIGNALS_FILE = "signals.json"
 LIVE_URL = "https://fxpulse15m.pages.dev"
-SIGNAL_EXPIRY_HOURS = 4
+SIGNAL_EXPIRY_HOURS = UNFILLED_EXPIRY_HOURS
 
 MAX_OPEN_POSITIONS = 4
 MAX_CURRENCY_EXPOSURE = 2
@@ -353,7 +359,7 @@ def generate_signal_video(sig: dict, output_mp4: str = "signal_video.mp4") -> st
 
 
 # ==========================================
-# TELEGRAM DELIVERY
+# TELEGRAM DELIVERY & OUTBOX DISPATCHER
 # ==========================================
 def send_telegram_signal(sig: dict):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -374,7 +380,7 @@ def send_telegram_signal(sig: dict):
         f"📊 <b>Score:</b> {sig['score']}/100 | <b>AI Audit:</b> {sig.get('ai_verdict', 'Approved')}\n"
         f"✔️ <b>Confirmations:</b> {', '.join(sig['confirmations'][:3])}\n"
         f"❌ <b>Invalidation:</b> {sig['invalidation_reason']}\n"
-        f"⏳ <b>Expires:</b> {sig['expires_at']} | <b>Source:</b> {sig['data_source']}\n\n"
+        f"⏳ <b>Unfilled Expiry:</b> {sig['expires_at']} | <b>Source:</b> {sig['data_source']}\n\n"
         f"📈 <b>Inspect Exact Candle & Risk Calculator:</b> {LIVE_URL}"
     )
 
@@ -409,18 +415,32 @@ def send_telegram_signal(sig: dict):
             )
 
 
-def send_telegram_update(msg: str):
+def send_telegram_update(msg: str) -> tuple[bool, str]:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-        return
-    requests.post(
-        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-        json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "HTML"},
-        timeout=15,
-    )
+        return False, "Telegram credentials not configured"
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+            json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "HTML"},
+            timeout=15,
+        )
+        if resp.status_code == 200 and resp.json().get("ok"):
+            return True, ""
+        return False, f"HTTP {resp.status_code}: {resp.text[:120]}"
+    except Exception as e:
+        return False, str(e)
+
+
+def dispatch_telegram_outbox(brain: FXPulseAIBrain):
+    """At-Least-Once Outbox Dispatcher with SENDING/SENT/FAILED state transitions and retry cap."""
+    pending_items = brain.claim_pending_outbox_messages()
+    for item in pending_items:
+        ok, err = send_telegram_update(item["payload_text"])
+        brain.mark_outbox_result(item["event_id"], ok, err)
 
 
 # ==========================================
-# CONSERVATIVE CANDLE LIFECYCLE TRACKER
+# V1.1 LIFECYCLE, SMART EXIT & MISSED TP TRACKER
 # ==========================================
 def load_database() -> dict:
     if not os.path.exists(SIGNALS_FILE):
@@ -439,110 +459,239 @@ def load_database() -> dict:
         return {"updated_at": "", "signals": [], "market_scan": [], "performance": {}}
 
 
-def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp) -> list:
+def _build_mistake_report(sig: dict, outcome_type: str, r_val: float, exit_eval: dict) -> dict:
+    tags = []
+    if outcome_type == "LOSS":
+        tags.append("STOP_LOSS_HIT")
+    elif outcome_type == "EARLY_EXIT":
+        tags.append("STRUCTURAL_EXIT")
+        if float(exit_eval.get("mfe_r", 0.0)) >= 1.2:
+            tags.append("PREMATURE_EXIT_AFTER_MFE")
+    elif outcome_type == "TIMEOUT":
+        tags.append("HORIZON_TIMEOUT_24H")
+
+    reasons_str = ", ".join(exit_eval.get("reasons", []))
+    return {
+        "outcome_category": outcome_type,
+        "tags": tags,
+        "summary": f"{sig.get('pair')} {sig.get('type')} [{outcome_type}] R={r_val} | {reasons_str}",
+    }
+
+
+def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPulseAIBrain) -> list:
     now_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
 
     for sig in signals:
-        if sig.get("status") != "ACTIVE":
-            continue
-
         pair = sig.get("pair")
         cfg = PAIRS.get(pair)
         if not cfg:
             continue
 
-        created_dt = None
-        if sig.get("created_at"):
-            try:
-                created_dt = pd.Timestamp(datetime.strptime(sig["created_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc))
-            except Exception:
-                created_dt = None
+        sig_id = sig.get("id") or f"{pair.replace('/', '')}_{sig.get('created_at', now_str)}"
+        sig["id"] = sig_id
 
-        df_raw = fetch_bybit_ohlcv(cfg["bybit"], "15", 60) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "2d")
+        # Ensure signal is registered in AI Brain SQLite memory
+        brain.record_new_signal({
+            "id": sig_id,
+            "symbol": pair,
+            "category": cfg["cat"],
+            "direction": sig.get("type", "BUY"),
+            "strategy": sig.get("strategy", "Strategy A"),
+            "regime": sig.get("regime", "Trending"),
+            "session": sig.get("session", "Unknown"),
+            "score": sig.get("score", 70),
+            "entry": sig["entry"],
+            "sl": sig["sl"],
+            "tp1": sig["tp1"],
+            "tp2": sig["tp2"],
+            "invalidation_level": sig.get("invalidation_price", sig["sl"]),
+            "timestamp": sig.get("created_at", now_str),
+        })
+
+        current_status = sig.get("status", "ACTIVE")
+        is_open_or_pending = current_status in ("ACTIVE", "PENDING", "WARNING")
+        post_exit_watch = bool(sig.get("post_exit_watch", 0))
+
+        if not is_open_or_pending and not post_exit_watch:
+            continue
+
+        df_raw = fetch_bybit_ohlcv(cfg["bybit"], "15", 120) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "3d")
         df_15m = get_closed_candles(df_raw, now_utc, 15)
+        if df_15m.empty:
+            continue
 
-        if not df_15m.empty:
-            decimals = get_decimals(float(sig["entry"]))
-            if isinstance(sig.get("candles"), list) and sig["candles"]:
-                existing_map = {c["t"]: c for c in sig["candles"]}
-                for ts, r in df_15m.iloc[-40:].iterrows():
-                    t_sec = int(ts.timestamp())
-                    if t_sec >= sig["candles"][0]["t"]:
-                        existing_map[t_sec] = {
-                            "t": t_sec,
-                            "o": round(float(r["Open"]), decimals),
-                            "h": round(float(r["High"]), decimals),
-                            "l": round(float(r["Low"]), decimals),
-                            "c": round(float(r["Close"]), decimals),
-                        }
-                sig["candles"] = [existing_map[k] for k in sorted(existing_map.keys())][-70:]
+        decimals = get_decimals(float(sig["entry"]))
+        if isinstance(sig.get("candles"), list) and sig["candles"]:
+            existing_map = {c["t"]: c for c in sig["candles"]}
+            for ts, r in df_15m.iloc[-40:].iterrows():
+                t_sec = int(ts.timestamp())
+                if t_sec >= sig["candles"][0]["t"]:
+                    existing_map[t_sec] = {
+                        "t": t_sec,
+                        "o": round(float(r["Open"]), decimals),
+                        "h": round(float(r["High"]), decimals),
+                        "l": round(float(r["Low"]), decimals),
+                        "c": round(float(r["Close"]), decimals),
+                    }
+            sig["candles"] = [existing_map[k] for k in sorted(existing_map.keys())][-70:]
 
-            df_check = df_15m[df_15m.index >= created_dt] if created_dt is not None else df_15m.iloc[-4:]
-            direction = sig.get("type")
-            sl = float(sig["sl"])
-            tp1 = float(sig["tp1"])
-            tp2 = float(sig["tp2"])
+        # If already closed/exited, track 24h post-exit MFE/MAE & Missed TP1/TP2
+        if not is_open_or_pending and post_exit_watch:
+            watch_res = evaluate_post_exit_missed_tp(sig, df_15m, now_utc)
+            sig["mfe_r"] = watch_res["mfe_r"]
+            sig["mae_r"] = watch_res["mae_r"]
+            sig["missed_tp1"] = watch_res["missed_tp1"]
+            sig["missed_tp2"] = watch_res["missed_tp2"]
+            sig["post_exit_watch"] = watch_res["post_exit_watch"]
+            brain.update_trade_lifecycle(sig_id, {
+                "mfe_r": watch_res["mfe_r"],
+                "mae_r": watch_res["mae_r"],
+                "missed_tp1": watch_res["missed_tp1"],
+                "missed_tp2": watch_res["missed_tp2"],
+                "post_exit_watch": watch_res["post_exit_watch"],
+            })
+            continue
 
-            for ts, row in df_check.iterrows():
-                hi = float(row["High"])
-                lo = float(row["Low"])
-                hit_time = ts.strftime("%Y-%m-%d %H:%M UTC")
+        # Evaluate active/pending trade via shared V1.1 exit engine
+        trade_ctx = {
+            "signal_id": sig_id,
+            "direction": sig.get("type", "BUY"),
+            "entry": sig["entry"],
+            "sl": sig["sl"],
+            "tp1": sig["tp1"],
+            "tp2": sig["tp2"],
+            "invalidation_level": sig.get("invalidation_price", sig["sl"]),
+            "created_at": sig.get("created_at", now_str),
+            "entry_filled": 1 if sig.get("entry_filled") or current_status != "PENDING" else 0,
+            "filled_at": sig.get("filled_at"),
+            "mfe_r": sig.get("mfe_r", 0.0),
+            "mae_r": sig.get("mae_r", 0.0),
+            "status": current_status,
+        }
 
-                # Conservative assumption: If both SL and TP touched in same candle, SL hits first
-                if direction == "BUY":
-                    if lo <= sl:
-                        sig["status"] = "STOP LOSS HIT"
-                        sig["exit_time"] = hit_time
-                        sig["r_multiple"] = -1.0
-                        send_telegram_update(f"🛑 <b>STOP LOSS HIT — {pair} BUY</b> (-1.0R)")
-                        break
-                    elif hi >= tp2:
-                        sig["status"] = "TP2 HIT"
-                        sig["exit_time"] = hit_time
-                        sig["r_multiple"] = 3.0
-                        send_telegram_update(f"🚀 <b>TP2 HIT — {pair} BUY</b> (+3.0R)")
-                        break
-                    elif hi >= tp1:
-                        sig["status"] = "TP1 HIT"
-                        sig["exit_time"] = hit_time
-                        sig["r_multiple"] = 2.0
-                        send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} BUY</b> (+2.0R)")
-                        break
-                elif direction == "SELL":
-                    if hi >= sl:
-                        sig["status"] = "STOP LOSS HIT"
-                        sig["exit_time"] = hit_time
-                        sig["r_multiple"] = -1.0
-                        send_telegram_update(f"🛑 <b>STOP LOSS HIT — {pair} SELL</b> (-1.0R)")
-                        break
-                    elif lo <= tp2:
-                        sig["status"] = "TP2 HIT"
-                        sig["exit_time"] = hit_time
-                        sig["r_multiple"] = 3.0
-                        send_telegram_update(f"🚀 <b>TP2 HIT — {pair} SELL</b> (+3.0R)")
-                        break
-                    elif lo <= tp1:
-                        sig["status"] = "TP1 HIT"
-                        sig["exit_time"] = hit_time
-                        sig["r_multiple"] = 2.0
-                        send_telegram_update(f"✅ <b>TP1 HIT (1:2 R:R) — {pair} SELL</b> (+2.0R)")
-                        break
+        ev = evaluate_trade_exit(trade_ctx, df_15m, now_utc)
+        sig["entry_filled"] = 1 if ev.get("entry_filled") else 0
+        if ev.get("filled_at") and not sig.get("filled_at"):
+            sig["filled_at"] = ev["filled_at"]
+        sig["mfe_r"] = ev.get("mfe_r", 0.0)
+        sig["mae_r"] = ev.get("mae_r", 0.0)
+        sig["exit_decision"] = ev["decision"]
+        sig["exit_reasons"] = ev.get("reasons", [])
 
-        if sig.get("status") == "ACTIVE" and sig.get("expires_at"):
-            try:
-                exp_dt = pd.Timestamp(datetime.strptime(sig["expires_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc))
-                if now_utc >= exp_dt:
-                    sig["status"] = "EXPIRED"
-                    sig["exit_time"] = now_str
-                    sig["r_multiple"] = 0.0
-            except Exception:
-                pass
+        decision = ev["decision"]
+        outcome_type = ev.get("outcome_type", "OPEN")
+
+        if decision == "EXPIRED":
+            sig["status"] = "EXPIRED"
+            sig["exit_time"] = now_str
+            sig["r_multiple"] = 0.0
+            sig["post_exit_watch"] = 0
+            brain.update_trade_lifecycle(
+                sig_id,
+                {"status": "EXPIRED", "closed_at": now_str, "realized_r": 0.0, "exit_decision": "EXPIRED", "post_exit_watch": 0},
+                report={"outcome_category": "EXPIRED", "tags": ["UNFILLED_4H"], "summary": f"{pair} unfilled after {UNFILLED_EXPIRY_HOURS}h"},
+            )
+
+        elif decision == "EXIT_RECOMMENDED":
+            # First Exit Alert once per trade via Transactional Outbox
+            r_val = float(ev.get("unrealized_r", 0.0))
+            sig["status"] = "EXIT_RECOMMENDED"
+            sig["exit_time"] = now_str
+            sig["r_multiple"] = r_val
+            sig["post_exit_watch"] = 1
+            reasons_txt = "; ".join(ev.get("reasons", []))
+            alert_msg = (
+                f"⚠️ <b>EXIT RECOMMENDED ({EXIT_ENGINE_VERSION}) — {pair} {sig.get('type')}</b>\n"
+                f"📉 <b>Unrealized R:</b> <code>{r_val:+.2f}R</code> | <b>MFE:</b> {sig['mfe_r']:+.2f}R\n"
+                f"🔍 <b>Reasons:</b> {reasons_txt}\n"
+                f"👁️ 24h Post-Exit Missed TP watch active."
+            )
+            brain.record_exit_event_with_outbox(sig_id, "FIRST_EXIT_ALERT", ev, alert_msg)
+            brain.update_trade_lifecycle(
+                sig_id,
+                {
+                    "status": "EXIT_RECOMMENDED",
+                    "closed_at": now_str,
+                    "realized_r": r_val,
+                    "mfe_r": sig["mfe_r"],
+                    "mae_r": sig["mae_r"],
+                    "exit_decision": "EXIT_RECOMMENDED",
+                    "post_exit_watch": 1,
+                },
+                report=_build_mistake_report(sig, "EARLY_EXIT", r_val, ev),
+            )
+
+        elif decision == "TIME_EXIT_RECOMMENDED":
+            # 24h active horizon reached -> TIMEOUT (not auto-marked WIN or LOSS)
+            r_val = float(ev.get("unrealized_r", 0.0))
+            sig["status"] = "TIME_EXIT_RECOMMENDED"
+            sig["outcome_type"] = "TIMEOUT"
+            sig["exit_time"] = now_str
+            sig["r_multiple"] = r_val
+            sig["post_exit_watch"] = 0
+            reasons_txt = "; ".join(ev.get("reasons", []))
+            alert_msg = (
+                f"⏱️ <b>TIME EXIT RECOMMENDED ({ACTIVE_HORIZON_HOURS}h) — {pair} {sig.get('type')}</b>\n"
+                f"📌 <b>Outcome:</b> TIMEOUT | <b>Unrealized R:</b> <code>{r_val:+.2f}R</code>\n"
+                f"ℹ️ {reasons_txt}"
+            )
+            brain.record_exit_event_with_outbox(sig_id, "TIME_EXIT_24H", ev, alert_msg)
+            brain.update_trade_lifecycle(
+                sig_id,
+                {
+                    "status": "TIME_EXIT_RECOMMENDED",
+                    "closed_at": now_str,
+                    "realized_r": r_val,
+                    "mfe_r": sig["mfe_r"],
+                    "mae_r": sig["mae_r"],
+                    "exit_decision": "TIME_EXIT_RECOMMENDED",
+                    "post_exit_watch": 0,
+                },
+                report=_build_mistake_report(sig, "TIMEOUT", r_val, ev),
+            )
+
+        elif decision in ("TP1_HIT", "TP2_HIT", "SL_HIT"):
+            r_val = float(ev.get("unrealized_r", 0.0))
+            sig["status"] = decision
+            sig["exit_time"] = now_str
+            sig["r_multiple"] = r_val
+            sig["post_exit_watch"] = 1 if decision == "SL_HIT" else 0
+            brain.record_exit_event_with_outbox(sig_id, decision, ev, None)
+            brain.update_trade_lifecycle(
+                sig_id,
+                {
+                    "status": decision,
+                    "closed_at": now_str,
+                    "realized_r": r_val,
+                    "mfe_r": sig["mfe_r"],
+                    "mae_r": sig["mae_r"],
+                    "exit_decision": decision,
+                    "post_exit_watch": sig["post_exit_watch"],
+                },
+                report=_build_mistake_report(sig, outcome_type, r_val, ev),
+            )
+
+        elif decision == "WARNING":
+            sig["status"] = "ACTIVE"
+            brain.record_exit_event_with_outbox(sig_id, "WARNING_WEAKNESS", ev, None)
+            brain.update_trade_lifecycle(
+                sig_id,
+                {"mfe_r": sig["mfe_r"], "mae_r": sig["mae_r"], "exit_decision": "WARNING"},
+            )
+
+        else:
+            sig["status"] = "ACTIVE" if sig.get("entry_filled") else "PENDING"
+            brain.update_trade_lifecycle(
+                sig_id,
+                {"mfe_r": sig["mfe_r"], "mae_r": sig["mae_r"], "exit_decision": "HOLD"},
+            )
 
     return signals
 
 
 def compute_performance_stats(signals: list) -> dict:
-    closed = [s for s in signals if s.get("status") in ("TP1 HIT", "TP2 HIT", "SL HIT", "STOP LOSS HIT")]
+    # Note: EXPIRED and TIMEOUT (TIME_EXIT_RECOMMENDED) are tracked separately, not forced as WIN/LOSS
+    closed = [s for s in signals if s.get("status") in ("TP1 HIT", "TP2 HIT", "SL HIT", "STOP LOSS HIT", "TP1_HIT", "TP2_HIT", "SL_HIT", "EXIT_RECOMMENDED")]
 
     def calc_bucket(items: list) -> dict:
         if not items:
@@ -606,6 +755,8 @@ def compute_performance_stats(signals: list) -> dict:
     overall["by_strategy"] = {k: calc_bucket(v) for k, v in by_strategy.items()}
     overall["by_pair"] = {k: calc_bucket(v) for k, v in by_pair.items()}
     overall["by_regime"] = {k: calc_bucket(v) for k, v in by_regime.items()}
+    overall["expired_count"] = sum(1 for s in signals if s.get("status") == "EXPIRED")
+    overall["timeout_count"] = sum(1 for s in signals if s.get("status") == "TIME_EXIT_RECOMMENDED")
     return overall
 
 
@@ -615,9 +766,11 @@ def compute_performance_stats(signals: list) -> dict:
 def main():
     now_utc = pd.Timestamp.now(tz="UTC")
     now_utc_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+    brain = FXPulseAIBrain()
 
     db = load_database()
-    signals = update_signal_lifecycles(db["signals"], now_utc)
+    signals = update_signal_lifecycles(db["signals"], now_utc, brain)
+    dispatch_telegram_outbox(brain)
 
     btc_1h_raw = fetch_bybit_ohlcv("BTCUSDT", "60", 60)
     if btc_1h_raw.empty:
@@ -633,7 +786,7 @@ def main():
                 fx_returns[p] = (float(df_tmp["Close"].iloc[-1]) - float(df_tmp["Close"].iloc[-6])) / float(df_tmp["Close"].iloc[-6]) * 100
     currency_strength = compute_currency_strength(fx_returns)
 
-    active_signals = [s for s in signals if s.get("status") == "ACTIVE"]
+    active_signals = [s for s in signals if s.get("status") in ("ACTIVE", "PENDING")]
     active_pairs = {s.get("pair") for s in active_signals}
     market_scan = []
     new_signals = 0
@@ -647,7 +800,7 @@ def main():
                 "regime": "Active Trade",
                 "strategy": "Managing Open Position",
                 "score": 85,
-                "wait_reason": "Position currently active on dashboard",
+                "wait_reason": "Position currently active/monitoring on dashboard",
             })
             continue
 
@@ -702,12 +855,21 @@ def main():
                 })
                 continue
 
-            result["id"] = f"{pair.replace('/', '')}_{now_utc.strftime('%Y%m%d%H%M')}"
+            sig_id = f"{pair.replace('/', '')}_{now_utc.strftime('%Y%m%d%H%M')}"
+            result["id"] = sig_id
             result["created_at"] = now_utc_str
             result["expires_at"] = (now_utc + timedelta(hours=SIGNAL_EXPIRY_HOURS)).strftime("%Y-%m-%d %H:%M UTC")
             result["status"] = "ACTIVE"
+            result["entry_filled"] = 1
+            result["mfe_r"] = 0.0
+            result["mae_r"] = 0.0
+            result["missed_tp1"] = 0
+            result["missed_tp2"] = 0
+            result["post_exit_watch"] = 0
             result["ai_verdict"] = ai_note
             result.update(extra_ctx)
+
+            brain.record_new_signal(result)
 
             clean_sig = {k: v for k, v in result.items() if k not in ("sparkline", "recent_15_candles")}
             signals.insert(0, clean_sig)
@@ -736,6 +898,8 @@ def main():
                 "wait_reason": result.get("wait_reason", "Awaiting valid setup"),
             })
 
+    brain.export_dashboard_state()
+
     trimmed_signals = []
     for idx, s in enumerate(signals[:500]):
         if idx >= 40 and "candles" in s:
@@ -744,6 +908,7 @@ def main():
 
     out_db = {
         "engine_version": ENGINE_VERSION,
+        "exit_engine_version": EXIT_ENGINE_VERSION,
         "updated_at": now_utc_str,
         "btc_bias": btc_bias,
         "currency_strength": currency_strength,
@@ -755,7 +920,7 @@ def main():
     with open(SIGNALS_FILE, "w", encoding="utf-8") as f:
         json.dump(out_db, f, indent=2)
 
-    print(f"[{ENGINE_VERSION}] Scan complete ({now_utc_str}) | New Signals: {new_signals} | Active: {len(active_signals)}")
+    print(f"[{ENGINE_VERSION}/{EXIT_ENGINE_VERSION}] Scan complete ({now_utc_str}) | New Signals: {new_signals} | Active: {len(active_signals)}")
 
 
 if __name__ == "__main__":
