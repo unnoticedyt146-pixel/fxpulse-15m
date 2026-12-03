@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-03 19:01 UTC",
+  "updated_at": "2026-12-03 19:16 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.025,
@@ -14,24 +14,24 @@
     "NZD": -0.032
   },
   "performance": {
-    "closed_trades": 24,
-    "win_rate": 25.0,
-    "profit_factor": 0.81,
-    "avg_r": -0.13,
-    "expectancy": -0.13,
+    "closed_trades": 26,
+    "win_rate": 23.1,
+    "profit_factor": 0.78,
+    "avg_r": -0.14,
+    "expectancy": -0.14,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 2,
     "max_consec_losses": 8,
     "by_strategy": {
       "Strategy A: Trend Continuation": {
-        "closed_trades": 14,
-        "win_rate": 28.6,
-        "profit_factor": 1.11,
-        "avg_r": 0.06,
-        "expectancy": 0.06,
+        "closed_trades": 16,
+        "win_rate": 25.0,
+        "profit_factor": 1.05,
+        "avg_r": 0.03,
+        "expectancy": 0.03,
         "max_drawdown_r": 4.0,
         "max_consec_wins": 2,
-        "max_consec_losses": 4
+        "max_consec_losses": 5
       },
       "Strategy B: Liquidity Reversal": {
         "closed_trades": 2,
@@ -65,6 +65,26 @@
       }
     },
     "by_pair": {
+      "USD/CHF": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -0.12,
+        "expectancy": -0.12,
+        "max_drawdown_r": 0.12,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
+      "USD/JPY": {
+        "closed_trades": 4,
+        "win_rate": 50.0,
+        "profit_factor": 10.7,
+        "avg_r": 0.91,
+        "expectancy": 0.91,
+        "max_drawdown_r": 0.37,
+        "max_consec_wins": 2,
+        "max_consec_losses": 2
+      },
       "XAU/USD": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -93,16 +113,6 @@
         "expectancy": 0.5,
         "max_drawdown_r": 1.0,
         "max_consec_wins": 1,
-        "max_consec_losses": 1
-      },
-      "USD/JPY": {
-        "closed_trades": 3,
-        "win_rate": 66.7,
-        "profit_factor": 60.61,
-        "avg_r": 1.31,
-        "expectancy": 1.31,
-        "max_drawdown_r": 0.07,
-        "max_consec_wins": 2,
         "max_consec_losses": 1
       },
       "EUR/GBP": {
@@ -218,14 +228,14 @@
     },
     "by_regime": {
       "Trending Market": {
-        "closed_trades": 14,
-        "win_rate": 28.6,
-        "profit_factor": 1.11,
-        "avg_r": 0.06,
-        "expectancy": 0.06,
+        "closed_trades": 16,
+        "win_rate": 25.0,
+        "profit_factor": 1.05,
+        "avg_r": 0.03,
+        "expectancy": 0.03,
         "max_drawdown_r": 4.0,
         "max_consec_wins": 2,
-        "max_consec_losses": 4
+        "max_consec_losses": 5
       },
       "Ranging Market": {
         "closed_trades": 2,
@@ -269,7 +279,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "ETH/USD",
@@ -287,7 +297,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "XRP/USD",
@@ -305,142 +315,142 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.0, ATR 0.76x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     }
   ],
   "signals": [
@@ -732,7 +742,7 @@
           "o": 0.85225,
           "h": 0.85246,
           "l": 0.85172,
-          "c": 0.85181
+          "c": 0.85184
         },
         {
           "t": 1796317200,
@@ -789,6 +799,13 @@
           "h": 0.85234,
           "l": 0.8519,
           "c": 0.85196
+        },
+        {
+          "t": 1796324400,
+          "o": 0.85194,
+          "h": 0.852,
+          "l": 0.85114,
+          "c": 0.85139
         }
       ],
       "id": "USDCHF_202612031701",
@@ -796,19 +813,22 @@
       "direction": "BUY",
       "created_at": "2026-12-03 17:01 UTC",
       "expires_at": "2026-12-03 21:01 UTC",
-      "status": "ACTIVE",
+      "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.169,
-      "mae_r": -0.093,
+      "mae_r": -0.183,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-03T17:01:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "EXIT_RECOMMENDED",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
-      ]
+        "Bearish micro-structure break",
+        "Bearish momentum shift (RSI/MACD)"
+      ],
+      "exit_time": "2026-12-03 19:16 UTC",
+      "r_multiple": -0.124
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1155,6 +1175,13 @@
           "h": 160.813,
           "l": 160.74,
           "c": 160.742
+        },
+        {
+          "t": 1796324400,
+          "o": 160.738,
+          "h": 160.752,
+          "l": 160.667,
+          "c": 160.679
         }
       ],
       "id": "USDJPY_202612031701",
@@ -1162,19 +1189,23 @@
       "direction": "BUY",
       "created_at": "2026-12-03 17:01 UTC",
       "expires_at": "2026-12-03 21:01 UTC",
-      "status": "ACTIVE",
+      "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": -0.237,
+      "mae_r": -0.327,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-03T17:01:00+00:00",
-      "exit_decision": "WARNING",
+      "exit_decision": "EXIT_RECOMMENDED",
       "exit_reasons": [
+        "Bearish micro-structure break",
+        "Closed below 15M EMA20",
         "Bearish momentum shift (RSI/MACD)"
-      ]
+      ],
+      "exit_time": "2026-12-03 19:16 UTC",
+      "r_multiple": -0.308
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1328,21 +1359,21 @@
         },
         {
           "t": 1796289300,
-          "o": 3682.8,
+          "o": 3682.5,
           "h": 3690.5,
           "l": 3679.8,
-          "c": 3690.3
+          "c": 3690.1
         },
         {
           "t": 1796290200,
           "o": 3689.8,
-          "h": 3699.5,
+          "h": 3699.6,
           "l": 3686.6,
-          "c": 3699.4
+          "c": 3699.6
         },
         {
           "t": 1796291100,
-          "o": 3699.9,
+          "o": 3699.8,
           "h": 3726.8,
           "l": 3698.4,
           "c": 3724.3
@@ -1363,7 +1394,7 @@
         },
         {
           "t": 1796293800,
-          "o": 3743.9,
+          "o": 3743.7,
           "h": 3754.0,
           "l": 3742.1,
           "c": 3750.0
@@ -1377,45 +1408,45 @@
         },
         {
           "t": 1796295600,
-          "o": 3761.2,
+          "o": 3761.5,
           "h": 3770.0,
           "l": 3753.3,
           "c": 3767.9
         },
         {
           "t": 1796296500,
-          "o": 3767.5,
+          "o": 3768.0,
           "h": 3774.0,
           "l": 3762.6,
-          "c": 3762.8
+          "c": 3762.7
         },
         {
           "t": 1796297400,
-          "o": 3762.9,
+          "o": 3763.3,
           "h": 3763.3,
           "l": 3746.4,
-          "c": 3759.2
+          "c": 3759.5
         },
         {
           "t": 1796298300,
-          "o": 3759.1,
+          "o": 3759.4,
           "h": 3768.3,
           "l": 3758.8,
-          "c": 3763.6
+          "c": 3763.5
         },
         {
           "t": 1796299200,
-          "o": 3763.2,
+          "o": 3763.3,
           "h": 3767.0,
           "l": 3751.0,
           "c": 3754.4
         },
         {
           "t": 1796300100,
-          "o": 3754.9,
+          "o": 3754.5,
           "h": 3783.2,
           "l": 3754.5,
-          "c": 3775.6
+          "c": 3775.3
         },
         {
           "t": 1796301000,
@@ -1450,28 +1481,28 @@
           "o": 3794.1,
           "h": 3796.0,
           "l": 3782.3,
-          "c": 3787.4
+          "c": 3787.5
         },
         {
           "t": 1796305500,
           "o": 3786.9,
           "h": 3788.7,
           "l": 3774.6,
-          "c": 3775.7
+          "c": 3775.3
         },
         {
           "t": 1796306400,
-          "o": 3774.9,
+          "o": 3775.2,
           "h": 3779.6,
           "l": 3760.6,
-          "c": 3767.3
+          "c": 3766.9
         },
         {
           "t": 1796307300,
-          "o": 3766.6,
+          "o": 3766.7,
           "h": 3777.3,
           "l": 3763.9,
-          "c": 3776.7
+          "c": 3776.9
         },
         {
           "t": 1796308200,
@@ -1489,7 +1520,7 @@
         },
         {
           "t": 1796310000,
-          "o": 3787.3,
+          "o": 3785.9,
           "h": 3797.7,
           "l": 3780.0,
           "c": 3794.1
@@ -1503,7 +1534,7 @@
         },
         {
           "t": 1796311800,
-          "o": 3787.0,
+          "o": 3787.4,
           "h": 3794.0,
           "l": 3780.0,
           "c": 3789.1
@@ -1513,25 +1544,25 @@
           "o": 3789.3,
           "h": 3790.0,
           "l": 3774.3,
-          "c": 3774.7
+          "c": 3775.5
         },
         {
           "t": 1796313600,
           "o": 3774.7,
           "h": 3793.2,
           "l": 3774.1,
-          "c": 3784.1
+          "c": 3783.8
         },
         {
           "t": 1796314500,
-          "o": 3783.5,
+          "o": 3783.6,
           "h": 3787.4,
           "l": 3773.2,
           "c": 3776.2
         },
         {
           "t": 1796315400,
-          "o": 3775.8,
+          "o": 3776.2,
           "h": 3776.5,
           "l": 3765.0,
           "c": 3767.1
@@ -1545,7 +1576,7 @@
         },
         {
           "t": 1796317200,
-          "o": 3763.8,
+          "o": 3763.5,
           "h": 3769.8,
           "l": 3762.9,
           "c": 3769.4
@@ -1576,14 +1607,14 @@
           "o": 3776.3,
           "h": 3777.4,
           "l": 3767.2,
-          "c": 3768.1
+          "c": 3768.5
         },
         {
           "t": 1796321700,
           "o": 3768.4,
           "h": 3773.5,
           "l": 3763.8,
-          "c": 3771.0
+          "c": 3771.2
         },
         {
           "t": 1796322600,
@@ -1595,9 +1626,16 @@
         {
           "t": 1796323500,
           "o": 3778.6,
-          "h": 3779.7,
+          "h": 3782.0,
           "l": 3775.7,
-          "c": 3776.9
+          "c": 3780.6
+        },
+        {
+          "t": 1796324400,
+          "o": 3780.3,
+          "h": 3785.6,
+          "l": 3779.1,
+          "c": 3784.4
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -2128,7 +2166,7 @@
         },
         {
           "t": 1796291100,
-          "o": 106.343,
+          "o": 106.347,
           "h": 106.4,
           "l": 106.278,
           "c": 106.3
@@ -2159,7 +2197,7 @@
           "o": 106.467,
           "h": 106.479,
           "l": 106.41,
-          "c": 106.433
+          "c": 106.432
         },
         {
           "t": 1796295600,
@@ -2296,7 +2334,7 @@
         },
         {
           "t": 1796312700,
-          "o": 106.39,
+          "o": 106.405,
           "h": 106.466,
           "l": 106.369,
           "c": 106.404
@@ -2384,6 +2422,13 @@
           "h": 106.524,
           "l": 106.479,
           "c": 106.481
+        },
+        {
+          "t": 1796324400,
+          "o": 106.476,
+          "h": 106.534,
+          "l": 106.475,
+          "c": 106.511
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -3260,6 +3305,13 @@
           "h": 160.813,
           "l": 160.74,
           "c": 160.742
+        },
+        {
+          "t": 1796324400,
+          "o": 160.738,
+          "h": 160.752,
+          "l": 160.667,
+          "c": 160.679
         }
       ],
       "id": "USDJPY_202612031031",
