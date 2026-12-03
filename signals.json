@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-03 23:01 UTC",
+  "updated_at": "2026-12-03 23:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.019,
@@ -324,7 +324,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.4, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.7, ATR 0.59x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -333,7 +333,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 16.8, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 16.6, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -369,7 +369,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 11.8, ATR 0.6x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 11.3, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -378,7 +378,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 17.4, ATR 0.61x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 17.7, ATR 0.64x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -387,7 +387,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 14.1, ATR 0.58x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 13.3, ATR 0.57x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -420,10 +420,10 @@
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 25.1, ATR 0.92x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "NZD/USD",
@@ -440,8 +440,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 0.83316) closed back inside; awaiting CHoCH above 0.8342"
     },
     {
       "pair": "AUD/JPY",
@@ -742,7 +742,7 @@
           "o": 0.85225,
           "h": 0.85246,
           "l": 0.85172,
-          "c": 0.85181
+          "c": 0.85184
         },
         {
           "t": 1796317200,
@@ -809,7 +809,7 @@
         },
         {
           "t": 1796325300,
-          "o": 0.85137,
+          "o": 0.85139,
           "h": 0.8516,
           "l": 0.85132,
           "c": 0.85147
@@ -858,7 +858,7 @@
         },
         {
           "t": 1796331600,
-          "o": 0.85254,
+          "o": 0.85253,
           "h": 0.8527,
           "l": 0.85219,
           "c": 0.85222
@@ -911,6 +911,13 @@
           "h": 0.8522,
           "l": 0.85049,
           "c": 0.85132
+        },
+        {
+          "t": 1796338800,
+          "o": 0.8511,
+          "h": 0.85256,
+          "l": 0.85102,
+          "c": 0.85226
         }
       ],
       "id": "USDCHF_202612031701",
@@ -1392,6 +1399,13 @@
           "h": 160.891,
           "l": 160.822,
           "c": 160.879
+        },
+        {
+          "t": 1796338800,
+          "o": 160.87,
+          "h": 160.934,
+          "l": 160.859,
+          "c": 160.904
         }
       ],
       "id": "USDJPY_202612031701",
@@ -1401,7 +1415,7 @@
       "expires_at": "2026-12-03 21:01 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.041,
+      "mfe_r": 0.093,
       "mae_r": -0.344,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1653,10 +1667,10 @@
         },
         {
           "t": 1796300100,
-          "o": 3754.9,
+          "o": 3754.5,
           "h": 3783.2,
           "l": 3754.5,
-          "c": 3775.6
+          "c": 3775.3
         },
         {
           "t": 1796301000,
@@ -1691,28 +1705,28 @@
           "o": 3794.1,
           "h": 3796.0,
           "l": 3782.3,
-          "c": 3787.4
+          "c": 3787.5
         },
         {
           "t": 1796305500,
           "o": 3786.9,
           "h": 3788.7,
           "l": 3774.6,
-          "c": 3775.7
+          "c": 3775.3
         },
         {
           "t": 1796306400,
-          "o": 3774.9,
+          "o": 3775.2,
           "h": 3779.6,
           "l": 3760.6,
-          "c": 3767.3
+          "c": 3766.9
         },
         {
           "t": 1796307300,
-          "o": 3766.6,
+          "o": 3766.7,
           "h": 3777.3,
           "l": 3763.9,
-          "c": 3776.7
+          "c": 3776.9
         },
         {
           "t": 1796308200,
@@ -1730,7 +1744,7 @@
         },
         {
           "t": 1796310000,
-          "o": 3787.3,
+          "o": 3785.9,
           "h": 3797.7,
           "l": 3780.0,
           "c": 3794.1
@@ -1744,7 +1758,7 @@
         },
         {
           "t": 1796311800,
-          "o": 3787.0,
+          "o": 3787.4,
           "h": 3794.0,
           "l": 3780.0,
           "c": 3789.1
@@ -1754,25 +1768,25 @@
           "o": 3789.3,
           "h": 3790.0,
           "l": 3774.3,
-          "c": 3774.7
+          "c": 3775.5
         },
         {
           "t": 1796313600,
           "o": 3774.7,
           "h": 3793.2,
           "l": 3774.1,
-          "c": 3784.1
+          "c": 3783.8
         },
         {
           "t": 1796314500,
-          "o": 3783.5,
+          "o": 3783.6,
           "h": 3787.4,
           "l": 3773.2,
           "c": 3776.2
         },
         {
           "t": 1796315400,
-          "o": 3775.8,
+          "o": 3776.2,
           "h": 3776.5,
           "l": 3765.0,
           "c": 3767.1
@@ -1786,7 +1800,7 @@
         },
         {
           "t": 1796317200,
-          "o": 3763.8,
+          "o": 3763.5,
           "h": 3769.8,
           "l": 3762.9,
           "c": 3769.4
@@ -1817,14 +1831,14 @@
           "o": 3776.3,
           "h": 3777.4,
           "l": 3767.2,
-          "c": 3768.1
+          "c": 3768.5
         },
         {
           "t": 1796321700,
           "o": 3768.4,
           "h": 3773.5,
           "l": 3763.8,
-          "c": 3771.0
+          "c": 3771.2
         },
         {
           "t": 1796322600,
@@ -1842,10 +1856,10 @@
         },
         {
           "t": 1796324400,
-          "o": 3780.0,
+          "o": 3780.3,
           "h": 3788.9,
           "l": 3779.1,
-          "c": 3785.0
+          "c": 3784.9
         },
         {
           "t": 1796325300,
@@ -1856,7 +1870,7 @@
         },
         {
           "t": 1796326200,
-          "o": 3781.0,
+          "o": 3780.9,
           "h": 3787.3,
           "l": 3778.7,
           "c": 3787.2
@@ -1870,7 +1884,7 @@
         },
         {
           "t": 1796328000,
-          "o": 3781.9,
+          "o": 3781.7,
           "h": 3786.0,
           "l": 3777.8,
           "c": 3779.5
@@ -1884,14 +1898,14 @@
         },
         {
           "t": 1796329800,
-          "o": 3773.3,
+          "o": 3773.5,
           "h": 3775.3,
           "l": 3772.4,
           "c": 3773.2
         },
         {
           "t": 1796330700,
-          "o": 3773.4,
+          "o": 3773.9,
           "h": 3773.9,
           "l": 3764.5,
           "c": 3767.2
@@ -1899,7 +1913,7 @@
         {
           "t": 1796331600,
           "o": 3767.4,
-          "h": 3769.0,
+          "h": 3769.1,
           "l": 3762.9,
           "c": 3763.1
         },
@@ -1923,6 +1937,13 @@
           "h": 3759.2,
           "l": 3755.6,
           "c": 3758.8
+        },
+        {
+          "t": 1796338800,
+          "o": 3763.0,
+          "h": 3763.0,
+          "l": 3750.9,
+          "c": 3755.8
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -1933,7 +1954,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.348,
-      "mae_r": -0.36,
+      "mae_r": -0.424,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -2298,13 +2319,6 @@
       },
       "candles": [
         {
-          "t": 1796275800,
-          "o": 106.481,
-          "h": 106.582,
-          "l": 106.472,
-          "c": 106.566
-        },
-        {
           "t": 1796276700,
           "o": 106.567,
           "h": 106.575,
@@ -2586,7 +2600,7 @@
         },
         {
           "t": 1796312700,
-          "o": 106.39,
+          "o": 106.405,
           "h": 106.466,
           "l": 106.369,
           "c": 106.404
@@ -2729,7 +2743,7 @@
           "o": 106.523,
           "h": 106.551,
           "l": 106.504,
-          "c": 106.543
+          "c": 106.545
         },
         {
           "t": 1796331600,
@@ -2786,6 +2800,13 @@
           "h": 106.576,
           "l": 106.446,
           "c": 106.536
+        },
+        {
+          "t": 1796338800,
+          "o": 106.535,
+          "h": 106.607,
+          "l": 106.524,
+          "c": 106.585
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -3180,13 +3201,6 @@
         "close": 160.478
       },
       "candles": [
-        {
-          "t": 1796275800,
-          "o": 160.941,
-          "h": 160.98,
-          "l": 160.92,
-          "c": 160.964
-        },
         {
           "t": 1796276700,
           "o": 160.97,
@@ -3669,6 +3683,13 @@
           "h": 160.891,
           "l": 160.822,
           "c": 160.879
+        },
+        {
+          "t": 1796338800,
+          "o": 160.87,
+          "h": 160.934,
+          "l": 160.859,
+          "c": 160.904
         }
       ],
       "id": "USDJPY_202612031031",
