@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 12:01 UTC",
+  "updated_at": "2026-12-03 12:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.095,
@@ -263,28 +263,28 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "XRP/USD",
@@ -299,10 +299,10 @@
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "XAU/USD",
@@ -347,16 +347,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 24.4, ATR 1.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 23.9, ATR 1.4x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 26.1, ATR 1.34x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
     },
     {
       "pair": "USD/JPY",
@@ -434,10 +434,10 @@
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Entry extended 2.19x ATR from Active FVG (106.344-106.392) (> 1.0x ATR limit)"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     }
   ],
   "signals": [
@@ -742,6 +742,13 @@
           "h": 0.66203,
           "l": 0.66168,
           "c": 0.66168
+        },
+        {
+          "t": 1796299200,
+          "o": 0.6619,
+          "h": 0.6619,
+          "l": 0.66107,
+          "c": 0.66107
         }
       ],
       "id": "AUDUSD_202612031130",
@@ -989,7 +996,7 @@
           "o": 160.838,
           "h": 160.859,
           "l": 160.636,
-          "c": 160.678
+          "c": 160.685
         },
         {
           "t": 1796287500,
@@ -1003,7 +1010,7 @@
           "o": 160.681,
           "h": 160.787,
           "l": 160.625,
-          "c": 160.744
+          "c": 160.741
         },
         {
           "t": 1796289300,
@@ -1081,6 +1088,13 @@
           "h": 160.434,
           "l": 160.348,
           "c": 160.392
+        },
+        {
+          "t": 1796299200,
+          "o": 160.394,
+          "h": 160.428,
+          "l": 160.299,
+          "c": 160.34
         }
       ],
       "id": "USDJPY_202612031031",

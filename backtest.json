@@ -1,30 +1,30 @@
 {
   "engine_version": "V1.0-Audit",
-  "generated_at": "2026-12-03 12:08 UTC",
+  "generated_at": "2026-12-03 12:22 UTC",
   "methodology": "V1.0-Audit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 47,
-      "win_rate": 8.5,
-      "profit_factor": 0.19,
-      "expectancy": -0.74,
+      "trades": 46,
+      "win_rate": 6.5,
+      "profit_factor": 0.14,
+      "expectancy": -0.8,
       "max_drawdown_r": 38.0
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 47,
-      "win_rate": 12.8,
-      "profit_factor": 0.29,
-      "expectancy": -0.62,
-      "max_drawdown_r": 34.0
+      "trades": 46,
+      "win_rate": 15.2,
+      "profit_factor": 0.36,
+      "expectancy": -0.54,
+      "max_drawdown_r": 32.0
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 47,
-      "win_rate": 23.4,
-      "profit_factor": 0.61,
-      "expectancy": -0.3,
+      "trades": 46,
+      "win_rate": 21.7,
+      "profit_factor": 0.56,
+      "expectancy": -0.35,
       "max_drawdown_r": 16.0
     }
   ],
@@ -32,11 +32,11 @@
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 61,
-        "win_rate": 23.0,
-        "profit_factor": 0.6,
-        "expectancy": -0.31,
-        "max_drawdown_r": 26.0
+        "trades": 60,
+        "win_rate": 23.3,
+        "profit_factor": 0.61,
+        "expectancy": -0.3,
+        "max_drawdown_r": 25.0
       },
       "out_of_sample": {
         "trades": 31,
