@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-03 20:45 UTC",
+  "updated_at": "2026-12-03 21:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.018,
-    "EUR": 0.082,
-    "GBP": 0.018,
-    "JPY": -0.157,
-    "AUD": 0.186,
-    "CAD": 0.013,
-    "CHF": -0.218,
-    "NZD": 0.038
+    "USD": 0.091,
+    "EUR": -0.05,
+    "GBP": -0.026,
+    "JPY": -0.055,
+    "AUD": 0.082,
+    "CAD": -0.071,
+    "CHF": -0.232,
+    "NZD": -0.054
   },
   "performance": {
     "closed_trades": 26,
@@ -321,136 +321,136 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 25.5, ATR 0.6x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.6, ATR 0.59x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 10.4, ATR 0.64x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 12.4, ATR 0.64x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.2, ATR 0.56x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.6, ATR 0.56x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.9, ATR 0.47x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.6, ATR 0.44x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 10.8, ATR 0.63x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 8.7, ATR 0.51x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.6, ATR 0.48x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     }
   ],
   "signals": [
@@ -742,7 +742,7 @@
           "o": 0.85225,
           "h": 0.85246,
           "l": 0.85172,
-          "c": 0.85184
+          "c": 0.85181
         },
         {
           "t": 1796317200,
@@ -809,7 +809,7 @@
         },
         {
           "t": 1796325300,
-          "o": 0.85139,
+          "o": 0.85137,
           "h": 0.8516,
           "l": 0.85132,
           "c": 0.85147
@@ -848,6 +848,13 @@
           "h": 0.85261,
           "l": 0.85228,
           "c": 0.85256
+        },
+        {
+          "t": 1796330700,
+          "o": 0.85257,
+          "h": 0.85267,
+          "l": 0.85233,
+          "c": 0.85253
         }
       ],
       "id": "USDCHF_202612031701",
@@ -857,7 +864,7 @@
       "expires_at": "2026-12-03 21:01 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.169,
+      "mfe_r": 0.181,
       "mae_r": -0.183,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1266,6 +1273,13 @@
           "h": 160.826,
           "l": 160.769,
           "c": 160.825
+        },
+        {
+          "t": 1796330700,
+          "o": 160.824,
+          "h": 160.875,
+          "l": 160.797,
+          "c": 160.874
         }
       ],
       "id": "USDJPY_202612031701",
@@ -1492,45 +1506,45 @@
         },
         {
           "t": 1796295600,
-          "o": 3761.5,
+          "o": 3761.2,
           "h": 3770.0,
           "l": 3753.3,
           "c": 3767.9
         },
         {
           "t": 1796296500,
-          "o": 3768.0,
+          "o": 3767.5,
           "h": 3774.0,
           "l": 3762.6,
-          "c": 3762.7
+          "c": 3762.8
         },
         {
           "t": 1796297400,
-          "o": 3763.3,
+          "o": 3762.9,
           "h": 3763.3,
           "l": 3746.4,
-          "c": 3759.5
+          "c": 3759.2
         },
         {
           "t": 1796298300,
-          "o": 3759.4,
+          "o": 3759.1,
           "h": 3768.3,
           "l": 3758.8,
-          "c": 3763.5
+          "c": 3763.6
         },
         {
           "t": 1796299200,
-          "o": 3763.3,
+          "o": 3763.2,
           "h": 3767.0,
           "l": 3751.0,
           "c": 3754.4
         },
         {
           "t": 1796300100,
-          "o": 3754.5,
+          "o": 3754.9,
           "h": 3783.2,
           "l": 3754.5,
-          "c": 3775.3
+          "c": 3775.6
         },
         {
           "t": 1796301000,
@@ -1565,28 +1579,28 @@
           "o": 3794.1,
           "h": 3796.0,
           "l": 3782.3,
-          "c": 3787.5
+          "c": 3787.4
         },
         {
           "t": 1796305500,
           "o": 3786.9,
           "h": 3788.7,
           "l": 3774.6,
-          "c": 3775.3
+          "c": 3775.7
         },
         {
           "t": 1796306400,
-          "o": 3775.2,
+          "o": 3774.9,
           "h": 3779.6,
           "l": 3760.6,
-          "c": 3766.9
+          "c": 3767.3
         },
         {
           "t": 1796307300,
-          "o": 3766.7,
+          "o": 3766.6,
           "h": 3777.3,
           "l": 3763.9,
-          "c": 3776.9
+          "c": 3776.7
         },
         {
           "t": 1796308200,
@@ -1604,7 +1618,7 @@
         },
         {
           "t": 1796310000,
-          "o": 3785.9,
+          "o": 3787.3,
           "h": 3797.7,
           "l": 3780.0,
           "c": 3794.1
@@ -1618,7 +1632,7 @@
         },
         {
           "t": 1796311800,
-          "o": 3787.4,
+          "o": 3787.0,
           "h": 3794.0,
           "l": 3780.0,
           "c": 3789.1
@@ -1628,25 +1642,25 @@
           "o": 3789.3,
           "h": 3790.0,
           "l": 3774.3,
-          "c": 3775.5
+          "c": 3774.7
         },
         {
           "t": 1796313600,
           "o": 3774.7,
           "h": 3793.2,
           "l": 3774.1,
-          "c": 3783.8
+          "c": 3784.1
         },
         {
           "t": 1796314500,
-          "o": 3783.6,
+          "o": 3783.5,
           "h": 3787.4,
           "l": 3773.2,
           "c": 3776.2
         },
         {
           "t": 1796315400,
-          "o": 3776.2,
+          "o": 3775.8,
           "h": 3776.5,
           "l": 3765.0,
           "c": 3767.1
@@ -1660,7 +1674,7 @@
         },
         {
           "t": 1796317200,
-          "o": 3763.5,
+          "o": 3763.8,
           "h": 3769.8,
           "l": 3762.9,
           "c": 3769.4
@@ -1691,14 +1705,14 @@
           "o": 3776.3,
           "h": 3777.4,
           "l": 3767.2,
-          "c": 3768.5
+          "c": 3768.1
         },
         {
           "t": 1796321700,
           "o": 3768.4,
           "h": 3773.5,
           "l": 3763.8,
-          "c": 3771.2
+          "c": 3771.0
         },
         {
           "t": 1796322600,
@@ -1716,10 +1730,10 @@
         },
         {
           "t": 1796324400,
-          "o": 3780.3,
+          "o": 3780.0,
           "h": 3788.9,
           "l": 3779.1,
-          "c": 3784.9
+          "c": 3785.0
         },
         {
           "t": 1796325300,
@@ -1730,7 +1744,7 @@
         },
         {
           "t": 1796326200,
-          "o": 3780.9,
+          "o": 3781.0,
           "h": 3787.3,
           "l": 3778.7,
           "c": 3787.2
@@ -1744,7 +1758,7 @@
         },
         {
           "t": 1796328000,
-          "o": 3781.7,
+          "o": 3781.9,
           "h": 3786.0,
           "l": 3777.8,
           "c": 3779.5
@@ -1758,10 +1772,17 @@
         },
         {
           "t": 1796329800,
-          "o": 3773.5,
+          "o": 3773.3,
           "h": 3775.3,
           "l": 3772.4,
-          "c": 3774.5
+          "c": 3773.2
+        },
+        {
+          "t": 1796330700,
+          "o": 3773.4,
+          "h": 3773.9,
+          "l": 3767.1,
+          "c": 3768.1
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -2460,7 +2481,7 @@
         },
         {
           "t": 1796312700,
-          "o": 106.405,
+          "o": 106.39,
           "h": 106.466,
           "l": 106.369,
           "c": 106.404
@@ -2597,6 +2618,13 @@
           "h": 106.53,
           "l": 106.497,
           "c": 106.526
+        },
+        {
+          "t": 1796330700,
+          "o": 106.523,
+          "h": 106.551,
+          "l": 106.504,
+          "c": 106.543
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -2991,13 +3019,6 @@
         "close": 160.478
       },
       "candles": [
-        {
-          "t": 1796267700,
-          "o": 160.777,
-          "h": 160.865,
-          "l": 160.771,
-          "c": 160.854
-        },
         {
           "t": 1796268600,
           "o": 160.854,
@@ -3480,6 +3501,13 @@
           "h": 160.826,
           "l": 160.769,
           "c": 160.825
+        },
+        {
+          "t": 1796330700,
+          "o": 160.824,
+          "h": 160.875,
+          "l": 160.797,
+          "c": 160.874
         }
       ],
       "id": "USDJPY_202612031031",
