@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FXPulse 15M — Multi-Market Crypto, Forex, Gold & Indices Terminal</title>
+  <title>FXPulse 15M — Multi-Market Crypto, Forex, Gold &amp; Indices Terminal</title>
   <style>
     :root {
       --bg: #070b14;
@@ -15,6 +15,7 @@
       --sell: #ef4444;
       --wait: #f59e0b;
       --accent: #38bdf8;
+      --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; }
@@ -121,6 +122,8 @@
       background: #090f1d; border: 1px solid var(--border); color: #cbd5e1;
     }
     .tag-pill.score { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .tag-pill.warn { color: var(--wait); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); }
+    .tag-pill.exit-rec { color: #f97316; border-color: rgba(249, 115, 22, 0.5); background: rgba(249, 115, 22, 0.12); }
     .badge {
       padding: 5px 12px; border-radius: 8px; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.5px;
     }
@@ -145,6 +148,14 @@
       background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 6px; padding: 5px 8px; color: #e0f2fe;
     }
+    .exit-alert-box {
+      background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 6px; padding: 6px 8px; color: #fed7aa;
+    }
+    .warning-box {
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 6px; padding: 6px 8px; color: #fde68a;
+    }
     .footer-row {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 0.75rem;
       color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; gap: 6px;
@@ -158,9 +169,31 @@
       background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4);
     }
     .status-pill { font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #1e293b; color: #e2e8f0; }
-    .status-pill.TP1, .status-pill.TP2 { background: rgba(16, 185, 129, 0.2); color: var(--buy); }
-    .status-pill.SL { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
-    .status-pill.EXPIRED { background: rgba(245, 158, 11, 0.2); color: var(--wait); }
+    .status-pill.TP1, .status-pill.TP2, .status-pill.TP1_HIT, .status-pill.TP2_HIT { background: rgba(16, 185, 129, 0.2); color: var(--buy); }
+    .status-pill.SL, .status-pill.SL_HIT, .status-pill.STOP { background: rgba(239, 68, 68, 0.2); color: var(--sell); }
+    .status-pill.EXPIRED, .status-pill.TIME_EXIT_RECOMMENDED { background: rgba(245, 158, 11, 0.2); color: var(--wait); }
+    .status-pill.EXIT_RECOMMENDED { background: rgba(249, 115, 22, 0.22); color: #fb923c; }
+
+    /* AI Brain Section */
+    .brain-badge {
+      font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+      background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+    .brain-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .brain-card {
+      background: #090f1d; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .brain-card small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .brain-card b { font-size: 1.05rem; color: #e9d5ff; font-family: ui-monospace, monospace; }
+    .report-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .report-item {
+      background: #090f1d; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; font-size: 0.78rem; color: #cbd5e1;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
@@ -289,6 +322,25 @@
     </div>
 
     <div class="grid" id="signalGrid"></div>
+
+    <!-- FXPULSE AI BRAIN (V1.1 OBSERVE_ONLY) -->
+    <section class="matrix-section" id="aiBrainSection">
+      <div class="panel-header">
+        <h2>FXPULSE AI BRAIN — Self-Learning &amp; Mistake Observer</h2>
+        <span class="brain-badge" id="brainModeBadge">MODE: OBSERVE_ONLY (30-DAY LOCK)</span>
+      </div>
+      <div class="brain-grid">
+        <div class="brain-card"><small>Memorized Signals</small><b id="brainTotalMem">0</b></div>
+        <div class="brain-card"><small>Closed Analyzed</small><b id="brainClosedCount">0</b></div>
+        <div class="brain-card"><small>Mistakes Investigated</small><b id="brainMistakeCount">0</b></div>
+        <div class="brain-card"><small>Missed TP1 / TP2 (24h)</small><b id="brainMissedTp">0 / 0</b></div>
+      </div>
+      <div class="report-list" id="brainReportsList">
+        <div class="report-item" style="color:var(--muted)">
+          AI Brain Observer is recording trade lifecycle, MFE/MAE, and post-exit missed TPs in OBSERVE_ONLY mode.
+        </div>
+      </div>
+    </section>
 
     <!-- 20-Pair Live Market Regime & WAIT Engine Diagnostics -->
     <section class="matrix-section">
@@ -503,7 +555,6 @@
       }));
       candleSeries.setData(formatted);
 
-      // Highlight exact trigger candle with arrow marker
       const triggerTime = s.signal_candle_unix || formatted[formatted.length - 2]?.time;
       if (triggerTime) {
         const isBuy = s.type === "BUY";
@@ -518,7 +569,6 @@
         ]);
       }
 
-      // Price lines for Entry, SL, TP1, TP2
       candleSeries.createPriceLine({ price: Number(s.entry), color: "#38bdf8", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "ENTRY" });
       candleSeries.createPriceLine({ price: Number(s.sl), color: "#ef4444", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "STOP LOSS" });
       candleSeries.createPriceLine({ price: Number(s.tp1), color: "#10b981", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1:2)" });
@@ -544,7 +594,7 @@
 
     function exportSignalsCsv() {
       if (!cachedSignals.length) return;
-      const headers = ["id", "pair", "type", "strategy", "regime", "score", "signal_candle_time", "entry", "sl", "tp1", "tp2", "status", "r_multiple", "created_at", "exit_time"];
+      const headers = ["id", "pair", "type", "strategy", "regime", "score", "signal_candle_time", "entry", "sl", "tp1", "tp2", "status", "r_multiple", "mfe_r", "mae_r", "missed_tp1", "missed_tp2", "created_at", "exit_time"];
       const rows = [headers.join(",")].concat(
         cachedSignals.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","))
       );
@@ -664,7 +714,7 @@
         const list = data.signals || [];
         cachedSignals = list;
         const perf = data.performance || {};
-        const active = list.filter(s => s.status === 'ACTIVE').length;
+        const active = list.filter(s => s.status === 'ACTIVE' || s.status === 'PENDING').length;
         document.getElementById('activeCount').innerText = active;
         document.getElementById('winRateStat').innerText = `${perf.win_rate ?? 0}% (${perf.closed_trades ?? 0} closed)`;
         document.getElementById('pfStat').innerText = `${perf.profit_factor ?? 0} / ${perf.avg_r ?? 0}R`;
@@ -684,7 +734,7 @@
         } else {
           grid.innerHTML = list.slice(0, 18).map((s, idx) => {
             const st = s.status || 'ACTIVE';
-            const stClass = st.includes('TP2') ? 'TP2' : st.includes('TP1') ? 'TP1' : st.includes('SL') || st.includes('STOP') ? 'SL' : st.includes('EXPIRED') ? 'EXPIRED' : '';
+            const stClass = st.replace(/[^A-Z0-9_]/g, '');
             const cat = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].cat) ? PAIR_CONFIG[s.pair].cat : 'FOREX';
             const fmtDist = (raw) => {
               const val = parseFloat(raw) || 0;
@@ -705,6 +755,21 @@
               ? ` (O:${s.signal_candle_ohlc.open} H:${s.signal_candle_ohlc.high} L:${s.signal_candle_ohlc.low} C:${s.signal_candle_ohlc.close})`
               : '';
 
+            const exitDec = s.exit_decision || 'HOLD';
+            const exitReasons = Array.isArray(s.exit_reasons) && s.exit_reasons.length ? s.exit_reasons.join('; ') : '';
+            let exitBannerHtml = '';
+            if (st === 'EXIT_RECOMMENDED' || exitDec === 'EXIT_RECOMMENDED') {
+              exitBannerHtml = `<div class="exit-alert-box"><strong>⚠️ Early Exit Protection:</strong> ${exitReasons || 'Structure / momentum invalidated'}</div>`;
+            } else if (exitDec === 'WARNING') {
+              exitBannerHtml = `<div class="warning-box"><strong>⚡ Weakness Warning:</strong> ${exitReasons || 'Single opposing indicator detected'}</div>`;
+            } else if (st === 'TIME_EXIT_RECOMMENDED') {
+              exitBannerHtml = `<div class="warning-box"><strong>⏱️ 24h Horizon Reached (TIMEOUT):</strong> ${exitReasons || 'Closed at 24h limit'}</div>`;
+            }
+
+            const rMeta = (typeof s.r_multiple === 'number' || typeof s.mfe_r === 'number')
+              ? `<div><strong>R / MFE / MAE:</strong> ${(s.r_multiple ?? 0).toFixed(2)}R • MFE: ${(s.mfe_r ?? 0).toFixed(2)}R • MAE: ${(s.mae_r ?? 0).toFixed(2)}R</div>`
+              : '';
+
             return `
               <div class="card">
                 <div class="card-top">
@@ -715,6 +780,7 @@
                   <span class="tag-pill">${regime}</span>
                   <span class="tag-pill">${strategy}</span>
                   <span class="tag-pill score">Score: ${score}/100</span>
+                  ${exitDec === 'EXIT_RECOMMENDED' ? `<span class="tag-pill exit-rec">EXIT RECOMMENDED</span>` : (exitDec === 'WARNING' ? `<span class="tag-pill warn">WARNING</span>` : '')}
                 </div>
                 <div class="levels">
                   <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY ZONE</span><b>${s.entry}</b></div>
@@ -723,11 +789,13 @@
                   <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
                 </div>
                 <div class="detail-box">
+                  ${exitBannerHtml}
                   <div class="candle-highlight"><strong>🕯️ Signal Candle:</strong> ${candleTime}${ohlcLine}</div>
+                  ${rMeta}
                   <div><strong>Confirmations:</strong> ${confs}</div>
                   <div><strong>Conflicts:</strong> ${conflicts}</div>
                   <div><strong>Invalidation:</strong> ${s.invalidation_reason || ('Break beyond ' + s.sl)}</div>
-                  <div><strong>Source:</strong> ${s.data_source || 'Market Feed'} • <strong>Expires:</strong> ${s.expires_at || '4H'}</div>
+                  <div><strong>Source:</strong> ${s.data_source || 'Market Feed'} • <strong>4h Unfilled Exp:</strong> ${s.expires_at || '4H'}</div>
                 </div>
                 <div class="footer-row">
                   <span>${s.created_at}</span>
@@ -777,13 +845,39 @@
         pushGroup("Pair", perf.by_pair);
         document.getElementById("livePerfBody").innerHTML = liveRows.length
           ? liveRows.join("")
-          : `<tr><td colspan="7" style="color:var(--muted)">No closed live trades recorded yet — unclosed signals are excluded from win/loss metrics.</td></tr>`;
+          : `<tr><td colspan="7" style="color:var(--muted)">No closed live trades recorded yet — unclosed, expired, and timeout signals are excluded from win/loss metrics.</td></tr>`;
       } catch (e) {
         if (!firstChartLoaded) {
           firstChartLoaded = true;
           loadChart("BTC/USD", false);
         }
         console.error(e);
+      }
+    }
+
+    async function loadBrainState() {
+      try {
+        const res = await fetch('./brain_state.json?t=' + Date.now());
+        if (!res.ok) return;
+        const b = await res.json();
+        const m = b.metrics || {};
+        document.getElementById("brainModeBadge").innerText = `MODE: ${b.learning_mode || "OBSERVE_ONLY"}`;
+        document.getElementById("brainTotalMem").innerText = m.total_memorized ?? 0;
+        document.getElementById("brainClosedCount").innerText = m.closed_analyzed ?? 0;
+        document.getElementById("brainMistakeCount").innerText = m.mistakes_investigated ?? 0;
+        document.getElementById("brainMissedTp").innerText = `${m.missed_tp1_count ?? 0} / ${m.missed_tp2_count ?? 0}`;
+
+        const reports = b.recent_reports || [];
+        if (reports.length) {
+          document.getElementById("brainReportsList").innerHTML = reports.slice().reverse().map(r => `
+            <div class="report-item">
+              <span><strong>[${r.outcome_category}]</strong> ${r.summary || r.signal_id}</span>
+              <span style="color:var(--muted)">${r.created_at || ""}</span>
+            </div>
+          `).join("");
+        }
+      } catch (e) {
+        console.debug("Brain state pending:", e);
       }
     }
 
@@ -828,8 +922,12 @@
     recalcRisk();
     renderPairTabs();
     loadSignals();
+    loadBrainState();
     loadBacktestReport();
-    setInterval(loadSignals, 60000);
+    setInterval(() => {
+      loadSignals();
+      loadBrainState();
+    }, 60000);
   </script>
 
   <!-- Adsterra Social Bar -->
