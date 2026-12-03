@@ -1,6 +1,6 @@
 {
   "engine_version": "V1.0-Audit",
-  "updated_at": "2026-12-03 01:30 UTC",
+  "updated_at": "2026-12-03 01:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.096,
@@ -235,8 +235,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 59161.51, awaiting body-close CHoCH above 59307.39"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "ETH/USD",
@@ -244,17 +244,17 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 1655.05, awaiting body-close CHoCH above 1661.47"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
-      "decision": "WAIT",
+      "decision": "SELL",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 55,
-      "wait_reason": "Rejected: Entry extension 1.1x ATR exceeds 1.0x ATR limit"
+      "score": 87,
+      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (6 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (70.8-72.13)"
     },
     {
       "pair": "XRP/USD",
@@ -271,8 +271,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Liquidity swept below 559.59, awaiting body-close CHoCH above 561.72"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
     },
     {
       "pair": "XAU/USD",
@@ -281,16 +281,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.2, ATR 0.97x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 1.01x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window (no chasing)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.92x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -317,7 +317,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Entry extended 1.75x ATR from Active FVG (1.0835-1.0839) (> 1.0x ATR limit)"
+      "wait_reason": "Entry extended 0.97x ATR from Active FVG (1.0833-1.0837) (> 1.0x ATR limit)"
     },
     {
       "pair": "GBP/USD",
@@ -326,7 +326,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Entry extended 2.4x ATR from Active FVG (1.3005-1.3008) (> 1.0x ATR limit)"
+      "wait_reason": "Entry extended 1.41x ATR from Active FVG (1.2999-1.3005) (> 1.0x ATR limit)"
     },
     {
       "pair": "USD/JPY",
@@ -335,16 +335,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 37.6, ATR 0.67x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 36.6, ATR 0.69x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.7, ATR 0.89x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -398,19 +398,318 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.9, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 29.7, ATR 0.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting closed-candle sweep/retest within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 0.86x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
+    {
+      "engine_version": "V1.0-Audit",
+      "pair": "SOL/USD",
+      "category": "CRYPTO",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "strategy": "Strategy A: Trend Continuation",
+      "regime": "Trending Market",
+      "score": 87,
+      "confidence": 87,
+      "ref_close": 71.35,
+      "entry": 71.318,
+      "sl": 72.975,
+      "pips_sl": 1.657,
+      "tp1": 68.004,
+      "pips_tp1": 3.314,
+      "tp2": 66.347,
+      "rr_ratio": "1:2",
+      "atr_closed": 0.367,
+      "entry_extension_atr": 0.31,
+      "execution_cost_model": "0.05% Spread + 0.04% Slip + 0.08% Comm",
+      "reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (6 bars ago) + Pullback + Closed 4H & 1H Macro Trend Aligned + Pullback into Unmitigated Active FVG (70.8-72.13)",
+      "confirmations": [
+        "Body-Close SELL BOS (6 bars ago) + Pullback",
+        "Closed 4H & 1H Macro Trend Aligned",
+        "Pullback into Unmitigated Active FVG (70.8-72.13)",
+        "Internal Buy-Side Liquidity Swept",
+        "Above-Average Closed-Candle Volume",
+        "Aligned with Closed BTC Bias (SELL)"
+      ],
+      "conflicts": [
+        "Downward momentum confirmation mild"
+      ],
+      "invalidation_price": 72.975,
+      "invalidation_reason": "15M candle close above LH (72.975)",
+      "data_source": "Yahoo Finance Feed (SOL-USD)",
+      "session": "24/7 Global Crypto",
+      "signal_candle_time": "2026-12-03 01:30 UTC",
+      "signal_candle_unix": 1796261400,
+      "signal_candle_ohlc": {
+        "open": 71.06,
+        "high": 71.36,
+        "low": 71.05,
+        "close": 71.35
+      },
+      "candles": [
+        {
+          "t": 1796222700,
+          "o": 71.91,
+          "h": 72.48,
+          "l": 71.84,
+          "c": 72.18
+        },
+        {
+          "t": 1796223600,
+          "o": 72.15,
+          "h": 72.16,
+          "l": 71.76,
+          "c": 71.8
+        },
+        {
+          "t": 1796224500,
+          "o": 71.79,
+          "h": 71.99,
+          "l": 71.73,
+          "c": 71.8
+        },
+        {
+          "t": 1796225400,
+          "o": 71.82,
+          "h": 71.99,
+          "l": 71.63,
+          "c": 71.75
+        },
+        {
+          "t": 1796226300,
+          "o": 71.75,
+          "h": 72.21,
+          "l": 71.75,
+          "c": 72.16
+        },
+        {
+          "t": 1796227200,
+          "o": 72.19,
+          "h": 72.35,
+          "l": 72.03,
+          "c": 72.19
+        },
+        {
+          "t": 1796228100,
+          "o": 72.17,
+          "h": 72.31,
+          "l": 71.89,
+          "c": 72.02
+        },
+        {
+          "t": 1796229000,
+          "o": 72.0,
+          "h": 72.26,
+          "l": 71.88,
+          "c": 72.23
+        },
+        {
+          "t": 1796229900,
+          "o": 72.22,
+          "h": 72.81,
+          "l": 72.22,
+          "c": 72.42
+        },
+        {
+          "t": 1796230800,
+          "o": 72.43,
+          "h": 72.45,
+          "l": 72.0,
+          "c": 72.03
+        },
+        {
+          "t": 1796231700,
+          "o": 72.05,
+          "h": 72.19,
+          "l": 72.01,
+          "c": 72.19
+        },
+        {
+          "t": 1796232600,
+          "o": 72.18,
+          "h": 72.3,
+          "l": 72.07,
+          "c": 72.18
+        },
+        {
+          "t": 1796233500,
+          "o": 72.19,
+          "h": 72.23,
+          "l": 72.05,
+          "c": 72.05
+        },
+        {
+          "t": 1796234400,
+          "o": 72.05,
+          "h": 72.09,
+          "l": 72.0,
+          "c": 72.01
+        },
+        {
+          "t": 1796235300,
+          "o": 72.0,
+          "h": 72.16,
+          "l": 71.88,
+          "c": 71.92
+        },
+        {
+          "t": 1796236200,
+          "o": 71.9,
+          "h": 71.94,
+          "l": 71.76,
+          "c": 71.8
+        },
+        {
+          "t": 1796237100,
+          "o": 71.82,
+          "h": 72.01,
+          "l": 71.74,
+          "c": 71.94
+        },
+        {
+          "t": 1796238000,
+          "o": 71.95,
+          "h": 72.47,
+          "l": 71.95,
+          "c": 72.47
+        },
+        {
+          "t": 1796238900,
+          "o": 72.46,
+          "h": 72.62,
+          "l": 72.44,
+          "c": 72.56
+        },
+        {
+          "t": 1796239800,
+          "o": 72.56,
+          "h": 72.68,
+          "l": 72.5,
+          "c": 72.62
+        },
+        {
+          "t": 1796240700,
+          "o": 72.62,
+          "h": 72.77,
+          "l": 72.58,
+          "c": 72.66
+        },
+        {
+          "t": 1796241600,
+          "o": 72.66,
+          "h": 72.7,
+          "l": 72.48,
+          "c": 72.58
+        },
+        {
+          "t": 1796242500,
+          "o": 72.57,
+          "h": 72.81,
+          "l": 72.54,
+          "c": 72.72
+        },
+        {
+          "t": 1796243400,
+          "o": 72.72,
+          "h": 72.75,
+          "l": 72.56,
+          "c": 72.57
+        },
+        {
+          "t": 1796244300,
+          "o": 72.58,
+          "h": 72.71,
+          "l": 72.38,
+          "c": 72.41
+        },
+        {
+          "t": 1796245200,
+          "o": 72.46,
+          "h": 72.46,
+          "l": 72.15,
+          "c": 72.27
+        },
+        {
+          "t": 1796246100,
+          "o": 72.26,
+          "h": 72.31,
+          "l": 72.11,
+          "c": 72.16
+        },
+        {
+          "t": 1796247000,
+          "o": 72.17,
+          "h": 72.17,
+          "l": 72.13,
+          "c": 72.16
+        },
+        {
+          "t": 1796256000,
+          "o": 70.48,
+          "h": 70.58,
+          "l": 70.33,
+          "c": 70.33
+        },
+        {
+          "t": 1796256900,
+          "o": 70.36,
+          "h": 70.8,
+          "l": 70.35,
+          "c": 70.76
+        },
+        {
+          "t": 1796257800,
+          "o": 70.78,
+          "h": 70.86,
+          "l": 70.69,
+          "c": 70.81
+        },
+        {
+          "t": 1796258700,
+          "o": 70.8,
+          "h": 70.95,
+          "l": 70.79,
+          "c": 70.88
+        },
+        {
+          "t": 1796259600,
+          "o": 70.9,
+          "h": 71.04,
+          "l": 70.77,
+          "c": 70.77
+        },
+        {
+          "t": 1796260500,
+          "o": 70.76,
+          "h": 71.12,
+          "l": 70.75,
+          "c": 71.07
+        },
+        {
+          "t": 1796261400,
+          "o": 71.06,
+          "h": 71.36,
+          "l": 71.05,
+          "c": 71.35
+        }
+      ],
+      "id": "SOLUSD_202612030145",
+      "created_at": "2026-12-03 01:45 UTC",
+      "expires_at": "2026-12-03 05:45 UTC",
+      "status": "ACTIVE",
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+    },
     {
       "engine_version": "V1.0-Audit",
       "pair": "XAU/USD",
