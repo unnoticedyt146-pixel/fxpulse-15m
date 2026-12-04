@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-04 12:00 UTC",
+  "updated_at": "2026-12-04 12:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.099,
@@ -344,7 +344,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 37.7, ATR 0.7x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 35.3, ATR 0.68x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -353,7 +353,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 43.1, ATR 0.58x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 40.1, ATR 0.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -380,7 +380,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 17.6, ATR 1.59x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 16.4, ATR 1.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
@@ -395,19 +395,19 @@
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 0.9x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 41.1, ATR 1.08x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -422,10 +422,10 @@
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.0, ATR 1.09x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -440,10 +440,10 @@
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 30.4, ATR 1.16x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "NZD/USD",
@@ -452,16 +452,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 25.6, ATR 1.17x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 23.8, ATR 1.18x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 37.1, ATR 1.45x) \u2014 awaiting clear regime"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "AUD/JPY",
@@ -470,7 +470,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 37.4, ATR 0.88x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 35.5, ATR 0.86x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -879,6 +879,13 @@
           "h": 105.822,
           "l": 105.739,
           "c": 105.809
+        },
+        {
+          "t": 1796385600,
+          "o": 105.815,
+          "h": 105.861,
+          "l": 105.804,
+          "c": 105.843
         }
       ],
       "id": "AUDJPY_202612041016",
@@ -889,7 +896,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": -0.43,
+      "mae_r": -0.504,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -1315,6 +1322,13 @@
           "h": 0.53749,
           "l": 0.53717,
           "c": 0.53749
+        },
+        {
+          "t": 1796385600,
+          "o": 0.53763,
+          "h": 0.53763,
+          "l": 0.53737,
+          "c": 0.53737
         }
       ],
       "id": "NZDUSD_202612041001",
@@ -1325,7 +1339,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.006,
-      "mae_r": -0.37,
+      "mae_r": -0.43,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -1790,6 +1804,13 @@
           "h": 1.4286,
           "l": 1.4277,
           "c": 1.4282
+        },
+        {
+          "t": 1796385600,
+          "o": 1.4283,
+          "h": 1.4283,
+          "l": 1.4271,
+          "c": 1.4275
         }
       ],
       "id": "USDCAD_202612040831",
@@ -2463,13 +2484,6 @@
       },
       "candles": [
         {
-          "t": 1796322600,
-          "o": 208.519,
-          "h": 208.546,
-          "l": 208.489,
-          "c": 208.506
-        },
-        {
           "t": 1796323500,
           "o": 208.506,
           "h": 208.546,
@@ -2951,6 +2965,13 @@
           "h": 208.542,
           "l": 208.467,
           "c": 208.518
+        },
+        {
+          "t": 1796385600,
+          "o": 208.514,
+          "h": 208.647,
+          "l": 208.51,
+          "c": 208.628
         }
       ],
       "id": "GBPJPY_202612040245",
@@ -2961,7 +2982,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 1.373,
-      "mae_r": -0.135,
+      "mae_r": -0.332,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -3083,13 +3104,6 @@
         "close": 0.6626
       },
       "candles": [
-        {
-          "t": 1796322600,
-          "o": 0.66238,
-          "h": 0.6626,
-          "l": 0.6623,
-          "c": 0.6626
-        },
         {
           "t": 1796323500,
           "o": 0.66247,
@@ -3572,6 +3586,13 @@
           "h": 0.6572,
           "l": 0.6569,
           "c": 0.65712
+        },
+        {
+          "t": 1796385600,
+          "o": 0.65733,
+          "h": 0.65742,
+          "l": 0.65725,
+          "c": 0.65733
         }
       ],
       "id": "AUDUSD_202612040130",
@@ -3640,13 +3661,6 @@
         "close": 0.85181
       },
       "candles": [
-        {
-          "t": 1796322600,
-          "o": 0.85222,
-          "h": 0.8524,
-          "l": 0.85199,
-          "c": 0.85212
-        },
         {
           "t": 1796323500,
           "o": 0.85212,
@@ -4129,6 +4143,13 @@
           "h": 0.85363,
           "l": 0.85323,
           "c": 0.85334
+        },
+        {
+          "t": 1796385600,
+          "o": 0.85334,
+          "h": 0.8538,
+          "l": 0.85325,
+          "c": 0.85351
         }
       ],
       "id": "USDCHF_202612031701",
@@ -4198,13 +4219,6 @@
         "close": 160.865
       },
       "candles": [
-        {
-          "t": 1796322600,
-          "o": 160.81,
-          "h": 160.827,
-          "l": 160.776,
-          "c": 160.8
-        },
         {
           "t": 1796323500,
           "o": 160.805,
@@ -4687,6 +4701,13 @@
           "h": 161.078,
           "l": 161.031,
           "c": 161.074
+        },
+        {
+          "t": 1796385600,
+          "o": 161.071,
+          "h": 161.081,
+          "l": 161.032,
+          "c": 161.055
         }
       ],
       "id": "USDJPY_202612031701",
@@ -4757,13 +4778,6 @@
         "close": 3776.3
       },
       "candles": [
-        {
-          "t": 1796319000,
-          "o": 3766.8,
-          "h": 3774.1,
-          "l": 3765.6,
-          "c": 3773.0
-        },
         {
           "t": 1796319900,
           "o": 3773.2,
@@ -5243,9 +5257,16 @@
         {
           "t": 1796384700,
           "o": 3679.9,
-          "h": 3680.7,
+          "h": 3680.8,
           "l": 3677.4,
-          "c": 3678.1
+          "c": 3679.2
+        },
+        {
+          "t": 1796385600,
+          "o": 3679.2,
+          "h": 3681.9,
+          "l": 3678.7,
+          "c": 3680.0
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -5620,13 +5641,6 @@
         "close": 106.059
       },
       "candles": [
-        {
-          "t": 1796322600,
-          "o": 106.472,
-          "h": 106.518,
-          "l": 106.459,
-          "c": 106.501
-        },
         {
           "t": 1796323500,
           "o": 106.498,
@@ -6109,6 +6123,13 @@
           "h": 105.822,
           "l": 105.739,
           "c": 105.809
+        },
+        {
+          "t": 1796385600,
+          "o": 105.815,
+          "h": 105.861,
+          "l": 105.804,
+          "c": 105.843
         }
       ],
       "id": "AUDJPY_202612031300",
