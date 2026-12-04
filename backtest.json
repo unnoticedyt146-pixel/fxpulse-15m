@@ -1,70 +1,70 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-03 18:50 UTC",
+  "generated_at": "2026-12-04 00:07 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 120,
-      "timeouts": 3,
-      "win_rate": 28.3,
-      "profit_factor": 1.03,
-      "expectancy": 0.01,
-      "max_drawdown_r": 12.78
+      "trades": 116,
+      "timeouts": 4,
+      "win_rate": 28.4,
+      "profit_factor": 0.99,
+      "expectancy": -0.0,
+      "max_drawdown_r": 12.26
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 116,
-      "timeouts": 7,
-      "win_rate": 29.3,
-      "profit_factor": 1.07,
+      "trades": 114,
+      "timeouts": 6,
+      "win_rate": 29.8,
+      "profit_factor": 1.08,
       "expectancy": 0.02,
-      "max_drawdown_r": 13.37
+      "max_drawdown_r": 9.73
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 119,
-      "timeouts": 4,
-      "win_rate": 27.7,
-      "profit_factor": 0.6,
-      "expectancy": -0.12,
-      "max_drawdown_r": 14.94
+      "trades": 115,
+      "timeouts": 5,
+      "win_rate": 29.6,
+      "profit_factor": 0.71,
+      "expectancy": -0.08,
+      "max_drawdown_r": 12.73
     }
   ],
   "by_strategy": [
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 227,
+        "trades": 218,
         "timeouts": 8,
-        "win_rate": 30.4,
-        "profit_factor": 1.21,
-        "expectancy": 0.04,
+        "win_rate": 31.7,
+        "profit_factor": 1.33,
+        "expectancy": 0.07,
         "max_drawdown_r": 9.54
       },
       "out_of_sample": {
-        "trades": 101,
-        "timeouts": 4,
-        "win_rate": 30.7,
-        "profit_factor": 0.9,
-        "expectancy": -0.02,
-        "max_drawdown_r": 7.69
+        "trades": 97,
+        "timeouts": 5,
+        "win_rate": 29.9,
+        "profit_factor": 0.84,
+        "expectancy": -0.04,
+        "max_drawdown_r": 7.9
       }
     },
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 88,
-        "timeouts": 1,
-        "win_rate": 15.9,
-        "profit_factor": 0.29,
-        "expectancy": -0.27,
-        "max_drawdown_r": 24.43
+        "trades": 86,
+        "timeouts": 2,
+        "win_rate": 15.1,
+        "profit_factor": 0.28,
+        "expectancy": -0.28,
+        "max_drawdown_r": 24.35
       },
       "out_of_sample": {
         "trades": 32,
-        "timeouts": 1,
+        "timeouts": 0,
         "win_rate": 18.8,
         "profit_factor": 0.39,
         "expectancy": -0.23,
@@ -95,12 +95,12 @@
     {
       "pair": "XAU/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 7,
+      "oos_setups": 8,
       "oos_timeouts": 1,
-      "oos_win_rate": 28.6,
+      "oos_win_rate": 25.0,
       "oos_profit_factor": 0.05,
-      "oos_expectancy_r": -0.2,
-      "oos_max_dd_r": 1.43
+      "oos_expectancy_r": -0.21,
+      "oos_max_dd_r": 1.64
     },
     {
       "pair": "XAG/USD",
@@ -115,12 +115,12 @@
     {
       "pair": "NAS100",
       "spread_slippage_model": "Index Spread (1.0x) + Slip + Comm",
-      "oos_setups": 3,
-      "oos_timeouts": 0,
-      "oos_win_rate": 33.3,
-      "oos_profit_factor": 5.48,
-      "oos_expectancy_r": 0.55,
-      "oos_max_dd_r": 0.36
+      "oos_setups": 2,
+      "oos_timeouts": 1,
+      "oos_win_rate": 50.0,
+      "oos_profit_factor": 11.05,
+      "oos_expectancy_r": 0.91,
+      "oos_max_dd_r": 0.18
     },
     {
       "pair": "US30",
@@ -145,10 +145,10 @@
     {
       "pair": "GBP/USD",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 13,
+      "oos_setups": 12,
       "oos_timeouts": 0,
-      "oos_win_rate": 53.8,
-      "oos_profit_factor": 1.52,
+      "oos_win_rate": 50.0,
+      "oos_profit_factor": 1.49,
       "oos_expectancy_r": 0.08,
       "oos_max_dd_r": 1.88
     },
@@ -165,21 +165,21 @@
     {
       "pair": "AUD/USD",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 13,
+      "oos_setups": 12,
       "oos_timeouts": 0,
-      "oos_win_rate": 38.5,
-      "oos_profit_factor": 1.24,
-      "oos_expectancy_r": 0.05,
+      "oos_win_rate": 41.7,
+      "oos_profit_factor": 1.31,
+      "oos_expectancy_r": 0.07,
       "oos_max_dd_r": 1.46
     },
     {
       "pair": "USD/CAD",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 8,
+      "oos_setups": 7,
       "oos_timeouts": 1,
-      "oos_win_rate": 12.5,
-      "oos_profit_factor": 0.42,
-      "oos_expectancy_r": -0.16,
+      "oos_win_rate": 14.3,
+      "oos_profit_factor": 0.51,
+      "oos_expectancy_r": -0.13,
       "oos_max_dd_r": 1.82
     },
     {
@@ -205,12 +205,12 @@
     {
       "pair": "USD/CHF",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 14,
+      "oos_setups": 13,
       "oos_timeouts": 0,
-      "oos_win_rate": 14.3,
-      "oos_profit_factor": 0.14,
-      "oos_expectancy_r": -0.29,
-      "oos_max_dd_r": 4.0
+      "oos_win_rate": 15.4,
+      "oos_profit_factor": 0.15,
+      "oos_expectancy_r": -0.28,
+      "oos_max_dd_r": 3.7
     },
     {
       "pair": "NZD/USD",
@@ -235,12 +235,12 @@
     {
       "pair": "AUD/JPY",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 13,
+      "oos_setups": 12,
       "oos_timeouts": 0,
-      "oos_win_rate": 15.4,
-      "oos_profit_factor": 0.08,
-      "oos_expectancy_r": -0.29,
-      "oos_max_dd_r": 3.82
+      "oos_win_rate": 16.7,
+      "oos_profit_factor": 0.09,
+      "oos_expectancy_r": -0.32,
+      "oos_max_dd_r": 3.78
     }
   ]
 }
