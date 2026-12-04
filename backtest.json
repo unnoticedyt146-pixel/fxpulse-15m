@@ -1,34 +1,34 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-04 00:52 UTC",
+  "generated_at": "2026-12-04 06:08 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 116,
-      "timeouts": 4,
-      "win_rate": 28.4,
-      "profit_factor": 0.99,
-      "expectancy": -0.0,
+      "trades": 115,
+      "timeouts": 5,
+      "win_rate": 28.7,
+      "profit_factor": 1.01,
+      "expectancy": 0.0,
       "max_drawdown_r": 12.26
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 114,
-      "timeouts": 6,
-      "win_rate": 29.8,
-      "profit_factor": 1.08,
-      "expectancy": 0.02,
-      "max_drawdown_r": 9.73
+      "trades": 115,
+      "timeouts": 5,
+      "win_rate": 30.4,
+      "profit_factor": 1.06,
+      "expectancy": 0.01,
+      "max_drawdown_r": 9.57
     },
     {
       "window": "WF-OOS Fold 3",
       "trades": 115,
       "timeouts": 5,
       "win_rate": 29.6,
-      "profit_factor": 0.71,
-      "expectancy": -0.08,
+      "profit_factor": 0.74,
+      "expectancy": -0.07,
       "max_drawdown_r": 12.73
     }
   ],
@@ -36,18 +36,18 @@
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 218,
-        "timeouts": 8,
-        "win_rate": 31.7,
-        "profit_factor": 1.33,
+        "trades": 219,
+        "timeouts": 9,
+        "win_rate": 32.0,
+        "profit_factor": 1.37,
         "expectancy": 0.07,
         "max_drawdown_r": 9.54
       },
       "out_of_sample": {
-        "trades": 97,
-        "timeouts": 5,
-        "win_rate": 29.9,
-        "profit_factor": 0.84,
+        "trades": 98,
+        "timeouts": 4,
+        "win_rate": 29.6,
+        "profit_factor": 0.82,
         "expectancy": -0.04,
         "max_drawdown_r": 7.9
       }
@@ -55,12 +55,12 @@
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 86,
+        "trades": 85,
         "timeouts": 2,
-        "win_rate": 15.1,
+        "win_rate": 14.1,
         "profit_factor": 0.28,
-        "expectancy": -0.28,
-        "max_drawdown_r": 24.35
+        "expectancy": -0.29,
+        "max_drawdown_r": 24.37
       },
       "out_of_sample": {
         "trades": 32,
@@ -95,12 +95,12 @@
     {
       "pair": "XAU/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 8,
+      "oos_setups": 7,
       "oos_timeouts": 1,
-      "oos_win_rate": 25.0,
+      "oos_win_rate": 28.6,
       "oos_profit_factor": 0.05,
       "oos_expectancy_r": -0.21,
-      "oos_max_dd_r": 1.64
+      "oos_max_dd_r": 1.51
     },
     {
       "pair": "XAG/USD",
@@ -137,19 +137,19 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 14,
       "oos_timeouts": 0,
-      "oos_win_rate": 28.6,
-      "oos_profit_factor": 0.74,
-      "oos_expectancy_r": -0.07,
+      "oos_win_rate": 35.7,
+      "oos_profit_factor": 1.03,
+      "oos_expectancy_r": 0.01,
       "oos_max_dd_r": 2.34
     },
     {
       "pair": "GBP/USD",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 12,
+      "oos_setups": 13,
       "oos_timeouts": 0,
-      "oos_win_rate": 50.0,
-      "oos_profit_factor": 1.49,
-      "oos_expectancy_r": 0.08,
+      "oos_win_rate": 53.8,
+      "oos_profit_factor": 1.99,
+      "oos_expectancy_r": 0.14,
       "oos_max_dd_r": 1.88
     },
     {
@@ -217,9 +217,9 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 14,
       "oos_timeouts": 0,
-      "oos_win_rate": 35.7,
-      "oos_profit_factor": 1.36,
-      "oos_expectancy_r": 0.09,
+      "oos_win_rate": 28.6,
+      "oos_profit_factor": 1.31,
+      "oos_expectancy_r": 0.08,
       "oos_max_dd_r": 1.37
     },
     {
