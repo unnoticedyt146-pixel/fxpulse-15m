@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-04 09:45 UTC",
+  "updated_at": "2026-12-04 10:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.27,
-    "EUR": 0.017,
-    "GBP": -0.165,
-    "JPY": 0.037,
-    "AUD": -0.377,
-    "CAD": -0.118,
-    "CHF": -0.311,
-    "NZD": -0.414
+    "USD": 0.3,
+    "EUR": 0.072,
+    "GBP": -0.178,
+    "JPY": 0.094,
+    "AUD": -0.607,
+    "CAD": -0.147,
+    "CHF": -0.301,
+    "NZD": -0.499
   },
   "performance": {
     "closed_trades": 30,
@@ -370,16 +370,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 16.5, ATR 1.68x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 16.3, ATR 1.7x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 2.02x ATR from Active FVG (1.2937-1.2946) (> 1.0x ATR)"
     },
     {
       "pair": "USD/JPY",
@@ -388,7 +388,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 1.05x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.4, ATR 1.03x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -397,7 +397,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 2.8x ATR from Active FVG (0.65759-0.65776) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 2.15x ATR from Active FVG (0.65686-0.65764) (> 1.0x ATR)"
     },
     {
       "pair": "USD/CAD",
@@ -433,10 +433,19 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 0.91x ATR from Active FVG (0.85302-0.85333) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 0.86x ATR from Active FVG (0.85302-0.85333) (> 1.0x ATR)"
     },
     {
       "pair": "NZD/USD",
+      "category": "FOREX",
+      "decision": "SELL",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 82,
+      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (1 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+    },
+    {
+      "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
       "regime": "Breakout Market",
@@ -445,25 +454,388 @@
       "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
-      "pair": "EUR/GBP",
-      "category": "FOREX",
-      "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
-    },
-    {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 1.45x ATR from Active FVG (105.797-105.85) (> 1.0x ATR)"
     }
   ],
   "signals": [
+    {
+      "engine_version": "V1.2-Adaptive",
+      "pair": "NZD/USD",
+      "category": "FOREX",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "setup_tier": "VALID_SETUP",
+      "wait_reason": "",
+      "strategy": "Strategy A: Trend Continuation",
+      "regime": "Trending Market",
+      "score": 82,
+      "confidence": 82,
+      "evidence_breakdown": {
+        "trend": {
+          "status": "PASS",
+          "pts": 20,
+          "max": 20
+        },
+        "structure_bos": {
+          "status": "PASS",
+          "pts": 15,
+          "max": 15
+        },
+        "liquidity": {
+          "status": "NOT_REQUIRED",
+          "pts": 0,
+          "max": 10
+        },
+        "fvg_pullback": {
+          "status": "PASS",
+          "pts": 15,
+          "max": 15
+        },
+        "momentum_volume": {
+          "status": "PARTIAL",
+          "pts": 6,
+          "max": 10
+        },
+        "regime_vol": {
+          "status": "PASS",
+          "pts": 10,
+          "max": 10
+        },
+        "sr_context": {
+          "status": "PARTIAL",
+          "pts": 6,
+          "max": 10
+        },
+        "session_context": {
+          "status": "PASS",
+          "pts": 5,
+          "max": 5
+        },
+        "execution_quality": {
+          "status": "PASS",
+          "pts": 5,
+          "max": 5
+        }
+      },
+      "mandatory_checks": {
+        "closed_candle": true,
+        "session_liquidity": true,
+        "news_safety": true,
+        "exposure_limit": true,
+        "spread_limit": true,
+        "risk_reward": true
+      },
+      "htf_liquidity_map": {
+        "h1_high": 0.5413013100624084,
+        "h1_low": 0.5363655686378479,
+        "h4_high": 0.5437442064285278,
+        "h4_low": 0.5374610424041748,
+        "nearest_resistance": 0.5413013100624084,
+        "nearest_support": 0.5374610424041748
+      },
+      "ref_close": 0.53671,
+      "entry": 0.53661,
+      "sl": 0.53899,
+      "pips_sl": 0.00238,
+      "tp1": 0.53185,
+      "pips_tp1": 0.00476,
+      "tp2": 0.52947,
+      "rr_ratio": "1:2",
+      "atr_closed": 0.00044,
+      "entry_extension_atr": 0.45,
+      "execution_cost_model": "FX Spread (1.0x) + Slip + Comm",
+      "reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (1 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation",
+      "confirmations": [
+        "Body-Close SELL BOS (1 bars ago) + Pullback",
+        "4H & 1H Trend Direction Aligned",
+        "Liquidity Sweep not required in Trend Continuation",
+        "Pullback into Active FVG (0.53671-0.53711)",
+        "Relative Strength Supports SELL (NZD vs USD)"
+      ],
+      "conflicts": [
+        "Downward momentum confirmation mild",
+        "Nearby HTF support limits target space"
+      ],
+      "invalidation_price": 0.53899,
+      "invalidation_reason": "15M candle close above LH (0.53899)",
+      "data_source": "Yahoo Finance Feed (NZDUSD=X)",
+      "session": "London Session",
+      "signal_candle_time": "2026-12-04 09:45 UTC",
+      "signal_candle_unix": 1796377500,
+      "signal_candle_ohlc": {
+        "open": 0.53637,
+        "high": 0.53671,
+        "low": 0.53637,
+        "close": 0.53671
+      },
+      "candles": [
+        {
+          "t": 1796346900,
+          "o": 0.53882,
+          "h": 0.53911,
+          "l": 0.53879,
+          "c": 0.53911
+        },
+        {
+          "t": 1796347800,
+          "o": 0.53914,
+          "h": 0.53949,
+          "l": 0.53914,
+          "c": 0.53949
+        },
+        {
+          "t": 1796348700,
+          "o": 0.53943,
+          "h": 0.53964,
+          "l": 0.53943,
+          "c": 0.53958
+        },
+        {
+          "t": 1796349600,
+          "o": 0.53949,
+          "h": 0.53958,
+          "l": 0.53923,
+          "c": 0.5394
+        },
+        {
+          "t": 1796350500,
+          "o": 0.53958,
+          "h": 0.53958,
+          "l": 0.539,
+          "c": 0.53917
+        },
+        {
+          "t": 1796351400,
+          "o": 0.53905,
+          "h": 0.53905,
+          "l": 0.53888,
+          "c": 0.53903
+        },
+        {
+          "t": 1796352300,
+          "o": 0.53891,
+          "h": 0.53891,
+          "l": 0.53859,
+          "c": 0.53859
+        },
+        {
+          "t": 1796353200,
+          "o": 0.5385,
+          "h": 0.53874,
+          "l": 0.5385,
+          "c": 0.53868
+        },
+        {
+          "t": 1796354100,
+          "o": 0.53885,
+          "h": 0.53891,
+          "l": 0.53879,
+          "c": 0.53885
+        },
+        {
+          "t": 1796355000,
+          "o": 0.53914,
+          "h": 0.53946,
+          "l": 0.53911,
+          "c": 0.53946
+        },
+        {
+          "t": 1796355900,
+          "o": 0.53932,
+          "h": 0.53935,
+          "l": 0.53911,
+          "c": 0.53929
+        },
+        {
+          "t": 1796356800,
+          "o": 0.53932,
+          "h": 0.53952,
+          "l": 0.53932,
+          "c": 0.53935
+        },
+        {
+          "t": 1796357700,
+          "o": 0.53923,
+          "h": 0.53929,
+          "l": 0.53914,
+          "c": 0.53929
+        },
+        {
+          "t": 1796358600,
+          "o": 0.53917,
+          "h": 0.53943,
+          "l": 0.53914,
+          "c": 0.53943
+        },
+        {
+          "t": 1796359500,
+          "o": 0.53943,
+          "h": 0.53958,
+          "l": 0.53932,
+          "c": 0.5394
+        },
+        {
+          "t": 1796360400,
+          "o": 0.53935,
+          "h": 0.53937,
+          "l": 0.53929,
+          "c": 0.53929
+        },
+        {
+          "t": 1796361300,
+          "o": 0.5392,
+          "h": 0.5392,
+          "l": 0.53905,
+          "c": 0.53914
+        },
+        {
+          "t": 1796362200,
+          "o": 0.53914,
+          "h": 0.53914,
+          "l": 0.53856,
+          "c": 0.53865
+        },
+        {
+          "t": 1796363100,
+          "o": 0.53876,
+          "h": 0.53879,
+          "l": 0.53868,
+          "c": 0.53868
+        },
+        {
+          "t": 1796364000,
+          "o": 0.53856,
+          "h": 0.53859,
+          "l": 0.53847,
+          "c": 0.53853
+        },
+        {
+          "t": 1796364900,
+          "o": 0.53856,
+          "h": 0.53856,
+          "l": 0.53839,
+          "c": 0.53844
+        },
+        {
+          "t": 1796365800,
+          "o": 0.53816,
+          "h": 0.53868,
+          "l": 0.53816,
+          "c": 0.53868
+        },
+        {
+          "t": 1796366700,
+          "o": 0.53871,
+          "h": 0.53879,
+          "l": 0.53833,
+          "c": 0.53833
+        },
+        {
+          "t": 1796367600,
+          "o": 0.53821,
+          "h": 0.5383,
+          "l": 0.53781,
+          "c": 0.53781
+        },
+        {
+          "t": 1796368500,
+          "o": 0.53775,
+          "h": 0.53775,
+          "l": 0.53752,
+          "c": 0.53758
+        },
+        {
+          "t": 1796369400,
+          "o": 0.53746,
+          "h": 0.53781,
+          "l": 0.53746,
+          "c": 0.53755
+        },
+        {
+          "t": 1796370300,
+          "o": 0.53755,
+          "h": 0.53772,
+          "l": 0.53752,
+          "c": 0.53755
+        },
+        {
+          "t": 1796371200,
+          "o": 0.53746,
+          "h": 0.53755,
+          "l": 0.5374,
+          "c": 0.5374
+        },
+        {
+          "t": 1796372100,
+          "o": 0.53746,
+          "h": 0.53824,
+          "l": 0.53746,
+          "c": 0.53824
+        },
+        {
+          "t": 1796373000,
+          "o": 0.5381,
+          "h": 0.53816,
+          "l": 0.5381,
+          "c": 0.5381
+        },
+        {
+          "t": 1796373900,
+          "o": 0.53807,
+          "h": 0.53807,
+          "l": 0.53706,
+          "c": 0.53706
+        },
+        {
+          "t": 1796374800,
+          "o": 0.5372,
+          "h": 0.53743,
+          "l": 0.53711,
+          "c": 0.53743
+        },
+        {
+          "t": 1796375700,
+          "o": 0.5374,
+          "h": 0.5374,
+          "l": 0.53674,
+          "c": 0.53674
+        },
+        {
+          "t": 1796376600,
+          "o": 0.53671,
+          "h": 0.53671,
+          "l": 0.53645,
+          "c": 0.53645
+        },
+        {
+          "t": 1796377500,
+          "o": 0.53637,
+          "h": 0.53671,
+          "l": 0.53637,
+          "c": 0.53671
+        }
+      ],
+      "id": "NZDUSD_202612041001",
+      "symbol": "NZD/USD",
+      "direction": "SELL",
+      "created_at": "2026-12-04 10:01 UTC",
+      "expires_at": "2026-12-04 14:01 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+    },
     {
       "engine_version": "V1.2-Adaptive",
       "pair": "USD/CAD",
@@ -851,6 +1223,13 @@
           "h": 1.4285,
           "l": 1.4275,
           "c": 1.4283
+        },
+        {
+          "t": 1796377500,
+          "o": 1.4283,
+          "h": 1.4287,
+          "l": 1.4278,
+          "c": 1.4284
         }
       ],
       "id": "USDCAD_202612040831",
@@ -861,7 +1240,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.172,
-      "mae_r": -0.71,
+      "mae_r": -0.776,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -1524,13 +1903,6 @@
       },
       "candles": [
         {
-          "t": 1796314500,
-          "o": 208.595,
-          "h": 208.693,
-          "l": 208.592,
-          "c": 208.669
-        },
-        {
           "t": 1796315400,
           "o": 208.694,
           "h": 208.704,
@@ -2012,6 +2384,13 @@
           "h": 208.27,
           "l": 208.12,
           "c": 208.14
+        },
+        {
+          "t": 1796377500,
+          "o": 208.137,
+          "h": 208.182,
+          "l": 208.089,
+          "c": 208.157
         }
       ],
       "id": "GBPJPY_202612040245",
@@ -2144,13 +2523,6 @@
         "close": 0.6626
       },
       "candles": [
-        {
-          "t": 1796314500,
-          "o": 0.66256,
-          "h": 0.66265,
-          "l": 0.66243,
-          "c": 0.66251
-        },
         {
           "t": 1796315400,
           "o": 0.66247,
@@ -2633,6 +3005,13 @@
           "h": 0.65686,
           "l": 0.656,
           "c": 0.656
+        },
+        {
+          "t": 1796377500,
+          "o": 0.65582,
+          "h": 0.65608,
+          "l": 0.65582,
+          "c": 0.656
         }
       ],
       "id": "AUDUSD_202612040130",
@@ -2643,7 +3022,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.235,
-      "mae_r": -6.208,
+      "mae_r": -6.367,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -2701,13 +3080,6 @@
         "close": 0.85181
       },
       "candles": [
-        {
-          "t": 1796314500,
-          "o": 0.85116,
-          "h": 0.85188,
-          "l": 0.85116,
-          "c": 0.85187
-        },
         {
           "t": 1796315400,
           "o": 0.85182,
@@ -3190,6 +3562,13 @@
           "h": 0.85439,
           "l": 0.85351,
           "c": 0.85386
+        },
+        {
+          "t": 1796377500,
+          "o": 0.85386,
+          "h": 0.85413,
+          "l": 0.8536,
+          "c": 0.85384
         }
       ],
       "id": "USDCHF_202612031701",
@@ -3259,13 +3638,6 @@
         "close": 160.865
       },
       "candles": [
-        {
-          "t": 1796314500,
-          "o": 160.782,
-          "h": 160.923,
-          "l": 160.782,
-          "c": 160.909
-        },
         {
           "t": 1796315400,
           "o": 160.905,
@@ -3748,6 +4120,13 @@
           "h": 161.094,
           "l": 161.034,
           "c": 161.048
+        },
+        {
+          "t": 1796377500,
+          "o": 161.048,
+          "h": 161.062,
+          "l": 160.992,
+          "c": 161.053
         }
       ],
       "id": "USDJPY_202612031701",
@@ -3818,13 +4197,6 @@
         "close": 3776.3
       },
       "candles": [
-        {
-          "t": 1796310900,
-          "o": 3793.8,
-          "h": 3795.8,
-          "l": 3781.0,
-          "c": 3787.5
-        },
         {
           "t": 1796311800,
           "o": 3787.0,
@@ -4304,9 +4676,16 @@
         {
           "t": 1796376600,
           "o": 3657.7,
-          "h": 3662.8,
+          "h": 3664.5,
           "l": 3657.7,
-          "c": 3662.0
+          "c": 3662.8
+        },
+        {
+          "t": 1796377500,
+          "o": 3662.3,
+          "h": 3665.2,
+          "l": 3660.4,
+          "c": 3662.3
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -4681,13 +5060,6 @@
         "close": 106.059
       },
       "candles": [
-        {
-          "t": 1796314500,
-          "o": 106.497,
-          "h": 106.58,
-          "l": 106.492,
-          "c": 106.575
-        },
         {
           "t": 1796315400,
           "o": 106.568,
@@ -5170,6 +5542,13 @@
           "h": 105.797,
           "l": 105.571,
           "c": 105.575
+        },
+        {
+          "t": 1796377500,
+          "o": 105.574,
+          "h": 105.645,
+          "l": 105.543,
+          "c": 105.618
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -5179,7 +5558,7 @@
       "expires_at": "2026-12-03 17:00 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 0.914,
+      "mfe_r": 0.967,
       "mae_r": -1.396,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -5564,13 +5943,6 @@
         "close": 160.478
       },
       "candles": [
-        {
-          "t": 1796314500,
-          "o": 160.782,
-          "h": 160.923,
-          "l": 160.782,
-          "c": 160.909
-        },
         {
           "t": 1796315400,
           "o": 160.905,
@@ -6053,6 +6425,13 @@
           "h": 161.094,
           "l": 161.034,
           "c": 161.048
+        },
+        {
+          "t": 1796377500,
+          "o": 161.048,
+          "h": 161.062,
+          "l": 160.992,
+          "c": 161.053
         }
       ],
       "id": "USDJPY_202612031031",
