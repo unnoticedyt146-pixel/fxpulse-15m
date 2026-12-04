@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-04 02:01 UTC",
+  "updated_at": "2026-12-04 02:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.008,
@@ -359,8 +359,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 55,
+      "wait_reason": "Entry extension 1.4x ATR exceeds 1.0x ATR limit"
     },
     {
       "pair": "GBP/USD",
@@ -369,16 +369,16 @@
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
       "score": 56,
-      "wait_reason": "Sell-side sweep (< 1.2963) closed back inside; awaiting CHoCH above 1.2966"
+      "wait_reason": "Sell-side sweep (< 1.296) closed back inside; awaiting CHoCH above 1.2966"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.43x ATR from Active FVG (160.923-160.928) (> 1.0x ATR)"
     },
     {
       "pair": "AUD/USD",
@@ -422,8 +422,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 0.85314) closed back inside; awaiting CHoCH below 0.85252"
     },
     {
       "pair": "NZD/USD",
@@ -431,8 +431,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 55,
-      "wait_reason": "Entry extension 2.04x ATR exceeds 1.0x ATR limit"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
@@ -447,10 +447,10 @@
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
       "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     }
   ],
   "signals": [
@@ -820,6 +820,13 @@
           "h": 0.66295,
           "l": 0.66273,
           "c": 0.66287
+        },
+        {
+          "t": 1796349600,
+          "o": 0.66273,
+          "h": 0.66287,
+          "l": 0.66256,
+          "c": 0.6626
         }
       ],
       "id": "AUDUSD_202612040130",
@@ -886,13 +893,6 @@
         "close": 0.85181
       },
       "candles": [
-        {
-          "t": 1796285700,
-          "o": 0.85195,
-          "h": 0.8522,
-          "l": 0.85139,
-          "c": 0.85144
-        },
         {
           "t": 1796286600,
           "o": 0.85142,
@@ -1375,6 +1375,13 @@
           "h": 0.85313,
           "l": 0.85254,
           "c": 0.85284
+        },
+        {
+          "t": 1796349600,
+          "o": 0.85287,
+          "h": 0.85307,
+          "l": 0.85259,
+          "c": 0.85271
         }
       ],
       "id": "USDCHF_202612031701",
@@ -1444,13 +1451,6 @@
         "close": 160.865
       },
       "candles": [
-        {
-          "t": 1796285700,
-          "o": 160.949,
-          "h": 160.955,
-          "l": 160.836,
-          "c": 160.839
-        },
         {
           "t": 1796286600,
           "o": 160.838,
@@ -1933,6 +1933,13 @@
           "h": 161.132,
           "l": 160.977,
           "c": 161.07
+        },
+        {
+          "t": 1796349600,
+          "o": 161.067,
+          "h": 161.109,
+          "l": 161.03,
+          "c": 161.053
         }
       ],
       "id": "USDJPY_202612031701",
@@ -2003,13 +2010,6 @@
         "close": 3776.3
       },
       "candles": [
-        {
-          "t": 1796283000,
-          "o": 3691.8,
-          "h": 3693.7,
-          "l": 3686.9,
-          "c": 3688.8
-        },
         {
           "t": 1796283900,
           "o": 3688.1,
@@ -2491,7 +2491,14 @@
           "o": 3757.8,
           "h": 3758.9,
           "l": 3751.3,
-          "c": 3754.3
+          "c": 3758.0
+        },
+        {
+          "t": 1796349600,
+          "o": 3757.6,
+          "h": 3759.0,
+          "l": 3751.1,
+          "c": 3751.8
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -2866,13 +2873,6 @@
         "close": 106.059
       },
       "candles": [
-        {
-          "t": 1796285700,
-          "o": 106.654,
-          "h": 106.685,
-          "l": 106.559,
-          "c": 106.563
-        },
         {
           "t": 1796286600,
           "o": 106.563,
@@ -3355,6 +3355,13 @@
           "h": 106.779,
           "l": 106.646,
           "c": 106.742
+        },
+        {
+          "t": 1796349600,
+          "o": 106.741,
+          "h": 106.768,
+          "l": 106.658,
+          "c": 106.709
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -3749,13 +3756,6 @@
         "close": 160.478
       },
       "candles": [
-        {
-          "t": 1796285700,
-          "o": 160.949,
-          "h": 160.955,
-          "l": 160.836,
-          "c": 160.839
-        },
         {
           "t": 1796286600,
           "o": 160.838,
@@ -4238,6 +4238,13 @@
           "h": 161.132,
           "l": 160.977,
           "c": 161.07
+        },
+        {
+          "t": 1796349600,
+          "o": 161.067,
+          "h": 161.109,
+          "l": 161.03,
+          "c": 161.053
         }
       ],
       "id": "USDJPY_202612031031",
