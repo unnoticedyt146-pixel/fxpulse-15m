@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-04 01:30 UTC",
+  "updated_at": "2026-12-04 01:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.141,
@@ -359,8 +359,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 1.0813) closed back inside; awaiting CHoCH above 1.0817"
     },
     {
       "pair": "GBP/USD",
@@ -368,8 +368,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 1.2964) closed back inside; awaiting CHoCH above 1.2965"
     },
     {
       "pair": "USD/JPY",
@@ -383,11 +383,11 @@
     {
       "pair": "AUD/USD",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 88,
-      "wait_reason": "[Ranging Market \u2022 Strategy B: Liquidity Reversal] Sell-Side Sweep (< 0.66225) + Reclaimed + CHoCH Body Close + Reversal setup against prior 1H EMA50 slope (allowed)"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "USD/CAD",
@@ -396,7 +396,7 @@
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
       "score": 56,
-      "wait_reason": "Buy-side sweep (> 1.4274) closed back inside; awaiting CHoCH below 1.4266"
+      "wait_reason": "Buy-side sweep (> 1.4274) closed back inside; awaiting CHoCH below 1.4267"
     },
     {
       "pair": "GBP/JPY",
@@ -422,8 +422,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 0.85296) closed back inside; awaiting CHoCH below 0.85255"
     },
     {
       "pair": "NZD/USD",
@@ -431,8 +431,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 55,
+      "wait_reason": "Entry extension 2.56x ATR exceeds 1.0x ATR limit"
     },
     {
       "pair": "EUR/GBP",
@@ -806,6 +806,13 @@
           "h": 0.6626,
           "l": 0.66199,
           "c": 0.6626
+        },
+        {
+          "t": 1796347800,
+          "o": 0.66265,
+          "h": 0.66282,
+          "l": 0.66251,
+          "c": 0.66282
         }
       ],
       "id": "AUDUSD_202612040130",
@@ -815,12 +822,17 @@
       "expires_at": "2026-12-04 05:30 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.113,
+      "mae_r": -0.171,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-04T01:30:00+00:00",
+      "exit_decision": "WARNING",
+      "exit_reasons": [
+        "Bearish momentum shift (RSI/MACD)"
+      ]
     },
     {
       "engine_version": "V1.0-Audit",
@@ -1342,6 +1354,13 @@
           "h": 0.85335,
           "l": 0.8529,
           "c": 0.85307
+        },
+        {
+          "t": 1796347800,
+          "o": 0.85307,
+          "h": 0.85307,
+          "l": 0.85252,
+          "c": 0.85272
         }
       ],
       "id": "USDCHF_202612031701",
@@ -1886,6 +1905,13 @@
           "h": 160.992,
           "l": 160.932,
           "c": 160.989
+        },
+        {
+          "t": 1796347800,
+          "o": 160.981,
+          "h": 161.021,
+          "l": 160.943,
+          "c": 160.986
         }
       ],
       "id": "USDJPY_202612031701",
@@ -1895,7 +1921,7 @@
       "expires_at": "2026-12-03 21:01 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.193,
+      "mfe_r": 0.23,
       "mae_r": -0.344,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1956,13 +1982,6 @@
         "close": 3776.3
       },
       "candles": [
-        {
-          "t": 1796281200,
-          "o": 3707.8,
-          "h": 3715.4,
-          "l": 3692.3,
-          "c": 3694.0
-        },
         {
           "t": 1796282100,
           "o": 3693.7,
@@ -2442,9 +2461,16 @@
         {
           "t": 1796346900,
           "o": 3763.7,
-          "h": 3764.4,
+          "h": 3771.1,
           "l": 3756.4,
-          "c": 3760.5
+          "c": 3768.5
+        },
+        {
+          "t": 1796347800,
+          "o": 3768.6,
+          "h": 3769.7,
+          "l": 3758.5,
+          "c": 3759.6
         }
       ],
       "id": "XAUUSD_202612031416",
@@ -2819,13 +2845,6 @@
         "close": 106.059
       },
       "candles": [
-        {
-          "t": 1796283900,
-          "o": 106.617,
-          "h": 106.637,
-          "l": 106.584,
-          "c": 106.598
-        },
         {
           "t": 1796284800,
           "o": 106.594,
@@ -3308,6 +3327,13 @@
           "h": 106.64,
           "l": 106.521,
           "c": 106.626
+        },
+        {
+          "t": 1796347800,
+          "o": 106.627,
+          "h": 106.655,
+          "l": 106.595,
+          "c": 106.646
         }
       ],
       "id": "AUDJPY_202612031300",
@@ -3318,7 +3344,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.136,
-      "mae_r": -1.13,
+      "mae_r": -1.159,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -3702,13 +3728,6 @@
         "close": 160.478
       },
       "candles": [
-        {
-          "t": 1796283900,
-          "o": 160.873,
-          "h": 160.925,
-          "l": 160.813,
-          "c": 160.817
-        },
         {
           "t": 1796284800,
           "o": 160.823,
@@ -4191,6 +4210,13 @@
           "h": 160.992,
           "l": 160.932,
           "c": 160.989
+        },
+        {
+          "t": 1796347800,
+          "o": 160.981,
+          "h": 161.021,
+          "l": 160.943,
+          "c": 160.986
         }
       ],
       "id": "USDJPY_202612031031",
@@ -4201,7 +4227,7 @@
       "entry_filled": 1,
       "filled_at": "2026-12-03T10:31:00+00:00",
       "mfe_r": 0.504,
-      "mae_r": -0.927,
+      "mae_r": -0.967,
       "exit_decision": "EXIT_RECOMMENDED",
       "exit_reasons": [
         "Bullish micro-structure break",
