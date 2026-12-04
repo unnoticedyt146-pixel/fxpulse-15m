@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-04 06:08 UTC",
+  "generated_at": "2026-12-04 06:56 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -44,29 +44,29 @@
         "max_drawdown_r": 9.54
       },
       "out_of_sample": {
-        "trades": 98,
+        "trades": 99,
         "timeouts": 4,
-        "win_rate": 29.6,
-        "profit_factor": 0.82,
-        "expectancy": -0.04,
+        "win_rate": 29.3,
+        "profit_factor": 0.81,
+        "expectancy": -0.05,
         "max_drawdown_r": 7.9
       }
     },
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 85,
+        "trades": 86,
         "timeouts": 2,
-        "win_rate": 14.1,
+        "win_rate": 14.0,
         "profit_factor": 0.28,
         "expectancy": -0.29,
-        "max_drawdown_r": 24.37
+        "max_drawdown_r": 24.75
       },
       "out_of_sample": {
-        "trades": 32,
+        "trades": 31,
         "timeouts": 0,
-        "win_rate": 18.8,
-        "profit_factor": 0.39,
+        "win_rate": 19.4,
+        "profit_factor": 0.41,
         "expectancy": -0.23,
         "max_drawdown_r": 9.34
       }
@@ -108,9 +108,9 @@
       "oos_setups": 6,
       "oos_timeouts": 1,
       "oos_win_rate": 50.0,
-      "oos_profit_factor": 1.19,
-      "oos_expectancy_r": 0.03,
-      "oos_max_dd_r": 0.6
+      "oos_profit_factor": 0.94,
+      "oos_expectancy_r": -0.01,
+      "oos_max_dd_r": 0.56
     },
     {
       "pair": "NAS100",
