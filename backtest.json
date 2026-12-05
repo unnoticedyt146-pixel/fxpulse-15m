@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-04 18:56 UTC",
+  "generated_at": "2026-12-05 00:07 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -26,10 +26,10 @@
       "window": "WF-OOS Fold 3",
       "trades": 119,
       "timeouts": 5,
-      "win_rate": 26.1,
-      "profit_factor": 0.77,
-      "expectancy": -0.06,
-      "max_drawdown_r": 11.48
+      "win_rate": 26.9,
+      "profit_factor": 0.84,
+      "expectancy": -0.05,
+      "max_drawdown_r": 9.82
     }
   ],
   "by_strategy": [
@@ -44,12 +44,12 @@
         "max_drawdown_r": 9.54
       },
       "out_of_sample": {
-        "trades": 98,
+        "trades": 99,
         "timeouts": 4,
-        "win_rate": 26.5,
-        "profit_factor": 0.65,
-        "expectancy": -0.09,
-        "max_drawdown_r": 9.49
+        "win_rate": 27.3,
+        "profit_factor": 0.74,
+        "expectancy": -0.06,
+        "max_drawdown_r": 7.49
       }
     },
     {
@@ -115,10 +115,10 @@
     {
       "pair": "NAS100",
       "spread_slippage_model": "Index Spread (1.0x) + Slip + Comm",
-      "oos_setups": 1,
+      "oos_setups": 2,
       "oos_timeouts": 1,
       "oos_win_rate": 100.0,
-      "oos_profit_factor": 2.0,
+      "oos_profit_factor": 4.0,
       "oos_expectancy_r": 2.0,
       "oos_max_dd_r": 0.0
     },

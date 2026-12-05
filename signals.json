@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-04 23:45 UTC",
+  "updated_at": "2026-12-05 00:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.069,
+    "USD": 0.063,
     "EUR": 0.014,
     "GBP": -0.034,
     "JPY": -0.023,
-    "AUD": -0.01,
-    "CAD": -0.113,
+    "AUD": 0.003,
+    "CAD": -0.129,
     "CHF": -0.141,
-    "NZD": -0.054
+    "NZD": -0.027
   },
   "performance": {
     "closed_trades": 35,
