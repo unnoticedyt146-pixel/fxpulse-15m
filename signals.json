@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-05 05:30 UTC",
+  "updated_at": "2026-12-05 05:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.063,
@@ -296,19 +296,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 42.7, ATR 0.82x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 44.4, ATR 0.84x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "SOL/USD",
@@ -317,7 +317,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 43.7, ATR 0.79x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 41.5, ATR 0.7x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XRP/USD",
@@ -326,7 +326,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 34.2, ATR 0.83x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 32.0, ATR 0.75x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
@@ -335,7 +335,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 50.2, ATR 0.77x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 47.0, ATR 0.68x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
@@ -1322,7 +1322,7 @@
           "t": 1796420700,
           "o": 46.4,
           "h": 46.525,
-          "l": 46.38,
+          "l": 46.123,
           "c": 46.5
         }
       ],
