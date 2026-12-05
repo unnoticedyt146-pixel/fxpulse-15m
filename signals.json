@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-05 07:15 UTC",
+  "updated_at": "2026-12-05 07:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.063,
@@ -299,16 +299,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 30.5, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 27.6, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 33.5, ATR 0.52x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
@@ -317,7 +317,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.1, ATR 0.54x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 28.4, ATR 0.52x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XRP/USD",
@@ -326,7 +326,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.0, ATR 0.61x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.7, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
@@ -335,7 +335,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.8, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 31.1, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
@@ -1047,7 +1047,7 @@
         },
         {
           "t": 1796385600,
-          "o": 43.795,
+          "o": 43.805,
           "h": 43.93,
           "l": 43.735,
           "c": 43.91
@@ -1075,7 +1075,7 @@
         },
         {
           "t": 1796389200,
-          "o": 43.86,
+          "o": 43.87,
           "h": 43.925,
           "l": 43.605,
           "c": 43.66
@@ -1089,10 +1089,10 @@
         },
         {
           "t": 1796391000,
-          "o": 43.675,
+          "o": 43.67,
           "h": 45.275,
           "l": 43.67,
-          "c": 45.205
+          "c": 45.19
         },
         {
           "t": 1796391900,
@@ -1103,7 +1103,7 @@
         },
         {
           "t": 1796392800,
-          "o": 45.31,
+          "o": 45.315,
           "h": 45.755,
           "l": 45.31,
           "c": 45.63
@@ -1117,7 +1117,7 @@
         },
         {
           "t": 1796394600,
-          "o": 45.385,
+          "o": 45.37,
           "h": 45.74,
           "l": 45.365,
           "c": 45.54
@@ -1131,7 +1131,7 @@
         },
         {
           "t": 1796396400,
-          "o": 45.435,
+          "o": 45.45,
           "h": 45.495,
           "l": 45.245,
           "c": 45.42
@@ -1145,7 +1145,7 @@
         },
         {
           "t": 1796398200,
-          "o": 45.35,
+          "o": 45.34,
           "h": 45.635,
           "l": 45.325,
           "c": 45.59
@@ -1159,7 +1159,7 @@
         },
         {
           "t": 1796400000,
-          "o": 45.56,
+          "o": 45.565,
           "h": 46.045,
           "l": 45.555,
           "c": 45.97
@@ -1187,7 +1187,7 @@
         },
         {
           "t": 1796403600,
-          "o": 46.35,
+          "o": 46.335,
           "h": 46.41,
           "l": 46.28,
           "c": 46.315
@@ -1197,7 +1197,7 @@
           "o": 46.32,
           "h": 46.55,
           "l": 46.28,
-          "c": 46.44
+          "c": 46.445
         },
         {
           "t": 1796405400,
@@ -1278,14 +1278,14 @@
         },
         {
           "t": 1796415300,
-          "o": 46.43,
+          "o": 46.425,
           "h": 46.435,
           "l": 46.195,
           "c": 46.25
         },
         {
           "t": 1796416200,
-          "o": 46.23,
+          "o": 46.235,
           "h": 46.41,
           "l": 46.215,
           "c": 46.305
@@ -1299,10 +1299,10 @@
         },
         {
           "t": 1796418000,
-          "o": 46.345,
+          "o": 46.35,
           "h": 46.355,
           "l": 46.205,
-          "c": 46.285
+          "c": 46.29
         },
         {
           "t": 1796418900,
@@ -1729,7 +1729,7 @@
         },
         {
           "t": 1796397300,
-          "o": 160.562,
+          "o": 160.553,
           "h": 160.616,
           "l": 160.466,
           "c": 160.542
@@ -2911,14 +2911,14 @@
         },
         {
           "t": 1796391000,
-          "o": 208.552,
+          "o": 208.584,
           "h": 208.851,
           "l": 208.135,
           "c": 208.754
         },
         {
           "t": 1796391900,
-          "o": 208.746,
+          "o": 208.732,
           "h": 208.762,
           "l": 208.405,
           "c": 208.413
@@ -2967,7 +2967,7 @@
         },
         {
           "t": 1796398200,
-          "o": 208.572,
+          "o": 208.57,
           "h": 208.729,
           "l": 208.545,
           "c": 208.713
@@ -3030,7 +3030,7 @@
         },
         {
           "t": 1796406300,
-          "o": 208.778,
+          "o": 208.769,
           "h": 208.824,
           "l": 208.746,
           "c": 208.746
@@ -3614,7 +3614,7 @@
         },
         {
           "t": 1796400900,
-          "o": 105.913,
+          "o": 105.915,
           "h": 105.945,
           "l": 105.821,
           "c": 105.835
@@ -3656,7 +3656,7 @@
         },
         {
           "t": 1796406300,
-          "o": 105.829,
+          "o": 105.83,
           "h": 105.863,
           "l": 105.793,
           "c": 105.797
@@ -3705,10 +3705,10 @@
         },
         {
           "t": 1796412600,
-          "o": 105.819,
+          "o": 105.823,
           "h": 105.835,
           "l": 105.8,
-          "c": 105.81
+          "c": 105.815
         },
         {
           "t": 1796413500,
@@ -4896,7 +4896,7 @@
         },
         {
           "t": 1796406300,
-          "o": 1.4212,
+          "o": 1.4209,
           "h": 1.4217,
           "l": 1.4208,
           "c": 1.4215
@@ -4938,7 +4938,7 @@
         },
         {
           "t": 1796411700,
-          "o": 1.4214,
+          "o": 1.4213,
           "h": 1.4218,
           "l": 1.421,
           "c": 1.4213
