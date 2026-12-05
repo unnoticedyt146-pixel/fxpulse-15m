@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-05 05:45 UTC",
+  "updated_at": "2026-12-05 06:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.063,
@@ -314,10 +314,10 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 41.5, ATR 0.7x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "XRP/USD",
@@ -326,7 +326,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.0, ATR 0.75x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 30.2, ATR 0.72x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
@@ -335,7 +335,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 47.0, ATR 0.68x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 44.7, ATR 0.66x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
