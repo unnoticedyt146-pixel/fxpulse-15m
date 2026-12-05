@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-05 08:15 UTC",
+  "updated_at": "2026-12-05 08:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.063,
@@ -299,7 +299,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.6, ATR 0.49x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.49x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
@@ -308,7 +308,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 28.3, ATR 0.47x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 26.8, ATR 0.47x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
@@ -317,7 +317,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.6, ATR 0.48x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 22.2, ATR 0.49x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XRP/USD",
@@ -326,7 +326,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 17.7, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 17.3, ATR 0.57x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
@@ -335,7 +335,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 26.1, ATR 0.5x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 25.1, ATR 0.5x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
