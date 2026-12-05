@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-05 20:45 UTC",
+  "updated_at": "2026-12-05 21:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.063,
@@ -341,136 +341,136 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 46.4, ATR 0.95x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 41.9, ATR 0.78x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (3 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.7, ATR 0.33x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.5, ATR 0.34x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.4, ATR 0.6x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 8.8, ATR 0.32x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.7, ATR 0.57x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 13.9, ATR 0.53x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 10.0, ATR 0.48x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 13.4, ATR 0.5x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 10.8, ATR 0.29x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 12.9, ATR 0.56x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 11.8, ATR 0.61x) \u2014 awaiting clear regime"
+      "regime": "ROLLOVER_SPREAD",
+      "strategy": "None",
+      "score": 0,
+      "wait_reason": "Wide rollover spreads \u2014 trading paused"
     }
   ],
   "signals": [
@@ -843,7 +843,12 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-05T20:45:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 24h horizon"
+      ]
     },
     {
       "engine_version": "V1.2-Adaptive",
