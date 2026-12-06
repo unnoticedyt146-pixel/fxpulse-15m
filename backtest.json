@@ -1,15 +1,15 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-06 00:56 UTC",
+  "generated_at": "2026-12-06 06:11 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
       "trades": 117,
       "timeouts": 7,
-      "win_rate": 25.6,
-      "profit_factor": 0.89,
+      "win_rate": 24.8,
+      "profit_factor": 0.88,
       "expectancy": -0.03,
       "max_drawdown_r": 12.26
     },
@@ -18,7 +18,7 @@
       "trades": 121,
       "timeouts": 3,
       "win_rate": 33.1,
-      "profit_factor": 1.09,
+      "profit_factor": 1.08,
       "expectancy": 0.02,
       "max_drawdown_r": 8.45
     },
@@ -27,9 +27,9 @@
       "trades": 119,
       "timeouts": 5,
       "win_rate": 26.9,
-      "profit_factor": 0.84,
-      "expectancy": -0.05,
-      "max_drawdown_r": 9.82
+      "profit_factor": 0.85,
+      "expectancy": -0.04,
+      "max_drawdown_r": 9.83
     }
   ],
   "by_strategy": [
@@ -39,16 +39,16 @@
         "trades": 227,
         "timeouts": 9,
         "win_rate": 31.7,
-        "profit_factor": 1.4,
+        "profit_factor": 1.38,
         "expectancy": 0.08,
-        "max_drawdown_r": 9.54
+        "max_drawdown_r": 10.38
       },
       "out_of_sample": {
-        "trades": 99,
+        "trades": 98,
         "timeouts": 4,
-        "win_rate": 27.3,
-        "profit_factor": 0.74,
-        "expectancy": -0.06,
+        "win_rate": 26.5,
+        "profit_factor": 0.73,
+        "expectancy": -0.07,
         "max_drawdown_r": 7.49
       }
     },
@@ -95,12 +95,12 @@
     {
       "pair": "XAU/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 8,
+      "oos_setups": 7,
       "oos_timeouts": 1,
-      "oos_win_rate": 12.5,
-      "oos_profit_factor": 0.01,
-      "oos_expectancy_r": -0.26,
-      "oos_max_dd_r": 2.08
+      "oos_win_rate": 14.3,
+      "oos_profit_factor": 0.02,
+      "oos_expectancy_r": -0.23,
+      "oos_max_dd_r": 1.62
     },
     {
       "pair": "XAG/USD",
