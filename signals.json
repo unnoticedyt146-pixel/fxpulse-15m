@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-06 23:30 UTC",
+  "updated_at": "2026-12-06 23:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.063,
@@ -344,7 +344,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 0.85x ATR from Active FVG (3818.7-3819.5) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 0.43x ATR from Active FVG (3821.8-3823.9) (> 1.0x ATR)"
     },
     {
       "pair": "XAG/USD",
@@ -353,7 +353,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 1.66x ATR from Active FVG (46.43-46.625) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 0.98x ATR from Active FVG (46.525-46.74) (> 1.0x ATR)"
     },
     {
       "pair": "NAS100",
