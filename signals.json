@@ -1,8 +1,8 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-06 01:15 UTC",
-  "btc_bias": "SELL",
+  "updated_at": "2026-12-06 01:31 UTC",
+  "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.063,
     "EUR": 0.014,
