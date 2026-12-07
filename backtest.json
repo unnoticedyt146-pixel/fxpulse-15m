@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-07 12:37 UTC",
+  "generated_at": "2026-12-07 12:52 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -11,56 +11,56 @@
       "win_rate": 24.6,
       "profit_factor": 0.97,
       "expectancy": -0.01,
-      "max_drawdown_r": 9.47
+      "max_drawdown_r": 9.46
     },
     {
       "window": "WF-OOS Fold 2",
       "trades": 120,
       "timeouts": 3,
-      "win_rate": 33.3,
-      "profit_factor": 1.01,
-      "expectancy": 0.0,
-      "max_drawdown_r": 8.49
+      "win_rate": 34.2,
+      "profit_factor": 1.03,
+      "expectancy": 0.01,
+      "max_drawdown_r": 7.68
     },
     {
       "window": "WF-OOS Fold 3",
       "trades": 118,
       "timeouts": 5,
-      "win_rate": 29.7,
-      "profit_factor": 0.93,
+      "win_rate": 28.8,
+      "profit_factor": 0.94,
       "expectancy": -0.02,
-      "max_drawdown_r": 8.44
+      "max_drawdown_r": 8.45
     }
   ],
   "by_strategy": [
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 227,
+        "trades": 225,
         "timeouts": 9,
-        "win_rate": 30.8,
-        "profit_factor": 1.25,
-        "expectancy": 0.05,
-        "max_drawdown_r": 10.46
+        "win_rate": 31.1,
+        "profit_factor": 1.27,
+        "expectancy": 0.06,
+        "max_drawdown_r": 10.45
       },
       "out_of_sample": {
-        "trades": 99,
+        "trades": 98,
         "timeouts": 4,
-        "win_rate": 28.3,
+        "win_rate": 27.6,
         "profit_factor": 0.84,
         "expectancy": -0.04,
-        "max_drawdown_r": 7.47
+        "max_drawdown_r": 7.49
       }
     },
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 85,
+        "trades": 84,
         "timeouts": 2,
-        "win_rate": 15.3,
-        "profit_factor": 0.31,
-        "expectancy": -0.26,
-        "max_drawdown_r": 24.44
+        "win_rate": 14.3,
+        "profit_factor": 0.29,
+        "expectancy": -0.28,
+        "max_drawdown_r": 25.15
       },
       "out_of_sample": {
         "trades": 34,
@@ -68,18 +68,18 @@
         "win_rate": 26.5,
         "profit_factor": 0.72,
         "expectancy": -0.11,
-        "max_drawdown_r": 7.11
+        "max_drawdown_r": 7.12
       }
     },
     {
       "strategy": "Strategy C: Range Breakout",
       "in_sample": {
-        "trades": 23,
+        "trades": 24,
         "timeouts": 0,
-        "win_rate": 26.1,
-        "profit_factor": 0.42,
-        "expectancy": -0.35,
-        "max_drawdown_r": 11.47
+        "win_rate": 25.0,
+        "profit_factor": 0.39,
+        "expectancy": -0.38,
+        "max_drawdown_r": 12.48
       },
       "out_of_sample": {
         "trades": 11,
@@ -105,12 +105,12 @@
     {
       "pair": "XAG/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 7,
+      "oos_setups": 6,
       "oos_timeouts": 1,
-      "oos_win_rate": 42.9,
-      "oos_profit_factor": 2.06,
-      "oos_expectancy_r": 0.2,
-      "oos_max_dd_r": 1.12
+      "oos_win_rate": 50.0,
+      "oos_profit_factor": 2.42,
+      "oos_expectancy_r": 0.27,
+      "oos_max_dd_r": 1.13
     },
     {
       "pair": "NAS100",
@@ -190,7 +190,7 @@
       "oos_win_rate": 35.7,
       "oos_profit_factor": 1.24,
       "oos_expectancy_r": 0.07,
-      "oos_max_dd_r": 2.97
+      "oos_max_dd_r": 2.96
     },
     {
       "pair": "EUR/JPY",
@@ -207,10 +207,10 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 13,
       "oos_timeouts": 0,
-      "oos_win_rate": 15.4,
+      "oos_win_rate": 7.7,
       "oos_profit_factor": 0.13,
-      "oos_expectancy_r": -0.29,
-      "oos_max_dd_r": 3.82
+      "oos_expectancy_r": -0.3,
+      "oos_max_dd_r": 3.84
     },
     {
       "pair": "NZD/USD",
