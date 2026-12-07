@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 02:58 UTC",
+  "updated_at": "2026-12-07 03:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": 0.111,
-    "EUR": -0.01,
-    "GBP": -0.026,
-    "JPY": -0.048,
-    "AUD": -0.066,
-    "CAD": -0.057,
-    "CHF": -0.184,
-    "NZD": -0.108
+    "USD": 0.119,
+    "EUR": -0.023,
+    "GBP": 0.007,
+    "JPY": -0.116,
+    "AUD": 0.003,
+    "CAD": -0.032,
+    "CHF": -0.196,
+    "NZD": -0.097
   },
   "performance": {
     "closed_trades": 38,
@@ -344,7 +344,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.5, ATR 1.11x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 31.7, ATR 1.07x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -353,7 +353,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.2, ATR 1.25x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 30.3, ATR 1.15x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -386,10 +386,10 @@
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 17.5, ATR 0.55x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.3, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -416,7 +416,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 13.7, ATR 0.63x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 13.9, ATR 0.65x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
