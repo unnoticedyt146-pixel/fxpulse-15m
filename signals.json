@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 17:01 UTC",
+  "updated_at": "2026-12-07 17:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.101,
@@ -334,19 +334,19 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.8, ATR 1.36x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 1.21x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "BNB/USD",
@@ -445,7 +445,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.3, ATR 1.35x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 1.32x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -481,7 +481,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.8, ATR 1.33x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 30.0, ATR 1.31x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -867,6 +867,13 @@
           "h": 1.4255,
           "l": 1.424,
           "c": 1.4245
+        },
+        {
+          "t": 1796662800,
+          "o": 1.4245,
+          "h": 1.4246,
+          "l": 1.4236,
+          "c": 1.4242
         }
       ],
       "id": "USDCAD_202612071629",
@@ -877,7 +884,7 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.668,
-      "mae_r": -0.105,
+      "mae_r": -0.316,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
@@ -1293,8 +1300,15 @@
           "t": 1796661900,
           "o": 3785.9,
           "h": 3786.1,
-          "l": 3781.4,
-          "c": 3783.2
+          "l": 3780.1,
+          "c": 3781.8
+        },
+        {
+          "t": 1796662800,
+          "o": 3782.0,
+          "h": 3784.1,
+          "l": 3780.4,
+          "c": 3781.7
         }
       ],
       "id": "XAUUSD_202612071500",
@@ -1836,6 +1850,13 @@
           "h": 0.83637,
           "l": 0.83593,
           "c": 0.83608
+        },
+        {
+          "t": 1796662800,
+          "o": 0.83608,
+          "h": 0.83622,
+          "l": 0.83595,
+          "c": 0.83596
         }
       ],
       "id": "EURGBP_202612071115",
@@ -2426,6 +2447,13 @@
           "h": 1.2998,
           "l": 1.2992,
           "c": 1.2997
+        },
+        {
+          "t": 1796662800,
+          "o": 1.2997,
+          "h": 1.3004,
+          "l": 1.2997,
+          "c": 1.3
         }
       ],
       "id": "GBPUSD_202612070930",
@@ -2558,13 +2586,6 @@
         "close": 1.2987
       },
       "candles": [
-        {
-          "t": 1796421600,
-          "o": 1.2988,
-          "h": 1.2988,
-          "l": 1.2988,
-          "c": 1.2988
-        },
         {
           "t": 1796422500,
           "o": 1.2988,
@@ -3047,6 +3068,13 @@
           "h": 1.2998,
           "l": 1.2992,
           "c": 1.2997
+        },
+        {
+          "t": 1796662800,
+          "o": 1.2997,
+          "h": 1.3004,
+          "l": 1.2997,
+          "c": 1.3
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -3496,6 +3524,13 @@
           "h": 50585.7,
           "l": 50448.96,
           "c": 50508.61
+        },
+        {
+          "t": 1796662800,
+          "o": 50508.84,
+          "h": 50544.76,
+          "l": 50488.22,
+          "c": 50528.72
         }
       ],
       "id": "US30_202612062045",
