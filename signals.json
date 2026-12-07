@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 06:45 UTC",
+  "updated_at": "2026-12-07 07:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": 0.03,
-    "EUR": -0.026,
-    "GBP": 0.021,
-    "JPY": -0.047,
-    "AUD": 0.104,
-    "CAD": -0.055,
-    "CHF": -0.153,
-    "NZD": -0.011
+    "USD": -0.068,
+    "EUR": -0.009,
+    "GBP": 0.022,
+    "JPY": 0.02,
+    "AUD": 0.114,
+    "CAD": 0.001,
+    "CHF": -0.001,
+    "NZD": 0.129
   },
   "performance": {
     "closed_trades": 39,
@@ -354,7 +354,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 28.2, ATR 0.78x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 24.9, ATR 0.68x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -363,7 +363,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 27.9, ATR 0.94x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 23.1, ATR 0.84x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -471,7 +471,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.1, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -927,6 +927,13 @@
           "h": 1.2993,
           "l": 1.2989,
           "c": 1.2992
+        },
+        {
+          "t": 1796625900,
+          "o": 1.2991,
+          "h": 1.2993,
+          "l": 1.299,
+          "c": 1.2991
         }
       ],
       "id": "GBPUSD_202612070330",
