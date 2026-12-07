@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 06:15 UTC",
+  "updated_at": "2026-12-07 06:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.03,
@@ -354,7 +354,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.6, ATR 0.96x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 26.8, ATR 0.81x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -363,7 +363,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.6, ATR 1.07x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 25.1, ATR 0.97x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -396,19 +396,19 @@
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 10.7, ATR 0.64x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 12.7, ATR 0.63x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "AUD/USD",
@@ -450,10 +450,10 @@
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 13.7, ATR 0.64x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "NZD/USD",
@@ -471,7 +471,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.9, ATR 0.53x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.3, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -913,6 +913,13 @@
           "h": 1.2989,
           "l": 1.2987,
           "c": 1.2989
+        },
+        {
+          "t": 1796624100,
+          "o": 1.2989,
+          "h": 1.2995,
+          "l": 1.2989,
+          "c": 1.2992
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -922,7 +929,7 @@
       "expires_at": "2026-12-07 07:30 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.106,
+      "mfe_r": 0.508,
       "mae_r": -0.491,
       "missed_tp1": 0,
       "missed_tp2": 0,
