@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 00:01 UTC",
+  "updated_at": "2026-12-07 00:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.063,
@@ -344,7 +344,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 1.01x ATR from Active FVG (3821.8-3823.9) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 1.37x ATR from Active FVG (3821.8-3823.9) (> 1.0x ATR)"
     },
     {
       "pair": "XAG/USD",
@@ -353,7 +353,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 1.95x ATR from Active FVG (46.525-46.74) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 2.51x ATR from Active FVG (46.525-46.74) (> 1.0x ATR)"
     },
     {
       "pair": "NAS100",
@@ -380,7 +380,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.7, ATR 0.33x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 15.4, ATR 0.36x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
@@ -389,7 +389,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.5, ATR 0.34x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.2, ATR 0.37x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -398,7 +398,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.4, ATR 0.6x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.64x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -407,16 +407,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 8.8, ATR 0.32x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 10.2, ATR 0.4x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.7, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 15.2, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
@@ -425,7 +425,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 13.9, ATR 0.53x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 12.9, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -434,16 +434,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 10.0, ATR 0.48x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 11.7, ATR 0.5x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 13.4, ATR 0.5x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.9, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
@@ -452,25 +452,25 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 10.8, ATR 0.29x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 10.3, ATR 0.32x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 12.9, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.7, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 11.8, ATR 0.61x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     }
   ],
   "signals": [
