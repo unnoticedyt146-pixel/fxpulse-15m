@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 14:01 UTC",
+  "updated_at": "2026-12-07 14:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.039,
@@ -917,6 +917,13 @@
           "h": 0.83677,
           "l": 0.83649,
           "c": 0.83668
+        },
+        {
+          "t": 1796652000,
+          "o": 0.83667,
+          "h": 0.83674,
+          "l": 0.83645,
+          "c": 0.83658
         }
       ],
       "id": "EURGBP_202612071115",
@@ -933,9 +940,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-07T11:15:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bearish momentum shift (RSI/MACD)"
       ]
     },
     {
@@ -1420,6 +1427,13 @@
           "h": 1.2997,
           "l": 1.2991,
           "c": 1.2991
+        },
+        {
+          "t": 1796652000,
+          "o": 1.2992,
+          "h": 1.2992,
+          "l": 1.2983,
+          "c": 1.2987
         }
       ],
       "id": "GBPUSD_202612070930",
@@ -1552,13 +1566,6 @@
         "close": 1.2987
       },
       "candles": [
-        {
-          "t": 1796410800,
-          "o": 1.2994,
-          "h": 1.2995,
-          "l": 1.2993,
-          "c": 1.2994
-        },
         {
           "t": 1796411700,
           "o": 1.2994,
@@ -2041,6 +2048,13 @@
           "h": 1.2997,
           "l": 1.2991,
           "c": 1.2991
+        },
+        {
+          "t": 1796652000,
+          "o": 1.2992,
+          "h": 1.2992,
+          "l": 1.2983,
+          "c": 1.2987
         }
       ],
       "id": "GBPUSD_202612070330",
