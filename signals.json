@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 08:45 UTC",
+  "updated_at": "2026-12-07 09:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": -0.142,
-    "EUR": -0.009,
-    "GBP": 0.027,
-    "JPY": 0.094,
-    "AUD": 0.1,
-    "CAD": 0.073,
-    "CHF": 0.039,
-    "NZD": 0.248
+    "USD": -0.251,
+    "EUR": 0.131,
+    "GBP": 0.033,
+    "JPY": 0.057,
+    "AUD": 0.146,
+    "CAD": 0.183,
+    "CHF": 0.195,
+    "NZD": 0.367
   },
   "performance": {
     "closed_trades": 39,
@@ -387,19 +387,19 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.53x ATR from Active FVG (1.0844-1.0848) (> 1.0x ATR)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 0.95x ATR from Active FVG (1.3008-1.3009) (> 1.0x ATR)"
     },
     {
       "pair": "USD/JPY",
@@ -407,26 +407,26 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 2.9x ATR from Active FVG (160.781-160.792) (> 1.0x ATR)"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 1.1x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.34x ATR from Active FVG (0.65976-0.65998) (> 1.0x ATR)"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "GBP/JPY",
@@ -444,25 +444,25 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.7, ATR 1.53x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.3, ATR 1.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 0.85131) closed back inside; awaiting CHoCH above 0.8538"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 2.19x ATR from Active FVG (0.53894-0.53964) (> 1.0x ATR)"
     },
     {
       "pair": "EUR/GBP",
@@ -471,7 +471,7 @@
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
       "score": 55,
-      "wait_reason": "Entry extension 2.18x ATR exceeds 1.0x ATR limit"
+      "wait_reason": "Entry extension 1.81x ATR exceeds 1.0x ATR limit"
     },
     {
       "pair": "AUD/JPY",
@@ -983,6 +983,13 @@
           "h": 1.302,
           "l": 1.3009,
           "c": 1.302
+        },
+        {
+          "t": 1796633100,
+          "o": 1.3021,
+          "h": 1.3021,
+          "l": 1.3013,
+          "c": 1.3014
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -992,7 +999,7 @@
       "expires_at": "2026-12-07 07:30 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 2.434,
+      "mfe_r": 2.539,
       "mae_r": -0.491,
       "missed_tp1": 1,
       "missed_tp2": 0,
