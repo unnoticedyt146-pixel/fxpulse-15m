@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 05:45 UTC",
+  "updated_at": "2026-12-07 06:01 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": 0.09,
-    "EUR": -0.021,
-    "GBP": 0.026,
-    "JPY": -0.081,
-    "AUD": -0.014,
-    "CAD": -0.017,
-    "CHF": -0.178,
-    "NZD": -0.097
+    "USD": 0.03,
+    "EUR": -0.026,
+    "GBP": 0.021,
+    "JPY": -0.047,
+    "AUD": 0.104,
+    "CAD": -0.055,
+    "CHF": -0.153,
+    "NZD": -0.011
   },
   "performance": {
     "closed_trades": 39,
@@ -354,7 +354,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 28.7, ATR 1.01x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 29.2, ATR 1.0x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -363,7 +363,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 27.9, ATR 1.12x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 28.3, ATR 1.11x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -390,16 +390,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 11.8, ATR 0.55x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 11.0, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 11.3, ATR 0.58x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 10.7, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -408,7 +408,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.3, ATR 0.64x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 13.5, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -435,16 +435,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 13.5, ATR 0.62x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 13.6, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.8, ATR 0.65x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/CHF",
@@ -453,7 +453,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.4, ATR 0.61x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.4, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
@@ -471,7 +471,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.0, ATR 0.52x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.7, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -898,6 +898,13 @@
           "o": 1.2989,
           "h": 1.2989,
           "l": 1.2986,
+          "c": 1.2986
+        },
+        {
+          "t": 1796622300,
+          "o": 1.2987,
+          "h": 1.2987,
+          "l": 1.2985,
           "c": 1.2986
         }
       ],
