@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 04:31 UTC",
+  "updated_at": "2026-12-07 04:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.047,
@@ -854,6 +854,13 @@
           "h": 1.2989,
           "l": 1.2985,
           "c": 1.2986
+        },
+        {
+          "t": 1796617800,
+          "o": 1.2984,
+          "h": 1.2986,
+          "l": 1.2984,
+          "c": 1.2984
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -864,15 +871,15 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.041,
-      "mae_r": -0.283,
+      "mae_r": -0.335,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-07T03:30:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Closed below 15M EMA20"
       ]
     },
     {
