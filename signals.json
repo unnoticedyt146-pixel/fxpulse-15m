@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 18:00 UTC",
+  "updated_at": "2026-12-07 18:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.011,
@@ -316,19 +316,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.9, ATR 1.47x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 1.37x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "SOL/USD",
@@ -352,28 +352,28 @@
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.6, ATR 1.31x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Sell-side sweep (< 3774.5) closed back inside; awaiting CHoCH above 3788.4"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max USD exposure reached (3 active)"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (2 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "NAS100",
@@ -847,8 +847,15 @@
           "t": 1796665500,
           "o": 44.875,
           "h": 44.93,
-          "l": 44.875,
-          "c": 44.895
+          "l": 44.785,
+          "c": 44.8
+        },
+        {
+          "t": 1796666400,
+          "o": 44.79,
+          "h": 44.855,
+          "l": 44.785,
+          "c": 44.83
         }
       ],
       "id": "XAGUSD_202612071800",
@@ -858,12 +865,17 @@
       "expires_at": "2026-12-07 22:00 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
+      "mfe_r": 0.091,
       "mae_r": 0.0,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-07T18:00:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 24h horizon"
+      ]
     },
     {
       "engine_version": "V1.2-Adaptive",
@@ -1266,6 +1278,13 @@
           "h": 1.4257,
           "l": 1.4247,
           "c": 1.4254
+        },
+        {
+          "t": 1796666400,
+          "o": 1.4249,
+          "h": 1.4254,
+          "l": 1.4242,
+          "c": 1.4246
         }
       ],
       "id": "USDCAD_202612071629",
@@ -1720,8 +1739,15 @@
           "t": 1796665500,
           "o": 3777.4,
           "h": 3779.3,
-          "l": 3777.0,
-          "c": 3777.5
+          "l": 3774.4,
+          "c": 3775.0
+        },
+        {
+          "t": 1796666400,
+          "o": 3775.0,
+          "h": 3778.2,
+          "l": 3774.5,
+          "c": 3775.9
         }
       ],
       "id": "XAUUSD_202612071500",
@@ -2291,6 +2317,13 @@
           "h": 0.83645,
           "l": 0.8362,
           "c": 0.83642
+        },
+        {
+          "t": 1796666400,
+          "o": 0.83641,
+          "h": 0.8365,
+          "l": 0.83621,
+          "c": 0.83624
         }
       ],
       "id": "EURGBP_202612071115",
@@ -2909,6 +2942,13 @@
           "h": 1.2999,
           "l": 1.2996,
           "c": 1.2998
+        },
+        {
+          "t": 1796666400,
+          "o": 1.2996,
+          "h": 1.3,
+          "l": 1.2995,
+          "c": 1.2997
         }
       ],
       "id": "GBPUSD_202612070930",
@@ -3041,13 +3081,6 @@
         "close": 1.2987
       },
       "candles": [
-        {
-          "t": 1796603400,
-          "o": 1.2988,
-          "h": 1.2989,
-          "l": 1.2984,
-          "c": 1.2986
-        },
         {
           "t": 1796604300,
           "o": 1.2987,
@@ -3530,6 +3563,13 @@
           "h": 1.2999,
           "l": 1.2996,
           "c": 1.2998
+        },
+        {
+          "t": 1796666400,
+          "o": 1.2996,
+          "h": 1.3,
+          "l": 1.2995,
+          "c": 1.2997
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -4007,6 +4047,13 @@
           "h": 50406.57,
           "l": 50345.87,
           "c": 50360.83
+        },
+        {
+          "t": 1796666400,
+          "o": 50361.22,
+          "h": 50458.28,
+          "l": 50359.18,
+          "c": 50458.28
         }
       ],
       "id": "US30_202612062045",
