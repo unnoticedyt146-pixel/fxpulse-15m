@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 07:15 UTC",
+  "updated_at": "2026-12-07 07:30 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.068,
@@ -354,7 +354,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 24.1, ATR 0.67x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 23.3, ATR 0.64x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -363,7 +363,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.4, ATR 0.83x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.7, ATR 0.82x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -398,8 +398,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 1.2994) closed back inside; awaiting CHoCH below 1.2987"
     },
     {
       "pair": "USD/JPY",
@@ -941,6 +941,13 @@
           "h": 1.2996,
           "l": 1.2991,
           "c": 1.2994
+        },
+        {
+          "t": 1796627700,
+          "o": 1.2994,
+          "h": 1.2996,
+          "l": 1.2993,
+          "c": 1.2993
         }
       ],
       "id": "GBPUSD_202612070330",
