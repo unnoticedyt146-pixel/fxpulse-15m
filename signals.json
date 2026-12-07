@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 02:45 UTC",
+  "updated_at": "2026-12-07 02:58 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.111,
@@ -344,7 +344,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.5, ATR 1.1x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 32.5, ATR 1.11x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
