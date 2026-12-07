@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 02:31 UTC",
+  "updated_at": "2026-12-07 02:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.111,
@@ -344,7 +344,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 33.3, ATR 1.33x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 32.5, ATR 1.1x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -353,7 +353,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.1, ATR 1.38x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 31.2, ATR 1.25x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -389,7 +389,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 16.8, ATR 0.55x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 17.5, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -413,10 +413,10 @@
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 1.4235) closed back inside; awaiting CHoCH below 1.4214"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 13.7, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
@@ -433,8 +433,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 174.127) closed back inside; awaiting CHoCH below 173.999"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/CHF",
@@ -469,8 +469,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Sell-side sweep (< 105.633) closed back inside; awaiting CHoCH above 105.826"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     }
   ],
   "signals": [
