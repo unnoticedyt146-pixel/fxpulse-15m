@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 04:01 UTC",
+  "updated_at": "2026-12-07 04:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.047,
@@ -840,6 +840,13 @@
           "h": 1.2986,
           "l": 1.2984,
           "c": 1.2985
+        },
+        {
+          "t": 1796616000,
+          "o": 1.2987,
+          "h": 1.2989,
+          "l": 1.2987,
+          "c": 1.2988
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -849,7 +856,7 @@
       "expires_at": "2026-12-07 07:30 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
+      "mfe_r": 0.041,
       "mae_r": -0.283,
       "missed_tp1": 0,
       "missed_tp2": 0,
