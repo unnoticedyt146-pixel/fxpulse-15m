@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 08:30 UTC",
+  "updated_at": "2026-12-07 08:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.142,
@@ -405,40 +405,22 @@
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.0, ATR 1.05x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 1.1x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
-      "category": "FOREX",
-      "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
-    },
-    {
-      "pair": "GBP/JPY",
-      "category": "FOREX",
-      "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
-    },
-    {
-      "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
       "regime": "Breakout Market",
@@ -447,13 +429,31 @@
       "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
-      "pair": "USD/CHF",
+      "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 208.997) closed back inside; awaiting CHoCH below 208.666"
+    },
+    {
+      "pair": "EUR/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 14.7, ATR 1.53x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "USD/CHF",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
       "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "NZD/USD",
@@ -471,7 +471,7 @@
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
       "score": 55,
-      "wait_reason": "Entry extension 1.29x ATR exceeds 1.0x ATR limit"
+      "wait_reason": "Entry extension 2.18x ATR exceeds 1.0x ATR limit"
     },
     {
       "pair": "AUD/JPY",
@@ -479,8 +479,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 105.982) closed back inside; awaiting CHoCH below 105.813"
     }
   ],
   "signals": [
@@ -976,6 +976,13 @@
           "h": 1.3013,
           "l": 1.3007,
           "c": 1.3013
+        },
+        {
+          "t": 1796632200,
+          "o": 1.3014,
+          "h": 1.302,
+          "l": 1.3009,
+          "c": 1.302
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -985,9 +992,9 @@
       "expires_at": "2026-12-07 07:30 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 1.913,
+      "mfe_r": 2.434,
       "mae_r": -0.491,
-      "missed_tp1": 0,
+      "missed_tp1": 1,
       "missed_tp2": 0,
       "post_exit_watch": 1,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
