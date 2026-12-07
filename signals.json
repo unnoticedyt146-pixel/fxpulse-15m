@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 10:15 UTC",
+  "updated_at": "2026-12-07 10:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.252,
@@ -363,7 +363,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 15.1, ATR 0.65x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 15.1, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -389,8 +389,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 0.55x ATR from Active FVG (1.0852-1.0854) (> 1.0x ATR)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "GBP/USD",
@@ -399,28 +399,10 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 27.1, ATR 1.82x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 25.6, ATR 1.79x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
-      "category": "FOREX",
-      "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 1.54x ATR from EMA20 (160.606) (> 1.0x ATR)"
-    },
-    {
-      "pair": "AUD/USD",
-      "category": "FOREX",
-      "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 1.02x ATR from Active FVG (0.65976-0.65998) (> 1.0x ATR)"
-    },
-    {
-      "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
       "regime": "Trending Market",
@@ -429,13 +411,31 @@
       "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
+      "pair": "AUD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "USD/CAD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.2, ATR 1.32x) \u2014 awaiting clear regime"
+    },
+    {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 13.4, ATR 1.52x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 15.1, ATR 1.51x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -444,7 +444,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 13.8, ATR 1.61x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 13.8, ATR 1.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -461,17 +461,17 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 0.97x ATR from Active FVG (0.5399-0.53999) (> 1.0x ATR)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "AUD/JPY",
@@ -861,6 +861,13 @@
           "h": 1.3002,
           "l": 1.2995,
           "c": 1.2998
+        },
+        {
+          "t": 1796638500,
+          "o": 1.2999,
+          "h": 1.2999,
+          "l": 1.2996,
+          "c": 1.2999
         }
       ],
       "id": "GBPUSD_202612070930",
@@ -1426,6 +1433,13 @@
           "h": 1.3002,
           "l": 1.2995,
           "c": 1.2998
+        },
+        {
+          "t": 1796638500,
+          "o": 1.2999,
+          "h": 1.2999,
+          "l": 1.2996,
+          "c": 1.2999
         }
       ],
       "id": "GBPUSD_202612070330",
