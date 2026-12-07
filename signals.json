@@ -1,15 +1,15 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 17:31 UTC",
+  "updated_at": "2026-12-07 17:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.102,
+    "USD": 0.101,
     "EUR": -0.017,
     "GBP": -0.009,
     "JPY": 0.066,
     "AUD": -0.204,
-    "CAD": -0.22,
+    "CAD": -0.217,
     "CHF": -0.148,
     "NZD": -0.119
   },
@@ -316,19 +316,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 26.1, ATR 1.47x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 1.41x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "SOL/USD",
@@ -372,8 +372,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 1.63x ATR from Active FVG (45.165-45.2) (> 1.0x ATR)"
     },
     {
       "pair": "NAS100",
@@ -471,8 +471,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 0.53964) closed back inside; awaiting CHoCH above 0.54025"
     },
     {
       "pair": "EUR/GBP",
@@ -881,6 +881,13 @@
           "h": 1.4254,
           "l": 1.4239,
           "c": 1.4253
+        },
+        {
+          "t": 1796664600,
+          "o": 1.4253,
+          "h": 1.4259,
+          "l": 1.4248,
+          "c": 1.4256
         }
       ],
       "id": "USDCAD_202612071629",
@@ -890,7 +897,7 @@
       "expires_at": "2026-12-07 20:29 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.668,
+      "mfe_r": 0.874,
       "mae_r": -0.316,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1067,14 +1074,14 @@
         },
         {
           "t": 1796631300,
-          "o": 3813.8,
+          "o": 3813.9,
           "h": 3820.8,
           "l": 3812.6,
           "c": 3815.6
         },
         {
           "t": 1796632200,
-          "o": 3815.1,
+          "o": 3815.3,
           "h": 3819.7,
           "l": 3810.1,
           "c": 3819.7
@@ -1137,7 +1144,7 @@
         },
         {
           "t": 1796640300,
-          "o": 3794.8,
+          "o": 3794.6,
           "h": 3798.0,
           "l": 3791.9,
           "c": 3797.0
@@ -1158,7 +1165,7 @@
         },
         {
           "t": 1796643000,
-          "o": 3796.4,
+          "o": 3796.7,
           "h": 3800.5,
           "l": 3795.5,
           "c": 3796.0
@@ -1172,7 +1179,7 @@
         },
         {
           "t": 1796644800,
-          "o": 3786.1,
+          "o": 3786.7,
           "h": 3789.5,
           "l": 3779.6,
           "c": 3782.8
@@ -1182,7 +1189,7 @@
           "o": 3782.9,
           "h": 3787.6,
           "l": 3779.6,
-          "c": 3781.6
+          "c": 3781.7
         },
         {
           "t": 1796646600,
@@ -1193,14 +1200,14 @@
         },
         {
           "t": 1796647500,
-          "o": 3783.1,
+          "o": 3783.4,
           "h": 3785.8,
           "l": 3780.2,
           "c": 3785.0
         },
         {
           "t": 1796648400,
-          "o": 3786.2,
+          "o": 3786.1,
           "h": 3788.5,
           "l": 3779.1,
           "c": 3787.7
@@ -1228,7 +1235,7 @@
         },
         {
           "t": 1796652000,
-          "o": 3782.6,
+          "o": 3782.3,
           "h": 3784.7,
           "l": 3775.8,
           "c": 3776.2
@@ -1242,21 +1249,21 @@
         },
         {
           "t": 1796653800,
-          "o": 3787.2,
+          "o": 3787.7,
           "h": 3794.6,
           "l": 3779.4,
-          "c": 3793.0
+          "c": 3792.9
         },
         {
           "t": 1796654700,
-          "o": 3793.6,
+          "o": 3793.4,
           "h": 3813.9,
           "l": 3790.1,
-          "c": 3808.3
+          "c": 3808.2
         },
         {
           "t": 1796655600,
-          "o": 3808.2,
+          "o": 3808.8,
           "h": 3812.5,
           "l": 3801.0,
           "c": 3804.5
@@ -1270,21 +1277,21 @@
         },
         {
           "t": 1796657400,
-          "o": 3796.2,
+          "o": 3796.1,
           "h": 3803.2,
           "l": 3786.7,
           "c": 3789.0
         },
         {
           "t": 1796658300,
-          "o": 3788.4,
+          "o": 3789.0,
           "h": 3789.1,
           "l": 3781.4,
-          "c": 3781.8
+          "c": 3781.7
         },
         {
           "t": 1796659200,
-          "o": 3782.0,
+          "o": 3781.7,
           "h": 3783.6,
           "l": 3778.2,
           "c": 3781.8
@@ -1298,7 +1305,7 @@
         },
         {
           "t": 1796661000,
-          "o": 3783.5,
+          "o": 3783.4,
           "h": 3787.9,
           "l": 3780.9,
           "c": 3786.1
@@ -1321,8 +1328,15 @@
           "t": 1796663700,
           "o": 3785.3,
           "h": 3786.5,
-          "l": 3783.6,
-          "c": 3784.2
+          "l": 3772.3,
+          "c": 3773.9
+        },
+        {
+          "t": 1796664600,
+          "o": 3773.6,
+          "h": 3776.5,
+          "l": 3771.6,
+          "c": 3774.5
         }
       ],
       "id": "XAUUSD_202612071500",
@@ -1333,7 +1347,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.467,
-      "mae_r": -0.747,
+      "mae_r": -0.981,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -1706,7 +1720,7 @@
         },
         {
           "t": 1796642100,
-          "o": 0.83585,
+          "o": 0.83584,
           "h": 0.8362,
           "l": 0.8358,
           "c": 0.83616
@@ -1878,6 +1892,13 @@
           "h": 0.8363,
           "l": 0.83597,
           "c": 0.83626
+        },
+        {
+          "t": 1796664600,
+          "o": 0.83627,
+          "h": 0.83631,
+          "l": 0.83615,
+          "c": 0.83623
         }
       ],
       "id": "EURGBP_202612071115",
@@ -2482,6 +2503,13 @@
           "h": 1.3002,
           "l": 1.2992,
           "c": 1.2992
+        },
+        {
+          "t": 1796664600,
+          "o": 1.2992,
+          "h": 1.2997,
+          "l": 1.2992,
+          "c": 1.2996
         }
       ],
       "id": "GBPUSD_202612070930",
@@ -2614,13 +2642,6 @@
         "close": 1.2987
       },
       "candles": [
-        {
-          "t": 1796601600,
-          "o": 1.2985,
-          "h": 1.2988,
-          "l": 1.2983,
-          "c": 1.2987
-        },
         {
           "t": 1796602500,
           "o": 1.2988,
@@ -3103,6 +3124,13 @@
           "h": 1.3002,
           "l": 1.2992,
           "c": 1.2992
+        },
+        {
+          "t": 1796664600,
+          "o": 1.2992,
+          "h": 1.2997,
+          "l": 1.2992,
+          "c": 1.2996
         }
       ],
       "id": "GBPUSD_202612070330",
@@ -3566,6 +3594,13 @@
           "h": 50528.76,
           "l": 50430.07,
           "c": 50430.97
+        },
+        {
+          "t": 1796664600,
+          "o": 50431.36,
+          "h": 50465.51,
+          "l": 50387.67,
+          "c": 50401.97
         }
       ],
       "id": "US30_202612062045",
@@ -3575,7 +3610,7 @@
       "expires_at": "2026-12-07 00:45 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.902,
+      "mfe_r": 0.97,
       "mae_r": -0.366,
       "missed_tp1": 0,
       "missed_tp2": 0,
