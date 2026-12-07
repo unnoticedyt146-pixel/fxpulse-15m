@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-07 12:11 UTC",
+  "generated_at": "2026-12-07 12:25 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -44,10 +44,10 @@
         "max_drawdown_r": 10.45
       },
       "out_of_sample": {
-        "trades": 97,
+        "trades": 98,
         "timeouts": 4,
-        "win_rate": 28.9,
-        "profit_factor": 0.87,
+        "win_rate": 28.6,
+        "profit_factor": 0.86,
         "expectancy": -0.03,
         "max_drawdown_r": 7.49
       }
@@ -167,9 +167,9 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 13,
       "oos_timeouts": 0,
-      "oos_win_rate": 46.2,
-      "oos_profit_factor": 2.37,
-      "oos_expectancy_r": 0.33,
+      "oos_win_rate": 38.5,
+      "oos_profit_factor": 2.06,
+      "oos_expectancy_r": 0.28,
       "oos_max_dd_r": 1.46
     },
     {
