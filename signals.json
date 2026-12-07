@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-07 09:30 UTC",
+  "updated_at": "2026-12-07 09:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.251,
@@ -309,7 +309,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ETH/USD",
@@ -336,7 +336,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "BNB/USD",
@@ -345,34 +345,34 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.74x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
@@ -387,19 +387,19 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 1.0x ATR from Active FVG (1.0852-1.0854) (> 1.0x ATR)"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close BUY BOS (3 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "USD/JPY",
@@ -840,6 +840,13 @@
           "h": 1.3016,
           "l": 1.3006,
           "c": 1.301
+        },
+        {
+          "t": 1796635800,
+          "o": 1.3009,
+          "h": 1.3009,
+          "l": 1.3002,
+          "c": 1.3002
         }
       ],
       "id": "GBPUSD_202612070930",
@@ -850,11 +857,16 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": -0.303,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-07T09:30:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 24h horizon"
+      ]
     },
     {
       "engine_version": "V1.2-Adaptive",
@@ -1376,6 +1388,13 @@
           "h": 1.3016,
           "l": 1.3006,
           "c": 1.301
+        },
+        {
+          "t": 1796635800,
+          "o": 1.3009,
+          "h": 1.3009,
+          "l": 1.3002,
+          "c": 1.3002
         }
       ],
       "id": "GBPUSD_202612070330",
