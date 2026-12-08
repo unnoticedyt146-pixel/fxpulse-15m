@@ -1,53 +1,53 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-08 00:56 UTC",
+  "generated_at": "2026-12-08 06:10 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
       "trades": 117,
-      "timeouts": 4,
-      "win_rate": 23.9,
-      "profit_factor": 0.94,
-      "expectancy": -0.02,
-      "max_drawdown_r": 9.26
+      "timeouts": 5,
+      "win_rate": 24.8,
+      "profit_factor": 0.99,
+      "expectancy": -0.0,
+      "max_drawdown_r": 9.36
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 116,
+      "trades": 117,
       "timeouts": 5,
-      "win_rate": 37.1,
-      "profit_factor": 1.17,
-      "expectancy": 0.04,
-      "max_drawdown_r": 7.1
+      "win_rate": 36.8,
+      "profit_factor": 1.1,
+      "expectancy": 0.02,
+      "max_drawdown_r": 7.29
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 118,
+      "trades": 119,
       "timeouts": 3,
-      "win_rate": 29.7,
-      "profit_factor": 0.93,
-      "expectancy": -0.02,
-      "max_drawdown_r": 7.73
+      "win_rate": 29.4,
+      "profit_factor": 1.0,
+      "expectancy": 0.0,
+      "max_drawdown_r": 6.36
     }
   ],
   "by_strategy": [
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 222,
+        "trades": 223,
         "timeouts": 9,
-        "win_rate": 32.4,
+        "win_rate": 32.7,
         "profit_factor": 1.32,
         "expectancy": 0.06,
-        "max_drawdown_r": 10.45
+        "max_drawdown_r": 10.34
       },
       "out_of_sample": {
-        "trades": 100,
+        "trades": 98,
         "timeouts": 4,
-        "win_rate": 27.0,
-        "profit_factor": 0.82,
+        "win_rate": 26.5,
+        "profit_factor": 0.83,
         "expectancy": -0.04,
         "max_drawdown_r": 7.49
       }
@@ -55,20 +55,20 @@
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 86,
+        "trades": 87,
         "timeouts": 2,
-        "win_rate": 12.8,
-        "profit_factor": 0.23,
+        "win_rate": 12.6,
+        "profit_factor": 0.22,
         "expectancy": -0.3,
-        "max_drawdown_r": 25.46
+        "max_drawdown_r": 25.99
       },
       "out_of_sample": {
-        "trades": 29,
+        "trades": 32,
         "timeouts": 1,
-        "win_rate": 31.0,
-        "profit_factor": 0.85,
-        "expectancy": -0.05,
-        "max_drawdown_r": 4.65
+        "win_rate": 31.2,
+        "profit_factor": 0.92,
+        "expectancy": -0.03,
+        "max_drawdown_r": 4.12
       }
     },
     {
@@ -148,8 +148,8 @@
       "oos_setups": 12,
       "oos_timeouts": 0,
       "oos_win_rate": 41.7,
-      "oos_profit_factor": 0.7,
-      "oos_expectancy_r": -0.06,
+      "oos_profit_factor": 1.45,
+      "oos_expectancy_r": 0.09,
       "oos_max_dd_r": 1.88
     },
     {
@@ -158,9 +158,9 @@
       "oos_setups": 11,
       "oos_timeouts": 0,
       "oos_win_rate": 27.3,
-      "oos_profit_factor": 0.85,
-      "oos_expectancy_r": -0.04,
-      "oos_max_dd_r": 2.8
+      "oos_profit_factor": 0.92,
+      "oos_expectancy_r": -0.02,
+      "oos_max_dd_r": 2.45
     },
     {
       "pair": "AUD/USD",
@@ -188,9 +188,9 @@
       "oos_setups": 13,
       "oos_timeouts": 1,
       "oos_win_rate": 38.5,
-      "oos_profit_factor": 1.25,
-      "oos_expectancy_r": 0.08,
-      "oos_max_dd_r": 2.54
+      "oos_profit_factor": 1.13,
+      "oos_expectancy_r": 0.04,
+      "oos_max_dd_r": 2.28
     },
     {
       "pair": "EUR/JPY",
@@ -198,9 +198,9 @@
       "oos_setups": 11,
       "oos_timeouts": 0,
       "oos_win_rate": 27.3,
-      "oos_profit_factor": 0.57,
-      "oos_expectancy_r": -0.15,
-      "oos_max_dd_r": 2.08
+      "oos_profit_factor": 0.48,
+      "oos_expectancy_r": -0.21,
+      "oos_max_dd_r": 2.33
     },
     {
       "pair": "USD/CHF",
