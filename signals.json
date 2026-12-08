@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-08 12:45 UTC",
+  "updated_at": "2026-12-08 13:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": 0.144,
-    "EUR": -0.222,
-    "GBP": 0.112,
-    "JPY": -0.046,
-    "AUD": 0.041,
-    "CAD": -0.055,
-    "CHF": -0.274,
-    "NZD": -0.248
+    "USD": 0.092,
+    "EUR": -0.108,
+    "GBP": 0.038,
+    "JPY": -0.009,
+    "AUD": -0.037,
+    "CAD": -0.078,
+    "CHF": -0.146,
+    "NZD": -0.103
   },
   "performance": {
     "closed_trades": 57,
@@ -315,29 +315,29 @@
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "WAIT",
+      "decision": "SELL",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 47990.96) closed back inside; awaiting CHoCH below 47660.44"
+      "score": 86,
+      "wait_reason": "[Ranging Market \u2022 Strategy B: Liquidity Reversal] Buy-Side Sweep (> 47993.71) + Reclaimed + CHoCH Body Close + Reversal setup against prior 1H EMA50 slope (allowed)"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 1457.97) closed back inside; awaiting CHoCH below 1452.53"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 60.39) closed back inside; awaiting CHoCH below 60.07"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XRP/USD",
@@ -352,55 +352,55 @@
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (4 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "GBP/USD",
@@ -415,85 +415,453 @@
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 2.28x ATR from Active FVG (160.565-160.573) (> 1.0x ATR)"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 1.427) closed back inside; awaiting CHoCH below 1.4248"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Sell-side sweep (< 0.53972) closed back inside; awaiting CHoCH above 0.54048"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 17.9, ATR 0.55x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     }
   ],
   "signals": [
+    {
+      "engine_version": "V1.2-Adaptive",
+      "pair": "BTC/USD",
+      "category": "CRYPTO",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "setup_tier": "STRONG_SETUP",
+      "wait_reason": "",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "regime": "Ranging Market",
+      "score": 86,
+      "confidence": 86,
+      "evidence_breakdown": {
+        "trend": {
+          "status": "PARTIAL",
+          "pts": 3,
+          "max": 5
+        },
+        "structure_bos": {
+          "status": "PASS",
+          "pts": 20,
+          "max": 20
+        },
+        "liquidity": {
+          "status": "PASS",
+          "pts": 25,
+          "max": 25
+        },
+        "fvg_pullback": {
+          "status": "PARTIAL",
+          "pts": 11,
+          "max": 15
+        },
+        "momentum_volume": {
+          "status": "PARTIAL",
+          "pts": 6,
+          "max": 10
+        },
+        "regime_vol": {
+          "status": "PASS",
+          "pts": 5,
+          "max": 5
+        },
+        "sr_context": {
+          "status": "PARTIAL",
+          "pts": 6,
+          "max": 10
+        },
+        "session_context": {
+          "status": "PASS",
+          "pts": 5,
+          "max": 5
+        },
+        "execution_quality": {
+          "status": "PASS",
+          "pts": 5,
+          "max": 5
+        }
+      },
+      "mandatory_checks": {
+        "closed_candle": true,
+        "session_liquidity": true,
+        "news_safety": true,
+        "exposure_limit": true,
+        "spread_limit": true,
+        "risk_reward": true
+      },
+      "htf_liquidity_map": {
+        "h1_high": 48243.87890625,
+        "h1_low": 46070.69140625,
+        "h4_high": 48727.21875,
+        "h4_low": 44814.921875,
+        "nearest_resistance": 48243.87890625,
+        "nearest_support": 46070.69140625
+      },
+      "ref_close": 47613.14,
+      "entry": 47591.71,
+      "sl": 48221.02,
+      "pips_sl": 629.31,
+      "tp1": 46333.09,
+      "pips_tp1": 1258.62,
+      "tp2": 45703.78,
+      "rr_ratio": "1:2",
+      "atr_closed": 214.74,
+      "entry_extension_atr": 0.29,
+      "execution_cost_model": "0.05% Spread (1.0x) + 0.04% Slip + 0.08% Comm",
+      "reason": "[Ranging Market \u2022 Strategy B: Liquidity Reversal] Buy-Side Sweep (> 47993.71) + Reclaimed + CHoCH Body Close + Reversal setup against prior 1H EMA50 slope (allowed)",
+      "confirmations": [
+        "Buy-Side Sweep (> 47993.71) + Reclaimed + CHoCH Body Close",
+        "Reversal setup against prior 1H EMA50 slope (allowed)"
+      ],
+      "conflicts": [
+        "No major conflicting factors"
+      ],
+      "invalidation_price": 48221.02,
+      "invalidation_reason": "Close above sweep wick high (48221.02)",
+      "data_source": "Yahoo Finance Feed (BTC-USD)",
+      "session": "24/7 Global Crypto",
+      "signal_candle_time": "2026-12-08 12:45 UTC",
+      "signal_candle_unix": 1796733900,
+      "signal_candle_ohlc": {
+        "open": 47781.29,
+        "high": 47781.29,
+        "low": 47589.11,
+        "close": 47613.14
+      },
+      "candles": [
+        {
+          "t": 1796703300,
+          "o": 47059.57,
+          "h": 47128.9,
+          "l": 47016.26,
+          "c": 47109.43
+        },
+        {
+          "t": 1796704200,
+          "o": 47104.15,
+          "h": 47256.23,
+          "l": 47096.64,
+          "c": 47147.54
+        },
+        {
+          "t": 1796705100,
+          "o": 47142.84,
+          "h": 47322.13,
+          "l": 47108.72,
+          "c": 47282.17
+        },
+        {
+          "t": 1796706000,
+          "o": 47273.61,
+          "h": 47412.05,
+          "l": 47165.27,
+          "c": 47312.25
+        },
+        {
+          "t": 1796706900,
+          "o": 47311.6,
+          "h": 47398.67,
+          "l": 47272.36,
+          "c": 47272.36
+        },
+        {
+          "t": 1796707800,
+          "o": 47261.87,
+          "h": 47369.22,
+          "l": 47168.81,
+          "c": 47361.28
+        },
+        {
+          "t": 1796708700,
+          "o": 47369.37,
+          "h": 47691.07,
+          "l": 47327.51,
+          "c": 47521.81
+        },
+        {
+          "t": 1796709600,
+          "o": 47504.18,
+          "h": 47575.61,
+          "l": 47408.15,
+          "c": 47481.87
+        },
+        {
+          "t": 1796710500,
+          "o": 47488.15,
+          "h": 47609.65,
+          "l": 47453.49,
+          "c": 47581.05
+        },
+        {
+          "t": 1796711400,
+          "o": 47586.43,
+          "h": 47657.25,
+          "l": 47543.29,
+          "c": 47603.12
+        },
+        {
+          "t": 1796712300,
+          "o": 47604.18,
+          "h": 47665.51,
+          "l": 47543.39,
+          "c": 47574.4
+        },
+        {
+          "t": 1796713200,
+          "o": 47569.76,
+          "h": 47653.17,
+          "l": 47444.64,
+          "c": 47451.94
+        },
+        {
+          "t": 1796714100,
+          "o": 47429.71,
+          "h": 47447.32,
+          "l": 47258.31,
+          "c": 47435.11
+        },
+        {
+          "t": 1796715000,
+          "o": 47440.33,
+          "h": 47629.64,
+          "l": 47440.33,
+          "c": 47501.58
+        },
+        {
+          "t": 1796715900,
+          "o": 47506.37,
+          "h": 47649.94,
+          "l": 47501.85,
+          "c": 47582.5
+        },
+        {
+          "t": 1796716800,
+          "o": 47587.94,
+          "h": 47620.48,
+          "l": 47444.27,
+          "c": 47593.31
+        },
+        {
+          "t": 1796717700,
+          "o": 47588.56,
+          "h": 47743.95,
+          "l": 47371.15,
+          "c": 47386.21
+        },
+        {
+          "t": 1796718600,
+          "o": 47395.1,
+          "h": 47509.41,
+          "l": 47363.42,
+          "c": 47441.25
+        },
+        {
+          "t": 1796719500,
+          "o": 47438.96,
+          "h": 47941.91,
+          "l": 47438.96,
+          "c": 47780.49
+        },
+        {
+          "t": 1796720400,
+          "o": 47768.67,
+          "h": 47856.94,
+          "l": 47701.23,
+          "c": 47737.56
+        },
+        {
+          "t": 1796721300,
+          "o": 47753.49,
+          "h": 47993.71,
+          "l": 47753.49,
+          "c": 47920.67
+        },
+        {
+          "t": 1796722200,
+          "o": 47922.32,
+          "h": 47955.25,
+          "l": 47775.97,
+          "c": 47803.96
+        },
+        {
+          "t": 1796723100,
+          "o": 47812.0,
+          "h": 47818.0,
+          "l": 47507.15,
+          "c": 47507.88
+        },
+        {
+          "t": 1796724000,
+          "o": 47507.14,
+          "h": 47535.08,
+          "l": 47373.61,
+          "c": 47467.96
+        },
+        {
+          "t": 1796724900,
+          "o": 47463.66,
+          "h": 47582.83,
+          "l": 47463.66,
+          "c": 47523.4
+        },
+        {
+          "t": 1796725800,
+          "o": 47523.88,
+          "h": 47547.56,
+          "l": 47298.63,
+          "c": 47334.39
+        },
+        {
+          "t": 1796726700,
+          "o": 47340.35,
+          "h": 47535.06,
+          "l": 47263.75,
+          "c": 47531.94
+        },
+        {
+          "t": 1796727600,
+          "o": 47555.91,
+          "h": 47814.87,
+          "l": 47555.91,
+          "c": 47779.77
+        },
+        {
+          "t": 1796728500,
+          "o": 47775.68,
+          "h": 47959.99,
+          "l": 47775.68,
+          "c": 47872.31
+        },
+        {
+          "t": 1796729400,
+          "o": 47882.97,
+          "h": 47914.56,
+          "l": 47765.08,
+          "c": 47888.26
+        },
+        {
+          "t": 1796730300,
+          "o": 47884.68,
+          "h": 47884.68,
+          "l": 47776.26,
+          "c": 47845.26
+        },
+        {
+          "t": 1796731200,
+          "o": 47833.57,
+          "h": 47942.74,
+          "l": 47664.65,
+          "c": 47942.74
+        },
+        {
+          "t": 1796732100,
+          "o": 47942.74,
+          "h": 48124.39,
+          "l": 47774.0,
+          "c": 47828.74
+        },
+        {
+          "t": 1796733000,
+          "o": 47822.29,
+          "h": 47865.17,
+          "l": 47699.24,
+          "c": 47779.36
+        },
+        {
+          "t": 1796733900,
+          "o": 47781.29,
+          "h": 47781.29,
+          "l": 47589.11,
+          "c": 47613.14
+        }
+      ],
+      "id": "BTCUSD_202612081300",
+      "symbol": "BTC/USD",
+      "direction": "SELL",
+      "created_at": "2026-12-08 13:00 UTC",
+      "expires_at": "2026-12-08 17:00 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+    },
     {
       "engine_version": "V1.2-Adaptive",
       "pair": "EUR/USD",
@@ -850,6 +1218,13 @@
           "h": 1.0847,
           "l": 1.0839,
           "c": 1.0847
+        },
+        {
+          "t": 1796733900,
+          "o": 1.0846,
+          "h": 1.085,
+          "l": 1.0845,
+          "c": 1.085
         }
       ],
       "id": "EURUSD_202612081245",
@@ -859,12 +1234,17 @@
       "expires_at": "2026-12-08 16:45 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.054,
+      "mae_r": -0.16,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-08T12:45:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 24h horizon"
+      ]
     },
     {
       "engine_version": "V1.2-Adaptive",
@@ -1246,6 +1626,13 @@
           "h": 1.2991,
           "l": 1.298,
           "c": 1.2991
+        },
+        {
+          "t": 1796733900,
+          "o": 1.2988,
+          "h": 1.2991,
+          "l": 1.2987,
+          "c": 1.2991
         }
       ],
       "id": "GBPUSD_202612081145",
@@ -1402,7 +1789,7 @@
         },
         {
           "t": 1796700600,
-          "o": 208.336,
+          "o": 208.338,
           "h": 208.383,
           "l": 208.295,
           "c": 208.345
@@ -1510,7 +1897,7 @@
           "o": 208.423,
           "h": 208.477,
           "l": 208.406,
-          "c": 208.431
+          "c": 208.432
         },
         {
           "t": 1796715000,
@@ -1658,6 +2045,13 @@
           "h": 208.735,
           "l": 208.561,
           "c": 208.703
+        },
+        {
+          "t": 1796733900,
+          "o": 208.703,
+          "h": 208.732,
+          "l": 208.666,
+          "c": 208.685
         }
       ],
       "id": "GBPJPY_202612081131",
@@ -2097,6 +2491,13 @@
           "h": 0.85605,
           "l": 0.85579,
           "c": 0.85603
+        },
+        {
+          "t": 1796733900,
+          "o": 0.85603,
+          "h": 0.85618,
+          "l": 0.85534,
+          "c": 0.85537
         }
       ],
       "id": "USDCHF_202612081030",
@@ -2107,7 +2508,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.081,
-      "mae_r": -1.015,
+      "mae_r": -1.081,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -2564,6 +2965,13 @@
           "h": 0.85605,
           "l": 0.85579,
           "c": 0.85603
+        },
+        {
+          "t": 1796733900,
+          "o": 0.85603,
+          "h": 0.85618,
+          "l": 0.85534,
+          "c": 0.85537
         }
       ],
       "id": "USDCHF_202612080930",
@@ -2573,7 +2981,7 @@
       "expires_at": "2026-12-08 13:30 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 1.0,
+      "mfe_r": 1.14,
       "mae_r": -1.344,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -3079,6 +3487,13 @@
           "h": 0.53978,
           "l": 0.53935,
           "c": 0.53978
+        },
+        {
+          "t": 1796733900,
+          "o": 0.53958,
+          "h": 0.54002,
+          "l": 0.53958,
+          "c": 0.54002
         }
       ],
       "id": "NZDUSD_202612080745",
@@ -3215,13 +3630,6 @@
         "close": 1.4266
       },
       "candles": [
-        {
-          "t": 1796670900,
-          "o": 1.4253,
-          "h": 1.4257,
-          "l": 1.4248,
-          "c": 1.4255
-        },
         {
           "t": 1796671800,
           "o": 1.4255,
@@ -3704,6 +4112,13 @@
           "h": 1.4276,
           "l": 1.4263,
           "c": 1.427
+        },
+        {
+          "t": 1796733900,
+          "o": 1.427,
+          "h": 1.4271,
+          "l": 1.4259,
+          "c": 1.426
         }
       ],
       "id": "USDCAD_202612080301",
@@ -3837,13 +4252,6 @@
       },
       "candles": [
         {
-          "t": 1796670900,
-          "o": 0.83619,
-          "h": 0.8363,
-          "l": 0.83616,
-          "c": 0.83629
-        },
-        {
           "t": 1796671800,
           "o": 0.83626,
           "h": 0.83641,
@@ -4325,6 +4733,13 @@
           "h": 0.8349,
           "l": 0.8346,
           "c": 0.83477
+        },
+        {
+          "t": 1796733900,
+          "o": 0.83477,
+          "h": 0.83496,
+          "l": 0.83469,
+          "c": 0.83494
         }
       ],
       "id": "EURGBP_202612080244",
@@ -4458,13 +4873,6 @@
       },
       "candles": [
         {
-          "t": 1796670900,
-          "o": 0.83619,
-          "h": 0.8363,
-          "l": 0.83616,
-          "c": 0.83629
-        },
-        {
           "t": 1796671800,
           "o": 0.83626,
           "h": 0.83641,
@@ -4946,6 +5354,13 @@
           "h": 0.8349,
           "l": 0.8346,
           "c": 0.83477
+        },
+        {
+          "t": 1796733900,
+          "o": 0.83477,
+          "h": 0.83496,
+          "l": 0.83469,
+          "c": 0.83494
         }
       ],
       "id": "EURGBP_202612080230",
@@ -5450,13 +5865,6 @@
       },
       "candles": [
         {
-          "t": 1796670900,
-          "o": 0.65907,
-          "h": 0.65907,
-          "l": 0.6588,
-          "c": 0.6588
-        },
-        {
           "t": 1796671800,
           "o": 0.6588,
           "h": 0.6588,
@@ -5938,6 +6346,13 @@
           "h": 0.65755,
           "l": 0.65716,
           "c": 0.65755
+        },
+        {
+          "t": 1796733900,
+          "o": 0.65733,
+          "h": 0.65768,
+          "l": 0.65733,
+          "c": 0.65768
         }
       ],
       "id": "AUDUSD_202612080130",
@@ -6070,13 +6485,6 @@
         "close": 105.196
       },
       "candles": [
-        {
-          "t": 1796670900,
-          "o": 105.675,
-          "h": 105.681,
-          "l": 105.595,
-          "c": 105.609
-        },
         {
           "t": 1796671800,
           "o": 105.604,
@@ -6359,10 +6767,10 @@
         },
         {
           "t": 1796707800,
-          "o": 105.395,
+          "o": 105.391,
           "h": 105.543,
           "l": 105.382,
-          "c": 105.502
+          "c": 105.505
         },
         {
           "t": 1796708700,
@@ -6559,6 +6967,13 @@
           "h": 105.618,
           "l": 105.557,
           "c": 105.593
+        },
+        {
+          "t": 1796733900,
+          "o": 105.59,
+          "h": 105.64,
+          "l": 105.585,
+          "c": 105.632
         }
       ],
       "id": "AUDJPY_202612080100",
@@ -6692,13 +7107,6 @@
         "close": 45.61
       },
       "candles": [
-        {
-          "t": 1796667300,
-          "o": 44.89,
-          "h": 45.115,
-          "l": 44.86,
-          "c": 45.045
-        },
         {
           "t": 1796668200,
           "o": 45.04,
@@ -6925,7 +7333,7 @@
         },
         {
           "t": 1796700600,
-          "o": 46.055,
+          "o": 46.06,
           "h": 46.125,
           "l": 46.005,
           "c": 46.03
@@ -6939,7 +7347,7 @@
         },
         {
           "t": 1796702400,
-          "o": 46.13,
+          "o": 46.14,
           "h": 46.14,
           "l": 45.84,
           "c": 45.84
@@ -6981,7 +7389,7 @@
         },
         {
           "t": 1796707800,
-          "o": 45.9,
+          "o": 45.92,
           "h": 46.05,
           "l": 45.855,
           "c": 46.03
@@ -6995,7 +7403,7 @@
         },
         {
           "t": 1796709600,
-          "o": 46.0,
+          "o": 46.005,
           "h": 46.06,
           "l": 45.92,
           "c": 46.03
@@ -7016,14 +7424,14 @@
         },
         {
           "t": 1796712300,
-          "o": 45.99,
+          "o": 45.985,
           "h": 46.04,
           "l": 45.93,
           "c": 45.985
         },
         {
           "t": 1796713200,
-          "o": 46.02,
+          "o": 46.015,
           "h": 46.055,
           "l": 45.945,
           "c": 45.995
@@ -7051,7 +7459,7 @@
         },
         {
           "t": 1796716800,
-          "o": 45.92,
+          "o": 45.89,
           "h": 45.94,
           "l": 45.725,
           "c": 45.845
@@ -7086,7 +7494,7 @@
         },
         {
           "t": 1796721300,
-          "o": 45.845,
+          "o": 45.85,
           "h": 45.95,
           "l": 45.845,
           "c": 45.915
@@ -7128,7 +7536,7 @@
         },
         {
           "t": 1796726700,
-          "o": 45.68,
+          "o": 45.67,
           "h": 45.725,
           "l": 45.635,
           "c": 45.715
@@ -7179,8 +7587,15 @@
           "t": 1796733000,
           "o": 45.585,
           "h": 45.585,
-          "l": 45.48,
-          "c": 45.5
+          "l": 45.46,
+          "c": 45.56
+        },
+        {
+          "t": 1796733900,
+          "o": 45.545,
+          "h": 45.58,
+          "l": 45.515,
+          "c": 45.53
         }
       ],
       "id": "XAGUSD_202612080030",
@@ -7312,13 +7727,6 @@
         "close": 3789.0
       },
       "candles": [
-        {
-          "t": 1796667300,
-          "o": 3778.2,
-          "h": 3787.2,
-          "l": 3777.4,
-          "c": 3784.9
-        },
         {
           "t": 1796668200,
           "o": 3785.3,
@@ -7541,11 +7949,11 @@
           "o": 3806.3,
           "h": 3812.0,
           "l": 3806.2,
-          "c": 3811.9
+          "c": 3812.0
         },
         {
           "t": 1796700600,
-          "o": 3811.7,
+          "o": 3811.4,
           "h": 3814.0,
           "l": 3807.7,
           "c": 3808.9
@@ -7580,14 +7988,14 @@
         },
         {
           "t": 1796705100,
-          "o": 3798.0,
+          "o": 3798.1,
           "h": 3799.6,
           "l": 3791.4,
           "c": 3799.6
         },
         {
           "t": 1796706000,
-          "o": 3800.3,
+          "o": 3800.1,
           "h": 3808.5,
           "l": 3797.6,
           "c": 3801.6
@@ -7601,7 +8009,7 @@
         },
         {
           "t": 1796707800,
-          "o": 3797.0,
+          "o": 3796.9,
           "h": 3804.2,
           "l": 3796.0,
           "c": 3803.8
@@ -7622,7 +8030,7 @@
         },
         {
           "t": 1796710500,
-          "o": 3808.5,
+          "o": 3808.3,
           "h": 3812.1,
           "l": 3806.8,
           "c": 3811.5
@@ -7643,7 +8051,7 @@
         },
         {
           "t": 1796713200,
-          "o": 3810.7,
+          "o": 3810.5,
           "h": 3815.8,
           "l": 3809.6,
           "c": 3811.5
@@ -7657,7 +8065,7 @@
         },
         {
           "t": 1796715000,
-          "o": 3808.0,
+          "o": 3808.1,
           "h": 3809.4,
           "l": 3800.5,
           "c": 3800.5
@@ -7678,14 +8086,14 @@
         },
         {
           "t": 1796717700,
-          "o": 3805.6,
+          "o": 3805.8,
           "h": 3808.6,
           "l": 3801.0,
           "c": 3805.4
         },
         {
           "t": 1796718600,
-          "o": 3805.4,
+          "o": 3805.6,
           "h": 3809.3,
           "l": 3804.2,
           "c": 3805.0
@@ -7706,7 +8114,7 @@
         },
         {
           "t": 1796721300,
-          "o": 3797.4,
+          "o": 3797.8,
           "h": 3807.8,
           "l": 3797.4,
           "c": 3807.4
@@ -7748,14 +8156,14 @@
         },
         {
           "t": 1796726700,
-          "o": 3802.8,
+          "o": 3803.3,
           "h": 3806.5,
           "l": 3800.3,
           "c": 3806.2
         },
         {
           "t": 1796727600,
-          "o": 3806.2,
+          "o": 3806.5,
           "h": 3812.4,
           "l": 3804.3,
           "c": 3810.0
@@ -7769,7 +8177,7 @@
         },
         {
           "t": 1796729400,
-          "o": 3809.0,
+          "o": 3808.9,
           "h": 3809.6,
           "l": 3803.8,
           "c": 3807.2
@@ -7799,8 +8207,15 @@
           "t": 1796733000,
           "o": 3799.0,
           "h": 3799.0,
-          "l": 3793.7,
-          "c": 3794.5
+          "l": 3792.4,
+          "c": 3794.4
+        },
+        {
+          "t": 1796733900,
+          "o": 3794.2,
+          "h": 3795.0,
+          "l": 3791.6,
+          "c": 3792.3
         }
       ],
       "id": "XAUUSD_202612071845",
@@ -7936,13 +8351,6 @@
         "close": 44.895
       },
       "candles": [
-        {
-          "t": 1796667300,
-          "o": 44.89,
-          "h": 45.115,
-          "l": 44.86,
-          "c": 45.045
-        },
         {
           "t": 1796668200,
           "o": 45.04,
@@ -8169,7 +8577,7 @@
         },
         {
           "t": 1796700600,
-          "o": 46.055,
+          "o": 46.06,
           "h": 46.125,
           "l": 46.005,
           "c": 46.03
@@ -8183,7 +8591,7 @@
         },
         {
           "t": 1796702400,
-          "o": 46.13,
+          "o": 46.14,
           "h": 46.14,
           "l": 45.84,
           "c": 45.84
@@ -8225,7 +8633,7 @@
         },
         {
           "t": 1796707800,
-          "o": 45.9,
+          "o": 45.92,
           "h": 46.05,
           "l": 45.855,
           "c": 46.03
@@ -8239,7 +8647,7 @@
         },
         {
           "t": 1796709600,
-          "o": 46.0,
+          "o": 46.005,
           "h": 46.06,
           "l": 45.92,
           "c": 46.03
@@ -8260,14 +8668,14 @@
         },
         {
           "t": 1796712300,
-          "o": 45.99,
+          "o": 45.985,
           "h": 46.04,
           "l": 45.93,
           "c": 45.985
         },
         {
           "t": 1796713200,
-          "o": 46.02,
+          "o": 46.015,
           "h": 46.055,
           "l": 45.945,
           "c": 45.995
@@ -8295,7 +8703,7 @@
         },
         {
           "t": 1796716800,
-          "o": 45.92,
+          "o": 45.89,
           "h": 45.94,
           "l": 45.725,
           "c": 45.845
@@ -8330,7 +8738,7 @@
         },
         {
           "t": 1796721300,
-          "o": 45.845,
+          "o": 45.85,
           "h": 45.95,
           "l": 45.845,
           "c": 45.915
@@ -8372,7 +8780,7 @@
         },
         {
           "t": 1796726700,
-          "o": 45.68,
+          "o": 45.67,
           "h": 45.725,
           "l": 45.635,
           "c": 45.715
@@ -8423,8 +8831,15 @@
           "t": 1796733000,
           "o": 45.585,
           "h": 45.585,
-          "l": 45.48,
-          "c": 45.5
+          "l": 45.46,
+          "c": 45.56
+        },
+        {
+          "t": 1796733900,
+          "o": 45.545,
+          "h": 45.58,
+          "l": 45.515,
+          "c": 45.53
         }
       ],
       "id": "XAGUSD_202612071800",
@@ -8557,13 +8972,6 @@
         "close": 1.4241
       },
       "candles": [
-        {
-          "t": 1796670900,
-          "o": 1.4253,
-          "h": 1.4257,
-          "l": 1.4248,
-          "c": 1.4255
-        },
         {
           "t": 1796671800,
           "o": 1.4255,
@@ -9046,6 +9454,13 @@
           "h": 1.4276,
           "l": 1.4263,
           "c": 1.427
+        },
+        {
+          "t": 1796733900,
+          "o": 1.427,
+          "h": 1.4271,
+          "l": 1.4259,
+          "c": 1.426
         }
       ],
       "id": "USDCAD_202612071629",
@@ -9177,13 +9592,6 @@
         "close": 3799.0
       },
       "candles": [
-        {
-          "t": 1796667300,
-          "o": 3778.2,
-          "h": 3787.2,
-          "l": 3777.4,
-          "c": 3784.9
-        },
         {
           "t": 1796668200,
           "o": 3785.3,
@@ -9406,11 +9814,11 @@
           "o": 3806.3,
           "h": 3812.0,
           "l": 3806.2,
-          "c": 3811.9
+          "c": 3812.0
         },
         {
           "t": 1796700600,
-          "o": 3811.7,
+          "o": 3811.4,
           "h": 3814.0,
           "l": 3807.7,
           "c": 3808.9
@@ -9445,14 +9853,14 @@
         },
         {
           "t": 1796705100,
-          "o": 3798.0,
+          "o": 3798.1,
           "h": 3799.6,
           "l": 3791.4,
           "c": 3799.6
         },
         {
           "t": 1796706000,
-          "o": 3800.3,
+          "o": 3800.1,
           "h": 3808.5,
           "l": 3797.6,
           "c": 3801.6
@@ -9466,7 +9874,7 @@
         },
         {
           "t": 1796707800,
-          "o": 3797.0,
+          "o": 3796.9,
           "h": 3804.2,
           "l": 3796.0,
           "c": 3803.8
@@ -9487,7 +9895,7 @@
         },
         {
           "t": 1796710500,
-          "o": 3808.5,
+          "o": 3808.3,
           "h": 3812.1,
           "l": 3806.8,
           "c": 3811.5
@@ -9508,7 +9916,7 @@
         },
         {
           "t": 1796713200,
-          "o": 3810.7,
+          "o": 3810.5,
           "h": 3815.8,
           "l": 3809.6,
           "c": 3811.5
@@ -9522,7 +9930,7 @@
         },
         {
           "t": 1796715000,
-          "o": 3808.0,
+          "o": 3808.1,
           "h": 3809.4,
           "l": 3800.5,
           "c": 3800.5
@@ -9543,14 +9951,14 @@
         },
         {
           "t": 1796717700,
-          "o": 3805.6,
+          "o": 3805.8,
           "h": 3808.6,
           "l": 3801.0,
           "c": 3805.4
         },
         {
           "t": 1796718600,
-          "o": 3805.4,
+          "o": 3805.6,
           "h": 3809.3,
           "l": 3804.2,
           "c": 3805.0
@@ -9571,7 +9979,7 @@
         },
         {
           "t": 1796721300,
-          "o": 3797.4,
+          "o": 3797.8,
           "h": 3807.8,
           "l": 3797.4,
           "c": 3807.4
@@ -9613,14 +10021,14 @@
         },
         {
           "t": 1796726700,
-          "o": 3802.8,
+          "o": 3803.3,
           "h": 3806.5,
           "l": 3800.3,
           "c": 3806.2
         },
         {
           "t": 1796727600,
-          "o": 3806.2,
+          "o": 3806.5,
           "h": 3812.4,
           "l": 3804.3,
           "c": 3810.0
@@ -9634,7 +10042,7 @@
         },
         {
           "t": 1796729400,
-          "o": 3809.0,
+          "o": 3808.9,
           "h": 3809.6,
           "l": 3803.8,
           "c": 3807.2
@@ -9664,8 +10072,15 @@
           "t": 1796733000,
           "o": 3799.0,
           "h": 3799.0,
-          "l": 3793.7,
-          "c": 3794.5
+          "l": 3792.4,
+          "c": 3794.4
+        },
+        {
+          "t": 1796733900,
+          "o": 3794.2,
+          "h": 3795.0,
+          "l": 3791.6,
+          "c": 3792.3
         }
       ],
       "id": "XAUUSD_202612071500",
@@ -22383,498 +22798,6 @@
         "low": 105.931,
         "close": 106.059
       },
-      "candles": [
-        {
-          "t": 1796326200,
-          "o": 106.522,
-          "h": 106.547,
-          "l": 106.497,
-          "c": 106.534
-        },
-        {
-          "t": 1796327100,
-          "o": 106.541,
-          "h": 106.541,
-          "l": 106.482,
-          "c": 106.525
-        },
-        {
-          "t": 1796328000,
-          "o": 106.52,
-          "h": 106.555,
-          "l": 106.505,
-          "c": 106.537
-        },
-        {
-          "t": 1796328900,
-          "o": 106.537,
-          "h": 106.543,
-          "l": 106.513,
-          "c": 106.513
-        },
-        {
-          "t": 1796329800,
-          "o": 106.513,
-          "h": 106.53,
-          "l": 106.497,
-          "c": 106.526
-        },
-        {
-          "t": 1796330700,
-          "o": 106.523,
-          "h": 106.551,
-          "l": 106.504,
-          "c": 106.543
-        },
-        {
-          "t": 1796331600,
-          "o": 106.544,
-          "h": 106.58,
-          "l": 106.544,
-          "c": 106.572
-        },
-        {
-          "t": 1796332500,
-          "o": 106.572,
-          "h": 106.591,
-          "l": 106.558,
-          "c": 106.581
-        },
-        {
-          "t": 1796333400,
-          "o": 106.581,
-          "h": 106.596,
-          "l": 106.571,
-          "c": 106.586
-        },
-        {
-          "t": 1796334300,
-          "o": 106.586,
-          "h": 106.612,
-          "l": 106.527,
-          "c": 106.573
-        },
-        {
-          "t": 1796335200,
-          "o": 106.564,
-          "h": 106.564,
-          "l": 106.395,
-          "c": 106.423
-        },
-        {
-          "t": 1796336100,
-          "o": 106.424,
-          "h": 106.601,
-          "l": 106.396,
-          "c": 106.539
-        },
-        {
-          "t": 1796337000,
-          "o": 106.531,
-          "h": 106.563,
-          "l": 106.396,
-          "c": 106.455
-        },
-        {
-          "t": 1796337900,
-          "o": 106.513,
-          "h": 106.576,
-          "l": 106.446,
-          "c": 106.536
-        },
-        {
-          "t": 1796338800,
-          "o": 106.535,
-          "h": 106.607,
-          "l": 106.524,
-          "c": 106.585
-        },
-        {
-          "t": 1796339700,
-          "o": 106.584,
-          "h": 106.592,
-          "l": 106.546,
-          "c": 106.548
-        },
-        {
-          "t": 1796340600,
-          "o": 106.548,
-          "h": 106.554,
-          "l": 106.507,
-          "c": 106.539
-        },
-        {
-          "t": 1796341500,
-          "o": 106.539,
-          "h": 106.559,
-          "l": 106.521,
-          "c": 106.532
-        },
-        {
-          "t": 1796342400,
-          "o": 106.521,
-          "h": 106.554,
-          "l": 106.438,
-          "c": 106.476
-        },
-        {
-          "t": 1796343300,
-          "o": 106.472,
-          "h": 106.497,
-          "l": 106.413,
-          "c": 106.482
-        },
-        {
-          "t": 1796344200,
-          "o": 106.482,
-          "h": 106.503,
-          "l": 106.442,
-          "c": 106.487
-        },
-        {
-          "t": 1796345100,
-          "o": 106.487,
-          "h": 106.516,
-          "l": 106.434,
-          "c": 106.448
-        },
-        {
-          "t": 1796346000,
-          "o": 106.451,
-          "h": 106.571,
-          "l": 106.444,
-          "c": 106.539
-        },
-        {
-          "t": 1796346900,
-          "o": 106.532,
-          "h": 106.64,
-          "l": 106.521,
-          "c": 106.626
-        },
-        {
-          "t": 1796347800,
-          "o": 106.627,
-          "h": 106.655,
-          "l": 106.595,
-          "c": 106.646
-        },
-        {
-          "t": 1796348700,
-          "o": 106.651,
-          "h": 106.779,
-          "l": 106.646,
-          "c": 106.742
-        },
-        {
-          "t": 1796349600,
-          "o": 106.741,
-          "h": 106.768,
-          "l": 106.658,
-          "c": 106.709
-        },
-        {
-          "t": 1796350500,
-          "o": 106.69,
-          "h": 106.71,
-          "l": 106.462,
-          "c": 106.467
-        },
-        {
-          "t": 1796351400,
-          "o": 106.472,
-          "h": 106.492,
-          "l": 106.289,
-          "c": 106.37
-        },
-        {
-          "t": 1796352300,
-          "o": 106.369,
-          "h": 106.418,
-          "l": 106.216,
-          "c": 106.235
-        },
-        {
-          "t": 1796353200,
-          "o": 106.23,
-          "h": 106.338,
-          "l": 106.207,
-          "c": 106.323
-        },
-        {
-          "t": 1796354100,
-          "o": 106.317,
-          "h": 106.329,
-          "l": 106.181,
-          "c": 106.249
-        },
-        {
-          "t": 1796355000,
-          "o": 106.253,
-          "h": 106.346,
-          "l": 106.241,
-          "c": 106.309
-        },
-        {
-          "t": 1796355900,
-          "o": 106.31,
-          "h": 106.322,
-          "l": 106.226,
-          "c": 106.226
-        },
-        {
-          "t": 1796356800,
-          "o": 106.227,
-          "h": 106.297,
-          "l": 106.227,
-          "c": 106.285
-        },
-        {
-          "t": 1796357700,
-          "o": 106.285,
-          "h": 106.302,
-          "l": 106.235,
-          "c": 106.297
-        },
-        {
-          "t": 1796358600,
-          "o": 106.297,
-          "h": 106.31,
-          "l": 106.242,
-          "c": 106.274
-        },
-        {
-          "t": 1796359500,
-          "o": 106.274,
-          "h": 106.281,
-          "l": 106.167,
-          "c": 106.168
-        },
-        {
-          "t": 1796360400,
-          "o": 106.17,
-          "h": 106.224,
-          "l": 106.13,
-          "c": 106.135
-        },
-        {
-          "t": 1796361300,
-          "o": 106.129,
-          "h": 106.176,
-          "l": 106.003,
-          "c": 106.005
-        },
-        {
-          "t": 1796362200,
-          "o": 106.008,
-          "h": 106.026,
-          "l": 105.858,
-          "c": 105.898
-        },
-        {
-          "t": 1796363100,
-          "o": 105.899,
-          "h": 105.955,
-          "l": 105.746,
-          "c": 105.746
-        },
-        {
-          "t": 1796364000,
-          "o": 105.751,
-          "h": 105.957,
-          "l": 105.707,
-          "c": 105.933
-        },
-        {
-          "t": 1796364900,
-          "o": 105.932,
-          "h": 105.974,
-          "l": 105.807,
-          "c": 105.825
-        },
-        {
-          "t": 1796365800,
-          "o": 105.824,
-          "h": 106.024,
-          "l": 105.783,
-          "c": 105.997
-        },
-        {
-          "t": 1796366700,
-          "o": 105.997,
-          "h": 106.003,
-          "l": 105.88,
-          "c": 105.889
-        },
-        {
-          "t": 1796367600,
-          "o": 105.889,
-          "h": 105.949,
-          "l": 105.766,
-          "c": 105.771
-        },
-        {
-          "t": 1796368500,
-          "o": 105.775,
-          "h": 105.857,
-          "l": 105.751,
-          "c": 105.825
-        },
-        {
-          "t": 1796369400,
-          "o": 105.828,
-          "h": 105.896,
-          "l": 105.797,
-          "c": 105.852
-        },
-        {
-          "t": 1796370300,
-          "o": 105.845,
-          "h": 105.876,
-          "l": 105.76,
-          "c": 105.818
-        },
-        {
-          "t": 1796371200,
-          "o": 105.818,
-          "h": 105.854,
-          "l": 105.757,
-          "c": 105.825
-        },
-        {
-          "t": 1796372100,
-          "o": 105.825,
-          "h": 105.992,
-          "l": 105.821,
-          "c": 105.977
-        },
-        {
-          "t": 1796373000,
-          "o": 105.976,
-          "h": 106.063,
-          "l": 105.969,
-          "c": 106.043
-        },
-        {
-          "t": 1796373900,
-          "o": 106.042,
-          "h": 106.05,
-          "l": 105.893,
-          "c": 105.928
-        },
-        {
-          "t": 1796374800,
-          "o": 105.939,
-          "h": 105.984,
-          "l": 105.85,
-          "c": 105.85
-        },
-        {
-          "t": 1796375700,
-          "o": 105.858,
-          "h": 105.864,
-          "l": 105.735,
-          "c": 105.741
-        },
-        {
-          "t": 1796376600,
-          "o": 105.742,
-          "h": 105.797,
-          "l": 105.571,
-          "c": 105.575
-        },
-        {
-          "t": 1796377500,
-          "o": 105.574,
-          "h": 105.645,
-          "l": 105.543,
-          "c": 105.618
-        },
-        {
-          "t": 1796378400,
-          "o": 105.619,
-          "h": 105.635,
-          "l": 105.528,
-          "c": 105.606
-        },
-        {
-          "t": 1796379300,
-          "o": 105.612,
-          "h": 105.678,
-          "l": 105.596,
-          "c": 105.663
-        },
-        {
-          "t": 1796380200,
-          "o": 105.662,
-          "h": 105.684,
-          "l": 105.597,
-          "c": 105.624
-        },
-        {
-          "t": 1796381100,
-          "o": 105.626,
-          "h": 105.701,
-          "l": 105.619,
-          "c": 105.694
-        },
-        {
-          "t": 1796382000,
-          "o": 105.7,
-          "h": 105.771,
-          "l": 105.654,
-          "c": 105.755
-        },
-        {
-          "t": 1796382900,
-          "o": 105.761,
-          "h": 105.799,
-          "l": 105.74,
-          "c": 105.749
-        },
-        {
-          "t": 1796383800,
-          "o": 105.748,
-          "h": 105.783,
-          "l": 105.71,
-          "c": 105.74
-        },
-        {
-          "t": 1796384700,
-          "o": 105.741,
-          "h": 105.822,
-          "l": 105.739,
-          "c": 105.809
-        },
-        {
-          "t": 1796385600,
-          "o": 105.815,
-          "h": 105.861,
-          "l": 105.804,
-          "c": 105.843
-        },
-        {
-          "t": 1796386500,
-          "o": 105.844,
-          "h": 105.851,
-          "l": 105.766,
-          "c": 105.803
-        },
-        {
-          "t": 1796387400,
-          "o": 105.804,
-          "h": 105.874,
-          "l": 105.764,
-          "c": 105.838
-        },
-        {
-          "t": 1796388300,
-          "o": 105.838,
-          "h": 105.885,
-          "l": 105.81,
-          "c": 105.848
-        }
-      ],
       "id": "AUDJPY_202612031300",
       "symbol": "AUD/JPY",
       "direction": "SELL",
