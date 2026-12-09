@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-09 15:45 UTC",
+  "updated_at": "2026-12-09 16:01 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": -0.065,
-    "EUR": 0.023,
-    "GBP": 0.146,
-    "JPY": -0.118,
-    "AUD": 0.183,
-    "CAD": -0.214,
-    "CHF": -0.007,
-    "NZD": 0.272
+    "USD": -0.157,
+    "EUR": 0.051,
+    "GBP": 0.127,
+    "JPY": -0.112,
+    "AUD": 0.305,
+    "CAD": -0.141,
+    "CHF": 0.213,
+    "NZD": 0.332
   },
   "performance": {
     "closed_trades": 63,
@@ -878,6 +878,13 @@
           "h": 1.0891,
           "l": 1.0885,
           "c": 1.0886
+        },
+        {
+          "t": 1796831100,
+          "o": 1.0886,
+          "h": 1.0887,
+          "l": 1.0883,
+          "c": 1.0885
         }
       ],
       "id": "EURUSD_202612091445",
@@ -894,9 +901,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-09T14:45:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bearish momentum shift (RSI/MACD)"
       ]
     },
     {
@@ -1632,13 +1639,6 @@
       },
       "candles": [
         {
-          "t": 1796764500,
-          "o": 3783.7,
-          "h": 3784.2,
-          "l": 3780.2,
-          "c": 3782.3
-        },
-        {
           "t": 1796765400,
           "o": 3782.5,
           "h": 3782.6,
@@ -2118,8 +2118,15 @@
           "t": 1796830200,
           "o": 3821.2,
           "h": 3823.8,
-          "l": 3817.2,
-          "c": 3821.0
+          "l": 3812.2,
+          "c": 3815.9
+        },
+        {
+          "t": 1796831100,
+          "o": 3816.2,
+          "h": 3816.2,
+          "l": 3808.2,
+          "c": 3814.7
         }
       ],
       "id": "XAUUSD_202612090030",
@@ -2532,6 +2539,13 @@
           "h": 50794.52,
           "l": 50692.52,
           "c": 50758.59
+        },
+        {
+          "t": 1796831100,
+          "o": 50758.47,
+          "h": 50810.17,
+          "l": 50736.9,
+          "c": 50745.76
         }
       ],
       "id": "US30_202612082231",
@@ -2548,9 +2562,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-08T22:31:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bearish momentum shift (RSI/MACD)"
       ]
     },
     {
@@ -2661,13 +2675,6 @@
         "close": 3793.4
       },
       "candles": [
-        {
-          "t": 1796764500,
-          "o": 3783.7,
-          "h": 3784.2,
-          "l": 3780.2,
-          "c": 3782.3
-        },
         {
           "t": 1796765400,
           "o": 3782.5,
@@ -3148,8 +3155,15 @@
           "t": 1796830200,
           "o": 3821.2,
           "h": 3823.8,
-          "l": 3817.2,
-          "c": 3821.0
+          "l": 3812.2,
+          "c": 3815.9
+        },
+        {
+          "t": 1796831100,
+          "o": 3816.2,
+          "h": 3816.2,
+          "l": 3808.2,
+          "c": 3814.7
         }
       ],
       "id": "XAUUSD_202612081546",
@@ -3163,7 +3177,7 @@
       "mae_r": -1.267,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 1,
+      "post_exit_watch": 0,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-08T15:46:00+00:00",
       "exit_decision": "EXIT_RECOMMENDED",
