@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-09 22:31 UTC",
+  "updated_at": "2026-12-09 22:46 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.086,
@@ -397,10 +397,10 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "High Volatility",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 15.2, ATR 1.74x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
@@ -409,7 +409,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 15.0, ATR 2.08x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.2, ATR 1.53x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -424,19 +424,19 @@
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "High Volatility",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 16.0, ATR 1.87x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 1.46x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "GBP/JPY",
@@ -445,7 +445,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.0, ATR 2.14x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 19.3, ATR 1.89x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
@@ -454,7 +454,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 16.7, ATR 1.99x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 16.3, ATR 1.72x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -463,16 +463,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.9, ATR 2.14x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 19.5, ATR 1.75x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "High Volatility",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 18.3, ATR 1.8x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
@@ -1334,6 +1334,13 @@
           "h": 1.4287,
           "l": 1.4287,
           "c": 1.4287
+        },
+        {
+          "t": 1796855400,
+          "o": 1.4289,
+          "h": 1.4299,
+          "l": 1.4284,
+          "c": 1.429
         }
       ],
       "id": "USDCAD_202612091945",
@@ -1882,6 +1889,13 @@
           "h": 0.65985,
           "l": 0.65963,
           "c": 0.65985
+        },
+        {
+          "t": 1796855400,
+          "o": 0.65985,
+          "h": 0.6602,
+          "l": 0.65985,
+          "c": 0.6602
         }
       ],
       "id": "AUDUSD_202612091632",
@@ -3554,6 +3568,13 @@
           "h": 1.0896,
           "l": 1.0886,
           "c": 1.0894
+        },
+        {
+          "t": 1796855400,
+          "o": 1.0894,
+          "h": 1.0896,
+          "l": 1.0893,
+          "c": 1.0896
         }
       ],
       "id": "EURUSD_202612091445",
