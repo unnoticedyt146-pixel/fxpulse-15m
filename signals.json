@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-09 14:45 UTC",
+  "updated_at": "2026-12-09 15:02 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": -0.129,
-    "EUR": 0.13,
-    "GBP": 0.17,
-    "JPY": -0.165,
-    "AUD": 0.096,
-    "CAD": 0.091,
-    "CHF": 0.094,
-    "NZD": 0.283
+    "USD": -0.065,
+    "EUR": 0.023,
+    "GBP": 0.146,
+    "JPY": -0.118,
+    "AUD": 0.183,
+    "CAD": -0.214,
+    "CHF": -0.007,
+    "NZD": 0.272
   },
   "performance": {
     "closed_trades": 63,
@@ -328,7 +328,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SOL/USD",
@@ -337,7 +337,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XRP/USD",
@@ -355,34 +355,34 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 0.97x ATR from Active FVG (45.9-45.965) (> 1.0x ATR)"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.8, ATR 0.71x) \u2014 awaiting clear regime"
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
@@ -396,11 +396,11 @@
     {
       "pair": "EUR/USD",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close BUY BOS (6 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "GBP/USD",
@@ -850,6 +850,13 @@
           "h": 1.0887,
           "l": 1.0884,
           "c": 1.0884
+        },
+        {
+          "t": 1796827500,
+          "o": 1.0883,
+          "h": 1.0885,
+          "l": 1.0878,
+          "c": 1.0879
         }
       ],
       "id": "EURUSD_202612091445",
@@ -860,11 +867,16 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": -0.298,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-09T14:45:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 24h horizon"
+      ]
     },
     {
       "engine_version": "V1.2-Adaptive",
@@ -1599,13 +1611,6 @@
       },
       "candles": [
         {
-          "t": 1796760900,
-          "o": 3790.4,
-          "h": 3791.0,
-          "l": 3787.3,
-          "c": 3789.3
-        },
-        {
           "t": 1796761800,
           "o": 3789.9,
           "h": 3792.7,
@@ -2085,8 +2090,15 @@
           "t": 1796826600,
           "o": 3810.0,
           "h": 3819.1,
-          "l": 3809.2,
-          "c": 3812.7
+          "l": 3806.3,
+          "c": 3809.9
+        },
+        {
+          "t": 1796827500,
+          "o": 3810.4,
+          "h": 3821.3,
+          "l": 3810.2,
+          "c": 3820.4
         }
       ],
       "id": "XAUUSD_202612090030",
@@ -2096,7 +2108,7 @@
       "expires_at": "2026-12-09 04:30 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 2.11,
+      "mfe_r": 2.254,
       "mae_r": -1.73,
       "missed_tp1": 1,
       "missed_tp2": 0,
@@ -2471,6 +2483,13 @@
           "h": 50869.04,
           "l": 50575.17,
           "c": 50866.92
+        },
+        {
+          "t": 1796827500,
+          "o": 50871.71,
+          "h": 50979.72,
+          "l": 50869.75,
+          "c": 50925.4
         }
       ],
       "id": "US30_202612082231",
@@ -2480,7 +2499,7 @@
       "expires_at": "2026-12-09 02:31 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.352,
+      "mfe_r": 0.65,
       "mae_r": -0.439,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -2600,13 +2619,6 @@
         "close": 3793.4
       },
       "candles": [
-        {
-          "t": 1796760900,
-          "o": 3790.4,
-          "h": 3791.0,
-          "l": 3787.3,
-          "c": 3789.3
-        },
         {
           "t": 1796761800,
           "o": 3789.9,
@@ -3087,8 +3099,15 @@
           "t": 1796826600,
           "o": 3810.0,
           "h": 3819.1,
-          "l": 3809.2,
-          "c": 3812.5
+          "l": 3806.3,
+          "c": 3809.9
+        },
+        {
+          "t": 1796827500,
+          "o": 3810.4,
+          "h": 3821.3,
+          "l": 3810.2,
+          "c": 3820.4
         }
       ],
       "id": "XAUUSD_202612081546",
@@ -3099,7 +3118,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.85,
-      "mae_r": -0.678,
+      "mae_r": -0.735,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
