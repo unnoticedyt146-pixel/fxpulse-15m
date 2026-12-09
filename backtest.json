@@ -1,15 +1,15 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-09 12:55 UTC",
+  "generated_at": "2026-12-09 18:11 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
       "trades": 116,
       "timeouts": 5,
-      "win_rate": 23.3,
-      "profit_factor": 1.04,
+      "win_rate": 24.1,
+      "profit_factor": 1.05,
       "expectancy": 0.01,
       "max_drawdown_r": 11.18
     },
@@ -17,10 +17,10 @@
       "window": "WF-OOS Fold 2",
       "trades": 115,
       "timeouts": 6,
-      "win_rate": 36.5,
-      "profit_factor": 1.01,
-      "expectancy": 0.0,
-      "max_drawdown_r": 11.31
+      "win_rate": 35.7,
+      "profit_factor": 1.0,
+      "expectancy": -0.0,
+      "max_drawdown_r": 11.52
     },
     {
       "window": "WF-OOS Fold 3",
@@ -29,46 +29,46 @@
       "win_rate": 31.9,
       "profit_factor": 0.93,
       "expectancy": -0.02,
-      "max_drawdown_r": 6.81
+      "max_drawdown_r": 7.2
     }
   ],
   "by_strategy": [
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 230,
-        "timeouts": 8,
-        "win_rate": 31.7,
-        "profit_factor": 1.25,
+        "trades": 229,
+        "timeouts": 10,
+        "win_rate": 31.9,
+        "profit_factor": 1.26,
         "expectancy": 0.05,
-        "max_drawdown_r": 10.29
+        "max_drawdown_r": 10.14
       },
       "out_of_sample": {
-        "trades": 93,
-        "timeouts": 4,
-        "win_rate": 26.9,
-        "profit_factor": 0.74,
+        "trades": 95,
+        "timeouts": 2,
+        "win_rate": 27.4,
+        "profit_factor": 0.75,
         "expectancy": -0.06,
-        "max_drawdown_r": 6.93
+        "max_drawdown_r": 7.32
       }
     },
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 74,
+        "trades": 75,
         "timeouts": 2,
-        "win_rate": 16.2,
+        "win_rate": 16.0,
         "profit_factor": 0.32,
-        "expectancy": -0.23,
-        "max_drawdown_r": 17.26
+        "expectancy": -0.24,
+        "max_drawdown_r": 17.65
       },
       "out_of_sample": {
         "trades": 36,
         "timeouts": 1,
         "win_rate": 33.3,
-        "profit_factor": 0.87,
+        "profit_factor": 0.86,
         "expectancy": -0.05,
-        "max_drawdown_r": 4.12
+        "max_drawdown_r": 3.75
       }
     },
     {
@@ -98,9 +98,9 @@
       "oos_setups": 8,
       "oos_timeouts": 0,
       "oos_win_rate": 37.5,
-      "oos_profit_factor": 0.14,
-      "oos_expectancy_r": -0.14,
-      "oos_max_dd_r": 1.31
+      "oos_profit_factor": 0.12,
+      "oos_expectancy_r": -0.17,
+      "oos_max_dd_r": 1.39
     },
     {
       "pair": "XAG/USD",
@@ -138,9 +138,9 @@
       "oos_setups": 14,
       "oos_timeouts": 0,
       "oos_win_rate": 21.4,
-      "oos_profit_factor": 0.46,
-      "oos_expectancy_r": -0.15,
-      "oos_max_dd_r": 2.34
+      "oos_profit_factor": 0.49,
+      "oos_expectancy_r": -0.13,
+      "oos_max_dd_r": 1.81
     },
     {
       "pair": "GBP/USD",
@@ -198,8 +198,8 @@
       "oos_setups": 10,
       "oos_timeouts": 0,
       "oos_win_rate": 30.0,
-      "oos_profit_factor": 0.56,
-      "oos_expectancy_r": -0.17,
+      "oos_profit_factor": 0.66,
+      "oos_expectancy_r": -0.13,
       "oos_max_dd_r": 2.17
     },
     {
