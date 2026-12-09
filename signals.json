@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-09 22:15 UTC",
+  "updated_at": "2026-12-09 22:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.086,
@@ -361,136 +361,136 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.3, ATR 1.71x) \u2014 awaiting clear regime"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.4, ATR 1.87x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 15.0, ATR 2.08x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 1.46x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 18.0, ATR 2.14x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 16.7, ATR 1.99x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 18.9, ATR 2.14x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In High Volatility, awaiting strategy-specific confirmation within 1.0x ATR"
     }
   ],
   "signals": [
@@ -1327,6 +1327,13 @@
           "h": 1.4296,
           "l": 1.4287,
           "c": 1.4287
+        },
+        {
+          "t": 1796854500,
+          "o": 1.4287,
+          "h": 1.4287,
+          "l": 1.4287,
+          "c": 1.4287
         }
       ],
       "id": "USDCAD_202612091945",
@@ -1867,6 +1874,13 @@
           "o": 0.6605,
           "h": 0.6605,
           "l": 0.65941,
+          "c": 0.65985
+        },
+        {
+          "t": 1796854500,
+          "o": 0.65963,
+          "h": 0.65985,
+          "l": 0.65963,
           "c": 0.65985
         }
       ],
@@ -3533,6 +3547,13 @@
           "h": 1.0899,
           "l": 1.0883,
           "c": 1.0885
+        },
+        {
+          "t": 1796854500,
+          "o": 1.0886,
+          "h": 1.0896,
+          "l": 1.0886,
+          "c": 1.0894
         }
       ],
       "id": "EURUSD_202612091445",
@@ -5350,7 +5371,7 @@
       "mae_r": -1.581,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 1,
+      "post_exit_watch": 0,
       "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
       "filled_at": "2026-12-08T22:31:00+00:00",
       "exit_decision": "EXIT_RECOMMENDED",
