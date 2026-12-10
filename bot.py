@@ -189,6 +189,82 @@ def fetch_crypto_derivatives(symbol: str) -> dict:
     return info
 
 
+# Buyers vs Sellers — Kraken public trades (crypto only; forex/metals have no
+# central buy/sell volume). Fail-safe: never raises, returns empty pairs on error.
+KRAKEN_PAIRS = {
+    "BTC/USD": "XBTUSD",
+    "ETH/USD": "ETHUSD",
+    "SOL/USD": "SOLUSD",
+    "XRP/USD": "XRPUSD",
+    "BNB/USD": "BNBUSD",
+}
+
+
+def fetch_kraken_buy_sell(window_minutes: int = 15) -> dict:
+    now_ts = time.time()
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    out = {
+        "source": "Kraken",
+        "window_minutes": window_minutes,
+        "updated_at": now_iso,
+        "pairs": {},
+    }
+    cutoff = now_ts - window_minutes * 60
+    for pair, kraken_pair in KRAKEN_PAIRS.items():
+        try:
+            resp = requests.get(
+                "https://api.kraken.com/0/public/Trades",
+                params={"pair": kraken_pair},
+                timeout=10,
+            )
+            if resp.status_code != 200:
+                print(f"Kraken buy/sell HTTP {resp.status_code} ({pair})")
+                continue
+            data = resp.json()
+            if data.get("error"):
+                print(f"Kraken buy/sell error ({pair}): {data['error']}")
+                continue
+            result = data.get("result") or {}
+            trades = []
+            for v in result.values():
+                if isinstance(v, list):
+                    trades = v
+                    break
+            buy_q = sell_q = 0.0
+            n = 0
+            t_min = None
+            for t in trades:
+                try:
+                    ts = float(t[2])
+                except (TypeError, ValueError, IndexError):
+                    continue
+                if ts < cutoff:
+                    continue
+                try:
+                    quote = float(t[0]) * float(t[1])
+                except (TypeError, ValueError, IndexError):
+                    continue
+                if t[3] == "b":
+                    buy_q += quote
+                elif t[3] == "s":
+                    sell_q += quote
+                else:
+                    continue
+                n += 1
+                t_min = ts if t_min is None else min(t_min, ts)
+            total = buy_q + sell_q
+            out["pairs"][pair] = {
+                "buy_usd": round(buy_q, 2),
+                "sell_usd": round(sell_q, 2),
+                "buy_pct": round(100.0 * buy_q / total, 1) if total > 0 else None,
+                "trades": n,
+                "window_minutes_covered": round((now_ts - t_min) / 60.0, 1) if t_min else 0.0,
+            }
+        except Exception as e:
+            print(f"Kraken buy/sell error ({pair}): {e}")
+    return out
+
+
 def get_market_feeds(cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame, str, dict]:
     if cfg["cat"] == "CRYPTO" and cfg["bybit"]:
         df_1h = fetch_bybit_ohlcv(cfg["bybit"], "60", 240)
@@ -945,6 +1021,12 @@ def main():
 
     brain.export_dashboard_state()
 
+    try:
+        buy_sell = fetch_kraken_buy_sell(15)
+    except Exception as e:
+        print(f"Kraken buy/sell failed: {e}")
+        buy_sell = {"source": "Kraken", "window_minutes": 15, "updated_at": now_utc_str, "pairs": {}}
+
     trimmed_signals = []
     for idx, s in enumerate(signals[:500]):
         if idx >= 40 and "candles" in s:
@@ -957,6 +1039,7 @@ def main():
         "updated_at": now_utc_str,
         "btc_bias": btc_bias,
         "currency_strength": currency_strength,
+        "buy_sell": buy_sell,
         "performance": compute_performance_stats(trimmed_signals),
         "market_scan": market_scan,
         "signals": trimmed_signals,
