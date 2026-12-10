@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 22:46 UTC",
+  "updated_at": "2026-12-10 23:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.267,
-    "EUR": -0.253,
-    "GBP": -0.164,
-    "JPY": 0.191,
-    "AUD": -0.315,
-    "CAD": -0.088,
-    "CHF": -0.339,
-    "NZD": -0.327
+    "USD": 0.145,
+    "EUR": -0.191,
+    "GBP": -0.105,
+    "JPY": 0.174,
+    "AUD": -0.266,
+    "CAD": -0.038,
+    "CHF": -0.086,
+    "NZD": -0.171
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-10 22:46 UTC",
+    "updated_at": "2026-12-10 23:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 745799.09,
-        "sell_usd": 3707299.97,
-        "buy_pct": 16.7,
+        "buy_usd": 838991.2,
+        "sell_usd": 3030840.47,
+        "buy_pct": 21.7,
         "trades": 1000,
-        "window_minutes_covered": 2.9
+        "window_minutes_covered": 4.3
       },
       "ETH/USD": {
-        "buy_usd": 114510.36,
-        "sell_usd": 365959.75,
-        "buy_pct": 23.8,
-        "trades": 591,
-        "window_minutes_covered": 14.9
+        "buy_usd": 148463.33,
+        "sell_usd": 594460.89,
+        "buy_pct": 20.0,
+        "trades": 606,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 164978.16,
-        "sell_usd": 901525.43,
-        "buy_pct": 15.5,
-        "trades": 767,
-        "window_minutes_covered": 14.9
+        "buy_usd": 80416.27,
+        "sell_usd": 711016.97,
+        "buy_pct": 10.2,
+        "trades": 670,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 185704.23,
-        "sell_usd": 1165768.35,
-        "buy_pct": 13.7,
-        "trades": 705,
+        "buy_usd": 353613.78,
+        "sell_usd": 287239.1,
+        "buy_pct": 55.2,
+        "trades": 546,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 2482.02,
-        "sell_usd": 8243.12,
-        "buy_pct": 23.1,
-        "trades": 50,
-        "window_minutes_covered": 15.0
+        "buy_usd": 8875.28,
+        "sell_usd": 2300.77,
+        "buy_pct": 79.4,
+        "trades": 62,
+        "window_minutes_covered": 14.0
       }
     }
   },
@@ -111,8 +111,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 2.18x ATR from EMA20 (47352.95) (> 1.0x ATR)"
     },
     {
       "pair": "ETH/USD",
@@ -127,10 +127,10 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 2.72x ATR from Active FVG (58.86-58.94) (> 1.0x ATR)"
     },
     {
       "pair": "XRP/USD",
@@ -138,8 +138,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 2.55x ATR from Active FVG (0.7899-0.7912) (> 1.0x ATR)"
     },
     {
       "pair": "BNB/USD",
@@ -253,10 +253,10 @@
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 38.4, ATR 0.91x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "NZD/USD",
@@ -762,6 +762,13 @@
           "h": 0.53616,
           "l": 0.53548,
           "c": 0.53576
+        },
+        {
+          "t": 1796942700,
+          "o": 0.53588,
+          "h": 0.53588,
+          "l": 0.53553,
+          "c": 0.53553
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2195,6 +2202,13 @@
           "h": 105.107,
           "l": 104.949,
           "c": 104.958
+        },
+        {
+          "t": 1796942700,
+          "o": 104.959,
+          "h": 105.049,
+          "l": 104.941,
+          "c": 104.983
         }
       ],
       "id": "AUDJPY_202612101715",
