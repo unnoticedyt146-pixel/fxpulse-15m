@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 08:15 UTC",
+  "updated_at": "2026-12-10 08:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.114,
@@ -364,7 +364,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 13.5, ATR 0.52x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 15.3, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -451,10 +451,10 @@
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.3, ATR 0.85x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -472,16 +472,16 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 3.76x ATR from Active FVG (0.54124-0.54136) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 1.89x ATR from Active FVG (0.54069-0.54115) (> 1.0x ATR)"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.8, ATR 0.74x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "AUD/JPY",
@@ -489,8 +489,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 1.18x ATR from Active FVG (105.962-105.994) (> 1.0x ATR)"
     }
   ],
   "signals": [
@@ -987,8 +987,15 @@
           "t": 1796889600,
           "o": 45.335,
           "h": 45.385,
-          "l": 45.26,
-          "c": 45.33
+          "l": 45.045,
+          "c": 45.145
+        },
+        {
+          "t": 1796890500,
+          "o": 45.145,
+          "h": 45.29,
+          "l": 45.07,
+          "c": 45.21
         }
       ],
       "id": "XAGUSD_202612100315",
@@ -998,7 +1005,7 @@
       "expires_at": "2026-12-10 07:15 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.161,
+      "mfe_r": 0.27,
       "mae_r": -0.275,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1527,6 +1534,13 @@
           "h": 105.93,
           "l": 105.761,
           "c": 105.786
+        },
+        {
+          "t": 1796890500,
+          "o": 105.787,
+          "h": 105.878,
+          "l": 105.751,
+          "c": 105.859
         }
       ],
       "id": "AUDJPY_202612100230",
@@ -1536,7 +1550,7 @@
       "expires_at": "2026-12-10 06:30 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.55,
+      "mfe_r": 0.573,
       "mae_r": -0.5,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -2071,13 +2085,6 @@
       },
       "candles": [
         {
-          "t": 1796827500,
-          "o": 1.4225,
-          "h": 1.4287,
-          "l": 1.4223,
-          "c": 1.4285
-        },
-        {
           "t": 1796828400,
           "o": 1.4284,
           "h": 1.4286,
@@ -2559,6 +2566,13 @@
           "h": 1.4335,
           "l": 1.4308,
           "c": 1.4334
+        },
+        {
+          "t": 1796890500,
+          "o": 1.4334,
+          "h": 1.4341,
+          "l": 1.4325,
+          "c": 1.4331
         }
       ],
       "id": "USDCAD_202612091945",
@@ -2568,7 +2582,7 @@
       "expires_at": "2026-12-09 23:45 UTC",
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
-      "mfe_r": 0.564,
+      "mfe_r": 0.702,
       "mae_r": -0.659,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -2695,13 +2709,6 @@
         "close": 0.66028
       },
       "candles": [
-        {
-          "t": 1796827500,
-          "o": 0.66007,
-          "h": 0.66011,
-          "l": 0.66002,
-          "c": 0.66011
-        },
         {
           "t": 1796828400,
           "o": 0.6602,
@@ -3184,6 +3191,13 @@
           "h": 0.65776,
           "l": 0.65712,
           "c": 0.65712
+        },
+        {
+          "t": 1796890500,
+          "o": 0.65681,
+          "h": 0.65729,
+          "l": 0.65681,
+          "c": 0.65729
         }
       ],
       "id": "AUDUSD_202612091632",
@@ -3320,13 +3334,6 @@
         "close": 45.965
       },
       "candles": [
-        {
-          "t": 1796823900,
-          "o": 45.825,
-          "h": 45.9,
-          "l": 45.735,
-          "c": 45.84
-        },
         {
           "t": 1796824800,
           "o": 45.845,
@@ -3807,8 +3814,15 @@
           "t": 1796889600,
           "o": 45.335,
           "h": 45.385,
-          "l": 45.26,
-          "c": 45.33
+          "l": 45.045,
+          "c": 45.145
+        },
+        {
+          "t": 1796890500,
+          "o": 45.145,
+          "h": 45.29,
+          "l": 45.07,
+          "c": 45.21
         }
       ],
       "id": "XAGUSD_202612091632",
@@ -3945,13 +3959,6 @@
         "close": 3813.2
       },
       "candles": [
-        {
-          "t": 1796823900,
-          "o": 3806.7,
-          "h": 3807.5,
-          "l": 3799.6,
-          "c": 3803.9
-        },
         {
           "t": 1796824800,
           "o": 3803.5,
@@ -4432,8 +4439,15 @@
           "t": 1796889600,
           "o": 3788.5,
           "h": 3790.9,
-          "l": 3785.4,
-          "c": 3788.6
+          "l": 3778.1,
+          "c": 3783.3
+        },
+        {
+          "t": 1796890500,
+          "o": 3782.8,
+          "h": 3789.3,
+          "l": 3779.1,
+          "c": 3786.4
         }
       ],
       "id": "XAUUSD_202612091616",
@@ -4570,13 +4584,6 @@
         "close": 1.0884
       },
       "candles": [
-        {
-          "t": 1796827500,
-          "o": 1.0883,
-          "h": 1.0885,
-          "l": 1.0878,
-          "c": 1.0879
-        },
         {
           "t": 1796828400,
           "o": 1.0878,
@@ -5059,6 +5066,13 @@
           "h": 1.0871,
           "l": 1.0858,
           "c": 1.0859
+        },
+        {
+          "t": 1796890500,
+          "o": 1.0858,
+          "h": 1.0858,
+          "l": 1.085,
+          "c": 1.0857
         }
       ],
       "id": "EURUSD_202612091445",
