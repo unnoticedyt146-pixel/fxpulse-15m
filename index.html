@@ -63,6 +63,22 @@
     .stat-box small { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
     .stat-box strong { display: block; font-size: 1.24rem; margin-top: 4px; }
 
+    /* Buyers vs Sellers panel */
+    .bs-section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 20px;
+    }
+    .bs-row { display: grid; grid-template-columns: 90px 1fr 120px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .bs-row:last-child { border-bottom: none; }
+    .bs-pair { font-weight: 700; }
+    .bs-pair small { display: block; color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+    .bs-bar { height: 12px; border-radius: 6px; overflow: hidden; display: flex; background: var(--sell); }
+    .bs-bar .bs-buy { background: var(--buy); height: 100%; }
+    .bs-nums { font-size: 0.8rem; text-align: right; line-height: 1.5; }
+    .bs-nums .b { color: var(--buy); font-weight: 700; }
+    .bs-nums .s { color: var(--sell); font-weight: 700; }
+    .bs-note { color: var(--muted); font-size: 0.78rem; margin-top: 10px; }
+
     /* Live Chart Section */
     .chart-section {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -286,6 +302,18 @@
       </div>
       <div class="pair-tabs" id="pairTabs"></div>
       <div id="tv_chart_container"></div>
+    </section>
+
+    <!-- Buyers vs Sellers — Crypto (Kraken) -->
+    <section class="bs-section" id="buySellSection">
+      <div class="panel-header">
+        <h2>Buyers vs Sellers — Crypto</h2>
+        <span id="bsMeta">Kraken live trades • last 15 min</span>
+      </div>
+      <div id="buySellBody">
+        <div class="stat-box">Waiting for the next bot run to fetch buyer/seller data…</div>
+      </div>
+      <p class="bs-note">Buy/sell volume from Kraken public trades (taker side, USD). Forex &amp; Gold have no central exchange, so no real buy/sell volume exists for them — this panel covers crypto only.</p>
     </section>
 
     <!-- Position Size & Risk Management Calculator -->
@@ -715,6 +743,28 @@
 
     let firstChartLoaded = false;
 
+    function renderBuySell(bs) {
+      const body = document.getElementById('buySellBody');
+      const meta = document.getElementById('bsMeta');
+      if (!body) return;
+      if (!bs || !bs.pairs || !Object.keys(bs.pairs).length) {
+        body.innerHTML = `<div class="stat-box">Buyer/seller data not available yet — waiting for the next bot run…</div>`;
+        return;
+      }
+      if (meta) meta.innerText = `Kraken live trades • last ${bs.window_minutes || 15} min • ${bs.updated_at || ''}`;
+      const fmtUsd = (v) => v >= 1000000 ? ('$' + (v / 1000000).toFixed(2) + 'M') : ('$' + Math.round(v).toLocaleString());
+      body.innerHTML = Object.entries(bs.pairs).map(([pair, d]) => {
+        const buyPct = (d.buy_pct == null) ? 50 : d.buy_pct;
+        const cov = d.window_minutes_covered ? ` • ${d.window_minutes_covered} min data, ${d.trades} trades` : '';
+        return `
+          <div class="bs-row">
+            <div class="bs-pair">${pair}<small>${buyPct}% buyers${cov}</small></div>
+            <div class="bs-bar"><div class="bs-buy" style="width:${buyPct}%"></div></div>
+            <div class="bs-nums"><span class="b">Buy ${fmtUsd(d.buy_usd || 0)}</span><br><span class="s">Sell ${fmtUsd(d.sell_usd || 0)}</span></div>
+          </div>`;
+      }).join('');
+    }
+
     async function loadSignals() {
       try {
         const res = await fetch('./signals.json?t=' + Date.now());
@@ -730,6 +780,8 @@
         document.getElementById('winRateStat').innerText = `${perf.win_rate ?? 0}% (${perf.closed_trades ?? 0} closed)`;
         document.getElementById('pfStat').innerText = `${perf.profit_factor ?? 0} / ${perf.avg_r ?? 0}R`;
         document.getElementById('ddStat').innerText = `${perf.max_drawdown_r ?? 0}R • ${perf.max_consec_wins ?? 0}/${perf.max_consec_losses ?? 0}`;
+
+        renderBuySell(data.buy_sell);
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
