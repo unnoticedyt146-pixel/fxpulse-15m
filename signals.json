@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 15:01 UTC",
+  "updated_at": "2026-12-10 15:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.526,
@@ -12,6 +12,48 @@
     "CAD": -0.382,
     "CHF": -0.551,
     "NZD": -0.662
+  },
+  "buy_sell": {
+    "source": "Kraken",
+    "window_minutes": 15,
+    "updated_at": "2026-12-10 15:16 UTC",
+    "pairs": {
+      "BTC/USD": {
+        "buy_usd": 1737600.15,
+        "sell_usd": 806714.86,
+        "buy_pct": 68.3,
+        "trades": 1000,
+        "window_minutes_covered": 6.0
+      },
+      "ETH/USD": {
+        "buy_usd": 741740.51,
+        "sell_usd": 1068613.13,
+        "buy_pct": 41.0,
+        "trades": 1000,
+        "window_minutes_covered": 14.7
+      },
+      "SOL/USD": {
+        "buy_usd": 523059.8,
+        "sell_usd": 782279.11,
+        "buy_pct": 40.1,
+        "trades": 951,
+        "window_minutes_covered": 15.0
+      },
+      "XRP/USD": {
+        "buy_usd": 634788.28,
+        "sell_usd": 220421.2,
+        "buy_pct": 74.2,
+        "trades": 737,
+        "window_minutes_covered": 14.9
+      },
+      "BNB/USD": {
+        "buy_usd": 26443.7,
+        "sell_usd": 5504.38,
+        "buy_pct": 82.8,
+        "trades": 81,
+        "window_minutes_covered": 15.0
+      }
+    }
   },
   "performance": {
     "closed_trades": 0,
@@ -34,28 +76,28 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.7, ATR 1.48x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 15.4, ATR 1.47x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 1.38x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "XRP/USD",
@@ -79,28 +121,28 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Breakout Market",
+      "strategy": "Strategy C: Range Breakout",
+      "score": 46,
+      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 2.06x) \u2014 awaiting clear regime"
+      "regime": "High Volatility",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 26914.26) closed back inside; awaiting CHoCH below 26360.7"
     },
     {
       "pair": "US30",
@@ -115,82 +157,82 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.28x ATR from Active FVG (1.0813-1.0828) (> 1.0x ATR)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 82,
+      "wait_reason": "Skeptical AI Rejected: Groq auditor API error - fail-closed: signal rejected"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.5, ATR 1.53x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 92,
+      "wait_reason": "Skeptical AI Rejected: Groq auditor API error - fail-closed: signal rejected"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.44x ATR from Active FVG (0.65608-0.65612) (> 1.0x ATR)"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
       "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 18.8, ATR 1.47x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 0.63x ATR from Active FVG (0.86132-0.86172) (> 1.0x ATR)"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.01x ATR from Active FVG (0.53871-0.53932) (> 1.0x ATR)"
     },
     {
       "pair": "EUR/GBP",
@@ -199,7 +241,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 16.9, ATR 1.63x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 1.73x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
