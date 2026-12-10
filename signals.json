@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 12:45 UTC",
+  "updated_at": "2026-12-10 13:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.248,
-    "EUR": -0.091,
-    "GBP": -0.048,
-    "JPY": -0.052,
-    "AUD": 0.026,
-    "CAD": -0.166,
-    "CHF": -0.822,
-    "NZD": -0.173
+    "USD": 0.102,
+    "EUR": -0.032,
+    "GBP": -0.051,
+    "JPY": -0.065,
+    "AUD": 0.165,
+    "CAD": 0.052,
+    "CHF": -0.706,
+    "NZD": 0.119
   },
   "performance": {
     "closed_trades": 0,
@@ -37,7 +37,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 26.4, ATR 0.88x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 25.3, ATR 0.86x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
@@ -55,7 +55,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 30.0, ATR 0.8x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 28.1, ATR 0.79x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XRP/USD",
