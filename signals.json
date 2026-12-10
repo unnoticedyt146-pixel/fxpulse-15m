@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 02:00 UTC",
+  "updated_at": "2026-12-10 02:09 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.047,
@@ -373,7 +373,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 1.21x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.9, ATR 1.22x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -2672,9 +2672,9 @@
         {
           "t": 1796867100,
           "o": 45.025,
-          "h": 45.18,
+          "h": 45.235,
           "l": 44.985,
-          "c": 45.06
+          "c": 45.145
         }
       ],
       "id": "XAGUSD_202612091632",
@@ -3297,9 +3297,9 @@
         {
           "t": 1796867100,
           "o": 3781.0,
-          "h": 3786.5,
+          "h": 3789.4,
           "l": 3776.7,
-          "c": 3782.9
+          "c": 3784.5
         }
       ],
       "id": "XAUUSD_202612091616",
