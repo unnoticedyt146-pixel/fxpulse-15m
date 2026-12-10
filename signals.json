@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 21:45 UTC",
+  "updated_at": "2026-12-10 22:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.223,
-    "EUR": -0.166,
-    "GBP": -0.14,
-    "JPY": 0.224,
-    "AUD": -0.442,
-    "CAD": -0.076,
-    "CHF": -0.245,
-    "NZD": -0.332
+    "USD": 0.267,
+    "EUR": -0.253,
+    "GBP": -0.164,
+    "JPY": 0.191,
+    "AUD": -0.315,
+    "CAD": -0.088,
+    "CHF": -0.339,
+    "NZD": -0.327
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-10 21:45 UTC",
+    "updated_at": "2026-12-10 22:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 841207.22,
-        "sell_usd": 1307868.73,
-        "buy_pct": 39.1,
+        "buy_usd": 179248.57,
+        "sell_usd": 75865.36,
+        "buy_pct": 70.3,
         "trades": 1000,
-        "window_minutes_covered": 10.0
+        "window_minutes_covered": 12.1
       },
       "ETH/USD": {
-        "buy_usd": 399281.96,
-        "sell_usd": 446464.41,
-        "buy_pct": 47.2,
-        "trades": 536,
-        "window_minutes_covered": 14.9
-      },
-      "SOL/USD": {
-        "buy_usd": 189233.84,
-        "sell_usd": 109093.27,
-        "buy_pct": 63.4,
-        "trades": 435,
-        "window_minutes_covered": 14.9
-      },
-      "XRP/USD": {
-        "buy_usd": 201884.65,
-        "sell_usd": 31160.72,
-        "buy_pct": 86.6,
-        "trades": 343,
+        "buy_usd": 45960.98,
+        "sell_usd": 134620.52,
+        "buy_pct": 25.5,
+        "trades": 306,
         "window_minutes_covered": 15.0
       },
+      "SOL/USD": {
+        "buy_usd": 52271.7,
+        "sell_usd": 138229.89,
+        "buy_pct": 27.4,
+        "trades": 369,
+        "window_minutes_covered": 15.0
+      },
+      "XRP/USD": {
+        "buy_usd": 132256.37,
+        "sell_usd": 19241.17,
+        "buy_pct": 87.3,
+        "trades": 220,
+        "window_minutes_covered": 14.8
+      },
       "BNB/USD": {
-        "buy_usd": 7983.15,
-        "sell_usd": 3945.19,
-        "buy_pct": 66.9,
-        "trades": 47,
-        "window_minutes_covered": 14.6
+        "buy_usd": 1519.48,
+        "sell_usd": 21.91,
+        "buy_pct": 98.6,
+        "trades": 12,
+        "window_minutes_covered": 14.9
       }
     }
   },
@@ -701,6 +701,13 @@
           "h": 0.53562,
           "l": 0.53553,
           "c": 0.53553
+        },
+        {
+          "t": 1796939100,
+          "o": 0.53545,
+          "h": 0.53573,
+          "l": 0.53545,
+          "c": 0.53573
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2102,6 +2109,13 @@
           "h": 105.15,
           "l": 105.115,
           "c": 105.117
+        },
+        {
+          "t": 1796939100,
+          "o": 105.117,
+          "h": 105.147,
+          "l": 105.094,
+          "c": 105.097
         }
       ],
       "id": "AUDJPY_202612101715",
@@ -2111,7 +2125,7 @@
       "expires_at": "2026-12-10 21:15 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.271,
+      "mfe_r": 0.276,
       "mae_r": -0.063,
       "missed_tp1": 0,
       "missed_tp2": 0,
