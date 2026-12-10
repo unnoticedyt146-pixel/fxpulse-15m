@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 11:20 UTC",
+  "updated_at": "2026-12-10 11:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.181,
@@ -29,6 +29,187 @@
     "timeout_count": 0,
     "orphan_count": 0
   },
-  "market_scan": [],
+  "market_scan": [
+    {
+      "pair": "BTC/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 36.0, ATR 1.09x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "ETH/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.4, ATR 1.04x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "SOL/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "XRP/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "BNB/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "XAU/USD",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 14.4, ATR 0.62x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "XAG/USD",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.8, ATR 0.62x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "NAS100",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.3, ATR 1.71x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "US30",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.4, ATR 1.87x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "EUR/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "GBP/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 58,
+      "wait_reason": "Liquidity sweep reclaimed mid-range, not at range edge \u2014 no reversal"
+    },
+    {
+      "pair": "USD/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "AUD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "USD/CAD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "GBP/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 210.075) closed back inside; awaiting CHoCH below 209.87"
+    },
+    {
+      "pair": "EUR/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "USD/CHF",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "NZD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "EUR/GBP",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 25.1, ATR 1.23x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "AUD/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 106.219) closed back inside; awaiting CHoCH below 106.001"
+    }
+  ],
   "signals": []
 }
