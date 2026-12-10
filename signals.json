@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 22:31 UTC",
+  "updated_at": "2026-12-10 22:46 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.267,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-10 22:31 UTC",
+    "updated_at": "2026-12-10 22:46 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2959402.26,
-        "sell_usd": 303677.37,
-        "buy_pct": 90.7,
-        "trades": 926,
-        "window_minutes_covered": 15.0
+        "buy_usd": 745799.09,
+        "sell_usd": 3707299.97,
+        "buy_pct": 16.7,
+        "trades": 1000,
+        "window_minutes_covered": 2.9
       },
       "ETH/USD": {
-        "buy_usd": 300291.26,
-        "sell_usd": 303754.47,
-        "buy_pct": 49.7,
-        "trades": 318,
+        "buy_usd": 114510.36,
+        "sell_usd": 365959.75,
+        "buy_pct": 23.8,
+        "trades": 591,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 61873.91,
-        "sell_usd": 56768.27,
-        "buy_pct": 52.2,
-        "trades": 310,
+        "buy_usd": 164978.16,
+        "sell_usd": 901525.43,
+        "buy_pct": 15.5,
+        "trades": 767,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 29290.04,
-        "sell_usd": 21683.8,
-        "buy_pct": 57.5,
-        "trades": 144,
-        "window_minutes_covered": 14.8
+        "buy_usd": 185704.23,
+        "sell_usd": 1165768.35,
+        "buy_pct": 13.7,
+        "trades": 705,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 35521.58,
-        "sell_usd": 676.41,
-        "buy_pct": 98.1,
-        "trades": 83,
-        "window_minutes_covered": 13.0
+        "buy_usd": 2482.02,
+        "sell_usd": 8243.12,
+        "buy_pct": 23.1,
+        "trades": 50,
+        "window_minutes_covered": 15.0
       }
     }
   },
@@ -138,8 +138,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 0.77x ATR from Active FVG (0.7899-0.7912) (> 1.0x ATR)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "BNB/USD",
@@ -226,10 +226,10 @@
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 41.3, ATR 0.78x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "GBP/JPY",
@@ -256,7 +256,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 40.0, ATR 0.81x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 38.4, ATR 0.91x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
@@ -755,6 +755,13 @@
           "h": 0.53628,
           "l": 0.53605,
           "c": 0.53605
+        },
+        {
+          "t": 1796941800,
+          "o": 0.53616,
+          "h": 0.53616,
+          "l": 0.53548,
+          "c": 0.53576
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2181,6 +2188,13 @@
           "h": 105.118,
           "l": 104.896,
           "c": 104.995
+        },
+        {
+          "t": 1796941800,
+          "o": 105.041,
+          "h": 105.107,
+          "l": 104.949,
+          "c": 104.958
         }
       ],
       "id": "AUDJPY_202612101715",
