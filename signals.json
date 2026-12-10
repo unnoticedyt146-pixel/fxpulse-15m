@@ -1,17 +1,17 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 05:45 UTC",
+  "updated_at": "2026-12-10 06:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.1,
-    "EUR": -0.082,
-    "GBP": -0.097,
-    "JPY": 0.104,
-    "AUD": -0.147,
-    "CAD": -0.095,
-    "CHF": 0.087,
-    "NZD": -0.277
+    "USD": 0.029,
+    "EUR": -0.007,
+    "GBP": -0.061,
+    "JPY": 0.036,
+    "AUD": -0.004,
+    "CAD": -0.059,
+    "CHF": 0.109,
+    "NZD": -0.184
   },
   "performance": {
     "closed_trades": 71,
@@ -400,7 +400,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 8.1, ATR 0.45x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 7.8, ATR 0.44x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
@@ -409,34 +409,34 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 10.3, ATR 0.48x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 10.5, ATR 0.47x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.0, ATR 0.65x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.7, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 9.2, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.7, ATR 0.59x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 9.8, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
@@ -454,7 +454,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 14.6, ATR 0.59x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 14.4, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -463,16 +463,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.9, ATR 0.51x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 15.7, ATR 0.48x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 12.5, ATR 0.6x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 13.1, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
@@ -487,10 +487,10 @@
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 44,
-      "wait_reason": "1H & 15M EMA alignment conflicted"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 27.9, ATR 0.64x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -918,7 +918,14 @@
           "o": 46.005,
           "h": 46.035,
           "l": 45.64,
-          "c": 45.66
+          "c": 45.69
+        },
+        {
+          "t": 1796881500,
+          "o": 45.705,
+          "h": 45.71,
+          "l": 45.565,
+          "c": 45.635
         }
       ],
       "id": "XAGUSD_202612100315",
@@ -1387,6 +1394,13 @@
           "h": 106.117,
           "l": 106.031,
           "c": 106.083
+        },
+        {
+          "t": 1796881500,
+          "o": 106.079,
+          "h": 106.176,
+          "l": 106.051,
+          "c": 106.14
         }
       ],
       "id": "AUDJPY_202612100230",
@@ -1931,13 +1945,6 @@
       },
       "candles": [
         {
-          "t": 1796818500,
-          "o": 1.4252,
-          "h": 1.4253,
-          "l": 1.4244,
-          "c": 1.4253
-        },
-        {
           "t": 1796819400,
           "o": 1.4253,
           "h": 1.4254,
@@ -2419,6 +2426,13 @@
           "h": 1.4301,
           "l": 1.4293,
           "c": 1.4299
+        },
+        {
+          "t": 1796881500,
+          "o": 1.4299,
+          "h": 1.4302,
+          "l": 1.4293,
+          "c": 1.4298
         }
       ],
       "id": "USDCAD_202612091945",
@@ -2555,13 +2569,6 @@
         "close": 0.66028
       },
       "candles": [
-        {
-          "t": 1796818500,
-          "o": 0.65841,
-          "h": 0.65859,
-          "l": 0.65841,
-          "c": 0.6585
-        },
         {
           "t": 1796819400,
           "o": 0.6585,
@@ -3044,6 +3051,13 @@
           "h": 0.6595,
           "l": 0.6592,
           "c": 0.65933
+        },
+        {
+          "t": 1796881500,
+          "o": 0.65924,
+          "h": 0.65967,
+          "l": 0.65915,
+          "c": 0.65967
         }
       ],
       "id": "AUDUSD_202612091632",
@@ -3180,13 +3194,6 @@
         "close": 45.965
       },
       "candles": [
-        {
-          "t": 1796814900,
-          "o": 45.285,
-          "h": 45.38,
-          "l": 45.275,
-          "c": 45.355
-        },
         {
           "t": 1796815800,
           "o": 45.35,
@@ -3668,7 +3675,14 @@
           "o": 46.005,
           "h": 46.035,
           "l": 45.64,
-          "c": 45.66
+          "c": 45.69
+        },
+        {
+          "t": 1796881500,
+          "o": 45.705,
+          "h": 45.71,
+          "l": 45.565,
+          "c": 45.635
         }
       ],
       "id": "XAGUSD_202612091632",
@@ -3805,13 +3819,6 @@
         "close": 3813.2
       },
       "candles": [
-        {
-          "t": 1796814900,
-          "o": 3799.8,
-          "h": 3804.1,
-          "l": 3799.6,
-          "c": 3801.2
-        },
         {
           "t": 1796815800,
           "o": 3801.3,
@@ -4292,8 +4299,15 @@
           "t": 1796880600,
           "o": 3823.9,
           "h": 3824.7,
-          "l": 3809.3,
-          "c": 3810.0
+          "l": 3805.1,
+          "c": 3806.4
+        },
+        {
+          "t": 1796881500,
+          "o": 3806.4,
+          "h": 3807.0,
+          "l": 3800.8,
+          "c": 3802.2
         }
       ],
       "id": "XAUUSD_202612091616",
@@ -4430,13 +4444,6 @@
         "close": 1.0884
       },
       "candles": [
-        {
-          "t": 1796818500,
-          "o": 1.0873,
-          "h": 1.0875,
-          "l": 1.0873,
-          "c": 1.0875
-        },
         {
           "t": 1796819400,
           "o": 1.0875,
@@ -4918,6 +4925,13 @@
           "o": 1.0887,
           "h": 1.0887,
           "l": 1.0884,
+          "c": 1.0884
+        },
+        {
+          "t": 1796881500,
+          "o": 1.0885,
+          "h": 1.0885,
+          "l": 1.0883,
           "c": 1.0884
         }
       ],
