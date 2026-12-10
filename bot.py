@@ -341,7 +341,10 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
                 "Content-Type": "application/json",
             },
             json={
-                "model": "llama-3.3-70b-versatile",
+                # NOTE (2026-12-10): llama-3.3-70b-versatile was shut down by Groq on
+                # 2026-08-16; every call to it returns 400/404. Using Groq's
+                # recommended replacement openai/gpt-oss-120b.
+                "model": "openai/gpt-oss-120b",
                 "messages": [
                     {"role": "system", "content": "Output valid JSON only. Default to skeptical rejection on flawed structure."},
                     {"role": "user", "content": prompt},
@@ -353,6 +356,7 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
             timeout=25,
         )
         if resp.status_code != 200:
+            print(f"Groq auditor API error: HTTP {resp.status_code} - {resp.text[:200]}")
             return False, "Groq auditor API error - fail-closed: signal rejected"
 
         parsed = json.loads(resp.json()["choices"][0]["message"]["content"])
