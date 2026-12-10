@@ -1,85 +1,85 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "generated_at": "2026-12-09 18:55 UTC",
+  "generated_at": "2026-12-10 00:09 UTC",
   "methodology": "V1.2-Adaptive/V1.1-ExitGuard \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 24h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 115,
+      "trades": 111,
       "timeouts": 5,
-      "win_rate": 24.3,
-      "profit_factor": 1.07,
-      "expectancy": 0.02,
-      "max_drawdown_r": 10.63
+      "win_rate": 22.5,
+      "profit_factor": 0.87,
+      "expectancy": -0.03,
+      "max_drawdown_r": 13.37
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 114,
+      "trades": 110,
       "timeouts": 6,
-      "win_rate": 36.0,
-      "profit_factor": 1.01,
-      "expectancy": 0.0,
-      "max_drawdown_r": 11.33
+      "win_rate": 36.4,
+      "profit_factor": 1.04,
+      "expectancy": 0.01,
+      "max_drawdown_r": 13.28
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 118,
+      "trades": 114,
       "timeouts": 2,
-      "win_rate": 31.4,
-      "profit_factor": 0.94,
-      "expectancy": -0.02,
-      "max_drawdown_r": 6.82
+      "win_rate": 32.5,
+      "profit_factor": 0.99,
+      "expectancy": -0.0,
+      "max_drawdown_r": 7.21
     }
   ],
   "by_strategy": [
     {
       "strategy": "Strategy A: Trend Continuation",
       "in_sample": {
-        "trades": 228,
+        "trades": 219,
         "timeouts": 10,
         "win_rate": 32.0,
-        "profit_factor": 1.27,
-        "expectancy": 0.06,
+        "profit_factor": 1.19,
+        "expectancy": 0.04,
         "max_drawdown_r": 10.13
       },
       "out_of_sample": {
-        "trades": 94,
+        "trades": 92,
         "timeouts": 2,
-        "win_rate": 26.6,
+        "win_rate": 26.1,
         "profit_factor": 0.76,
-        "expectancy": -0.06,
+        "expectancy": -0.05,
         "max_drawdown_r": 7.13
       }
     },
     {
       "strategy": "Strategy B: Liquidity Reversal",
       "in_sample": {
-        "trades": 74,
+        "trades": 72,
         "timeouts": 2,
-        "win_rate": 14.9,
-        "profit_factor": 0.29,
+        "win_rate": 15.3,
+        "profit_factor": 0.28,
         "expectancy": -0.25,
-        "max_drawdown_r": 18.37
+        "max_drawdown_r": 18.4
       },
       "out_of_sample": {
-        "trades": 36,
+        "trades": 33,
         "timeouts": 1,
         "win_rate": 33.3,
-        "profit_factor": 0.87,
-        "expectancy": -0.05,
-        "max_drawdown_r": 3.76
+        "profit_factor": 0.98,
+        "expectancy": -0.01,
+        "max_drawdown_r": 3.07
       }
     },
     {
       "strategy": "Strategy C: Range Breakout",
       "in_sample": {
-        "trades": 23,
+        "trades": 22,
         "timeouts": 1,
-        "win_rate": 34.8,
-        "profit_factor": 0.55,
-        "expectancy": -0.23,
-        "max_drawdown_r": 9.48
+        "win_rate": 36.4,
+        "profit_factor": 0.6,
+        "expectancy": -0.2,
+        "max_drawdown_r": 8.64
       },
       "out_of_sample": {
         "trades": 12,
@@ -185,12 +185,12 @@
     {
       "pair": "GBP/JPY",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 12,
+      "oos_setups": 11,
       "oos_timeouts": 1,
-      "oos_win_rate": 33.3,
-      "oos_profit_factor": 1.12,
-      "oos_expectancy_r": 0.05,
-      "oos_max_dd_r": 1.7
+      "oos_win_rate": 36.4,
+      "oos_profit_factor": 1.32,
+      "oos_expectancy_r": 0.11,
+      "oos_max_dd_r": 1.68
     },
     {
       "pair": "EUR/JPY",
@@ -215,11 +215,11 @@
     {
       "pair": "NZD/USD",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 14,
+      "oos_setups": 13,
       "oos_timeouts": 0,
-      "oos_win_rate": 35.7,
-      "oos_profit_factor": 1.52,
-      "oos_expectancy_r": 0.12,
+      "oos_win_rate": 38.5,
+      "oos_profit_factor": 1.81,
+      "oos_expectancy_r": 0.17,
       "oos_max_dd_r": 1.31
     },
     {
