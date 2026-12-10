@@ -1,16 +1,16 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 11:45 UTC",
+  "updated_at": "2026-12-10 12:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.181,
-    "EUR": -0.036,
-    "GBP": 0.035,
-    "JPY": -0.039,
-    "AUD": -0.072,
-    "CAD": -0.101,
-    "CHF": -0.682,
+    "USD": 0.248,
+    "EUR": -0.091,
+    "GBP": -0.048,
+    "JPY": -0.052,
+    "AUD": 0.026,
+    "CAD": -0.166,
+    "CHF": -0.822,
     "NZD": -0.173
   },
   "performance": {
@@ -37,16 +37,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 33.1, ATR 1.03x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 31.6, ATR 1.01x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.0, ATR 0.99x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "SOL/USD",
@@ -61,19 +61,19 @@
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.2, ATR 0.91x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.0, ATR 0.95x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
@@ -82,7 +82,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.8, ATR 0.64x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.5, ATR 0.64x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -91,7 +91,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.7, ATR 0.62x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.1, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -199,16 +199,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.4, ATR 1.23x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 22.1, ATR 1.2x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 106.219) closed back inside; awaiting CHoCH below 106.022"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.75x) \u2014 awaiting clear regime"
     }
   ],
   "signals": []
