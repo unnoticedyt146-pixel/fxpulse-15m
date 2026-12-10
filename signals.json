@@ -1,56 +1,56 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 19:45 UTC",
+  "updated_at": "2026-12-10 20:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.555,
-    "EUR": -0.259,
-    "GBP": -0.337,
-    "JPY": 0.308,
-    "AUD": -0.781,
-    "CAD": -0.51,
-    "CHF": -0.506,
-    "NZD": -0.751
+    "USD": 0.313,
+    "EUR": -0.205,
+    "GBP": -0.197,
+    "JPY": 0.281,
+    "AUD": -0.595,
+    "CAD": -0.248,
+    "CHF": -0.251,
+    "NZD": -0.418
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-10 19:46 UTC",
+    "updated_at": "2026-12-10 20:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 435406.6,
-        "sell_usd": 1007664.66,
-        "buy_pct": 30.2,
+        "buy_usd": 1411275.4,
+        "sell_usd": 2212277.32,
+        "buy_pct": 38.9,
         "trades": 1000,
-        "window_minutes_covered": 11.5
+        "window_minutes_covered": 10.9
       },
       "ETH/USD": {
-        "buy_usd": 253639.45,
-        "sell_usd": 357012.18,
-        "buy_pct": 41.5,
-        "trades": 667,
+        "buy_usd": 581946.09,
+        "sell_usd": 841006.88,
+        "buy_pct": 40.9,
+        "trades": 658,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 202344.64,
-        "sell_usd": 28255.09,
-        "buy_pct": 87.7,
-        "trades": 412,
-        "window_minutes_covered": 15.0
-      },
-      "XRP/USD": {
-        "buy_usd": 72048.55,
-        "sell_usd": 53466.05,
-        "buy_pct": 57.4,
-        "trades": 267,
+        "buy_usd": 277974.52,
+        "sell_usd": 610024.39,
+        "buy_pct": 31.3,
+        "trades": 687,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 108635.86,
+        "sell_usd": 101516.88,
+        "buy_pct": 51.7,
+        "trades": 312,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
-        "buy_usd": 1605.71,
-        "sell_usd": 874.16,
-        "buy_pct": 64.7,
-        "trades": 22,
+        "buy_usd": 2510.71,
+        "sell_usd": 6682.2,
+        "buy_pct": 27.3,
+        "trades": 52,
         "window_minutes_covered": 15.0
       }
     }
@@ -645,6 +645,13 @@
           "h": 0.53625,
           "l": 0.53553,
           "c": 0.53562
+        },
+        {
+          "t": 1796931900,
+          "o": 0.53553,
+          "h": 0.5357,
+          "l": 0.5355,
+          "c": 0.53559
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -654,7 +661,7 @@
       "expires_at": "2026-12-10 22:30 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.253,
+      "mfe_r": 0.261,
       "mae_r": -0.052,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1059,6 +1066,13 @@
           "h": 49429.73,
           "l": 49345.23,
           "c": 49349.87
+        },
+        {
+          "t": 1796931900,
+          "o": 49349.57,
+          "h": 49378.71,
+          "l": 49283.52,
+          "c": 49298.8
         }
       ],
       "id": "US30_202612101818",
@@ -1473,6 +1487,13 @@
           "h": 26152.81,
           "l": 26087.53,
           "c": 26087.95
+        },
+        {
+          "t": 1796931900,
+          "o": 26089.99,
+          "h": 26125.28,
+          "l": 26056.59,
+          "c": 26064.52
         }
       ],
       "id": "NAS100_202612101818",
@@ -1920,6 +1941,13 @@
           "h": 105.31,
           "l": 105.164,
           "c": 105.173
+        },
+        {
+          "t": 1796931900,
+          "o": 105.169,
+          "h": 105.22,
+          "l": 105.147,
+          "c": 105.192
         }
       ],
       "id": "AUDJPY_202612101715",
@@ -1936,9 +1964,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-10T17:15:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bullish momentum shift (RSI/MACD)"
       ]
     }
   ]
