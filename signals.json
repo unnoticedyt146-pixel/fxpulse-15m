@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 17:01 UTC",
+  "updated_at": "2026-12-10 17:05 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.537,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-10 17:01 UTC",
+    "updated_at": "2026-12-10 17:05 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1369494.24,
-        "sell_usd": 512185.96,
-        "buy_pct": 72.8,
+        "buy_usd": 561621.03,
+        "sell_usd": 467021.59,
+        "buy_pct": 54.6,
         "trades": 1000,
-        "window_minutes_covered": 9.0
+        "window_minutes_covered": 8.5
       },
       "ETH/USD": {
-        "buy_usd": 554168.54,
-        "sell_usd": 950284.35,
-        "buy_pct": 36.8,
-        "trades": 559,
-        "window_minutes_covered": 14.9
+        "buy_usd": 851912.19,
+        "sell_usd": 241687.35,
+        "buy_pct": 77.9,
+        "trades": 587,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 53155.21,
-        "sell_usd": 39576.88,
-        "buy_pct": 57.3,
-        "trades": 400,
+        "buy_usd": 63603.76,
+        "sell_usd": 35917.19,
+        "buy_pct": 63.9,
+        "trades": 421,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 131298.14,
-        "sell_usd": 23280.65,
-        "buy_pct": 84.9,
-        "trades": 228,
+        "buy_usd": 100104.37,
+        "sell_usd": 41261.68,
+        "buy_pct": 70.8,
+        "trades": 212,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 2240.94,
-        "sell_usd": 2745.56,
-        "buy_pct": 44.9,
-        "trades": 56,
-        "window_minutes_covered": 14.6
+        "buy_usd": 2705.03,
+        "sell_usd": 3195.8,
+        "buy_pct": 45.8,
+        "trades": 58,
+        "window_minutes_covered": 14.4
       }
     }
   },
@@ -133,7 +133,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.9, ATR 1.82x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 20.9, ATR 1.84x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
