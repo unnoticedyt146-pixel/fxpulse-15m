@@ -62,6 +62,28 @@ def fetch_hist_yf(ticker: str, interval: str, period: str) -> pd.DataFrame:
         return pd.DataFrame()
 
 
+def daily_trend_at(df_1h: pd.DataFrame, sim_now) -> str | None:
+    """1D trend from the 1h frame, exactly as Phase 2 validated it:
+    daily bars resampled from 1h, trend = daily Close vs daily EMA50,
+    using the last COMPLETED daily bar (date < sim_now's date).
+    Returns "BUY"/"SELL"/None (None = not enough daily history)."""
+    try:
+        daily = df_1h.resample("D").agg(
+            {"Open": "first", "High": "max", "Low": "min", "Close": "last",
+             "Volume": "sum"}).dropna()
+        if daily.empty:
+            return None
+        ema50 = daily["Close"].ewm(span=50, adjust=False).mean()
+        import bisect
+        midnight = pd.Timestamp(sim_now.date(), tz="UTC")
+        pos = daily.index.searchsorted(midnight, side="left") - 1
+        if pos < 0:
+            return None
+        return "BUY" if float(daily["Close"].iloc[pos]) > float(ema50.iloc[pos]) else "SELL"
+    except Exception:
+        return None
+
+
 def simulate_pair_chronological(pair: str, cfg: dict) -> list[dict]:
     if cfg["cat"] == "CRYPTO" and cfg["bybit"]:
         df_15m = fetch_hist_bybit(cfg["bybit"], "15", 1000)
@@ -100,6 +122,7 @@ def simulate_pair_chronological(pair: str, cfg: dict) -> list[dict]:
             btc_bias="BUY",
             currency_strength={},
             data_source="Historical Replay",
+            daily_trend=daily_trend_at(slice_1h, sim_now),
         )
 
         if sig["decision"] not in ("BUY", "SELL"):
