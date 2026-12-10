@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 23:15 UTC",
+  "updated_at": "2026-12-10 23:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.145,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-10 23:16 UTC",
+    "updated_at": "2026-12-10 23:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1818458.08,
-        "sell_usd": 228009.23,
-        "buy_pct": 88.9,
+        "buy_usd": 505688.41,
+        "sell_usd": 508618.15,
+        "buy_pct": 49.9,
         "trades": 1000,
-        "window_minutes_covered": 8.5
+        "window_minutes_covered": 11.0
       },
       "ETH/USD": {
-        "buy_usd": 445480.3,
-        "sell_usd": 177771.92,
-        "buy_pct": 71.5,
-        "trades": 502,
-        "window_minutes_covered": 15.0
+        "buy_usd": 87478.29,
+        "sell_usd": 61569.96,
+        "buy_pct": 58.7,
+        "trades": 268,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 86795.21,
-        "sell_usd": 391524.73,
-        "buy_pct": 18.1,
-        "trades": 465,
+        "buy_usd": 35987.53,
+        "sell_usd": 34003.64,
+        "buy_pct": 51.4,
+        "trades": 351,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 235618.9,
-        "sell_usd": 43979.23,
-        "buy_pct": 84.3,
-        "trades": 320,
-        "window_minutes_covered": 15.0
+        "buy_usd": 10480.4,
+        "sell_usd": 111048.02,
+        "buy_pct": 8.6,
+        "trades": 202,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 4571.78,
-        "sell_usd": 3873.46,
-        "buy_pct": 54.1,
-        "trades": 47,
-        "window_minutes_covered": 14.1
+        "buy_usd": 2447.23,
+        "sell_usd": 52.57,
+        "buy_pct": 97.9,
+        "trades": 19,
+        "window_minutes_covered": 13.8
       }
     }
   },
@@ -108,11 +108,11 @@
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 82,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (2 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Liquidity Sweep not required in Trend Continuation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "ETH/USD",
@@ -1147,6 +1147,13 @@
           "h": 0.53562,
           "l": 0.53536,
           "c": 0.53559
+        },
+        {
+          "t": 1796944500,
+          "o": 0.53553,
+          "h": 0.53579,
+          "l": 0.53548,
+          "c": 0.53568
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2594,6 +2601,13 @@
           "h": 105.102,
           "l": 104.98,
           "c": 105.084
+        },
+        {
+          "t": 1796944500,
+          "o": 105.076,
+          "h": 105.127,
+          "l": 105.035,
+          "c": 105.076
         }
       ],
       "id": "AUDJPY_202612101715",
