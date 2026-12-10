@@ -4,7 +4,7 @@ import pandas as pd
 # ==========================================
 # FXPULSE 15M V1.2 ADAPTIVE ENGINE CONFIG
 # ==========================================
-ENGINE_VERSION = "V1.2-Adaptive"
+ENGINE_VERSION = "V1.5-Phase2"  # Phase 2 candidate (V16): 1D trend gate + B range edge + 48h horizon
 EXIT_ENGINE_VERSION = "V1.1-ExitGuard"
 
 MAX_ENTRY_EXTENSION_ATR = 1.0     # Max distance from EMA20 / Active FVG / Retest Zone
@@ -16,7 +16,7 @@ WEAK_SETUP_SCORE = 65             # 65-74 -> WAIT; <65 -> REJECT
 
 # V1.1 Lifecycle Constants
 UNFILLED_EXPIRY_HOURS = 4
-ACTIVE_HORIZON_HOURS = 24
+ACTIVE_HORIZON_HOURS = 48  # Phase 2 (V16): 48h horizon (was 24h)
 BAR_MINUTES_15M = 15
 
 # Regime-Adaptive Scoring Weights (Total = 100 per profile)
@@ -397,6 +397,7 @@ def evaluate_market_snapshot(
     currency_strength: dict | None = None,
     data_source: str = "Feed",
     spread_multiplier: float = 1.0,
+    daily_trend: str | None = None,
     high_impact_news_active: bool = False,
     active_exposure_count: int = 0,
     max_correlated_trades: int = 2,
@@ -747,6 +748,19 @@ def evaluate_market_snapshot(
             zone_anchor = active_fvg["mid"] if active_fvg else ema20
             fvg_ratio = 1.0 if active_fvg else 0.75
             mom_ratio = 1.0 if (rsi <= 52 and macd_hist > macd_prev) else 0.6
+            # Phase 2 (V16): Strategy B only at the range edge.
+            if ref_close > prior_low + 1.0 * atr:
+                return {
+                    "pair": pair,
+                    "decision": "WAIT",
+                    "mandatory_checks": mandatory_checks,
+                    "regime": regime_info["label"],
+                    "strategy": strategy_name,
+                    "score": 58,
+                    "wait_reason": "Liquidity sweep reclaimed mid-range, not at range edge — no reversal",
+                    "data_source": data_source,
+                    "updated_at": now_str,
+                }
             raw_sl = min(recent_low - 0.45 * atr, ref_close - 1.4 * atr)
             risk = ref_close - raw_sl
             raw_tp1 = ref_close + 2.0 * risk
@@ -778,6 +792,19 @@ def evaluate_market_snapshot(
             zone_anchor = active_fvg["mid"] if active_fvg else ema20
             fvg_ratio = 1.0 if active_fvg else 0.75
             mom_ratio = 1.0 if (rsi >= 48 and macd_hist < macd_prev) else 0.6
+            # Phase 2 (V16): Strategy B only at the range edge.
+            if ref_close < prior_high - 1.0 * atr:
+                return {
+                    "pair": pair,
+                    "decision": "WAIT",
+                    "mandatory_checks": mandatory_checks,
+                    "regime": regime_info["label"],
+                    "strategy": strategy_name,
+                    "score": 58,
+                    "wait_reason": "Liquidity sweep reclaimed mid-range, not at range edge — no reversal",
+                    "data_source": data_source,
+                    "updated_at": now_str,
+                }
             raw_sl = max(recent_high + 0.45 * atr, ref_close + 1.4 * atr)
             risk = raw_sl - ref_close
             raw_tp1 = ref_close - 2.0 * risk
@@ -859,6 +886,22 @@ def evaluate_market_snapshot(
             "strategy": strategy_name or "Regime Scanner",
             "score": 46,
             "wait_reason": f"In {regime_info['label']}, awaiting strategy-specific confirmation within {MAX_ENTRY_EXTENSION_ATR}x ATR",
+            "data_source": data_source,
+            "updated_at": now_str,
+        }
+
+    # Phase 2 (V16): 1D TREND GATE. No counter-trend trades. The daily
+    # trend decides; 1H/4H are context only. daily_trend=None (not wired
+    # up, e.g. old bot.py) means "no gate" so the engine still runs.
+    if daily_trend in ("BUY", "SELL") and direction != daily_trend:
+        return {
+            "pair": pair,
+            "decision": "WAIT",
+            "mandatory_checks": mandatory_checks,
+            "regime": regime_info["label"],
+            "strategy": strategy_name,
+            "score": 50,
+            "wait_reason": f"1D trend gate — daily trend is {daily_trend}, signal is {direction} (counter-trend blocked)",
             "data_source": data_source,
             "updated_at": now_str,
         }
