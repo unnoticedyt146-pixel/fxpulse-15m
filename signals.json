@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 12:01 UTC",
+  "updated_at": "2026-12-10 12:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.248,
@@ -37,7 +37,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 31.6, ATR 1.01x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 29.7, ATR 0.95x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
@@ -64,7 +64,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.2, ATR 0.91x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.0, ATR 0.87x) \u2014 awaiting clear regime"
     },
     {
       "pair": "BNB/USD",
@@ -73,7 +73,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.0, ATR 0.95x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.4, ATR 0.92x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
@@ -82,7 +82,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.5, ATR 0.64x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.2, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -91,7 +91,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.1, ATR 0.62x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 19.4, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -199,7 +199,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.1, ATR 1.2x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 1.2x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -208,7 +208,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.75x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.1, ATR 0.76x) \u2014 awaiting clear regime"
     }
   ],
   "signals": []
