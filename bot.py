@@ -299,8 +299,15 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
     AI receives last 15 closed candles OHLC, ATR, Entry Extension, and levels.
     AI CANNOT modify Entry, SL, TP, or Risk. Temperature = 0.05, REJECT-first.
     """
+    # NOTE (2026-12-10): the auditor is an ADD-ON live gate — V16 was backtested
+    # WITHOUT it. A dead auditor (bad key / dead model / API down) must not block
+    # every signal forever, so API failures fail OPEN with a loud warning and a
+    # visible ai_verdict note. Only an AI rejection on the merits (a successful
+    # API call returning approved=false) still blocks a signal. The Groq key
+    # still needs fixing for the AI check to work again.
     if not GROQ_API_KEY:
-        return False, "Groq auditor unavailable (no API key) - fail-closed: signal rejected"
+        print("WARNING: Groq auditor unavailable (no API key) - fail-open: signal allowed, auditor bypassed")
+        return True, "Groq auditor unavailable (no API key) - auditor bypassed (fail-open)"
 
     audit_packet = {
         "pair": setup["pair"],
@@ -356,16 +363,16 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
             timeout=25,
         )
         if resp.status_code != 200:
-            print(f"Groq auditor API error: HTTP {resp.status_code} - {resp.text[:200]}")
-            return False, "Groq auditor API error - fail-closed: signal rejected"
+            print(f"WARNING: Groq auditor API error: HTTP {resp.status_code} - {resp.text[:200]} - fail-open: signal allowed, auditor bypassed")
+            return True, "Groq auditor API error - auditor bypassed (fail-open)"
 
         parsed = json.loads(resp.json()["choices"][0]["message"]["content"])
         approved = bool(parsed.get("approved", False))
         note = str(parsed.get("note", "Audited against last 15 closed candles."))
         return approved, note
     except Exception as e:
-        print(f"Groq auditor fallback: {e}")
-        return False, "Groq auditor exception - fail-closed: signal rejected"
+        print(f"WARNING: Groq auditor fallback: {e} - fail-open: signal allowed, auditor bypassed")
+        return True, "Groq auditor exception - auditor bypassed (fail-open)"
 
 
 # ==========================================
