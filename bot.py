@@ -103,6 +103,33 @@ def fetch_yfinance_ohlcv(ticker: str, interval: str, period: str) -> pd.DataFram
         return pd.DataFrame()
 
 
+def get_daily_trend(ticker: str, now_utc) -> str | None:
+    """Phase 2 (V13): daily (1D) trend for one pair.
+
+    Daily candles from Yahoo Finance ("1d", 1y); trend = last COMPLETED
+    daily close vs daily EMA50 (BUY if close > EMA50, else SELL).
+    Returns None when there is not enough daily history — the engine
+    treats None as "no gate" so a feed failure never invents a trend.
+    Live note: the backtest derived the same trend by resampling 1h
+    bars; daily closes are the same, so the two agree (EMA warm-up
+    differs slightly: 1y of daily bars live vs ~60d in backtest).
+    """
+    try:
+        df = fetch_yfinance_ohlcv(ticker, "1d", "1y")
+        if df is None or df.empty or len(df) < 5:
+            return None
+        closes = df["Close"]
+        ema50 = closes.ewm(span=50, adjust=False).mean()
+        today = pd.Timestamp(now_utc).tz_convert("UTC").normalize()
+        done = closes[closes.index < today]
+        if done.empty:
+            return None
+        return "BUY" if float(done.iloc[-1]) > float(ema50.loc[done.index[-1]]) else "SELL"
+    except Exception as e:
+        print(f"Daily trend unavailable ({ticker}): {e}")
+        return None
+
+
 def fetch_bybit_ohlcv(symbol: str, interval_min: str, limit: int = 220) -> pd.DataFrame:
     try:
         url = "https://api.bybit.com/v5/market/kline"
@@ -197,7 +224,7 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
     AI CANNOT modify Entry, SL, TP, or Risk. Temperature = 0.05, REJECT-first.
     """
     if not GROQ_API_KEY:
-        return True, "Verified by V1.0 Closed-Candle Quantitative Engine"
+        return False, "Groq auditor unavailable (no API key) - fail-closed: signal rejected"
 
     audit_packet = {
         "pair": setup["pair"],
@@ -250,7 +277,7 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
             timeout=25,
         )
         if resp.status_code != 200:
-            return True, "Quantitative Engine Confirmed (AI API fallback)"
+            return False, "Groq auditor API error - fail-closed: signal rejected"
 
         parsed = json.loads(resp.json()["choices"][0]["message"]["content"])
         approved = bool(parsed.get("approved", False))
@@ -258,7 +285,7 @@ def verify_with_skeptical_groq(setup: dict) -> tuple[bool, str]:
         return approved, note
     except Exception as e:
         print(f"Groq auditor fallback: {e}")
-        return True, "Quantitative Engine Confirmed"
+        return False, "Groq auditor exception - fail-closed: signal rejected"
 
 
 # ==========================================
@@ -745,6 +772,13 @@ def compute_performance_stats(signals: list) -> dict:
             "max_consec_losses": max_cl,
         }
 
+    # Hygiene: orphan rows (no strategy, no r_multiple, no candle time)
+    # are incomplete records, not -1.0R losses. Exclude them from the
+    # closed-trade stats and count them separately (see orphan_count).
+    orphans = [s for s in closed
+               if not s.get("strategy") and s.get("r_multiple") is None
+               and not s.get("signal_candle_time")]
+    closed = [s for s in closed if s not in orphans]
     by_strategy = {}
     by_pair = {}
     by_regime = {}
@@ -759,6 +793,7 @@ def compute_performance_stats(signals: list) -> dict:
     overall["by_regime"] = {k: calc_bucket(v) for k, v in by_regime.items()}
     overall["expired_count"] = sum(1 for s in signals if s.get("status") == "EXPIRED")
     overall["timeout_count"] = sum(1 for s in signals if s.get("status") == "TIME_EXIT_RECOMMENDED")
+    overall["orphan_count"] = len(orphans)
     return overall
 
 
@@ -829,6 +864,12 @@ def main():
             btc_bias=btc_bias,
             currency_strength=currency_strength,
             data_source=data_source,
+            # Phase 2 (V16, adapted for V1.2 bot.py): wire the live 1D
+            # trend into the engine. Other engine args keep V1.2 defaults
+            # (spread 1.0x etc.) exactly as backtested; the shipped patch
+            # was written against V1.3 bot.py, so its spread/news/exposure
+            # lines do not apply here.
+            daily_trend=get_daily_trend(cfg["yf"], now_utc),
         )
 
         if result["decision"] in ("BUY", "SELL"):
