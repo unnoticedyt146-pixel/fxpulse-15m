@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.2-Adaptive",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-10 02:30 UTC",
+  "updated_at": "2026-12-10 02:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.047,
@@ -370,10 +370,10 @@
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 24.7, ATR 1.03x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.01x ATR from Active FVG (45.705-45.83) (> 1.0x ATR)"
     },
     {
       "pair": "NAS100",
@@ -418,7 +418,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.6, ATR 1.05x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 22.8, ATR 1.03x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -433,10 +433,10 @@
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
+      "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 12.6, ATR 0.61x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 12.5, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
@@ -462,8 +462,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 0.85222) closed back inside; awaiting CHoCH above 0.8539"
     },
     {
       "pair": "NZD/USD",
@@ -486,11 +486,11 @@
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 81,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (3 bars ago) + Pullback + Optional Buy-Side Sweep Confirmed + Pullback into Active FVG (106.046-106.108)"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     }
   ],
   "signals": [
@@ -850,6 +850,13 @@
           "h": 106.066,
           "l": 105.971,
           "c": 106.011
+        },
+        {
+          "t": 1796869800,
+          "o": 106.016,
+          "h": 106.102,
+          "l": 106.011,
+          "c": 106.045
         }
       ],
       "id": "AUDJPY_202612100230",
@@ -860,11 +867,16 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": -0.232,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)"
+      "ai_verdict": "Quantitative Engine Confirmed (AI API fallback)",
+      "filled_at": "2026-12-10T02:30:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 24h horizon"
+      ]
     },
     {
       "engine_version": "V1.2-Adaptive",
@@ -1818,6 +1830,13 @@
           "h": 1.4305,
           "l": 1.4298,
           "c": 1.4303
+        },
+        {
+          "t": 1796869800,
+          "o": 1.4303,
+          "h": 1.4305,
+          "l": 1.4297,
+          "c": 1.4304
         }
       ],
       "id": "USDCAD_202612091945",
@@ -1954,13 +1973,6 @@
         "close": 0.66028
       },
       "candles": [
-        {
-          "t": 1796806800,
-          "o": 0.65933,
-          "h": 0.65933,
-          "l": 0.65894,
-          "c": 0.65902
-        },
         {
           "t": 1796807700,
           "o": 0.65898,
@@ -2443,6 +2455,13 @@
           "h": 0.65872,
           "l": 0.6585,
           "c": 0.65854
+        },
+        {
+          "t": 1796869800,
+          "o": 0.65867,
+          "h": 0.65889,
+          "l": 0.65863,
+          "c": 0.65863
         }
       ],
       "id": "AUDUSD_202612091632",
@@ -2579,13 +2598,6 @@
         "close": 45.965
       },
       "candles": [
-        {
-          "t": 1796803200,
-          "o": 45.405,
-          "h": 45.41,
-          "l": 45.135,
-          "c": 45.145
-        },
         {
           "t": 1796804100,
           "o": 45.18,
@@ -3066,8 +3078,15 @@
           "t": 1796868900,
           "o": 45.29,
           "h": 45.355,
-          "l": 45.25,
-          "c": 45.26
+          "l": 45.185,
+          "c": 45.31
+        },
+        {
+          "t": 1796869800,
+          "o": 45.335,
+          "h": 45.525,
+          "l": 45.3,
+          "c": 45.435
         }
       ],
       "id": "XAGUSD_202612091632",
@@ -3204,13 +3223,6 @@
         "close": 3813.2
       },
       "candles": [
-        {
-          "t": 1796803200,
-          "o": 3793.4,
-          "h": 3793.4,
-          "l": 3782.7,
-          "c": 3784.1
-        },
         {
           "t": 1796804100,
           "o": 3784.1,
@@ -3690,9 +3702,16 @@
         {
           "t": 1796868900,
           "o": 3783.5,
-          "h": 3786.5,
+          "h": 3788.7,
           "l": 3780.0,
-          "c": 3783.3
+          "c": 3788.6
+        },
+        {
+          "t": 1796869800,
+          "o": 3789.0,
+          "h": 3797.6,
+          "l": 3787.3,
+          "c": 3793.7
         }
       ],
       "id": "XAUUSD_202612091616",
@@ -3829,13 +3848,6 @@
         "close": 1.0884
       },
       "candles": [
-        {
-          "t": 1796806800,
-          "o": 1.0868,
-          "h": 1.087,
-          "l": 1.0865,
-          "c": 1.087
-        },
         {
           "t": 1796807700,
           "o": 1.0868,
@@ -4317,6 +4329,13 @@
           "o": 1.0878,
           "h": 1.0883,
           "l": 1.0878,
+          "c": 1.0881
+        },
+        {
+          "t": 1796869800,
+          "o": 1.0881,
+          "h": 1.0884,
+          "l": 1.0881,
           "c": 1.0881
         }
       ],
