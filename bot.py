@@ -37,6 +37,105 @@ MAX_OPEN_POSITIONS = 4
 MAX_CURRENCY_EXPOSURE = 2
 MAX_NEW_SIGNALS_PER_RUN = 2
 
+# Phase 8: high-impact news pause. ForexFactory weekly calendar via the
+# public faireconomy mirror. nextweek may 404 — each URL is fail-safe.
+NEWS_FEED_URLS = [
+    "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+    "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
+]
+NEWS_WINDOW_MINUTES = 30  # block new entries ±30 min around High events
+
+
+# ==========================================
+# HIGH-IMPACT NEWS CALENDAR (Phase 8)
+# ==========================================
+def fetch_news_events() -> list:
+    """Fetch the economic calendar once per run.
+
+    Returns a list of {"title", "currency", "impact", "time_utc"} dicts
+    (time_utc = aware UTC datetime). Fail-safe: any feed error logs a
+    warning and contributes no events, so a dead feed never blocks all
+    signals.
+    """
+    events = []
+    seen = set()
+    for url in NEWS_FEED_URLS:
+        try:
+            resp = requests.get(url, timeout=10)
+            resp.raise_for_status()
+            raw = resp.json()
+        except Exception as e:
+            print(f"News calendar fetch failed ({url}): {e} — continuing without it")
+            continue
+        for item in raw if isinstance(raw, list) else []:
+            try:
+                when = datetime.fromisoformat(str(item.get("date", "")))
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=timezone.utc)
+                when = when.astimezone(timezone.utc)
+                title = str(item.get("title", "")).strip()
+                currency = str(item.get("country", "")).strip().upper()
+                impact = str(item.get("impact", "")).strip()
+                key = (title, currency, when.isoformat())
+                if not title or not currency or key in seen:
+                    continue
+                seen.add(key)
+                events.append({
+                    "title": title,
+                    "currency": currency,
+                    "impact": impact,
+                    "time_utc": when,
+                })
+            except Exception:
+                continue
+    events.sort(key=lambda e: e["time_utc"])
+    return events
+
+
+def pair_news_currencies(pair: str, cat: str) -> list:
+    """Currencies whose high-impact news pauses this pair."""
+    if cat == "FOREX" and "/" in pair:
+        return pair.split("/")
+    # Metals, indices and crypto are all USD-driven for news purposes.
+    return ["USD"]
+
+
+def news_active_for_pair(pair: str, cat: str, events: list, now_utc,
+                         window_minutes: int = NEWS_WINDOW_MINUTES) -> bool:
+    """True if a High-impact event for either pair currency is within
+    ±window_minutes of now (UTC). Medium/Low impact never blocks."""
+    currencies = set(pair_news_currencies(pair, cat))
+    now = now_utc.to_pydatetime() if hasattr(now_utc, "to_pydatetime") else now_utc
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    window = timedelta(minutes=window_minutes)
+    for e in events:
+        if e.get("impact") != "High":
+            continue
+        if e.get("currency") not in currencies:
+            continue
+        if abs(e["time_utc"] - now) <= window:
+            return True
+    return False
+
+
+def upcoming_news_events(events: list, now_utc, hours: int = 24) -> list:
+    """High-impact events in the next `hours`, for signals.json."""
+    now = now_utc.to_pydatetime() if hasattr(now_utc, "to_pydatetime") else now_utc
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    horizon = now + timedelta(hours=hours)
+    return [
+        {
+            "title": e["title"],
+            "currency": e["currency"],
+            "impact": e["impact"],
+            "time_utc": e["time_utc"].strftime("%Y-%m-%d %H:%M UTC"),
+        }
+        for e in events
+        if e.get("impact") == "High" and now <= e["time_utc"] <= horizon
+    ]
+
 
 # ==========================================
 # CORRELATION & EXPOSURE HELPERS
@@ -947,6 +1046,11 @@ def main():
     market_scan = []
     new_signals = 0
 
+    # Phase 8: fetch the news calendar once per run (fail-safe inside).
+    news_events = fetch_news_events()
+    print(f"News calendar: {len(news_events)} events loaded, "
+          f"{len(upcoming_news_events(news_events, now_utc))} high-impact in next 24h")
+
     for pair, cfg in PAIRS.items():
         if pair in active_pairs:
             market_scan.append({
@@ -989,6 +1093,9 @@ def main():
             # was written against V1.3 bot.py, so its spread/news/exposure
             # lines do not apply here.
             daily_trend=get_daily_trend(cfg["yf"], now_utc),
+            # Phase 8: pause new entries ±30 min around high-impact
+            # news for either currency of the pair (engine NEWS_RISK gate).
+            high_impact_news_active=news_active_for_pair(pair, cfg["cat"], news_events, now_utc),
         )
 
         if result["decision"] in ("BUY", "SELL"):
@@ -1095,6 +1202,7 @@ def main():
         "btc_bias": btc_bias,
         "currency_strength": currency_strength,
         "buy_sell": buy_sell,
+        "news_events": upcoming_news_events(news_events, now_utc),
         "performance": compute_performance_stats(trimmed_signals),
         "market_scan": market_scan,
         "signals": trimmed_signals,

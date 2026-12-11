@@ -168,6 +168,22 @@
     .risk-out{background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.3);border-radius:11px;padding:10px 12px}
     .risk-out small{display:block;font-size:.72rem;color:var(--muted)}
     .risk-out b{font-size:1.05rem;color:var(--accent);font-family:ui-monospace,SFMono-Regular,monospace}
+    /* Per-signal position size line (Phase 8) */
+    .size-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px;
+      background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.3);border-radius:11px;padding:9px 12px;
+      font-size:.82rem;color:var(--muted)}
+    .size-line b{color:var(--accent);font-family:ui-monospace,SFMono-Regular,monospace;font-size:.95rem}
+    /* Upcoming high-impact news strip (Phase 8) */
+    .news-strip{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:20px;margin-bottom:20px;backdrop-filter:blur(12px);box-shadow:0 10px 34px rgba(0,0,0,.32)}
+    .news-strip .panel-header{margin-bottom:10px}
+    .news-item{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 0;
+      border-top:1px solid var(--border);font-size:.86rem}
+    .news-item:first-of-type{border-top:none}
+    .news-ccy{font-weight:800;font-size:.72rem;letter-spacing:.06em;padding:3px 9px;border-radius:99px;
+      background:rgba(239,68,68,.14);color:#fca5a5}
+    .news-title{font-weight:600}
+    .news-time{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
     /* Signal cards */
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:16px;margin-bottom:22px}
@@ -475,6 +491,15 @@
         <div class="stat-box">Waiting for the next bot run to fetch buyer/seller data…</div>
       </div>
       <p class="bs-note">Buy/sell volume from Kraken public trades (taker side, USD). Forex &amp; Gold have no central exchange, so no real buy/sell volume exists for them — this panel covers crypto only.</p>
+    </section>
+
+    <!-- Upcoming high-impact news (Phase 8; hidden when none) -->
+    <section class="news-strip" id="newsStrip" style="display:none">
+      <div class="panel-header">
+        <h2>Upcoming High-Impact News</h2>
+        <span>New entries pause ±30 min around these events • times in your local timezone</span>
+      </div>
+      <div id="newsStripBody"></div>
     </section>
 
     <!-- Position Size & Risk Management Calculator -->
@@ -1048,6 +1073,69 @@
         const units = riskUsd / slDist;
         document.getElementById("outLotSize").innerText = `${units.toFixed(3)} Units`;
       }
+      updateCardSizes();
+    }
+
+    // Phase 8: per-signal position size, same formulas as recalcRisk()
+    // + applyCardToCalc() conversion, from the calculator inputs.
+    function signalSizeText(pair, slDistRaw) {
+      const bal = parseFloat(document.getElementById("calcBalance").value) || 0;
+      const riskPct = parseFloat(document.getElementById("calcRiskPct").value) || 0.5;
+      const riskUsd = bal * (riskPct / 100);
+      const dist = Math.abs(parseFloat(slDistRaw) || 0);
+      if (!dist || !riskUsd) return null;
+      const cat = PAIR_CONFIG[pair]?.cat || "FOREX";
+      let size;
+      if (pair === "XAU/USD" || pair === "XAG/USD") {
+        size = `${Math.max(0.01, riskUsd / (dist * 100)).toFixed(2)} lot`;
+      } else if (cat === "FOREX") {
+        const pips = pair.includes("JPY") ? (dist * 100) : (dist * 10000);
+        size = `${Math.max(0.01, riskUsd / (pips * 10)).toFixed(2)} lot`;
+      } else {
+        size = `${(riskUsd / dist).toFixed(3)} units`;
+      }
+      return `Size: ${size} (${riskPct}% risk · $${riskUsd.toFixed(2)})`;
+    }
+
+    function updateCardSizes() {
+      document.querySelectorAll(".size-line").forEach(el => {
+        const text = signalSizeText(el.dataset.pair, el.dataset.sldist);
+        if (text) el.innerHTML = `<span>⚖️ Position size</span><b>${text.replace(/^Size: /, "")}</b>`;
+      });
+    }
+
+    // Phase 8: upcoming high-impact news strip (from signals.json).
+    function renderNewsStrip(events) {
+      const strip = document.getElementById("newsStrip");
+      const body = document.getElementById("newsStripBody");
+      if (!strip || !body) return;
+      const list = Array.isArray(events) ? events.filter(e => e && e.title && e.time_utc) : [];
+      if (!list.length) {
+        strip.style.display = "none";
+        body.innerHTML = "";
+        return;
+      }
+      body.innerHTML = "";
+      list.slice(0, 8).forEach(e => {
+        const when = new Date(String(e.time_utc).replace(" UTC", "Z").replace(" ", "T"));
+        const timeText = isNaN(when)
+          ? String(e.time_utc)
+          : when.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", day: "numeric", month: "short" });
+        const row = document.createElement("div");
+        row.className = "news-item";
+        const ccy = document.createElement("span");
+        ccy.className = "news-ccy";
+        ccy.textContent = e.currency || "";
+        const title = document.createElement("span");
+        title.className = "news-title";
+        title.textContent = e.title;
+        const time = document.createElement("span");
+        time.className = "news-time";
+        time.textContent = timeText;
+        row.append(ccy, title, time);
+        body.appendChild(row);
+      });
+      strip.style.display = "block";
     }
 
     function applyCardToCalc(pair, slDist) {
@@ -1173,6 +1261,7 @@
 
         renderBuySell(data.buy_sell);
         renderMarketBubbles(data);
+        renderNewsStrip(data.news_events);
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
@@ -1224,6 +1313,12 @@
               ? `<div><strong>R / MFE / MAE:</strong> ${(s.r_multiple ?? 0).toFixed(2)}R • MFE: ${(s.mfe_r ?? 0).toFixed(2)}R • MAE: ${(s.mae_r ?? 0).toFixed(2)}R</div>`
               : '';
 
+            const sizeText = (st === 'ACTIVE' || st === 'PENDING')
+              ? signalSizeText(s.pair, s.pips_sl) : null;
+            const sizeLineHtml = sizeText
+              ? `<div class="size-line" data-pair="${s.pair}" data-sldist="${s.pips_sl}"><span>⚖️ Position size</span><b>${sizeText.replace(/^Size: /, '')}</b></div>`
+              : '';
+
             return `
               <div class="card ${s.type}">
                 <div class="card-top">
@@ -1242,6 +1337,7 @@
                   <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${fmtDist(s.pips_tp1)} • 1:0.5)</span><b>${s.tp1}</b></div>
                   <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
                 </div>
+                ${sizeLineHtml}
                 <div class="detail-box">
                   ${exitBannerHtml}
                   <div class="candle-highlight"><strong>🕯️ Signal Candle:</strong> ${candleTime}${ohlcLine}</div>
