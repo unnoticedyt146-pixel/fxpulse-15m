@@ -1,91 +1,91 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-11 05:46 UTC",
+  "updated_at": "2026-12-11 06:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": -0.039,
-    "EUR": 0.127,
-    "GBP": -0.045,
-    "JPY": -0.049,
-    "AUD": 0.02,
-    "CAD": 0.022,
-    "CHF": 0.053,
-    "NZD": 0.107
+    "USD": 0.03,
+    "EUR": 0.056,
+    "GBP": -0.067,
+    "JPY": 0.054,
+    "AUD": -0.171,
+    "CAD": -0.066,
+    "CHF": -0.029,
+    "NZD": 0.043
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 05:46 UTC",
+    "updated_at": "2026-12-11 06:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 321446.94,
-        "sell_usd": 772048.14,
-        "buy_pct": 29.4,
+        "buy_usd": 234172.81,
+        "sell_usd": 265489.1,
+        "buy_pct": 46.9,
         "trades": 1000,
-        "window_minutes_covered": 10.8
+        "window_minutes_covered": 11.4
       },
       "ETH/USD": {
-        "buy_usd": 96218.25,
-        "sell_usd": 89685.5,
-        "buy_pct": 51.8,
-        "trades": 216,
+        "buy_usd": 181842.53,
+        "sell_usd": 276393.29,
+        "buy_pct": 39.7,
+        "trades": 268,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 58398.28,
-        "sell_usd": 68074.07,
-        "buy_pct": 46.2,
-        "trades": 369,
-        "window_minutes_covered": 15.0
+        "buy_usd": 62911.66,
+        "sell_usd": 70495.36,
+        "buy_pct": 47.2,
+        "trades": 283,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 8655.74,
-        "sell_usd": 15131.08,
-        "buy_pct": 36.4,
-        "trades": 105,
-        "window_minutes_covered": 14.7
+        "buy_usd": 10260.18,
+        "sell_usd": 16946.56,
+        "buy_pct": 37.7,
+        "trades": 135,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 639.87,
-        "sell_usd": 1791.71,
-        "buy_pct": 26.3,
-        "trades": 23,
-        "window_minutes_covered": 15.0
+        "buy_usd": 457.06,
+        "sell_usd": 3513.55,
+        "buy_pct": 11.5,
+        "trades": 20,
+        "window_minutes_covered": 14.0
       }
     }
   },
   "performance": {
-    "closed_trades": 3,
-    "win_rate": 33.3,
-    "profit_factor": 2.58,
-    "avg_r": 0.08,
-    "expectancy": 0.08,
-    "max_drawdown_r": 0.15,
+    "closed_trades": 4,
+    "win_rate": 25.0,
+    "profit_factor": 0.91,
+    "avg_r": -0.01,
+    "expectancy": -0.01,
+    "max_drawdown_r": 0.42,
     "max_consec_wins": 1,
-    "max_consec_losses": 2,
+    "max_consec_losses": 3,
     "by_strategy": {
       "Strategy A: Trend Continuation": {
-        "closed_trades": 3,
-        "win_rate": 33.3,
-        "profit_factor": 2.58,
-        "avg_r": 0.08,
-        "expectancy": 0.08,
-        "max_drawdown_r": 0.15,
+        "closed_trades": 4,
+        "win_rate": 25.0,
+        "profit_factor": 0.91,
+        "avg_r": -0.01,
+        "expectancy": -0.01,
+        "max_drawdown_r": 0.42,
         "max_consec_wins": 1,
-        "max_consec_losses": 2
+        "max_consec_losses": 3
       }
     },
     "by_pair": {
       "GBP/USD": {
-        "closed_trades": 1,
+        "closed_trades": 2,
         "win_rate": 0.0,
         "profit_factor": 0.0,
-        "avg_r": -0.14,
-        "expectancy": -0.14,
-        "max_drawdown_r": 0.14,
+        "avg_r": -0.2,
+        "expectancy": -0.2,
+        "max_drawdown_r": 0.41,
         "max_consec_wins": 0,
-        "max_consec_losses": 1
+        "max_consec_losses": 2
       },
       "NZD/USD": {
         "closed_trades": 1,
@@ -110,14 +110,14 @@
     },
     "by_regime": {
       "Trending Market": {
-        "closed_trades": 3,
-        "win_rate": 33.3,
-        "profit_factor": 2.58,
-        "avg_r": 0.08,
-        "expectancy": 0.08,
-        "max_drawdown_r": 0.15,
+        "closed_trades": 4,
+        "win_rate": 25.0,
+        "profit_factor": 0.91,
+        "avg_r": -0.01,
+        "expectancy": -0.01,
+        "max_drawdown_r": 0.42,
         "max_consec_wins": 1,
-        "max_consec_losses": 2
+        "max_consec_losses": 3
       }
     },
     "expired_count": 0,
@@ -210,100 +210,100 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
+      "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.4, ATR 0.52x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 17.4, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
-      "decision": "SELL",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 88,
-      "wait_reason": "[Trending Market \u2022 Strategy A: Trend Continuation] Body-Close SELL BOS (6 bars ago) + Pullback + 4H & 1H Trend Direction Aligned + Optional Buy-Side Sweep Confirmed"
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 36.8, ATR 0.6x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 25.8, ATR 0.63x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 17.9, ATR 0.55x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 27.2, ATR 0.67x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     }
   ],
   "signals": [
@@ -663,6 +663,13 @@
           "h": 1.291,
           "l": 1.2907,
           "c": 1.2907
+        },
+        {
+          "t": 1796967900,
+          "o": 1.2908,
+          "h": 1.2912,
+          "l": 1.2908,
+          "c": 1.291
         }
       ],
       "id": "GBPUSD_202612110546",
@@ -670,14 +677,22 @@
       "direction": "SELL",
       "created_at": "2026-12-11 05:46 UTC",
       "expires_at": "2026-12-11 09:46 UTC",
-      "status": "ACTIVE",
+      "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.0,
       "mae_r": 0.0,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "post_exit_watch": 1,
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-11T05:46:00+00:00",
+      "exit_decision": "EXIT_RECOMMENDED",
+      "exit_reasons": [
+        "Closed above 15M EMA20",
+        "Bullish momentum shift (RSI/MACD)"
+      ],
+      "exit_time": "2026-12-11 06:01 UTC",
+      "r_multiple": -0.27
     },
     {
       "engine_version": "V1.5-Phase2",
@@ -1049,6 +1064,13 @@
           "h": 1.291,
           "l": 1.2907,
           "c": 1.2907
+        },
+        {
+          "t": 1796967900,
+          "o": 1.2908,
+          "h": 1.2912,
+          "l": 1.2908,
+          "c": 1.291
         }
       ],
       "id": "GBPUSD_202612110515",
@@ -1059,7 +1081,7 @@
       "status": "EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": -0.248,
+      "mae_r": -0.393,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -1681,13 +1703,6 @@
       },
       "candles": [
         {
-          "t": 1796904900,
-          "o": 0.54183,
-          "h": 0.54189,
-          "l": 0.54177,
-          "c": 0.54189
-        },
-        {
           "t": 1796905800,
           "o": 0.54168,
           "h": 0.54168,
@@ -2169,6 +2184,13 @@
           "h": 0.53568,
           "l": 0.5355,
           "c": 0.53556
+        },
+        {
+          "t": 1796967900,
+          "o": 0.53568,
+          "h": 0.53585,
+          "l": 0.53556,
+          "c": 0.53579
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -3205,13 +3227,6 @@
       },
       "candles": [
         {
-          "t": 1796904900,
-          "o": 106.198,
-          "h": 106.233,
-          "l": 106.166,
-          "c": 106.168
-        },
-        {
           "t": 1796905800,
           "o": 106.168,
           "h": 106.182,
@@ -3693,6 +3708,13 @@
           "h": 104.885,
           "l": 104.805,
           "c": 104.809
+        },
+        {
+          "t": 1796967900,
+          "o": 104.809,
+          "h": 104.892,
+          "l": 104.809,
+          "c": 104.846
         }
       ],
       "id": "AUDJPY_202612101715",
