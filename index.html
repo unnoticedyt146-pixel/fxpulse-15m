@@ -277,6 +277,45 @@
     .disclaimer strong{color:var(--muted)}
     .copyright{color:var(--faint);font-size:.78rem;margin-top:20px}
 
+
+    /* Today's Market bubbles */
+    .market-bubbles-section{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(45,212,191,.08),var(--card) 42%,rgba(56,189,248,.07));
+      border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:20px;backdrop-filter:blur(12px);box-shadow:0 10px 34px rgba(0,0,0,.32)}
+    .market-bubbles-layout{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:24px;align-items:center}
+    .market-bubbles-copy h2{font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.5px;margin-bottom:8px}
+    .market-bubbles-copy h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .market-bubbles-copy p{color:var(--muted);font-size:.9rem}
+    .market-legend{display:grid;gap:8px;margin-top:18px;font-size:.82rem;color:var(--muted)}
+    .market-legend span{display:flex;align-items:center;gap:9px}
+    .legend-dot{width:13px;height:13px;border-radius:50%;flex:0 0 auto;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 3px 3px 5px rgba(255,255,255,.45)}
+    .legend-dot.buy{background:#10b981}.legend-dot.sell{background:#f43f5e}.legend-dot.neutral{background:#94a3b8}
+    .market-bubble-meta{color:var(--faint);font-size:.78rem;margin-top:16px}
+    .market-bubbles{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 12px;min-height:190px;padding:8px 2px}
+    .market-bubble{--bubble-size:88px;--bubble-alpha:.78;position:relative;width:var(--bubble-size);height:var(--bubble-size);border-radius:50%;
+      border:1px solid rgba(255,255,255,.34);color:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:1px;padding:10px;text-align:center;isolation:isolate;transition:transform .2s,box-shadow .2s,filter .2s;animation:bubbleFloat 5.5s ease-in-out infinite}
+    .market-bubble::before{content:"";position:absolute;left:17%;top:10%;width:34%;height:22%;border-radius:50%;background:rgba(255,255,255,.62);
+      filter:blur(2px);transform:rotate(-24deg);z-index:-1}
+    .market-bubble::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(255,255,255,.16);z-index:-1}
+    .market-bubble.buy{background:radial-gradient(circle at 32% 24%,rgba(209,250,229,.95),rgba(52,211,153,var(--bubble-alpha)) 38%,rgba(4,120,87,.92) 78%);box-shadow:0 14px 30px rgba(16,185,129,.28),inset -12px -16px 24px rgba(2,44,34,.35)}
+    .market-bubble.sell{background:radial-gradient(circle at 32% 24%,rgba(255,228,230,.95),rgba(251,113,133,var(--bubble-alpha)) 38%,rgba(159,18,57,.94) 78%);box-shadow:0 14px 30px rgba(244,63,94,.26),inset -12px -16px 24px rgba(76,5,25,.38)}
+    .market-bubble.neutral{background:radial-gradient(circle at 32% 24%,rgba(241,245,249,.92),rgba(148,163,184,var(--bubble-alpha)) 42%,rgba(71,85,105,.94) 80%);box-shadow:0 14px 30px rgba(100,116,139,.24),inset -12px -16px 24px rgba(15,23,42,.4)}
+    .market-bubble:hover,.market-bubble:focus-visible{transform:translateY(-5px) scale(1.05);filter:brightness(1.08);outline:none}
+    .market-bubble:focus-visible{box-shadow:0 0 0 3px rgba(56,189,248,.75),0 16px 34px rgba(0,0,0,.4)}
+    .market-bubble-name{font-family:'Sora','Inter',system-ui,sans-serif;font-weight:800;font-size:.78rem;line-height:1.12;letter-spacing:.01em;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+    .market-bubble-bias{font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.92}
+    .market-bubble-score{font-size:.68rem;font-weight:700;opacity:.88;font-variant-numeric:tabular-nums}
+    .market-bubbles-empty{color:var(--muted);border:1px dashed var(--border-strong);border-radius:16px;padding:24px;text-align:center}
+    @keyframes bubbleFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+    .market-modal-card{max-width:560px}
+    .market-detail-grid{display:grid;gap:0}
+    .market-detail-row{display:grid;grid-template-columns:minmax(120px,.8fr) 1.4fr;gap:14px;padding:11px 2px;border-bottom:1px solid var(--border)}
+    .market-detail-row:last-child{border-bottom:0}
+    .market-detail-row small{color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;padding-top:2px}
+    .market-detail-row div{color:var(--text);font-size:.92rem;overflow-wrap:anywhere}
+    @media (max-width:820px){.market-bubbles-layout{grid-template-columns:1fr;gap:16px}.market-bubbles-copy{text-align:center}.market-legend{justify-content:center}.market-legend span{justify-content:center}}
+    @media (max-width:640px){.market-bubbles-section{padding:17px 13px}.market-bubbles{gap:11px 8px}.market-bubble{width:min(var(--bubble-size),27vw);height:min(var(--bubble-size),27vw);padding:7px}.market-bubble-name{font-size:.68rem}.market-detail-row{grid-template-columns:1fr;gap:3px}}
+
     @media (max-width:640px){
       body{padding:0 13px 26px}
       .hero{padding:38px 16px 34px;border-radius:20px}
@@ -359,6 +398,26 @@
       <div class="stat-box"><small>Max DD / Streak (W/L)</small><strong id="ddStat">0.0R • 0/0</strong></div>
       <div class="stat-box"><small>Risk Standard</small><strong>0.5% Risk • 1:0.5 R:R</strong></div>
     </div>
+
+
+    <!-- Today's Market bubbles -->
+    <section class="market-bubbles-section" id="todayMarketSection" aria-labelledby="todayMarketTitle">
+      <div class="market-bubbles-layout">
+        <div class="market-bubbles-copy">
+          <h2 id="todayMarketTitle">Today's <span>Market</span></h2>
+          <p>See the current bias across all 20 markets at a glance. Tap any bubble for the scan details behind its color.</p>
+          <div class="market-legend" aria-label="Bubble color legend">
+            <span><i class="legend-dot buy"></i> Green — bullish / buy bias</span>
+            <span><i class="legend-dot sell"></i> Red — bearish / sell bias</span>
+            <span><i class="legend-dot neutral"></i> Gray — ranging or no clear direction</span>
+          </div>
+          <p class="market-bubble-meta" id="marketBubbleMeta">Waiting for the next market scan…</p>
+        </div>
+        <div class="market-bubbles" id="marketBubbles" aria-live="polite">
+          <div class="market-bubbles-empty">Waiting for the next scan…</div>
+        </div>
+      </div>
+    </section>
 
     <!-- Live TradingView 15M Chart -->
     <section class="chart-section" id="chartSection">
@@ -588,6 +647,21 @@
     </footer>
   </div>
 
+
+  <!-- Today's Market Bubble Detail Modal -->
+  <div class="modal-backdrop" id="marketBubbleModal" onclick="if(event.target===this) closeMarketBubble()">
+    <div class="modal-card market-modal-card" role="dialog" aria-modal="true" aria-labelledby="marketBubbleTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="marketBubbleTitle" style="font-size:1.05rem;">Market details</h3>
+          <small id="marketBubbleSub" style="color:var(--muted);">Latest scan</small>
+        </div>
+        <button class="modal-close" onclick="closeMarketBubble()">✕ Close</button>
+      </div>
+      <div class="market-detail-grid" id="marketBubbleBody"></div>
+    </div>
+  </div>
+
   <!-- Exact Signal Candle Inspector Modal -->
   <div class="modal-backdrop" id="candleModal" onclick="if(event.target===this) closeCandleModal()">
     <div class="modal-card">
@@ -637,7 +711,132 @@
     let currentCategory = "ALL";
     let currentPair = "BTC/USD";
     let cachedSignals = [];
+    let cachedMarketBubbles = [];
     let activeLwChart = null;
+
+
+    function marketBiasFor(row, data, signal) {
+      const decision = String(row.decision || '').toUpperCase();
+      const signalDirection = signal ? String(signal.type || signal.direction || '').toUpperCase() : '';
+      if (signalDirection === 'BUY' || signalDirection === 'SELL') {
+        return { key: signalDirection === 'BUY' ? 'buy' : 'sell', label: signalDirection + ' bias', source: 'Active ' + signalDirection + ' signal' };
+      }
+      if (decision === 'BUY' || decision === 'SELL') {
+        return { key: decision === 'BUY' ? 'buy' : 'sell', label: decision + ' bias', source: 'Engine decision: ' + decision };
+      }
+      const dailyMatch = String(row.wait_reason || '').match(/daily trend is (BUY|SELL)/i);
+      if (dailyMatch) {
+        const direction = dailyMatch[1].toUpperCase();
+        return { key: direction === 'BUY' ? 'buy' : 'sell', label: direction + ' bias', source: '1D trend gate: daily trend is ' + direction };
+      }
+      if (row.pair === 'BTC/USD' && (data.btc_bias === 'BUY' || data.btc_bias === 'SELL')) {
+        return { key: data.btc_bias === 'BUY' ? 'buy' : 'sell', label: data.btc_bias + ' bias', source: 'BTC bias: ' + data.btc_bias };
+      }
+      const flow = data.buy_sell && data.buy_sell.pairs ? data.buy_sell.pairs[row.pair] : null;
+      if (row.category === 'CRYPTO' && flow && typeof flow.buy_pct === 'number') {
+        if (flow.buy_pct >= 55) return { key: 'buy', label: 'Buy bias', source: 'Kraken buy/sell flow: ' + flow.buy_pct.toFixed(1) + '% buyers' };
+        if (flow.buy_pct <= 45) return { key: 'sell', label: 'Sell bias', source: 'Kraken buy/sell flow: ' + flow.buy_pct.toFixed(1) + '% buyers' };
+        return { key: 'neutral', label: 'Neutral', source: 'Kraken buy/sell flow is balanced: ' + flow.buy_pct.toFixed(1) + '% buyers' };
+      }
+      const parts = String(row.pair || '').split('/');
+      const strength = data.currency_strength || {};
+      if (parts.length === 2 && typeof strength[parts[0]] === 'number' && typeof strength[parts[1]] === 'number') {
+        const diff = strength[parts[0]] - strength[parts[1]];
+        const source = 'Currency strength: ' + parts[0] + ' ' + strength[parts[0]].toFixed(2) + ' vs ' + parts[1] + ' ' + strength[parts[1]].toFixed(2);
+        if (diff >= 0.15) return { key: 'buy', label: 'Buy bias', source };
+        if (diff <= -0.15) return { key: 'sell', label: 'Sell bias', source };
+        return { key: 'neutral', label: 'Neutral', source: source + ' (close)' };
+      }
+      return { key: 'neutral', label: 'Neutral', source: 'Scan regime gives no clear direction for this market yet' };
+    }
+
+    function renderMarketBubbles(data) {
+      const wrap = document.getElementById('marketBubbles');
+      const meta = document.getElementById('marketBubbleMeta');
+      if (!wrap) return;
+      const rows = Array.isArray(data.market_scan) ? data.market_scan : [];
+      const signals = Array.isArray(data.signals) ? data.signals : [];
+      cachedMarketBubbles = [];
+      wrap.innerHTML = '';
+      if (!rows.length) {
+        const empty = document.createElement('div');
+        empty.className = 'market-bubbles-empty';
+        empty.textContent = 'Waiting for the next scan…';
+        wrap.appendChild(empty);
+        if (meta) meta.textContent = 'Waiting for the next market scan…';
+        return;
+      }
+      rows.forEach((row, idx) => {
+        const signal = signals.find(s => s.pair === row.pair && (s.status === 'ACTIVE' || s.status === 'PENDING')) || null;
+        const bias = marketBiasFor(row, data, signal);
+        cachedMarketBubbles.push({ row, signal, bias });
+        const score = Math.max(0, Math.min(100, Number(row.score) || 0));
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'market-bubble ' + bias.key;
+        button.style.setProperty('--bubble-size', Math.round(78 + score * 0.3) + 'px');
+        button.style.setProperty('--bubble-alpha', String(Math.min(0.95, 0.58 + score / 220)));
+        button.style.animationDelay = ((idx % 7) * -0.65) + 's';
+        button.setAttribute('aria-label', row.pair + ': ' + bias.label + ', score ' + score + ' out of 100. Tap for details.');
+        const name = document.createElement('span');
+        name.className = 'market-bubble-name';
+        name.textContent = row.pair;
+        const biasLabel = document.createElement('span');
+        biasLabel.className = 'market-bubble-bias';
+        biasLabel.textContent = bias.key === 'buy' ? '▲ Buy' : (bias.key === 'sell' ? '▼ Sell' : '● Neutral');
+        const scoreLabel = document.createElement('span');
+        scoreLabel.className = 'market-bubble-score';
+        scoreLabel.textContent = score + '/100';
+        button.append(name, biasLabel, scoreLabel);
+        button.addEventListener('click', () => openMarketBubble(idx));
+        wrap.appendChild(button);
+      });
+      if (meta) meta.textContent = 'Latest scan: ' + (data.updated_at || 'live') + ' • Bubble size grows with setup score. Colors summarize bias inputs, not daily % change.';
+    }
+
+    function addMarketDetailRow(body, label, value) {
+      if (value === undefined || value === null || value === '') return;
+      const row = document.createElement('div');
+      row.className = 'market-detail-row';
+      const small = document.createElement('small');
+      small.textContent = label;
+      const div = document.createElement('div');
+      div.textContent = String(value);
+      row.append(small, div);
+      body.appendChild(row);
+    }
+
+    function openMarketBubble(idx) {
+      const item = cachedMarketBubbles[idx];
+      if (!item) return;
+      const { row, signal, bias } = item;
+      document.getElementById('marketBubbleTitle').textContent = row.pair + ' — ' + bias.label;
+      document.getElementById('marketBubbleSub').textContent = (row.category || 'Market') + ' • ' + bias.source;
+      const body = document.getElementById('marketBubbleBody');
+      body.innerHTML = '';
+      addMarketDetailRow(body, 'Decision', row.decision);
+      addMarketDetailRow(body, 'Regime', row.regime);
+      addMarketDetailRow(body, 'Strategy', row.strategy);
+      addMarketDetailRow(body, 'Score', (row.score ?? '—') + '/100');
+      addMarketDetailRow(body, 'Why this color', bias.source);
+      addMarketDetailRow(body, 'Scan note', row.wait_reason);
+      if (signal) {
+        addMarketDetailRow(body, 'Active signal', String(signal.type || signal.direction || '').toUpperCase() + ' • ' + (signal.status || 'ACTIVE'));
+        addMarketDetailRow(body, 'Entry', signal.entry);
+        addMarketDetailRow(body, 'TP1', signal.tp1);
+        addMarketDetailRow(body, 'TP2', signal.tp2);
+        addMarketDetailRow(body, 'Stop loss', signal.sl);
+      }
+      document.getElementById('marketBubbleModal').classList.add('open');
+    }
+
+    function closeMarketBubble() {
+      document.getElementById('marketBubbleModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMarketBubble();
+    });
 
     function openCandleModal(idx) {
       const s = cachedSignals[idx];
@@ -894,6 +1093,7 @@
         if (heroExp) heroExp.innerText = `${perf.avg_r ?? 0}R`;
 
         renderBuySell(data.buy_sell);
+        renderMarketBubbles(data);
 
         if (!firstChartLoaded) {
           firstChartLoaded = true;
