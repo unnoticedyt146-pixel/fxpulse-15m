@@ -73,6 +73,38 @@ def check_exposure_allowed(pair: str, cat: str, active_signals: list) -> tuple[b
     return True, "Within risk exposure limits"
 
 
+
+def is_exact_duplicate_signal(pair: str, result: dict, signals: list, now_utc) -> bool:
+    """Block re-creating an identical signal shortly after it closed.
+
+    Live duplicate (2026-12-11): GBP/USD SELL entry/SL/TP identical at
+    05:15 and 05:46 UTC. The first early-exited at 05:30, freeing the
+    pair (active_pairs only counts ACTIVE/PENDING), and there was no
+    recent-closed/cooldown/fingerprint guard, so the persisting setup
+    was created again. Exact levels + 4h window only: a genuinely new
+    setup with different levels is never blocked.
+    """
+    for s in signals:
+        if s.get("pair") != pair:
+            continue
+        if str(s.get("direction") or s.get("type") or "").upper() != str(result.get("type") or "").upper():
+            continue
+        try:
+            if not (float(s.get("entry")) == float(result.get("entry"))
+                    and float(s.get("sl")) == float(result.get("sl"))
+                    and float(s.get("tp1")) == float(result.get("tp1"))):
+                continue
+        except (TypeError, ValueError):
+            continue
+        created = pd.to_datetime(s.get("created_at"), utc=True, errors="coerce")
+        if pd.isna(created):
+            continue
+        age_h = (pd.Timestamp(now_utc) - created).total_seconds() / 3600.0
+        if 0 <= age_h <= 4.0:
+            return True
+    return False
+
+
 # ==========================================
 # MARKET DATA FETCHERS
 # ==========================================
@@ -969,6 +1001,18 @@ def main():
                     "strategy": result["strategy"],
                     "score": result["score"],
                     "wait_reason": "Cycle cap reached — queued for next 15m scan",
+                })
+                continue
+
+            if is_exact_duplicate_signal(pair, result, signals, now_utc):
+                market_scan.append({
+                    "pair": pair,
+                    "category": cfg["cat"],
+                    "decision": "WAIT",
+                    "regime": result["regime"],
+                    "strategy": result["strategy"],
+                    "score": result["score"],
+                    "wait_reason": "Exact duplicate of a signal created in the last 4h — blocked",
                 })
                 continue
 
