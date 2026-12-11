@@ -466,7 +466,7 @@ def generate_signal_video(sig: dict, output_mp4: str = "signal_video.mp4") -> st
             rows = [
                 ("ENTRY (SPREAD-ADJUSTED)", f"{sig['entry']}", (56, 189, 248)),
                 (f"STOP LOSS (-{sig['pips_sl']})", f"{sig['sl']}", (248, 113, 113)),
-                (f"TAKE PROFIT 1 (+{sig['pips_tp1']} • 1:2 R:R)", f"{sig['tp1']}", (52, 211, 153)),
+                (f"TAKE PROFIT 1 (+{sig['pips_tp1']} • 1:0.5 R:R)", f"{sig['tp1']}", (52, 211, 153)),
                 ("TAKE PROFIT 2 (LIQUIDITY)", f"{sig['tp2']}", (52, 211, 153)),
             ]
             y_pos = 760
@@ -521,7 +521,7 @@ def send_telegram_signal(sig: dict):
         f"🕯️ <b>Closed Signal Candle:</b> <code>{sig['signal_candle_time']}</code>\n\n"
         f"🎯 <b>Entry (Spread-Adj):</b> <code>{sig['entry']}</code> (Ext: {sig['entry_extension_atr']}x ATR)\n"
         f"🛑 <b>Stop Loss:</b> <code>{sig['sl']}</code> (-{sig['pips_sl']})\n"
-        f"✅ <b>Take Profit 1 (1:2 R:R):</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']})\n"
+        f"✅ <b>Take Profit 1 (1:0.5 R:R):</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']})\n"
         f"🚀 <b>Take Profit 2:</b> <code>{sig['tp2']}</code>\n\n"
         f"📊 <b>Score:</b> {sig['score']}/100 | <b>AI Audit:</b> {sig.get('ai_verdict', 'Approved')}\n"
         f"✔️ <b>Confirmations:</b> {', '.join(sig['confirmations'][:3])}\n"
