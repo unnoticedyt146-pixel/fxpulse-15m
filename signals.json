@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-11 03:15 UTC",
+  "updated_at": "2026-12-11 03:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.045,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 03:16 UTC",
+    "updated_at": "2026-12-11 03:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1019187.2,
-        "sell_usd": 3055402.36,
-        "buy_pct": 25.0,
+        "buy_usd": 1073726.15,
+        "sell_usd": 1832357.07,
+        "buy_pct": 36.9,
         "trades": 1000,
-        "window_minutes_covered": 8.2
+        "window_minutes_covered": 8.0
       },
       "ETH/USD": {
-        "buy_usd": 286584.9,
-        "sell_usd": 345125.75,
-        "buy_pct": 45.4,
-        "trades": 443,
+        "buy_usd": 427903.98,
+        "sell_usd": 155905.44,
+        "buy_pct": 73.3,
+        "trades": 350,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 78528.73,
-        "sell_usd": 98433.78,
-        "buy_pct": 44.4,
-        "trades": 386,
+        "buy_usd": 43899.32,
+        "sell_usd": 35520.49,
+        "buy_pct": 55.3,
+        "trades": 271,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 192808.99,
-        "sell_usd": 154472.01,
-        "buy_pct": 55.5,
-        "trades": 457,
+        "buy_usd": 155277.52,
+        "sell_usd": 122695.07,
+        "buy_pct": 55.9,
+        "trades": 245,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 974.11,
-        "sell_usd": 6237.93,
-        "buy_pct": 13.5,
-        "trades": 23,
-        "window_minutes_covered": 13.0
+        "buy_usd": 823.56,
+        "sell_usd": 1857.81,
+        "buy_pct": 30.7,
+        "trades": 20,
+        "window_minutes_covered": 14.8
       }
     }
   },
@@ -747,6 +747,20 @@
           "h": 46909.3,
           "l": 46725.0,
           "c": 46727.7
+        },
+        {
+          "t": 1796958000,
+          "o": 46727.7,
+          "h": 46749.9,
+          "l": 46367.8,
+          "c": 46484.5
+        },
+        {
+          "t": 1796958900,
+          "o": 46484.5,
+          "h": 46818.9,
+          "l": 46437.1,
+          "c": 46799.9
         }
       ],
       "id": "BTCUSD_202612102315",
@@ -756,7 +770,7 @@
       "expires_at": "2026-12-11 03:15 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.924,
+      "mfe_r": 1.563,
       "mae_r": -0.467,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -1362,6 +1376,13 @@
           "h": 0.5351,
           "l": 0.53479,
           "c": 0.53496
+        },
+        {
+          "t": 1796958900,
+          "o": 0.53499,
+          "h": 0.53502,
+          "l": 0.53482,
+          "c": 0.53499
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2398,13 +2419,6 @@
       },
       "candles": [
         {
-          "t": 1796895000,
-          "o": 105.977,
-          "h": 106.02,
-          "l": 105.931,
-          "c": 106.014
-        },
-        {
           "t": 1796895900,
           "o": 106.013,
           "h": 106.045,
@@ -2886,6 +2900,13 @@
           "h": 104.847,
           "l": 104.756,
           "c": 104.826
+        },
+        {
+          "t": 1796958900,
+          "o": 104.822,
+          "h": 104.904,
+          "l": 104.802,
+          "c": 104.897
         }
       ],
       "id": "AUDJPY_202612101715",
