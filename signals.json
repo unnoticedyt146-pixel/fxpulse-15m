@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 21:46 UTC",
+  "updated_at": "2026-12-11 22:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.069,
-    "EUR": 0.03,
-    "GBP": -0.066,
-    "JPY": -0.036,
-    "AUD": 0.048,
-    "CAD": -0.057,
-    "CHF": -0.271,
-    "NZD": 0.0
+    "USD": 0.061,
+    "EUR": -0.074,
+    "GBP": 0.056,
+    "JPY": 0.003,
+    "AUD": -0.059,
+    "CAD": -0.094,
+    "CHF": -0.125,
+    "NZD": -0.048
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 21:46 UTC",
+    "updated_at": "2026-12-11 22:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 319071.31,
-        "sell_usd": 324928.87,
-        "buy_pct": 49.5,
+        "buy_usd": 305389.15,
+        "sell_usd": 223146.93,
+        "buy_pct": 57.8,
         "trades": 1000,
-        "window_minutes_covered": 13.5
+        "window_minutes_covered": 12.8
       },
       "ETH/USD": {
-        "buy_usd": 47003.69,
-        "sell_usd": 26374.16,
-        "buy_pct": 64.1,
-        "trades": 254,
-        "window_minutes_covered": 15.0
+        "buy_usd": 65932.32,
+        "sell_usd": 34625.97,
+        "buy_pct": 65.6,
+        "trades": 267,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 27646.41,
-        "sell_usd": 22513.95,
-        "buy_pct": 55.1,
-        "trades": 325,
-        "window_minutes_covered": 15.0
-      },
-      "XRP/USD": {
-        "buy_usd": 42902.66,
-        "sell_usd": 5097.25,
-        "buy_pct": 89.4,
-        "trades": 153,
+        "buy_usd": 38164.3,
+        "sell_usd": 363714.45,
+        "buy_pct": 9.5,
+        "trades": 438,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 81677.04,
+        "sell_usd": 35099.04,
+        "buy_pct": 69.9,
+        "trades": 212,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
-        "buy_usd": 11730.06,
-        "sell_usd": 1910.57,
-        "buy_pct": 86.0,
-        "trades": 54,
-        "window_minutes_covered": 14.5
+        "buy_usd": 1059.45,
+        "sell_usd": 1687.76,
+        "buy_pct": 38.6,
+        "trades": 27,
+        "window_minutes_covered": 14.2
       }
     }
   },
@@ -797,6 +797,13 @@
           "h": 0.83493,
           "l": 0.83479,
           "c": 0.83479
+        },
+        {
+          "t": 1797025500,
+          "o": 0.83479,
+          "h": 0.83492,
+          "l": 0.83407,
+          "c": 0.8342
         }
       ],
       "id": "EURGBP_202612111616",
@@ -806,7 +813,7 @@
       "expires_at": "2026-12-11 20:16 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
+      "mfe_r": 0.486,
       "mae_r": -0.667,
       "missed_tp1": 0,
       "missed_tp2": 0,
