@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.7-Phase5",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 11:16 UTC",
+  "updated_at": "2026-12-11 11:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.563,
@@ -16,59 +16,242 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 11:16 UTC",
+    "updated_at": "2026-12-11 11:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 364957.08,
-        "sell_usd": 70191.29,
-        "buy_pct": 83.9,
+        "buy_usd": 541992.54,
+        "sell_usd": 709968.25,
+        "buy_pct": 43.3,
         "trades": 1000,
-        "window_minutes_covered": 13.2
+        "window_minutes_covered": 12.5
       },
       "ETH/USD": {
-        "buy_usd": 112584.74,
-        "sell_usd": 193499.48,
-        "buy_pct": 36.8,
-        "trades": 269,
-        "window_minutes_covered": 14.9
+        "buy_usd": 502287.58,
+        "sell_usd": 126763.54,
+        "buy_pct": 79.8,
+        "trades": 415,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 58936.85,
-        "sell_usd": 57354.13,
-        "buy_pct": 50.7,
-        "trades": 283,
-        "window_minutes_covered": 14.8
+        "buy_usd": 238470.69,
+        "sell_usd": 27790.36,
+        "buy_pct": 89.6,
+        "trades": 358,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 17879.03,
-        "sell_usd": 40837.8,
-        "buy_pct": 30.4,
-        "trades": 153,
+        "buy_usd": 87308.12,
+        "sell_usd": 35717.23,
+        "buy_pct": 71.0,
+        "trades": 273,
         "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 931.84,
-        "sell_usd": 510.82,
-        "buy_pct": 64.6,
-        "trades": 20,
-        "window_minutes_covered": 14.6
+        "buy_usd": 12070.33,
+        "sell_usd": 13719.83,
+        "buy_pct": 46.8,
+        "trades": 59,
+        "window_minutes_covered": 14.9
       }
     }
   },
   "performance": {
     "closed_trades": 0,
-    "win_rate": 0,
-    "profit_factor": 0,
-    "avg_r": 0,
-    "expectancy": 0,
-    "max_drawdown_r": 0,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "avg_r": 0.0,
+    "expectancy": 0.0,
+    "max_drawdown_r": 0.0,
     "max_consec_wins": 0,
     "max_consec_losses": 0,
     "by_strategy": {},
     "by_pair": {},
     "by_regime": {},
-    "expired_count": 0
+    "expired_count": 0,
+    "timeout_count": 0,
+    "orphan_count": 0
   },
-  "market_scan": [],
+  "market_scan": [
+    {
+      "pair": "BTC/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.0, ATR 0.92x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "ETH/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.94x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "SOL/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 22.6, ATR 1.04x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "XRP/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "BNB/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.5, ATR 0.91x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "XAU/USD",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
+    },
+    {
+      "pair": "XAG/USD",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
+    },
+    {
+      "pair": "NAS100",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "US30",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "EUR/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "GBP/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
+    },
+    {
+      "pair": "USD/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 42.5, ATR 1.27x) \u2014 awaiting clear regime"
+    },
+    {
+      "pair": "AUD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
+    },
+    {
+      "pair": "USD/CAD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "GBP/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+    },
+    {
+      "pair": "EUR/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 50,
+      "wait_reason": "1D trend gate \u2014 daily trend is SELL, signal is BUY (counter-trend blocked)"
+    },
+    {
+      "pair": "USD/CHF",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "NZD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "EUR/GBP",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+    },
+    {
+      "pair": "AUD/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
+    }
+  ],
   "signals": []
 }
