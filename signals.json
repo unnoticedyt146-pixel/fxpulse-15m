@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.7-Phase5",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 15:01 UTC",
+  "updated_at": "2026-12-11 15:16 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.342,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 15:01 UTC",
+    "updated_at": "2026-12-11 15:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1439580.99,
-        "sell_usd": 2038595.08,
-        "buy_pct": 41.4,
+        "buy_usd": 1635100.35,
+        "sell_usd": 796793.3,
+        "buy_pct": 67.2,
         "trades": 1000,
-        "window_minutes_covered": 3.0
+        "window_minutes_covered": 4.8
       },
       "ETH/USD": {
-        "buy_usd": 1373506.91,
-        "sell_usd": 1640800.37,
-        "buy_pct": 45.6,
-        "trades": 1000,
-        "window_minutes_covered": 11.1
+        "buy_usd": 883148.01,
+        "sell_usd": 769583.96,
+        "buy_pct": 53.4,
+        "trades": 779,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 260552.62,
-        "sell_usd": 438330.92,
-        "buy_pct": 37.3,
-        "trades": 805,
-        "window_minutes_covered": 14.9
+        "buy_usd": 445634.3,
+        "sell_usd": 324540.75,
+        "buy_pct": 57.9,
+        "trades": 706,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 223360.93,
-        "sell_usd": 253570.02,
-        "buy_pct": 46.8,
-        "trades": 529,
-        "window_minutes_covered": 14.9
+        "buy_usd": 347773.4,
+        "sell_usd": 129467.99,
+        "buy_pct": 72.9,
+        "trades": 549,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 3493.29,
-        "sell_usd": 8246.01,
-        "buy_pct": 29.8,
-        "trades": 42,
-        "window_minutes_covered": 14.7
+        "buy_usd": 10144.12,
+        "sell_usd": 4016.96,
+        "buy_pct": 71.6,
+        "trades": 74,
+        "window_minutes_covered": 15.0
       }
     }
   },
@@ -76,19 +76,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 1.13x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 1.62x ATR from Active FVG (1423.8-1438.51) (> 1.0x ATR)"
     },
     {
       "pair": "SOL/USD",
@@ -106,7 +106,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 2.9x ATR from Active FVG (0.7696-0.7717) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 0.93x ATR from Active FVG (0.7647-0.7668) (> 1.0x ATR)"
     },
     {
       "pair": "BNB/USD",
@@ -114,8 +114,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 435.96) closed back inside; awaiting CHoCH above 442.23"
     },
     {
       "pair": "XAU/USD",
@@ -124,16 +124,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 26.1, ATR 1.09x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 27.3, ATR 1.26x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 35.6, ATR 1.41x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -141,8 +141,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 1.9x ATR from EMA20 (26142.98) (> 1.0x ATR)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "US30",
@@ -151,16 +151,16 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 1.92x ATR from Active FVG (49325.16-49345.23) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 1.31x ATR from Active FVG (49325.16-49345.23) (> 1.0x ATR)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 30.1, ATR 1.23x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
@@ -169,7 +169,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.7, ATR 1.04x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 24.7, ATR 1.08x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
@@ -178,7 +178,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 35.2, ATR 0.87x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 33.3, ATR 0.92x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -187,16 +187,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 32.7, ATR 0.92x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 33.1, ATR 1.05x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Breakout Market",
-      "strategy": "Strategy C: Range Breakout",
-      "score": 46,
-      "wait_reason": "In Breakout Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 32.0, ATR 1.25x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
@@ -204,8 +204,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Sell-side sweep (< 208.318) closed back inside; awaiting CHoCH above 208.734"
     },
     {
       "pair": "EUR/JPY",
@@ -213,8 +213,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "score": 58,
+      "wait_reason": "Pullback extension 1.57x ATR from Active FVG (174.191-174.233) (> 1.0x ATR)"
     },
     {
       "pair": "USD/CHF",
@@ -223,7 +223,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 29.4, ATR 1.07x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 30.1, ATR 1.08x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NZD/USD",
@@ -232,7 +232,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 30.5, ATR 0.96x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 30.6, ATR 1.1x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
@@ -241,7 +241,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.2, ATR 1.02x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 22.9, ATR 1.02x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/JPY",
@@ -250,7 +250,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.9, ATR 0.83x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 24.4, ATR 0.93x) \u2014 awaiting clear regime"
     }
   ],
   "signals": []
