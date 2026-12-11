@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 21:01 UTC",
+  "updated_at": "2026-12-11 21:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.069,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 21:01 UTC",
+    "updated_at": "2026-12-11 21:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 255048.17,
-        "sell_usd": 1136681.34,
-        "buy_pct": 18.3,
+        "buy_usd": 987453.39,
+        "sell_usd": 652061.68,
+        "buy_pct": 60.2,
         "trades": 1000,
-        "window_minutes_covered": 8.2
+        "window_minutes_covered": 9.2
       },
       "ETH/USD": {
-        "buy_usd": 354610.21,
-        "sell_usd": 324686.23,
-        "buy_pct": 52.2,
-        "trades": 524,
-        "window_minutes_covered": 14.9
+        "buy_usd": 98155.5,
+        "sell_usd": 165773.61,
+        "buy_pct": 37.2,
+        "trades": 426,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 114654.8,
-        "sell_usd": 85270.52,
-        "buy_pct": 57.3,
-        "trades": 452,
+        "buy_usd": 92261.67,
+        "sell_usd": 110548.79,
+        "buy_pct": 45.5,
+        "trades": 423,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 52973.04,
-        "sell_usd": 72819.34,
-        "buy_pct": 42.1,
-        "trades": 302,
-        "window_minutes_covered": 15.0
+        "buy_usd": 86976.57,
+        "sell_usd": 29628.57,
+        "buy_pct": 74.6,
+        "trades": 243,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 5164.37,
-        "sell_usd": 2263.53,
-        "buy_pct": 69.5,
-        "trades": 37,
-        "window_minutes_covered": 15.0
+        "buy_usd": 4152.33,
+        "sell_usd": 4765.99,
+        "buy_pct": 46.6,
+        "trades": 56,
+        "window_minutes_covered": 14.5
       }
     }
   },
@@ -776,6 +776,13 @@
           "h": 0.83503,
           "l": 0.83487,
           "c": 0.83498
+        },
+        {
+          "t": 1797022800,
+          "o": 0.835,
+          "h": 0.8351,
+          "l": 0.83488,
+          "c": 0.83491
         }
       ],
       "id": "EURGBP_202612111616",
@@ -792,9 +799,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-11T16:16:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bullish momentum shift (RSI/MACD)"
       ]
     },
     {
