@@ -313,6 +313,37 @@
     .market-detail-row:last-child{border-bottom:0}
     .market-detail-row small{color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;padding-top:2px}
     .market-detail-row div{color:var(--text);font-size:.92rem;overflow-wrap:anywhere}
+    .market-bubble-rail{display:none}
+    @media (min-width:1500px){
+      /* Content is capped at 1180px, leaving a 160px margin on each side at
+         this breakpoint. A 92px rail positioned 24px from the content edge
+         therefore fits without overlapping the centered page or header. */
+      .market-bubble-rail{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:92px;padding:8px;
+        display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--border);
+        border-radius:999px;background:linear-gradient(180deg,rgba(45,212,191,.09),rgba(15,23,42,.58) 45%,rgba(56,189,248,.08));
+        backdrop-filter:blur(12px);box-shadow:0 16px 42px rgba(0,0,0,.38)}
+      .market-bubble-rail-left{left:max(16px,calc(50% - 706px))}
+      .market-bubble-rail-right{right:max(16px,calc(50% - 706px))}
+      .market-bubble-rail:empty{display:none}
+      .market-bubble-rail .market-bubble{width:min(var(--bubble-size),calc((100vh - 112px)/10));
+        height:min(var(--bubble-size),calc((100vh - 112px)/10));padding:6px;flex:0 0 auto}
+      .market-bubble-rail .market-bubble-name{font-size:.66rem}
+      .market-bubble-rail .market-bubble-bias{font-size:.54rem;letter-spacing:.06em}
+      .market-bubble-rail .market-bubble-score{font-size:.58rem}
+      .market-bubbles-layout{display:block}
+      .market-bubbles-copy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);
+        column-gap:28px;align-items:center}
+      .market-bubbles-copy h2,.market-bubbles-copy p,.market-bubble-meta{grid-column:1}
+      .market-bubbles-copy .market-legend{grid-column:2;grid-row:1/span 3;margin-top:0}
+      .market-bubbles{display:none}
+      .market-bubbles-section.market-bubbles-empty-state .market-bubbles-layout{display:grid;
+        grid-template-columns:minmax(230px,300px) 1fr;gap:24px;align-items:center}
+      .market-bubbles-section.market-bubbles-empty-state .market-bubbles-copy{display:block}
+      .market-bubbles-section.market-bubbles-empty-state .market-bubbles{display:flex;min-height:120px}
+    }
+    @media (min-width:1500px) and (max-height:680px){
+      .market-bubble-rail .market-bubble-score{display:none}
+    }
     @media (max-width:820px){.market-bubbles-layout{grid-template-columns:1fr;gap:16px}.market-bubbles-copy{text-align:center}.market-legend{justify-content:center}.market-legend span{justify-content:center}}
     @media (max-width:640px){.market-bubbles-section{padding:17px 13px}.market-bubbles{gap:11px 8px}.market-bubble{width:min(var(--bubble-size),27vw);height:min(var(--bubble-size),27vw);padding:7px}.market-bubble-name{font-size:.68rem}.market-detail-row{grid-template-columns:1fr;gap:3px}}
 
@@ -647,6 +678,9 @@
     </footer>
   </div>
 
+  <!-- Today's Market side rails (wide screens only; populated instead of the center grid) -->
+  <aside class="market-bubble-rail market-bubble-rail-left" id="marketBubbleRailLeft" aria-label="Today's Market bubbles, first half"></aside>
+  <aside class="market-bubble-rail market-bubble-rail-right" id="marketBubbleRailRight" aria-label="Today's Market bubbles, second half"></aside>
 
   <!-- Today's Market Bubble Detail Modal -->
   <div class="modal-backdrop" id="marketBubbleModal" onclick="if(event.target===this) closeMarketBubble()">
@@ -712,6 +746,10 @@
     let currentPair = "BTC/USD";
     let cachedSignals = [];
     let cachedMarketBubbles = [];
+    let lastMarketBubbleData = null;
+    let marketBubbleRailMode = null;
+    let marketBubbleLayoutTimer = null;
+    const marketBubbleRailQuery = window.matchMedia('(min-width: 1500px)');
     let activeLwChart = null;
 
 
@@ -750,14 +788,26 @@
       return { key: 'neutral', label: 'Neutral', source: 'Scan regime gives no clear direction for this market yet' };
     }
 
-    function renderMarketBubbles(data) {
+    function renderMarketBubbles(data, preserveFocus) {
       const wrap = document.getElementById('marketBubbles');
       const meta = document.getElementById('marketBubbleMeta');
+      const section = document.getElementById('todayMarketSection');
+      const leftRail = document.getElementById('marketBubbleRailLeft');
+      const rightRail = document.getElementById('marketBubbleRailRight');
       if (!wrap) return;
+      lastMarketBubbleData = data;
+      const railMode = marketBubbleRailQuery.matches && !!leftRail && !!rightRail;
+      const activeIndex = preserveFocus && document.activeElement && document.activeElement.dataset
+        && !document.getElementById('marketBubbleModal').classList.contains('open')
+        ? document.activeElement.dataset.marketBubbleIndex : null;
+      marketBubbleRailMode = railMode;
       const rows = Array.isArray(data.market_scan) ? data.market_scan : [];
       const signals = Array.isArray(data.signals) ? data.signals : [];
       cachedMarketBubbles = [];
       wrap.innerHTML = '';
+      if (leftRail) leftRail.innerHTML = '';
+      if (rightRail) rightRail.innerHTML = '';
+      if (section) section.classList.toggle('market-bubbles-empty-state', !rows.length);
       if (!rows.length) {
         const empty = document.createElement('div');
         empty.className = 'market-bubbles-empty';
@@ -766,6 +816,7 @@
         if (meta) meta.textContent = 'Waiting for the next market scan…';
         return;
       }
+      const splitIndex = Math.ceil(rows.length / 2);
       rows.forEach((row, idx) => {
         const signal = signals.find(s => s.pair === row.pair && (s.status === 'ACTIVE' || s.status === 'PENDING')) || null;
         const bias = marketBiasFor(row, data, signal);
@@ -774,7 +825,10 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'market-bubble ' + bias.key;
-        button.style.setProperty('--bubble-size', Math.round(78 + score * 0.3) + 'px');
+        button.dataset.marketBubbleIndex = String(idx);
+        button.style.setProperty('--bubble-size', (railMode
+          ? Math.round(64 + score * 0.12)
+          : Math.round(78 + score * 0.3)) + 'px');
         button.style.setProperty('--bubble-alpha', String(Math.min(0.95, 0.58 + score / 220)));
         button.style.animationDelay = ((idx % 7) * -0.65) + 's';
         button.setAttribute('aria-label', row.pair + ': ' + bias.label + ', score ' + score + ' out of 100. Tap for details.');
@@ -789,9 +843,34 @@
         scoreLabel.textContent = score + '/100';
         button.append(name, biasLabel, scoreLabel);
         button.addEventListener('click', () => openMarketBubble(idx));
-        wrap.appendChild(button);
+        if (railMode) {
+          (idx < splitIndex ? leftRail : rightRail).appendChild(button);
+        } else {
+          wrap.appendChild(button);
+        }
       });
       if (meta) meta.textContent = 'Latest scan: ' + (data.updated_at || 'live') + ' • Bubble size grows with setup score. Colors summarize bias inputs, not daily % change.';
+      if (activeIndex !== null && activeIndex !== undefined) {
+        const next = document.querySelector('[data-market-bubble-index="' + activeIndex + '"]');
+        if (next) next.focus({ preventScroll: true });
+      }
+    }
+
+    function scheduleMarketBubbleLayout() {
+      if (!lastMarketBubbleData || marketBubbleRailQuery.matches === marketBubbleRailMode) return;
+      window.clearTimeout(marketBubbleLayoutTimer);
+      marketBubbleLayoutTimer = window.setTimeout(() => {
+        if (lastMarketBubbleData && marketBubbleRailQuery.matches !== marketBubbleRailMode) {
+          renderMarketBubbles(lastMarketBubbleData, true);
+        }
+      }, 150);
+    }
+
+    window.addEventListener('resize', scheduleMarketBubbleLayout);
+    if (marketBubbleRailQuery.addEventListener) {
+      marketBubbleRailQuery.addEventListener('change', scheduleMarketBubbleLayout);
+    } else if (marketBubbleRailQuery.addListener) {
+      marketBubbleRailQuery.addListener(scheduleMarketBubbleLayout);
     }
 
     function addMarketDetailRow(body, label, value) {
