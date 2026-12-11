@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-11 03:00 UTC",
+  "updated_at": "2026-12-11 03:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.045,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 03:01 UTC",
+    "updated_at": "2026-12-11 03:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 804533.23,
-        "sell_usd": 2706554.8,
-        "buy_pct": 22.9,
+        "buy_usd": 1019187.2,
+        "sell_usd": 3055402.36,
+        "buy_pct": 25.0,
         "trades": 1000,
-        "window_minutes_covered": 2.7
+        "window_minutes_covered": 8.2
       },
       "ETH/USD": {
-        "buy_usd": 268316.87,
-        "sell_usd": 393500.36,
-        "buy_pct": 40.5,
-        "trades": 522,
-        "window_minutes_covered": 14.8
+        "buy_usd": 286584.9,
+        "sell_usd": 345125.75,
+        "buy_pct": 45.4,
+        "trades": 443,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 35222.97,
-        "sell_usd": 151032.46,
-        "buy_pct": 18.9,
-        "trades": 354,
+        "buy_usd": 78528.73,
+        "sell_usd": 98433.78,
+        "buy_pct": 44.4,
+        "trades": 386,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 63551.38,
-        "sell_usd": 372761.06,
-        "buy_pct": 14.6,
-        "trades": 428,
+        "buy_usd": 192808.99,
+        "sell_usd": 154472.01,
+        "buy_pct": 55.5,
+        "trades": 457,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 743.68,
-        "sell_usd": 2322.81,
-        "buy_pct": 24.3,
-        "trades": 24,
-        "window_minutes_covered": 14.4
+        "buy_usd": 974.11,
+        "sell_usd": 6237.93,
+        "buy_pct": 13.5,
+        "trades": 23,
+        "window_minutes_covered": 13.0
       }
     }
   },
@@ -1355,6 +1355,13 @@
           "h": 0.53519,
           "l": 0.53496,
           "c": 0.53496
+        },
+        {
+          "t": 1796958000,
+          "o": 0.53493,
+          "h": 0.5351,
+          "l": 0.53479,
+          "c": 0.53496
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2391,13 +2398,6 @@
       },
       "candles": [
         {
-          "t": 1796894100,
-          "o": 105.927,
-          "h": 106.003,
-          "l": 105.916,
-          "c": 105.978
-        },
-        {
           "t": 1796895000,
           "o": 105.977,
           "h": 106.02,
@@ -2879,6 +2879,13 @@
           "h": 104.859,
           "l": 104.756,
           "c": 104.759
+        },
+        {
+          "t": 1796958000,
+          "o": 104.761,
+          "h": 104.847,
+          "l": 104.756,
+          "c": 104.826
         }
       ],
       "id": "AUDJPY_202612101715",
