@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.6-Phase4",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 10:45 UTC",
+  "updated_at": "2026-12-11 11:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": -0.589,
-    "EUR": 0.346,
-    "GBP": 0.157,
-    "JPY": -0.144,
-    "AUD": 0.453,
-    "CAD": 0.478,
-    "CHF": 0.991,
-    "NZD": 0.815
+    "USD": -0.563,
+    "EUR": 0.341,
+    "GBP": 0.121,
+    "JPY": -0.188,
+    "AUD": 0.609,
+    "CAD": 0.462,
+    "CHF": 0.854,
+    "NZD": 0.772
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 10:45 UTC",
+    "updated_at": "2026-12-11 11:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 156178.99,
-        "sell_usd": 256177.5,
-        "buy_pct": 37.9,
+        "buy_usd": 249583.95,
+        "sell_usd": 71821.16,
+        "buy_pct": 77.7,
         "trades": 1000,
-        "window_minutes_covered": 13.6
+        "window_minutes_covered": 13.5
       },
       "ETH/USD": {
-        "buy_usd": 110885.65,
-        "sell_usd": 17610.21,
-        "buy_pct": 86.3,
-        "trades": 224,
+        "buy_usd": 99556.87,
+        "sell_usd": 61273.16,
+        "buy_pct": 61.9,
+        "trades": 320,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 98714.45,
-        "sell_usd": 119413.43,
-        "buy_pct": 45.3,
-        "trades": 294,
-        "window_minutes_covered": 15.0
+        "buy_usd": 28469.33,
+        "sell_usd": 13926.13,
+        "buy_pct": 67.2,
+        "trades": 268,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 24442.06,
-        "sell_usd": 29757.38,
-        "buy_pct": 45.1,
-        "trades": 118,
-        "window_minutes_covered": 15.0
+        "buy_usd": 41474.72,
+        "sell_usd": 5101.32,
+        "buy_pct": 89.0,
+        "trades": 110,
+        "window_minutes_covered": 14.6
       },
       "BNB/USD": {
-        "buy_usd": 7351.12,
-        "sell_usd": 1694.71,
-        "buy_pct": 81.3,
-        "trades": 37,
-        "window_minutes_covered": 15.0
+        "buy_usd": 1240.78,
+        "sell_usd": 872.82,
+        "buy_pct": 58.7,
+        "trades": 16,
+        "window_minutes_covered": 12.3
       }
     }
   },
@@ -1242,6 +1242,13 @@
           "h": 1.2968,
           "l": 1.2963,
           "c": 1.2965
+        },
+        {
+          "t": 1796985900,
+          "o": 1.2964,
+          "h": 1.2964,
+          "l": 1.2956,
+          "c": 1.2959
         }
       ],
       "id": "GBPUSD_202612110546",
@@ -1776,6 +1783,13 @@
           "h": 1.2968,
           "l": 1.2963,
           "c": 1.2965
+        },
+        {
+          "t": 1796985900,
+          "o": 1.2964,
+          "h": 1.2964,
+          "l": 1.2956,
+          "c": 1.2959
         }
       ],
       "id": "GBPUSD_202612110515",
@@ -2534,13 +2548,6 @@
       },
       "candles": [
         {
-          "t": 1796922900,
-          "o": 0.53717,
-          "h": 0.53717,
-          "l": 0.53697,
-          "c": 0.53697
-        },
-        {
           "t": 1796923800,
           "o": 0.53686,
           "h": 0.53686,
@@ -3022,6 +3029,13 @@
           "h": 0.5401,
           "l": 0.5399,
           "c": 0.5399
+        },
+        {
+          "t": 1796985900,
+          "o": 0.53978,
+          "h": 0.53993,
+          "l": 0.53967,
+          "c": 0.53993
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -4058,13 +4072,6 @@
       },
       "candles": [
         {
-          "t": 1796922900,
-          "o": 105.387,
-          "h": 105.444,
-          "l": 105.379,
-          "c": 105.393
-        },
-        {
           "t": 1796923800,
           "o": 105.392,
           "h": 105.437,
@@ -4546,6 +4553,13 @@
           "h": 105.36,
           "l": 105.274,
           "c": 105.328
+        },
+        {
+          "t": 1796985900,
+          "o": 105.322,
+          "h": 105.396,
+          "l": 105.322,
+          "c": 105.376
         }
       ],
       "id": "AUDJPY_202612101715",
