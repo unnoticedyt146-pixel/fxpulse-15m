@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.8-Phase7",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 17:45 UTC",
+  "updated_at": "2026-12-11 18:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
-    "USD": 0.189,
-    "EUR": -0.187,
-    "GBP": -0.178,
-    "JPY": 0.121,
-    "AUD": -0.081,
-    "CAD": -0.082,
-    "CHF": -0.338,
-    "NZD": -0.135
+    "USD": 0.328,
+    "EUR": -0.292,
+    "GBP": -0.267,
+    "JPY": 0.17,
+    "AUD": -0.124,
+    "CAD": -0.295,
+    "CHF": -0.464,
+    "NZD": -0.296
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 17:45 UTC",
+    "updated_at": "2026-12-11 18:00 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 683274.89,
-        "sell_usd": 799550.01,
-        "buy_pct": 46.1,
+        "buy_usd": 845892.79,
+        "sell_usd": 779907.27,
+        "buy_pct": 52.0,
         "trades": 1000,
-        "window_minutes_covered": 7.0
+        "window_minutes_covered": 6.6
       },
       "ETH/USD": {
-        "buy_usd": 875319.01,
-        "sell_usd": 293535.21,
-        "buy_pct": 74.9,
-        "trades": 554,
+        "buy_usd": 157109.16,
+        "sell_usd": 251797.76,
+        "buy_pct": 38.4,
+        "trades": 531,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 286318.06,
-        "sell_usd": 108421.67,
-        "buy_pct": 72.5,
-        "trades": 494,
+        "buy_usd": 177122.32,
+        "sell_usd": 134204.32,
+        "buy_pct": 56.9,
+        "trades": 551,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 68182.56,
-        "sell_usd": 619926.47,
-        "buy_pct": 9.9,
-        "trades": 418,
+        "buy_usd": 835940.45,
+        "sell_usd": 631340.09,
+        "buy_pct": 57.0,
+        "trades": 606,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 10086.85,
-        "sell_usd": 1653.49,
-        "buy_pct": 85.9,
-        "trades": 33,
-        "window_minutes_covered": 13.9
+        "buy_usd": 212398.71,
+        "sell_usd": 45751.09,
+        "buy_pct": 82.3,
+        "trades": 198,
+        "window_minutes_covered": 14.9
       }
     }
   },
@@ -652,6 +652,13 @@
           "h": 0.83493,
           "l": 0.83479,
           "c": 0.83492
+        },
+        {
+          "t": 1797011100,
+          "o": 0.83492,
+          "h": 0.835,
+          "l": 0.83477,
+          "c": 0.83497
         }
       ],
       "id": "EURGBP_202612111616",
@@ -668,9 +675,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-11T16:16:00+00:00",
-      "exit_decision": "WARNING",
+      "exit_decision": "HOLD",
       "exit_reasons": [
-        "Bullish momentum shift (RSI/MACD)"
+        "Trade structure intact within 24h horizon"
       ]
     },
     {
@@ -1462,6 +1469,13 @@
           "h": 49348.36,
           "l": 49290.8,
           "c": 49338.9
+        },
+        {
+          "t": 1797011100,
+          "o": 49338.88,
+          "h": 49355.77,
+          "l": 49316.94,
+          "c": 49347.09
         }
       ],
       "id": "US30_202612111531",
