@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.7-Phase5",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 11:31 UTC",
+  "updated_at": "2026-12-11 11:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.563,
@@ -16,41 +16,41 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 11:31 UTC",
+    "updated_at": "2026-12-11 11:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 541992.54,
-        "sell_usd": 709968.25,
-        "buy_pct": 43.3,
+        "buy_usd": 402595.23,
+        "sell_usd": 155159.73,
+        "buy_pct": 72.2,
         "trades": 1000,
-        "window_minutes_covered": 12.5
+        "window_minutes_covered": 13.4
       },
       "ETH/USD": {
-        "buy_usd": 502287.58,
-        "sell_usd": 126763.54,
-        "buy_pct": 79.8,
-        "trades": 415,
-        "window_minutes_covered": 15.0
+        "buy_usd": 67668.88,
+        "sell_usd": 142670.38,
+        "buy_pct": 32.2,
+        "trades": 273,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 238470.69,
-        "sell_usd": 27790.36,
-        "buy_pct": 89.6,
-        "trades": 358,
+        "buy_usd": 49957.82,
+        "sell_usd": 17009.15,
+        "buy_pct": 74.6,
+        "trades": 263,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 87308.12,
-        "sell_usd": 35717.23,
-        "buy_pct": 71.0,
-        "trades": 273,
-        "window_minutes_covered": 14.8
+        "buy_usd": 28961.2,
+        "sell_usd": 18330.79,
+        "buy_pct": 61.2,
+        "trades": 163,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 12070.33,
-        "sell_usd": 13719.83,
-        "buy_pct": 46.8,
-        "trades": 59,
+        "buy_usd": 16766.73,
+        "sell_usd": 7537.19,
+        "buy_pct": 69.0,
+        "trades": 61,
         "window_minutes_covered": 14.9
       }
     }
@@ -79,7 +79,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.0, ATR 0.92x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 22.1, ATR 0.9x) \u2014 awaiting clear regime"
     },
     {
       "pair": "ETH/USD",
@@ -88,7 +88,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.2, ATR 0.94x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.8, ATR 0.9x) \u2014 awaiting clear regime"
     },
     {
       "pair": "SOL/USD",
@@ -97,7 +97,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 22.6, ATR 1.04x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 21.6, ATR 0.96x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XRP/USD",
@@ -115,7 +115,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.5, ATR 0.91x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 24.0, ATR 0.88x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAU/USD",
@@ -175,10 +175,10 @@
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 42.5, ATR 1.27x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "AUD/USD",
@@ -213,8 +213,8 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 50,
-      "wait_reason": "1D trend gate \u2014 daily trend is SELL, signal is BUY (counter-trend blocked)"
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "USD/CHF",
