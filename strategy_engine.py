@@ -4,15 +4,17 @@ import pandas as pd
 # ==========================================
 # FXPULSE 15M V1.2 ADAPTIVE ENGINE CONFIG
 # ==========================================
-ENGINE_VERSION = "V1.6-Phase4"  # V16 entry + Phase 4 exit geometry (see phase4 EXPERIMENTS)
+ENGINE_VERSION = "V1.7-Phase5"  # V16 entry + exit-off + Phase 5 close TP (see phase5 EXPERIMENTS)
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # True: no EXIT_RECOMMENDED; TP/SL/48h time exit only
-PHASE4_STRUCTURE_TPSL = False  # structure TP/SL tested in Phase 4, not selected
+PHASE4_STRUCTURE_TPSL = False  # structure TP/SL tested in Phase 4/5, not selected
+PHASE5_TP1_RR = 0.5  # Phase 5: TP1 at 0.5R (~70% TP hit in backtest)
+PHASE5_TP2_RR = 1.0  # Phase 5: TP2 at 1.0R (only reached on same-bar jump past TP1)
 
 MAX_ENTRY_EXTENSION_ATR = 1.0     # Max distance from EMA20 / Active FVG / Retest Zone
 PULLBACK_WINDOW_CANDLES = 6       # Max closed 15M candles after BOS to wait for pullback
 MIN_BOS_DISPLACEMENT_ATR = 0.55   # Minimum body-close breakout beyond swing level
-MIN_RR_RATIO = 1.95               # Minimum ~1:2 R:R threshold
+MIN_RR_RATIO = 0.45               # Phase 5 close-TP: TP1 is 0.5R by construction; gate only guards rounding
 MIN_CONFLUENCE_SCORE = 75         # Valid setup threshold (75-84 Valid, 85-100 Strong)
 WEAK_SETUP_SCORE = 65             # 65-74 -> WAIT; <65 -> REJECT
 
@@ -953,14 +955,14 @@ def evaluate_market_snapshot(
         exec_entry = round(ref_close + cost, decimals)
         sl = round(raw_sl, decimals)
         sl_dist = exec_entry - sl
-        tp1 = round(exec_entry + 2.0 * sl_dist, decimals)
-        tp2 = round(max(raw_tp2, exec_entry + 3.0 * sl_dist), decimals)
+        tp1 = round(exec_entry + PHASE5_TP1_RR * sl_dist, decimals)
+        tp2 = round(exec_entry + PHASE5_TP2_RR * sl_dist, decimals)
     else:
         exec_entry = round(ref_close - cost, decimals)
         sl = round(raw_sl, decimals)
         sl_dist = sl - exec_entry
-        tp1 = round(exec_entry - 2.0 * sl_dist, decimals)
-        tp2 = round(min(raw_tp2, exec_entry - 3.0 * sl_dist), decimals)
+        tp1 = round(exec_entry - PHASE5_TP1_RR * sl_dist, decimals)
+        tp2 = round(exec_entry - PHASE5_TP2_RR * sl_dist, decimals)
 
     if sl_dist <= 0:
         return {
@@ -1048,7 +1050,7 @@ def evaluate_market_snapshot(
         "tp1": tp1,
         "pips_tp1": round(abs(tp1 - exec_entry), decimals),
         "tp2": tp2,
-        "rr_ratio": "1:2",
+        "rr_ratio": f"1:{PHASE5_TP1_RR:g}",
         "atr_closed": round(atr, decimals),
         "entry_extension_atr": entry_ext_atr,
         "execution_cost_model": friction["label"],
