@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 20:31 UTC",
+  "updated_at": "2026-12-11 20:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.008,
@@ -16,41 +16,41 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 20:31 UTC",
+    "updated_at": "2026-12-11 20:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 511914.6,
-        "sell_usd": 345326.97,
-        "buy_pct": 59.7,
+        "buy_usd": 1428168.51,
+        "sell_usd": 431165.68,
+        "buy_pct": 76.8,
         "trades": 1000,
         "window_minutes_covered": 10.0
       },
       "ETH/USD": {
-        "buy_usd": 106548.6,
-        "sell_usd": 132482.03,
-        "buy_pct": 44.6,
-        "trades": 353,
-        "window_minutes_covered": 14.8
+        "buy_usd": 383316.64,
+        "sell_usd": 77729.53,
+        "buy_pct": 83.1,
+        "trades": 408,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 93247.92,
-        "sell_usd": 17753.08,
-        "buy_pct": 84.0,
-        "trades": 409,
-        "window_minutes_covered": 14.9
+        "buy_usd": 72124.4,
+        "sell_usd": 38404.41,
+        "buy_pct": 65.3,
+        "trades": 388,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 19023.11,
-        "sell_usd": 23326.16,
-        "buy_pct": 44.9,
-        "trades": 178,
-        "window_minutes_covered": 14.8
+        "buy_usd": 67399.57,
+        "sell_usd": 16919.51,
+        "buy_pct": 79.9,
+        "trades": 243,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 1818.56,
-        "sell_usd": 394.52,
-        "buy_pct": 82.2,
-        "trades": 27,
+        "buy_usd": 1517.19,
+        "sell_usd": 841.21,
+        "buy_pct": 64.3,
+        "trades": 21,
         "window_minutes_covered": 15.0
       }
     }
@@ -158,7 +158,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.7, ATR 0.58x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 15.8, ATR 0.57x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
@@ -167,7 +167,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 14.8, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 14.1, ATR 0.56x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
@@ -176,7 +176,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.8, ATR 0.49x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.8, ATR 0.5x) \u2014 awaiting clear regime"
     },
     {
       "pair": "US30",
@@ -184,17 +184,17 @@
       "decision": "WAIT",
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 1.8x ATR from Active FVG (49158.43-49161.99) (> 1.0x ATR)"
+      "score": 82,
+      "wait_reason": "Key-level block \u2014 opposing HTF level 1.36R ahead is closer than TP1 (1.5R)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 24.5, ATR 0.65x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "GBP/USD",
@@ -212,7 +212,7 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.9, ATR 0.49x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 18.1, ATR 0.47x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
@@ -221,16 +221,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 13.4, ATR 0.53x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 13.0, ATR 0.5x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 0.69x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
@@ -239,16 +239,16 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 17.1, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 16.1, ATR 0.54x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
+      "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 18.8, ATR 0.58x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 17.6, ATR 0.58x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
@@ -266,7 +266,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 12.6, ATR 0.59x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 12.0, ATR 0.57x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
@@ -284,7 +284,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.5, ATR 0.54x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 9.2, ATR 0.52x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -762,6 +762,13 @@
           "h": 0.8351,
           "l": 0.83493,
           "c": 0.83503
+        },
+        {
+          "t": 1797021000,
+          "o": 0.83503,
+          "h": 0.83504,
+          "l": 0.83487,
+          "c": 0.83489
         }
       ],
       "id": "EURGBP_202612111616",
@@ -778,9 +785,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-11T16:16:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bullish momentum shift (RSI/MACD)"
       ]
     },
     {
