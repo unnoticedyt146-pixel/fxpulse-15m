@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.8-Phase7",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 17:01 UTC",
+  "updated_at": "2026-12-11 17:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.189,
@@ -16,45 +16,46 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 17:01 UTC",
+    "updated_at": "2026-12-11 17:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2427271.47,
-        "sell_usd": 488007.34,
-        "buy_pct": 83.3,
+        "buy_usd": 818475.69,
+        "sell_usd": 825085.64,
+        "buy_pct": 49.8,
         "trades": 1000,
-        "window_minutes_covered": 6.3
+        "window_minutes_covered": 7.0
       },
       "ETH/USD": {
-        "buy_usd": 293497.52,
-        "sell_usd": 228038.06,
-        "buy_pct": 56.3,
-        "trades": 483,
+        "buy_usd": 598331.36,
+        "sell_usd": 694337.76,
+        "buy_pct": 46.3,
+        "trades": 895,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 333358.7,
-        "sell_usd": 68700.61,
-        "buy_pct": 82.9,
-        "trades": 557,
-        "window_minutes_covered": 15.0
+        "buy_usd": 300966.49,
+        "sell_usd": 31170.1,
+        "buy_pct": 90.6,
+        "trades": 602,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 197627.26,
-        "sell_usd": 1311573.83,
-        "buy_pct": 13.1,
-        "trades": 875,
+        "buy_usd": 549139.71,
+        "sell_usd": 605024.97,
+        "buy_pct": 47.6,
+        "trades": 668,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 5732.55,
-        "sell_usd": 1412.5,
-        "buy_pct": 80.2,
-        "trades": 45,
-        "window_minutes_covered": 14.5
+        "buy_usd": 3764.71,
+        "sell_usd": 1334.52,
+        "buy_pct": 73.8,
+        "trades": 46,
+        "window_minutes_covered": 14.9
       }
     }
   },
+  "news_events": [],
   "performance": {
     "closed_trades": 0,
     "win_rate": 0.0,
@@ -454,7 +455,7 @@
           "o": 0.8356,
           "h": 0.83565,
           "l": 0.83537,
-          "c": 0.83553
+          "c": 0.83556
         },
         {
           "t": 1796985900,
@@ -630,6 +631,13 @@
           "h": 0.8353,
           "l": 0.83501,
           "c": 0.83525
+        },
+        {
+          "t": 1797008400,
+          "o": 0.83526,
+          "h": 0.83535,
+          "l": 0.8351,
+          "c": 0.83518
         }
       ],
       "id": "EURGBP_202612111616",
@@ -640,7 +648,7 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": -0.622,
+      "mae_r": -0.667,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
@@ -1419,6 +1427,13 @@
           "h": 49445.77,
           "l": 49370.05,
           "c": 49407.94
+        },
+        {
+          "t": 1797008400,
+          "o": 49406.84,
+          "h": 49433.45,
+          "l": 49358.06,
+          "c": 49393.51
         }
       ],
       "id": "US30_202612111531",
