@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-11 00:45 UTC",
+  "updated_at": "2026-12-11 01:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.288,
-    "EUR": -0.234,
-    "GBP": -0.167,
-    "JPY": 0.16,
-    "AUD": -0.309,
-    "CAD": -0.105,
-    "CHF": -0.369,
-    "NZD": -0.359
+    "USD": -0.038,
+    "EUR": 0.032,
+    "GBP": -0.017,
+    "JPY": 0.055,
+    "AUD": -0.104,
+    "CAD": 0.073,
+    "CHF": 0.144,
+    "NZD": -0.005
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 00:45 UTC",
+    "updated_at": "2026-12-11 01:00 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2069818.24,
-        "sell_usd": 1028211.15,
-        "buy_pct": 66.8,
+        "buy_usd": 942405.9,
+        "sell_usd": 722177.43,
+        "buy_pct": 56.6,
         "trades": 1000,
-        "window_minutes_covered": 14.4
+        "window_minutes_covered": 11.7
       },
       "ETH/USD": {
-        "buy_usd": 223367.85,
-        "sell_usd": 128840.67,
-        "buy_pct": 63.4,
-        "trades": 302,
-        "window_minutes_covered": 15.0
+        "buy_usd": 457843.99,
+        "sell_usd": 428442.02,
+        "buy_pct": 51.7,
+        "trades": 464,
+        "window_minutes_covered": 14.7
       },
       "SOL/USD": {
-        "buy_usd": 90176.96,
-        "sell_usd": 56741.44,
-        "buy_pct": 61.4,
-        "trades": 340,
-        "window_minutes_covered": 15.0
+        "buy_usd": 108689.81,
+        "sell_usd": 27289.11,
+        "buy_pct": 79.9,
+        "trades": 390,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 93924.47,
-        "sell_usd": 29774.26,
-        "buy_pct": 75.9,
-        "trades": 281,
-        "window_minutes_covered": 14.9
+        "buy_usd": 151583.37,
+        "sell_usd": 39924.09,
+        "buy_pct": 79.2,
+        "trades": 301,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 2525.95,
-        "sell_usd": 7471.13,
-        "buy_pct": 25.3,
-        "trades": 47,
-        "window_minutes_covered": 14.9
+        "buy_usd": 9641.32,
+        "sell_usd": 1089.77,
+        "buy_pct": 89.8,
+        "trades": 46,
+        "window_minutes_covered": 13.5
       }
     }
   },
@@ -1109,9 +1109,9 @@
         {
           "t": 1796939100,
           "o": 0.53545,
-          "h": 0.53556,
+          "h": 0.53573,
           "l": 0.53545,
-          "c": 0.53556
+          "c": 0.53573
         },
         {
           "t": 1796940000,
@@ -1182,6 +1182,13 @@
           "h": 0.53556,
           "l": 0.53496,
           "c": 0.53548
+        },
+        {
+          "t": 1796949900,
+          "o": 0.53548,
+          "h": 0.53588,
+          "l": 0.53548,
+          "c": 0.53556
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2401,10 +2408,10 @@
         },
         {
           "t": 1796914800,
-          "o": 105.787,
+          "o": 105.788,
           "h": 105.814,
           "l": 105.609,
-          "c": 105.762
+          "c": 105.757
         },
         {
           "t": 1796915700,
@@ -2495,7 +2502,7 @@
           "o": 105.251,
           "h": 105.294,
           "l": 105.186,
-          "c": 105.237
+          "c": 105.236
         },
         {
           "t": 1796927400,
@@ -2565,7 +2572,7 @@
           "o": 105.229,
           "h": 105.246,
           "l": 105.12,
-          "c": 105.131
+          "c": 105.133
         },
         {
           "t": 1796936400,
@@ -2592,8 +2599,8 @@
           "t": 1796939100,
           "o": 105.117,
           "h": 105.147,
-          "l": 105.104,
-          "c": 105.116
+          "l": 105.094,
+          "c": 105.097
         },
         {
           "t": 1796940000,
@@ -2664,6 +2671,13 @@
           "h": 104.934,
           "l": 104.752,
           "c": 104.876
+        },
+        {
+          "t": 1796949900,
+          "o": 104.876,
+          "h": 105.065,
+          "l": 104.854,
+          "c": 105.055
         }
       ],
       "id": "AUDJPY_202612101715",
@@ -2680,9 +2694,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-10T17:15:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
+        "Bullish momentum shift (RSI/MACD)"
       ]
     }
   ]
