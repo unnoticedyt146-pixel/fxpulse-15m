@@ -4,8 +4,10 @@ import pandas as pd
 # ==========================================
 # FXPULSE 15M V1.2 ADAPTIVE ENGINE CONFIG
 # ==========================================
-ENGINE_VERSION = "V1.5-Phase2"  # Phase 2 candidate (V16): 1D trend gate + B range edge + 48h horizon
-EXIT_ENGINE_VERSION = "V1.1-ExitGuard"
+ENGINE_VERSION = "V1.6-Phase4"  # V16 entry + Phase 4 exit geometry (see phase4 EXPERIMENTS)
+EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
+PHASE4_EXIT_OFF = True  # True: no EXIT_RECOMMENDED; TP/SL/48h time exit only
+PHASE4_STRUCTURE_TPSL = False  # structure TP/SL tested in Phase 4, not selected
 
 MAX_ENTRY_EXTENSION_ATR = 1.0     # Max distance from EMA20 / Active FVG / Retest Zone
 PULLBACK_WINDOW_CANDLES = 6       # Max closed 15M candles after BOS to wait for pullback
@@ -1281,7 +1283,7 @@ def evaluate_trade_exit(trade: dict, df_15m_raw: pd.DataFrame, now_utc: pd.Times
         "close": close_val,
     }
 
-    if structural_break or len(all_confirmations) >= 2:
+    if (structural_break or len(all_confirmations) >= 2) and not PHASE4_EXIT_OFF:
         return {
             "decision": "EXIT_RECOMMENDED",
             "status": "EXIT_RECOMMENDED",
