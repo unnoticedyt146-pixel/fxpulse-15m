@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-11 01:00 UTC",
+  "updated_at": "2026-12-11 01:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.038,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 01:00 UTC",
+    "updated_at": "2026-12-11 01:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 942405.9,
-        "sell_usd": 722177.43,
-        "buy_pct": 56.6,
-        "trades": 1000,
-        "window_minutes_covered": 11.7
-      },
-      "ETH/USD": {
-        "buy_usd": 457843.99,
-        "sell_usd": 428442.02,
-        "buy_pct": 51.7,
-        "trades": 464,
-        "window_minutes_covered": 14.7
-      },
-      "SOL/USD": {
-        "buy_usd": 108689.81,
-        "sell_usd": 27289.11,
-        "buy_pct": 79.9,
-        "trades": 390,
+        "buy_usd": 460497.54,
+        "sell_usd": 868588.33,
+        "buy_pct": 34.6,
+        "trades": 891,
         "window_minutes_covered": 14.9
       },
-      "XRP/USD": {
-        "buy_usd": 151583.37,
-        "sell_usd": 39924.09,
-        "buy_pct": 79.2,
-        "trades": 301,
+      "ETH/USD": {
+        "buy_usd": 78136.87,
+        "sell_usd": 317671.58,
+        "buy_pct": 19.7,
+        "trades": 313,
         "window_minutes_covered": 15.0
       },
+      "SOL/USD": {
+        "buy_usd": 89799.07,
+        "sell_usd": 65364.18,
+        "buy_pct": 57.9,
+        "trades": 288,
+        "window_minutes_covered": 15.0
+      },
+      "XRP/USD": {
+        "buy_usd": 72189.76,
+        "sell_usd": 46087.65,
+        "buy_pct": 61.0,
+        "trades": 207,
+        "window_minutes_covered": 14.9
+      },
       "BNB/USD": {
-        "buy_usd": 9641.32,
-        "sell_usd": 1089.77,
-        "buy_pct": 89.8,
-        "trades": 46,
-        "window_minutes_covered": 13.5
+        "buy_usd": 421.45,
+        "sell_usd": 777.33,
+        "buy_pct": 35.2,
+        "trades": 18,
+        "window_minutes_covered": 14.8
       }
     }
   },
@@ -1189,6 +1189,13 @@
           "h": 0.53588,
           "l": 0.53548,
           "c": 0.53556
+        },
+        {
+          "t": 1796950800,
+          "o": 0.53565,
+          "h": 0.53568,
+          "l": 0.53525,
+          "c": 0.53539
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2678,6 +2685,13 @@
           "h": 105.065,
           "l": 104.854,
           "c": 105.055
+        },
+        {
+          "t": 1796950800,
+          "o": 105.06,
+          "h": 105.087,
+          "l": 104.971,
+          "c": 104.978
         }
       ],
       "id": "AUDJPY_202612101715",
