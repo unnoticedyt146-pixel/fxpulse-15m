@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 22:15 UTC",
+  "updated_at": "2026-12-11 22:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.061,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 22:15 UTC",
+    "updated_at": "2026-12-11 22:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 615693.56,
-        "sell_usd": 508177.4,
-        "buy_pct": 54.8,
+        "buy_usd": 643986.54,
+        "sell_usd": 266093.82,
+        "buy_pct": 70.8,
         "trades": 1000,
-        "window_minutes_covered": 12.7
+        "window_minutes_covered": 14.1
       },
       "ETH/USD": {
-        "buy_usd": 58753.26,
-        "sell_usd": 67195.47,
-        "buy_pct": 46.6,
-        "trades": 290,
-        "window_minutes_covered": 14.9
+        "buy_usd": 656819.26,
+        "sell_usd": 71599.4,
+        "buy_pct": 90.2,
+        "trades": 299,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 53985.95,
-        "sell_usd": 23800.88,
-        "buy_pct": 69.4,
-        "trades": 376,
-        "window_minutes_covered": 15.0
+        "buy_usd": 233658.92,
+        "sell_usd": 23379.28,
+        "buy_pct": 90.9,
+        "trades": 490,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 31107.86,
-        "sell_usd": 47706.72,
-        "buy_pct": 39.5,
-        "trades": 188,
-        "window_minutes_covered": 15.0
+        "buy_usd": 37153.26,
+        "sell_usd": 126467.15,
+        "buy_pct": 22.7,
+        "trades": 240,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 1642.27,
-        "sell_usd": 968.22,
-        "buy_pct": 62.9,
-        "trades": 24,
-        "window_minutes_covered": 14.7
+        "buy_usd": 2366.23,
+        "sell_usd": 688.07,
+        "buy_pct": 77.5,
+        "trades": 33,
+        "window_minutes_covered": 14.8
       }
     }
   },
@@ -155,118 +155,118 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.0, ATR 0.57x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 15.8, ATR 0.56x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 17.6, ATR 0.51x) \u2014 awaiting clear regime"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 58,
+      "wait_reason": "Pullback extension 2.33x ATR from Active FVG (49158.43-49161.99) (> 1.0x ATR)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 15.8, ATR 0.45x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 23.5, ATR 0.48x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 15.6, ATR 0.53x) \u2014 awaiting clear regime"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 9.5, ATR 0.49x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 19.3, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Unclear / Choppy",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Unclear / Choppy (ADX 14.5, ATR 0.61x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 14.7, ATR 0.43x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 8.3, ATR 0.52x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
@@ -281,10 +281,10 @@
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_SPREAD",
-      "strategy": "None",
-      "score": 0,
-      "wait_reason": "Wide rollover spreads \u2014 trading paused"
+      "regime": "Low Volatility",
+      "strategy": "No Strategy (Regime Filter)",
+      "score": 35,
+      "wait_reason": "Low Volatility (ADX 11.2, ATR 0.56x) \u2014 awaiting clear regime"
     }
   ],
   "signals": [
@@ -809,6 +809,13 @@
           "t": 1797026400,
           "o": 0.83457,
           "h": 0.83457,
+          "l": 0.83445,
+          "c": 0.83445
+        },
+        {
+          "t": 1797027300,
+          "o": 0.83445,
+          "h": 0.83445,
           "l": 0.83445,
           "c": 0.83445
         }
