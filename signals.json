@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 22:01 UTC",
+  "updated_at": "2026-12-11 22:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.061,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 22:01 UTC",
+    "updated_at": "2026-12-11 22:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 305389.15,
-        "sell_usd": 223146.93,
-        "buy_pct": 57.8,
+        "buy_usd": 615693.56,
+        "sell_usd": 508177.4,
+        "buy_pct": 54.8,
         "trades": 1000,
-        "window_minutes_covered": 12.8
+        "window_minutes_covered": 12.7
       },
       "ETH/USD": {
-        "buy_usd": 65932.32,
-        "sell_usd": 34625.97,
-        "buy_pct": 65.6,
-        "trades": 267,
-        "window_minutes_covered": 14.8
-      },
-      "SOL/USD": {
-        "buy_usd": 38164.3,
-        "sell_usd": 363714.45,
-        "buy_pct": 9.5,
-        "trades": 438,
+        "buy_usd": 58753.26,
+        "sell_usd": 67195.47,
+        "buy_pct": 46.6,
+        "trades": 290,
         "window_minutes_covered": 14.9
       },
+      "SOL/USD": {
+        "buy_usd": 53985.95,
+        "sell_usd": 23800.88,
+        "buy_pct": 69.4,
+        "trades": 376,
+        "window_minutes_covered": 15.0
+      },
       "XRP/USD": {
-        "buy_usd": 81677.04,
-        "sell_usd": 35099.04,
-        "buy_pct": 69.9,
-        "trades": 212,
+        "buy_usd": 31107.86,
+        "sell_usd": 47706.72,
+        "buy_pct": 39.5,
+        "trades": 188,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 1059.45,
-        "sell_usd": 1687.76,
-        "buy_pct": 38.6,
-        "trades": 27,
-        "window_minutes_covered": 14.2
+        "buy_usd": 1642.27,
+        "sell_usd": 968.22,
+        "buy_pct": 62.9,
+        "trades": 24,
+        "window_minutes_covered": 14.7
       }
     }
   },
@@ -804,6 +804,13 @@
           "h": 0.83492,
           "l": 0.83407,
           "c": 0.8342
+        },
+        {
+          "t": 1797026400,
+          "o": 0.83457,
+          "h": 0.83457,
+          "l": 0.83445,
+          "c": 0.83445
         }
       ],
       "id": "EURGBP_202612111616",
