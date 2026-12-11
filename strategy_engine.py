@@ -4,12 +4,13 @@ import pandas as pd
 # ==========================================
 # FXPULSE 15M V1.2 ADAPTIVE ENGINE CONFIG
 # ==========================================
-ENGINE_VERSION = "V1.7-Phase5"  # V16 entry + exit-off + Phase 5 close TP (see phase5 EXPERIMENTS)
+ENGINE_VERSION = "V1.8-Phase7"  # V1.7-Phase5 + Phase 7 key-level block (see phase7 EXPERIMENTS)
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # True: no EXIT_RECOMMENDED; TP/SL/48h time exit only
 PHASE4_STRUCTURE_TPSL = False  # structure TP/SL tested in Phase 4/5, not selected
 PHASE5_TP1_RR = 0.5  # Phase 5: TP1 at 0.5R (~70% TP hit in backtest)
 PHASE5_TP2_RR = 1.0  # Phase 5: TP2 at 1.0R (only reached on same-bar jump past TP1)
+PHASE7_KEYLEVEL_BLOCK = True  # Phase 7 variant B: block if nearest opposing HTF level ahead < TP1 distance (0.5R)
 
 MAX_ENTRY_EXTENSION_ATR = 1.0     # Max distance from EMA20 / Active FVG / Retest Zone
 PULLBACK_WINDOW_CANDLES = 6       # Max closed 15M candles after BOS to wait for pullback
@@ -992,6 +993,39 @@ def evaluate_market_snapshot(
         }
 
     mandatory_checks["risk_reward"] = True
+
+    # Phase 7 variant B (key-level block): pro traders do not buy into
+    # nearby resistance / sell into nearby support. Block when the
+    # nearest opposing HTF level AHEAD of entry (H1 24-bar / H4 12-bar
+    # extremes from build_htf_liquidity_map) is closer than the TP1
+    # distance (0.5R) — price would reach the level before TP1. A level
+    # already behind entry is broken, not opposing, and does not block.
+    # Backtest: phase7/EXPERIMENTS.md (expectancy +0.110R/+0.102R vs
+    # baseline +0.109R/+0.096R, but ~half the trades and total R; the
+    # gain is within noise and NOT from the blocked subset, which was
+    # profitable in baseline — deploy only with eyes open).
+    if PHASE7_KEYLEVEL_BLOCK:
+        if direction == "BUY":
+            ahead = [lv - exec_entry for lv in (htf_map["h1_high"], htf_map["h4_high"])
+                     if lv > exec_entry]
+        else:
+            ahead = [exec_entry - lv for lv in (htf_map["h1_low"], htf_map["h4_low"])
+                     if lv < exec_entry]
+        if ahead and min(ahead) < PHASE5_TP1_RR * sl_dist:
+            return {
+                "pair": pair,
+                "decision": "WAIT",
+                "mandatory_checks": mandatory_checks,
+                "regime": regime_info["label"],
+                "strategy": strategy_name,
+                "score": total_score,
+                "wait_reason": (
+                    f"Key-level block — opposing HTF level "
+                    f"{round(min(ahead) / sl_dist, 2)}R ahead is closer "
+                    f"than TP1 ({PHASE5_TP1_RR:g}R)"),
+                "data_source": data_source,
+                "updated_at": now_str,
+            }
 
     if total_score < WEAK_SETUP_SCORE:
         decision_out = "REJECT"
