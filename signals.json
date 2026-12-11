@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 22:45 UTC",
+  "updated_at": "2026-12-11 23:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.061,
-    "EUR": -0.074,
-    "GBP": 0.056,
-    "JPY": 0.003,
-    "AUD": -0.059,
-    "CAD": -0.094,
-    "CHF": -0.125,
-    "NZD": -0.048
+    "USD": -0.047,
+    "EUR": 0.054,
+    "GBP": 0.108,
+    "JPY": -0.076,
+    "AUD": 0.014,
+    "CAD": 0.031,
+    "CHF": 0.012,
+    "NZD": 0.075
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 22:45 UTC",
+    "updated_at": "2026-12-11 23:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2988182.72,
-        "sell_usd": 512604.37,
-        "buy_pct": 85.4,
+        "buy_usd": 1242279.25,
+        "sell_usd": 716422.03,
+        "buy_pct": 63.4,
         "trades": 1000,
-        "window_minutes_covered": 13.6
+        "window_minutes_covered": 10.9
       },
       "ETH/USD": {
-        "buy_usd": 113429.94,
-        "sell_usd": 31041.16,
-        "buy_pct": 78.5,
-        "trades": 235,
-        "window_minutes_covered": 15.0
-      },
-      "SOL/USD": {
-        "buy_usd": 57540.9,
-        "sell_usd": 10750.32,
-        "buy_pct": 84.3,
-        "trades": 338,
+        "buy_usd": 39589.77,
+        "sell_usd": 32242.53,
+        "buy_pct": 55.1,
+        "trades": 229,
         "window_minutes_covered": 14.9
       },
+      "SOL/USD": {
+        "buy_usd": 80206.02,
+        "sell_usd": 24334.03,
+        "buy_pct": 76.7,
+        "trades": 399,
+        "window_minutes_covered": 15.0
+      },
       "XRP/USD": {
-        "buy_usd": 117018.3,
-        "sell_usd": 27044.82,
-        "buy_pct": 81.2,
-        "trades": 218,
+        "buy_usd": 25951.53,
+        "sell_usd": 19402.8,
+        "buy_pct": 57.2,
+        "trades": 199,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 4437.84,
-        "sell_usd": 1179.84,
-        "buy_pct": 79.0,
-        "trades": 33,
-        "window_minutes_covered": 14.7
+        "buy_usd": 603.45,
+        "sell_usd": 849.63,
+        "buy_pct": 41.5,
+        "trades": 23,
+        "window_minutes_covered": 14.6
       }
     }
   },
