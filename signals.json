@@ -1,57 +1,57 @@
 {
   "engine_version": "V1.5-Phase2",
   "exit_engine_version": "V1.1-ExitGuard",
-  "updated_at": "2026-12-11 01:31 UTC",
+  "updated_at": "2026-12-11 01:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": -0.038,
-    "EUR": 0.032,
-    "GBP": -0.017,
-    "JPY": 0.055,
-    "AUD": -0.104,
-    "CAD": 0.073,
-    "CHF": 0.144,
-    "NZD": -0.005
+    "USD": 0.109,
+    "EUR": -0.148,
+    "GBP": -0.042,
+    "JPY": 0.107,
+    "AUD": -0.238,
+    "CAD": 0.025,
+    "CHF": -0.003,
+    "NZD": -0.166
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 01:31 UTC",
+    "updated_at": "2026-12-11 01:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 785907.99,
-        "sell_usd": 541468.6,
-        "buy_pct": 59.2,
-        "trades": 889,
-        "window_minutes_covered": 15.0
+        "buy_usd": 365531.76,
+        "sell_usd": 377360.21,
+        "buy_pct": 49.2,
+        "trades": 838,
+        "window_minutes_covered": 14.9
       },
       "ETH/USD": {
-        "buy_usd": 321519.62,
-        "sell_usd": 95034.82,
-        "buy_pct": 77.2,
-        "trades": 377,
-        "window_minutes_covered": 14.8
+        "buy_usd": 73129.64,
+        "sell_usd": 65235.12,
+        "buy_pct": 52.9,
+        "trades": 254,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 44785.38,
-        "sell_usd": 9953.1,
-        "buy_pct": 81.8,
-        "trades": 248,
-        "window_minutes_covered": 14.8
+        "buy_usd": 29587.09,
+        "sell_usd": 42975.99,
+        "buy_pct": 40.8,
+        "trades": 272,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 27148.13,
-        "sell_usd": 6893.82,
-        "buy_pct": 79.7,
-        "trades": 133,
-        "window_minutes_covered": 14.7
+        "buy_usd": 15929.44,
+        "sell_usd": 5816.82,
+        "buy_pct": 73.3,
+        "trades": 114,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 1775.02,
-        "sell_usd": 614.43,
-        "buy_pct": 74.3,
-        "trades": 22,
-        "window_minutes_covered": 14.5
+        "buy_usd": 1166.55,
+        "sell_usd": 343.82,
+        "buy_pct": 77.2,
+        "trades": 26,
+        "window_minutes_covered": 11.6
       }
     }
   },
@@ -1109,9 +1109,9 @@
         {
           "t": 1796939100,
           "o": 0.53545,
-          "h": 0.53573,
+          "h": 0.53556,
           "l": 0.53545,
-          "c": 0.53573
+          "c": 0.53556
         },
         {
           "t": 1796940000,
@@ -1203,6 +1203,13 @@
           "h": 0.5357,
           "l": 0.53533,
           "c": 0.5357
+        },
+        {
+          "t": 1796952600,
+          "o": 0.53565,
+          "h": 0.53568,
+          "l": 0.53545,
+          "c": 0.53565
         }
       ],
       "id": "NZDUSD_202612101830",
@@ -2422,10 +2429,10 @@
         },
         {
           "t": 1796914800,
-          "o": 105.788,
+          "o": 105.787,
           "h": 105.814,
           "l": 105.609,
-          "c": 105.757
+          "c": 105.762
         },
         {
           "t": 1796915700,
@@ -2516,7 +2523,7 @@
           "o": 105.251,
           "h": 105.294,
           "l": 105.186,
-          "c": 105.236
+          "c": 105.237
         },
         {
           "t": 1796927400,
@@ -2586,7 +2593,7 @@
           "o": 105.229,
           "h": 105.246,
           "l": 105.12,
-          "c": 105.133
+          "c": 105.131
         },
         {
           "t": 1796936400,
@@ -2613,8 +2620,8 @@
           "t": 1796939100,
           "o": 105.117,
           "h": 105.147,
-          "l": 105.094,
-          "c": 105.097
+          "l": 105.104,
+          "c": 105.116
         },
         {
           "t": 1796940000,
@@ -2706,6 +2713,13 @@
           "h": 105.013,
           "l": 104.858,
           "c": 104.921
+        },
+        {
+          "t": 1796952600,
+          "o": 104.923,
+          "h": 105.027,
+          "l": 104.92,
+          "c": 104.983
         }
       ],
       "id": "AUDJPY_202612101715",
