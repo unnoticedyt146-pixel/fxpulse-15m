@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-11 22:30 UTC",
+  "updated_at": "2026-12-11 22:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.061,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-11 22:31 UTC",
+    "updated_at": "2026-12-11 22:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 643986.54,
-        "sell_usd": 266093.82,
-        "buy_pct": 70.8,
+        "buy_usd": 2988182.72,
+        "sell_usd": 512604.37,
+        "buy_pct": 85.4,
         "trades": 1000,
-        "window_minutes_covered": 14.1
+        "window_minutes_covered": 13.6
       },
       "ETH/USD": {
-        "buy_usd": 656819.26,
-        "sell_usd": 71599.4,
-        "buy_pct": 90.2,
-        "trades": 299,
-        "window_minutes_covered": 14.8
+        "buy_usd": 113429.94,
+        "sell_usd": 31041.16,
+        "buy_pct": 78.5,
+        "trades": 235,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 233658.92,
-        "sell_usd": 23379.28,
-        "buy_pct": 90.9,
-        "trades": 490,
+        "buy_usd": 57540.9,
+        "sell_usd": 10750.32,
+        "buy_pct": 84.3,
+        "trades": 338,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 37153.26,
-        "sell_usd": 126467.15,
-        "buy_pct": 22.7,
-        "trades": 240,
-        "window_minutes_covered": 14.9
+        "buy_usd": 117018.3,
+        "sell_usd": 27044.82,
+        "buy_pct": 81.2,
+        "trades": 218,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 2366.23,
-        "sell_usd": 688.07,
-        "buy_pct": 77.5,
+        "buy_usd": 4437.84,
+        "sell_usd": 1179.84,
+        "buy_pct": 79.0,
         "trades": 33,
-        "window_minutes_covered": 14.8
+        "window_minutes_covered": 14.7
       }
     }
   },
@@ -221,7 +221,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 9.5, ATR 0.49x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 9.1, ATR 0.47x) \u2014 awaiting clear regime"
     },
     {
       "pair": "USD/CAD",
@@ -266,7 +266,7 @@
       "regime": "Low Volatility",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 8.3, ATR 0.52x) \u2014 awaiting clear regime"
+      "wait_reason": "Low Volatility (ADX 7.9, ATR 0.5x) \u2014 awaiting clear regime"
     },
     {
       "pair": "EUR/GBP",
