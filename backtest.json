@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-12 00:36 UTC",
+  "generated_at": "2026-12-12 00:53 UTC",
   "methodology": "V1.9-Phase9/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -17,18 +17,18 @@
       "window": "WF-OOS Fold 2",
       "trades": 19,
       "timeouts": 1,
-      "win_rate": 52.6,
-      "profit_factor": 2.33,
-      "expectancy": 0.63,
+      "win_rate": 47.4,
+      "profit_factor": 1.9,
+      "expectancy": 0.47,
       "max_drawdown_r": 3.0
     },
     {
       "window": "WF-OOS Fold 3",
       "trades": 20,
       "timeouts": 0,
-      "win_rate": 45.0,
-      "profit_factor": 1.64,
-      "expectancy": 0.35,
+      "win_rate": 50.0,
+      "profit_factor": 2.0,
+      "expectancy": 0.5,
       "max_drawdown_r": 4.0
     }
   ],
@@ -44,11 +44,11 @@
         "max_drawdown_r": 5.0
       },
       "out_of_sample": {
-        "trades": 16,
+        "trades": 15,
         "timeouts": 0,
-        "win_rate": 50.0,
-        "profit_factor": 2.0,
-        "expectancy": 0.5,
+        "win_rate": 46.7,
+        "profit_factor": 1.75,
+        "expectancy": 0.4,
         "max_drawdown_r": 3.0
       }
     },
@@ -185,11 +185,11 @@
     {
       "pair": "GBP/JPY",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 3,
+      "oos_setups": 2,
       "oos_timeouts": 0,
-      "oos_win_rate": 33.3,
-      "oos_profit_factor": 1.0,
-      "oos_expectancy_r": 0.0,
+      "oos_win_rate": 0.0,
+      "oos_profit_factor": 0.0,
+      "oos_expectancy_r": -1.0,
       "oos_max_dd_r": 2.0
     },
     {
