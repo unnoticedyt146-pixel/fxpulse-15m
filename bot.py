@@ -36,6 +36,10 @@ SIGNAL_EXPIRY_HOURS = UNFILLED_EXPIRY_HOURS
 MAX_OPEN_POSITIONS = 4
 MAX_CURRENCY_EXPOSURE = 2
 MAX_NEW_SIGNALS_PER_RUN = 2
+# Phase 11 playlist daily cap (least-bad variant): max 3 new signals
+# per UTC day, stop after 2 SL exits same UTC day.
+MAX_NEW_SIGNALS_PER_DAY = 3
+MAX_SL_PER_DAY = 2
 
 # Phase 8: high-impact news pause. ForexFactory weekly calendar via the
 # public faireconomy mirror. nextweek may 404 — each URL is fail-safe.
@@ -565,7 +569,7 @@ def generate_signal_video(sig: dict, output_mp4: str = "signal_video.mp4") -> st
             rows = [
                 ("ENTRY (SPREAD-ADJUSTED)", f"{sig['entry']}", (56, 189, 248)),
                 (f"STOP LOSS (-{sig['pips_sl']})", f"{sig['sl']}", (248, 113, 113)),
-                (f"TAKE PROFIT 1 (+{sig['pips_tp1']} • 1:1.5 R:R)", f"{sig['tp1']}", (52, 211, 153)),
+                (f"TAKE PROFIT 1 (+{sig['pips_tp1']} • 1:2 R:R)", f"{sig['tp1']}", (52, 211, 153)),
                 ("TAKE PROFIT 2 (LIQUIDITY)", f"{sig['tp2']}", (52, 211, 153)),
             ]
             y_pos = 760
@@ -620,7 +624,7 @@ def send_telegram_signal(sig: dict):
         f"🕯️ <b>Closed Signal Candle:</b> <code>{sig['signal_candle_time']}</code>\n\n"
         f"🎯 <b>Entry (Spread-Adj):</b> <code>{sig['entry']}</code> (Ext: {sig['entry_extension_atr']}x ATR)\n"
         f"🛑 <b>Stop Loss:</b> <code>{sig['sl']}</code> (-{sig['pips_sl']})\n"
-        f"✅ <b>Take Profit 1 (1:1.5 R:R):</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']})\n"
+        f"✅ <b>Take Profit 1 (1:2 R:R):</b> <code>{sig['tp1']}</code> (+{sig['pips_tp1']})\n"
         f"🚀 <b>Take Profit 2:</b> <code>{sig['tp2']}</code>\n\n"
         f"📊 <b>Score:</b> {sig['score']}/100 | <b>AI Audit:</b> {sig.get('ai_verdict', 'Approved')}\n"
         f"✔️ <b>Confirmations:</b> {', '.join(sig['confirmations'][:3])}\n"
@@ -1051,6 +1055,15 @@ def main():
     print(f"News calendar: {len(news_events)} events loaded, "
           f"{len(upcoming_news_events(news_events, now_utc))} high-impact in next 24h")
 
+    _today = now_utc.strftime("%Y-%m-%d")
+    signals_today = sum(1 for s in signals
+                        if str(s.get("created_at", "")).startswith(_today))
+    sl_today = sum(1 for s in signals
+                   if s.get("status") == "SL_HIT"
+                   and str(s.get("exit_time", "")).startswith(_today))
+    print(f"Playlist daily cap: {signals_today}/{MAX_NEW_SIGNALS_PER_DAY} "
+          f"signals today, {sl_today}/{MAX_SL_PER_DAY} SL today")
+
     for pair, cfg in PAIRS.items():
         if pair in active_pairs:
             market_scan.append({
@@ -1099,6 +1112,18 @@ def main():
         )
 
         if result["decision"] in ("BUY", "SELL"):
+            if signals_today >= MAX_NEW_SIGNALS_PER_DAY or sl_today >= MAX_SL_PER_DAY:
+                market_scan.append({
+                    "pair": pair,
+                    "category": cfg["cat"],
+                    "decision": "WAIT",
+                    "regime": result["regime"],
+                    "strategy": result["strategy"],
+                    "score": result["score"],
+                    "wait_reason": "Playlist daily cap reached (max 3/day, stop after 2 SL) — no new signals today",
+                })
+                continue
+
             if new_signals >= MAX_NEW_SIGNALS_PER_RUN:
                 market_scan.append({
                     "pair": pair,
@@ -1159,6 +1184,7 @@ def main():
             active_signals.append(clean_sig)
             send_telegram_signal(result)
             new_signals += 1
+            signals_today += 1
 
             market_scan.append({
                 "pair": pair,

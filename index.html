@@ -443,7 +443,7 @@
       <div class="stat-box"><small>Closed Live Win Rate</small><strong id="winRateStat" style="color:var(--buy)">0%</strong></div>
       <div class="stat-box"><small>Profit Factor / Expectancy</small><strong id="pfStat">0.00 / 0.0R</strong></div>
       <div class="stat-box"><small>Max DD / Streak (W/L)</small><strong id="ddStat">0.0R • 0/0</strong></div>
-      <div class="stat-box"><small>Risk Standard</small><strong>0.5% Risk • 1:1.5 R:R</strong></div>
+      <div class="stat-box"><small>Risk Standard</small><strong>0.5% Risk • 1:2 R:R</strong></div>
     </div>
 
 
@@ -548,7 +548,7 @@
 
     <div class="section-head" id="signalsSection">
       <h2>Live <span>Signals</span></h2>
-      <p>Tap any price level to copy it • TP1 sits at 1:1.5 R:R with a small, zone-based stop loss</p>
+      <p>Tap any price level to copy it • TP1 sits at 1:2 R:R with a small, zone-based stop loss</p>
     </div>
     <div class="grid" id="signalGrid"></div>
 
@@ -1020,7 +1020,7 @@
 
       candleSeries.createPriceLine({ price: Number(s.entry), color: "#38bdf8", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "ENTRY" });
       candleSeries.createPriceLine({ price: Number(s.sl), color: "#ef4444", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "STOP LOSS" });
-      candleSeries.createPriceLine({ price: Number(s.tp1), color: "#10b981", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1:1.5)" });
+      candleSeries.createPriceLine({ price: Number(s.tp1), color: "#10b981", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1:2)" });
       candleSeries.createPriceLine({ price: Number(s.tp2), color: "#34d399", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "TP2" });
 
       chart.timeScale().fitContent();
@@ -1273,7 +1273,7 @@
         const grid = document.getElementById('signalGrid');
         if (!list.length) {
           grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
-            WAIT / NO TRADE across all 20 pairs — awaiting score ≥ 70/100 setup with minimum 1:1.5 R:R.
+            WAIT / NO TRADE across all 20 pairs — awaiting playlist zone setup with minimum 1:2 R:R.
           </div>`;
         } else {
           grid.innerHTML = list.slice(0, 18).map((s, idx) => {
@@ -1335,7 +1335,7 @@
                 <div class="levels">
                   <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY ZONE</span><b>${s.entry}</b></div>
                   <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${fmtDist(s.pips_sl)})</span><b>${s.sl}</b></div>
-                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${fmtDist(s.pips_tp1)} • 1:1.5)</span><b>${s.tp1}</b></div>
+                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${fmtDist(s.pips_tp1)} • 1:2)</span><b>${s.tp1}</b></div>
                   <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
                 </div>
                 ${sizeLineHtml}

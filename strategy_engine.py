@@ -2,67 +2,32 @@ import math
 import pandas as pd
 
 # ==========================================
-# FXPULSE 15M V1.2 ADAPTIVE ENGINE CONFIG
+# FXPULSE 15M V2.0 PLAYLIST ENGINE
 # ==========================================
-ENGINE_VERSION = "V1.9-Phase9"  # V1.8-Phase7 + Phase 9 small-SL/big-TP: SL capped 2.0 ATR, TP1 1.5R (see phase9 EXPERIMENTS)
+# User-directed replacement (2026-12-12): Trading Chart playlist rules
+# only, old V1.9-Phase9 entry rules removed. Backtest (phase11/
+# EXPERIMENTS.md): base RR1:2 TP hit 26.7%/31.3%, expectancy
+# -0.198R/-0.061R OOS — WORSE than V1.9 cap2 (+0.389/+0.359R).
+# Deployed as user preference experiment, least-bad variant:
+# playlist base RR1:2 + daily cap (max 3 signals/day, stop after
+# 2 SL same UTC day; cap enforced in bot.py). OOS +0.167/+0.188R,
+# TP ~39% for that variant. Rollback: restore
+# phase11/backup/strategy_engine_V1.9-Phase9.py.
+ENGINE_VERSION = "V2.0-Playlist"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
-PHASE4_EXIT_OFF = True  # True: no EXIT_RECOMMENDED; TP/SL/48h time exit only
-PHASE4_STRUCTURE_TPSL = False  # structure TP/SL tested in Phase 4/5, not selected
-PHASE5_TP1_RR = 0.5  # Phase 5 close-TP (superseded by Phase 9 below; kept for reference)
-PHASE5_TP2_RR = 1.0  # Phase 5 close-TP (superseded by Phase 9 below)
-PHASE7_KEYLEVEL_BLOCK = True  # Phase 7 variant B: block if nearest opposing HTF level ahead < TP1 distance
-PHASE9_SL_CAP_ATR = 2.0  # Phase 9 variant A cap2: SL distance = min(live SL distance, 2.0 x ATR) — small SL
-PHASE9_TP1_RR = 1.5  # Phase 9: TP1 at 1.5R (big TP; backtest TP hit ~55%, exp +0.389/+0.359R OOS)
-PHASE9_TP2_RR = 3.0  # Phase 9: TP2 at 3.0R = 2x TP1 RR (only reached on same-bar jump past TP1)
+PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
-MAX_ENTRY_EXTENSION_ATR = 1.0     # Max distance from EMA20 / Active FVG / Retest Zone
-PULLBACK_WINDOW_CANDLES = 6       # Max closed 15M candles after BOS to wait for pullback
-MIN_BOS_DISPLACEMENT_ATR = 0.55   # Minimum body-close breakout beyond swing level
-MIN_RR_RATIO = 1.45               # Phase 9: TP1 is 1.5R by construction; gate only guards rounding/friction
-MIN_CONFLUENCE_SCORE = 75         # Valid setup threshold (75-84 Valid, 85-100 Strong)
-WEAK_SETUP_SCORE = 65             # 65-74 -> WAIT; <65 -> REJECT
+PLAYLIST_TP1_RR = 2.0   # playlist minimum RR 1:2
+PLAYLIST_TP2_RR = 3.0   # playlist target RR 1:3
+PLAYLIST_SL_MIN_ATR = 0.3
+PLAYLIST_SL_MAX_ATR = 2.5
+PLAYLIST_CONFIRM_WINDOW = 8      # 15m bars after zone touch
+PLAYLIST_ZONE_EXPIRY_DAYS = 21
+MIN_RR_RATIO = 1.95
 
-# V1.1 Lifecycle Constants
 UNFILLED_EXPIRY_HOURS = 4
-ACTIVE_HORIZON_HOURS = 48  # Phase 2 (V16): 48h horizon (was 24h)
+ACTIVE_HORIZON_HOURS = 48
 BAR_MINUTES_15M = 15
-
-# Regime-Adaptive Scoring Weights (Total = 100 per profile)
-ADAPTIVE_WEIGHTS = {
-    "TREND": {
-        "trend": 20,
-        "structure_bos": 15,
-        "liquidity": 10,
-        "fvg_pullback": 15,
-        "momentum_volume": 10,
-        "regime_vol": 10,
-        "sr_context": 10,
-        "session_context": 5,
-        "execution_quality": 5,
-    },
-    "REVERSAL": {
-        "trend": 5,
-        "structure_bos": 20,
-        "liquidity": 25,
-        "fvg_pullback": 15,
-        "momentum_volume": 10,
-        "regime_vol": 5,
-        "sr_context": 10,
-        "session_context": 5,
-        "execution_quality": 5,
-    },
-    "BREAKOUT": {
-        "trend": 10,
-        "structure_bos": 15,
-        "liquidity": 5,
-        "fvg_pullback": 10,
-        "momentum_volume": 20,
-        "regime_vol": 15,
-        "sr_context": 10,
-        "session_context": 5,
-        "execution_quality": 10,
-    },
-}
 
 PAIRS = {
     # Crypto (24/7)
@@ -232,169 +197,130 @@ def build_htf_liquidity_map(df_1h: pd.DataFrame, df_4h: pd.DataFrame) -> dict:
         "nearest_support": max(h1_low, h4_low),
     }
 
-
 # ==========================================
-# ACTIVE, UNMITIGATED FVG & BOS HELPERS
+# PLAYLIST ENGINE (Phase 11 definitions)
+# HTF swing trend (4H required, 1D must not oppose), 1H zones
+# (S/R + order block + FVG, fresh first-touch, 21d expiry),
+# pullback into zone + 15m candlestick confirmation within 8 bars,
+# SL beyond zone/touch extreme + 0.10 ATR, TP1 2R / TP2 3R.
+# Live adaptation: signal only when confirmation is on the last
+# closed 15m bar; entry = last close + execution friction.
 # ==========================================
-def find_active_fvg(df_15m: pd.DataFrame, direction: str, lookback: int = 12) -> dict | None:
-    n = len(df_15m)
-    if n < lookback + 4:
-        return None
-    curr_close = float(df_15m["Close"].iloc[-1])
-
-    for i in range(n - 2, n - lookback, -1):
-        c1 = df_15m.iloc[i - 2]
-        c3 = df_15m.iloc[i]
-
-        if direction == "BUY":
-            gap_low = float(c1["High"])
-            gap_high = float(c3["Low"])
-            if gap_high > gap_low:
-                subsequent = df_15m.iloc[i + 1:]
-                invalidated = any(float(r["Close"]) < gap_low for _, r in subsequent.iterrows())
-                if not invalidated and curr_close >= gap_low:
-                    return {"low": gap_low, "high": gap_high, "mid": (gap_low + gap_high) / 2.0}
-        else:
-            gap_high = float(c1["Low"])
-            gap_low = float(c3["High"])
-            if gap_high > gap_low:
-                subsequent = df_15m.iloc[i + 1:]
-                invalidated = any(float(r["Close"]) > gap_high for _, r in subsequent.iterrows())
-                if not invalidated and curr_close <= gap_high:
-                    return {"low": gap_low, "high": gap_high, "mid": (gap_low + gap_high) / 2.0}
-    return None
+def _pivots(df, k=2):
+    h, l, idx = df["High"].values, df["Low"].values, df.index
+    if len(df) < 2 * k + 1:
+        return []
+    step = idx[1] - idx[0]
+    out = []
+    for j in range(k, len(df) - k):
+        confirm_ts = idx[j + k] + step
+        if h[j] >= h[j - k:j].max() and h[j] >= h[j + 1:j + k + 1].max():
+            out.append(dict(kind="high", price=float(h[j]), j=j,
+                            confirm_ts=confirm_ts))
+        if l[j] <= l[j - k:j].min() and l[j] <= l[j + 1:j + k + 1].min():
+            out.append(dict(kind="low", price=float(l[j]), j=j,
+                            confirm_ts=confirm_ts))
+    out.sort(key=lambda p: p["confirm_ts"])
+    return out
 
 
-def detect_bos_with_pullback(df_15m: pd.DataFrame, direction: str, atr: float) -> dict | None:
-    n = len(df_15m)
-    if n < 30:
-        return None
-
-    for bars_ago in range(1, PULLBACK_WINDOW_CANDLES + 1):
-        bos_idx = n - 1 - bars_ago
-        if bos_idx < 18:
+def _swing_trend(df_htf, now_ts):
+    """Latest HH/HL (BUY) or LH/LL (SELL) swing trend confirmed by now."""
+    highs, lows, trend = [], [], None
+    for p in _pivots(df_htf, 2):
+        if p["confirm_ts"] > now_ts:
             break
-        bos_candle = df_15m.iloc[bos_idx]
-        bos_close = float(bos_candle["Close"])
-        bos_open = float(bos_candle["Open"])
+        (highs if p["kind"] == "high" else lows).append(p["price"])
+        if len(highs) >= 2 and len(lows) >= 2:
+            if highs[-1] > highs[-2] and lows[-1] > lows[-2]:
+                trend = "BUY"
+            elif highs[-1] < highs[-2] and lows[-1] < lows[-2]:
+                trend = "SELL"
+            else:
+                trend = None
+    return trend
 
-        if direction == "BUY":
-            prior_swing_hi = float(df_15m["High"].iloc[bos_idx - 15:bos_idx].max())
-            if bos_close > prior_swing_hi + (MIN_BOS_DISPLACEMENT_ATR * atr) and bos_close > bos_open:
-                post_low = float(df_15m["Low"].iloc[bos_idx:].min())
-                prior_swing_lo = float(df_15m["Low"].iloc[bos_idx - 12:bos_idx + 1].min())
-                if post_low > prior_swing_lo:
-                    return {
-                        "bos_level": prior_swing_hi,
-                        "bars_ago": bars_ago,
-                        "swing_low": prior_swing_lo,
-                    }
+
+def _build_zones(df1h):
+    o, h, l, c = (df1h[x].values for x in ("Open", "High", "Low", "Close"))
+    atr = df1h["ATR"].values
+    idx = df1h.index
+    zones = []
+    pv = _pivots(df1h, 2)
+    for p in pv:
+        j, a = p["j"], atr[p["j"]]
+        if not math.isfinite(a) or a <= 0:
+            continue
+        if p["kind"] == "low":
+            zones.append(dict(direction="BUY", kind="SR",
+                              lo=p["price"] - 0.15 * a, hi=p["price"] + 0.35 * a,
+                              avail_ts=p["confirm_ts"]))
         else:
-            prior_swing_lo = float(df_15m["Low"].iloc[bos_idx - 15:bos_idx].min())
-            if bos_close < prior_swing_lo - (MIN_BOS_DISPLACEMENT_ATR * atr) and bos_close < bos_open:
-                post_high = float(df_15m["High"].iloc[bos_idx:].max())
-                prior_swing_hi = float(df_15m["High"].iloc[bos_idx - 12:bos_idx + 1].max())
-                if post_high < prior_swing_hi:
-                    return {
-                        "bos_level": prior_swing_lo,
-                        "bars_ago": bars_ago,
-                        "swing_high": prior_swing_hi,
-                    }
-    return None
+            zones.append(dict(direction="SELL", kind="SR",
+                              lo=p["price"] - 0.35 * a, hi=p["price"] + 0.15 * a,
+                              avail_ts=p["confirm_ts"]))
+    latest = {"high": None, "low": None}
+    pv_by_confirm = sorted(pv, key=lambda p: p["confirm_ts"])
+    ptr = 0
+    for j in range(3, len(df1h)):
+        bar_close = idx[j] + pd.Timedelta(hours=1)
+        while ptr < len(pv_by_confirm) and pv_by_confirm[ptr]["confirm_ts"] <= idx[j]:
+            latest[pv_by_confirm[ptr]["kind"]] = pv_by_confirm[ptr]["price"]
+            ptr += 1
+        a = atr[j]
+        if not math.isfinite(a) or a <= 0:
+            continue
+        if l[j] > h[j - 2] and (l[j] - h[j - 2]) >= 0.10 * a:
+            zones.append(dict(direction="BUY", kind="FVG", lo=float(h[j - 2]),
+                              hi=float(l[j]), avail_ts=bar_close))
+        if h[j] < l[j - 2] and (l[j - 2] - h[j]) >= 0.10 * a:
+            zones.append(dict(direction="SELL", kind="FVG", lo=float(h[j]),
+                              hi=float(l[j - 2]), avail_ts=bar_close))
+        rng = h[j] - l[j]
+        if rng >= 1.0 * a:
+            body = c[j] - o[j]
+            if latest["high"] is not None and c[j] > latest["high"] \
+                    and body >= 0.55 * rng:
+                for b in range(j - 1, max(j - 4, -1), -1):
+                    if c[b] < o[b]:
+                        if h[b] - l[b] <= 1.2 * a:
+                            zones.append(dict(direction="BUY", kind="OB",
+                                              lo=float(l[b]), hi=float(h[b]),
+                                              avail_ts=bar_close))
+                        break
+            if latest["low"] is not None and c[j] < latest["low"] \
+                    and -body >= 0.55 * rng:
+                for b in range(j - 1, max(j - 4, -1), -1):
+                    if c[b] > o[b]:
+                        if h[b] - l[b] <= 1.2 * a:
+                            zones.append(dict(direction="SELL", kind="OB",
+                                              lo=float(l[b]), hi=float(h[b]),
+                                              avail_ts=bar_close))
+                        break
+    zones.sort(key=lambda z: z["avail_ts"])
+    return zones
 
 
-# ==========================================
-# MARKET REGIME CLASSIFIER (CLOSED CANDLES)
-# ==========================================
-def detect_market_regime(df_15m: pd.DataFrame) -> dict:
-    c = df_15m.iloc[-1]
-    adx = float(c["ADX"]) if not math.isnan(c["ADX"]) else 18.0
-    atr = float(c["ATR"])
-    atr_ma = float(c["ATR_MA50"]) if not math.isnan(c["ATR_MA50"]) and c["ATR_MA50"] > 0 else atr
-    atr_ratio = atr / atr_ma if atr_ma > 0 else 1.0
-
-    bb_w = float(c["BB_WIDTH"]) if not math.isnan(c["BB_WIDTH"]) else 0.01
-    bb_w_prev = float(df_15m["BB_WIDTH"].iloc[-11:-1].mean()) if len(df_15m) > 15 else bb_w
-
-    close = float(c["Close"])
-    ema20 = float(c["EMA20"])
-    ema50 = float(c["EMA50"])
-
-    box_high = float(df_15m["High"].iloc[-21:-1].max())
-    box_low = float(df_15m["Low"].iloc[-21:-1].min())
-
-    if atr_ratio > 2.2:
-        return {
-            "regime": "HIGH_VOLATILITY",
-            "label": "High Volatility",
-            "profile": "REVERSAL",
-            "adx": round(adx, 1),
-            "atr_ratio": round(atr_ratio, 2),
-            "strategy_route": "LIQUIDITY_REVERSAL",
-        }
-
-    if (close > box_high or close < box_low) and atr_ratio >= 1.15 and bb_w >= bb_w_prev * 1.08:
-        return {
-            "regime": "BREAKOUT",
-            "label": "Breakout Market",
-            "profile": "BREAKOUT",
-            "adx": round(adx, 1),
-            "atr_ratio": round(atr_ratio, 2),
-            "strategy_route": "RANGE_BREAKOUT",
-        }
-
-    if atr_ratio < 0.60 and adx < 18:
-        return {
-            "regime": "LOW_VOLATILITY",
-            "label": "Low Volatility",
-            "profile": "TREND",
-            "adx": round(adx, 1),
-            "atr_ratio": round(atr_ratio, 2),
-            "strategy_route": "WAIT",
-        }
-
-    ema_bull = close > ema20 > ema50
-    ema_bear = close < ema20 < ema50
-    if adx >= 22.0 and (ema_bull or ema_bear):
-        return {
-            "regime": "TRENDING",
-            "label": "Trending Market",
-            "profile": "TREND",
-            "adx": round(adx, 1),
-            "atr_ratio": round(atr_ratio, 2),
-            "strategy_route": "TREND_CONTINUATION",
-        }
-
-    if adx < 21.0 and 0.65 <= atr_ratio <= 1.45:
-        return {
-            "regime": "RANGING",
-            "label": "Ranging Market",
-            "profile": "REVERSAL",
-            "adx": round(adx, 1),
-            "atr_ratio": round(atr_ratio, 2),
-            "strategy_route": "LIQUIDITY_REVERSAL",
-        }
-
-    return {
-        "regime": "CHOPPY",
-        "label": "Unclear / Choppy",
-        "profile": "TREND",
-        "adx": round(adx, 1),
-        "atr_ratio": round(atr_ratio, 2),
-        "strategy_route": "WAIT",
-    }
+def _confirmation(o, h, l, c, po, pc, sign):
+    rng = h - l
+    if rng <= 0:
+        return False
+    body = (c - o) * sign
+    if body <= 0:
+        return False
+    engulf = (c - po) * sign > 0 and (c - pc) * sign > 0 \
+        and abs(c - o) >= abs(pc - po) * 0.8
+    if sign > 0:
+        wick = min(o, c) - l
+        pin = wick >= 0.45 * rng and c >= l + 0.5 * rng
+        strong = body >= 0.55 * rng and c >= l + 0.7 * rng
+    else:
+        wick = h - max(o, c)
+        pin = wick >= 0.45 * rng and c <= h - 0.5 * rng
+        strong = body >= 0.55 * rng and c <= h - 0.7 * rng
+    return bool(engulf or pin or strong)
 
 
-def _weighted_points(profile_key: str, factor: str, ratio: float) -> int:
-    weights = ADAPTIVE_WEIGHTS.get(profile_key, ADAPTIVE_WEIGHTS["TREND"])
-    max_pts = weights.get(factor, 0)
-    clamped = max(0.0, min(1.0, float(ratio)))
-    return int(round(max_pts * clamped))
-
-
-# ==========================================
-# V1.2 UNIFIED EVALUATION ENGINE
-# ==========================================
 def evaluate_market_snapshot(
     pair: str,
     cfg: dict,
@@ -410,20 +336,14 @@ def evaluate_market_snapshot(
     active_exposure_count: int = 0,
     max_correlated_trades: int = 2,
 ) -> dict:
-    """
-    FXPulse 15M V1.2 Adaptive Validation Engine:
-      - Layer 1: Mandatory Safety Gate
-      - Layer 2: Strategy-Specific Confirmation (A: Trend, B: Reversal, C: Breakout)
-      - Layer 3: Regime-Adaptive Evidence Scoring (0-100)
-    """
-    currency_strength = currency_strength or {}
+    """Playlist-rules engine. daily_trend (EMA50) intentionally unused:
+    trend is swing-structure based per playlist. News/exposure/spread
+    safety gates kept from live bot plumbing."""
     now_ts = pd.to_datetime(now_utc, utc=True, errors="coerce")
     if pd.isna(now_ts):
         now_ts = pd.Timestamp.now(tz="UTC")
     now_str = now_ts.strftime("%Y-%m-%d %H:%M UTC")
-    session_name, session_ok, session_note = get_forex_session_context(cfg["cat"], now_ts)
-
-    # --- LAYER 1: MANDATORY SAFETY GATE (DATA, SESSION, NEWS, EXPOSURE) ---
+    session_name, session_ok, _ = get_forex_session_context(cfg["cat"], now_ts)
     mandatory_checks = {
         "closed_candle": False,
         "session_liquidity": bool(session_ok),
@@ -433,693 +353,175 @@ def evaluate_market_snapshot(
         "risk_reward": False,
     }
 
+    def wait(regime, reason, score=0, strategy="Playlist Zone"):
+        return {"pair": pair, "decision": "WAIT",
+                "gate_status": "PLAYLIST_WAIT",
+                "mandatory_checks": mandatory_checks, "regime": regime,
+                "strategy": strategy, "score": score,
+                "wait_reason": reason, "data_source": data_source,
+                "updated_at": now_str}
+
     if high_impact_news_active:
-        return {
-            "pair": pair,
-            "decision": "REJECT",
-            "gate_status": "BLOCKED_BY_MANDATORY_SAFETY",
-            "mandatory_checks": mandatory_checks,
-            "regime": "NEWS_RISK",
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": "High-impact news safety filter active — new entry blocked",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
+        r = wait("NEWS_RISK", "High-impact news safety filter active — new entry blocked", strategy="None")
+        r["decision"] = "REJECT"; r["gate_status"] = "BLOCKED_BY_MANDATORY_SAFETY"
+        return r
     if not mandatory_checks["exposure_limit"]:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "gate_status": "EXPOSURE_CAP_REACHED",
-            "mandatory_checks": mandatory_checks,
-            "regime": "EXPOSURE_LIMIT",
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": f"Correlated exposure cap ({active_exposure_count}/{max_correlated_trades}) reached",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
+        return wait("EXPOSURE_LIMIT", "Correlated exposure cap reached", strategy="None")
     if not mandatory_checks["spread_limit"]:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "gate_status": "WIDE_SPREAD",
-            "mandatory_checks": mandatory_checks,
-            "regime": "SPREAD_FILTER",
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": f"Spread multiplier {spread_multiplier:.2f}x exceeds normal limit",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
+        return wait("SPREAD_FILTER", "Spread multiplier exceeds normal limit", strategy="None")
+    if not session_ok:
+        return wait("ROLLOVER_PAUSED", "Daily rollover — wide spreads, trading paused", strategy="None")
 
-    df_15m = get_closed_candles(df_15m_raw, now_ts, 15)
-    df_1h = get_closed_candles(df_1h_raw, now_ts, 60)
-
+    df_15m = compute_indicators(get_closed_candles(df_15m_raw, now_ts, 15))
+    df_1h = compute_indicators(get_closed_candles(df_1h_raw, now_ts, 60))
     if len(df_1h) < 80 or len(df_15m) < 80:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "gate_status": "INSUFFICIENT_DATA",
-            "mandatory_checks": mandatory_checks,
-            "regime": "DATA_UNAVAILABLE",
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": "Insufficient closed historical candles",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    df_4h_all = df_1h.resample("4h").agg({
-        "Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"
-    }).dropna()
-    df_4h = get_closed_candles(df_4h_all, now_ts, 240)
-
-    if len(df_4h) < 10:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "gate_status": "INSUFFICIENT_4H_DATA",
-            "mandatory_checks": mandatory_checks,
-            "regime": "DATA_UNAVAILABLE",
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": "Insufficient closed 4H candles for macro bias",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
+        return wait("DATA_UNAVAILABLE", "Insufficient closed historical candles", strategy="None")
     mandatory_checks["closed_candle"] = True
 
-    if not session_ok:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "gate_status": "ROLLOVER_PAUSED",
-            "mandatory_checks": mandatory_checks,
-            "regime": "ROLLOVER_SPREAD",
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": session_note,
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
+    agg = {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
+    df_4h = get_closed_candles(df_1h.resample("4h").agg(agg).dropna(), now_ts, 240)
+    df_1d = get_closed_candles(df_1h.resample("1D").agg(agg).dropna(), now_ts, 1440)
+    trend4 = _swing_trend(df_4h, now_ts)
+    trend1 = _swing_trend(df_1d, now_ts)
+    if trend4 is None:
+        return wait("NO_HTF_TREND", "No 4H swing trend (HH/HL or LH/LL) — playlist: no trend, no trade")
+    if trend1 is not None and trend1 != trend4:
+        return wait("HTF_CONFLICT", f"1D swing trend {trend1} opposes 4H {trend4} — no trade")
+    direction = trend4
+    sign = 1 if direction == "BUY" else -1
 
-    df_1h = compute_indicators(df_1h)
-    df_15m = compute_indicators(df_15m)
-    df_4h = compute_indicators(df_4h)
+    o, h, l, c = (df_15m[x].values for x in ("Open", "High", "Low", "Close"))
+    atr_arr = df_15m["ATR"].values
+    idx = df_15m.index
+    i = len(df_15m) - 1
+    atr = float(atr_arr[i])
+    if not math.isfinite(atr) or atr <= 0:
+        return wait("DATA_UNAVAILABLE", "ATR unavailable", strategy="None")
+    if not _confirmation(o[i], h[i], l[i], c[i], o[i - 1], c[i - 1], sign):
+        return wait(f"Playlist {direction} Trend",
+                    "No 15m candlestick confirmation on last closed candle")
 
-    regime_info = detect_market_regime(df_15m)
-    route = regime_info["strategy_route"]
-    profile_key = regime_info["profile"]
-
-    trigger_ts = df_15m.index[-1]
-    c_trig = df_15m.iloc[-1]
-    c_prev = df_15m.iloc[-2]
-
-    ref_close = float(c_trig["Close"])
-    atr = float(c_trig["ATR"])
-    if atr <= 0 or math.isnan(atr):
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": "None",
-            "score": 0,
-            "wait_reason": "Closed-candle ATR unavailable",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    decimals = get_decimals(ref_close)
-    friction = get_execution_friction(pair, cfg["cat"], ref_close, spread_multiplier=spread_multiplier)
-    htf_map = build_htf_liquidity_map(df_1h, df_4h)
-
-    bias_4h = "BUY" if float(df_4h["Close"].iloc[-1]) > float(df_4h["EMA20"].iloc[-1]) else "SELL"
-    bias_1h = "BUY" if float(df_1h["Close"].iloc[-1]) > float(df_1h["EMA50"].iloc[-1]) else "SELL"
-    bias_15m = "BUY" if ref_close > float(c_trig["EMA50"]) else "SELL"
-
-    if route == "WAIT":
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": "No Strategy (Regime Filter)",
-            "score": 35,
-            "wait_reason": f"{regime_info['label']} (ADX {regime_info['adx']}, ATR {regime_info['atr_ratio']}x) — awaiting clear regime",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    confirmations = []
-    conflicts = []
-    evidence_breakdown = {}
-
-    direction = None
-    strategy_name = ""
-    raw_sl = 0.0
-    raw_tp1 = 0.0
-    raw_tp2 = 0.0
-    invalidation_reason = ""
-    zone_anchor = float(c_trig["EMA20"])
-    zone_label = "EMA20"
-
-    rsi = float(c_trig["RSI"])
-    macd_hist = float(c_trig["MACD_HIST"])
-    macd_prev = float(c_prev["MACD_HIST"])
-    ema20 = float(c_trig["EMA20"])
-
-    # --- LAYER 2: STRATEGY-SPECIFIC CONFIRMATION ---
-    if route == "TREND_CONTINUATION":
-        strategy_name = "Strategy A: Trend Continuation"
-        cand_dir = "BUY" if (bias_1h == "BUY" and bias_15m == "BUY") else ("SELL" if (bias_1h == "SELL" and bias_15m == "SELL") else None)
-        if not cand_dir:
-            return {
-                "pair": pair,
-                "decision": "WAIT",
-                "mandatory_checks": mandatory_checks,
-                "regime": regime_info["label"],
-                "strategy": strategy_name,
-                "score": 44,
-                "wait_reason": "1H & 15M EMA alignment conflicted",
-                "data_source": data_source,
-                "updated_at": now_str,
-            }
-
-        bos_info = detect_bos_with_pullback(df_15m, cand_dir, atr)
-        if not bos_info:
-            return {
-                "pair": pair,
-                "decision": "WAIT",
-                "mandatory_checks": mandatory_checks,
-                "regime": regime_info["label"],
-                "strategy": strategy_name,
-                "score": 52,
-                "wait_reason": f"No valid body-close BOS within {PULLBACK_WINDOW_CANDLES}-bar pullback window",
-                "data_source": data_source,
-                "updated_at": now_str,
-            }
-
-        active_fvg = find_active_fvg(df_15m, cand_dir)
-        in_ema_zone = abs(ref_close - ema20) <= (MAX_ENTRY_EXTENSION_ATR * atr)
-        in_fvg_zone = False
-        if active_fvg:
-            in_fvg_zone = (active_fvg["low"] - 0.35 * atr) <= ref_close <= (active_fvg["high"] + 0.35 * atr)
-            zone_anchor = active_fvg["mid"]
-            zone_label = f"Active FVG ({round(active_fvg['low'], decimals)}-{round(active_fvg['high'], decimals)})"
-        else:
-            zone_anchor = ema20
-            zone_label = f"EMA20 ({round(ema20, decimals)})"
-
-        if not (in_ema_zone or in_fvg_zone):
-            ext_atr = round(abs(ref_close - zone_anchor) / atr, 2)
-            return {
-                "pair": pair,
-                "decision": "WAIT",
-                "mandatory_checks": mandatory_checks,
-                "regime": regime_info["label"],
-                "strategy": strategy_name,
-                "score": 58,
-                "wait_reason": f"Pullback extension {ext_atr}x ATR from {zone_label} (> {MAX_ENTRY_EXTENSION_ATR}x ATR)",
-                "data_source": data_source,
-                "updated_at": now_str,
-            }
-
-        direction = cand_dir
-        confirmations.append(f"Body-Close {direction} BOS ({bos_info['bars_ago']} bars ago) + Pullback")
-
-        trend_ratio = 1.0 if bias_4h == direction else 0.55
-        if bias_4h == direction:
-            confirmations.append("4H & 1H Trend Direction Aligned")
-        else:
-            conflicts.append("4H counter-trend vs 1H/15M continuation")
-
-        if direction == "BUY":
-            swing_lo = bos_info["swing_low"]
-            swept = swing_lo <= float(df_15m["Low"].iloc[-28:-14].min()) + 0.3 * atr
-            liq_ratio = 1.0 if swept else 0.0
-            if swept:
-                confirmations.append("Optional Liquidity Sweep Confirmed")
-            else:
-                confirmations.append("Liquidity Sweep not required in Trend Continuation")
-
-            fvg_ratio = 1.0 if in_fvg_zone else 0.85
-            confirmations.append(f"Pullback into {zone_label}")
-
-            mom_ok = (42 <= rsi <= 66) and (macd_hist >= macd_prev)
-            mom_ratio = 1.0 if mom_ok else 0.55
-            if not mom_ok:
-                conflicts.append("Momentum confirmation still mild")
-
-            raw_sl = min(swing_lo - 0.45 * atr, ref_close - 1.4 * atr)
-            risk = ref_close - raw_sl
-            raw_tp1 = ref_close + 2.0 * risk
-            raw_tp2 = max(htf_map["h1_high"], ref_close + 3.0 * risk)
-            invalidation_reason = f"15M candle close below HL ({round(raw_sl, decimals)})"
-            room_to_target = htf_map["nearest_resistance"] - ref_close
-            sr_ratio = 1.0 if room_to_target >= (1.5 * risk) else 0.55
-            if sr_ratio < 1.0:
-                conflicts.append("Nearby HTF resistance limits target space")
-        else:
-            swing_hi = bos_info["swing_high"]
-            swept = swing_hi >= float(df_15m["High"].iloc[-28:-14].max()) - 0.3 * atr
-            liq_ratio = 1.0 if swept else 0.0
-            if swept:
-                confirmations.append("Optional Buy-Side Sweep Confirmed")
-            else:
-                confirmations.append("Liquidity Sweep not required in Trend Continuation")
-
-            fvg_ratio = 1.0 if in_fvg_zone else 0.85
-            confirmations.append(f"Pullback into {zone_label}")
-
-            mom_ok = (34 <= rsi <= 58) and (macd_hist <= macd_prev)
-            mom_ratio = 1.0 if mom_ok else 0.55
-            if not mom_ok:
-                conflicts.append("Downward momentum confirmation mild")
-
-            raw_sl = max(swing_hi + 0.45 * atr, ref_close + 1.4 * atr)
-            risk = raw_sl - ref_close
-            raw_tp1 = ref_close - 2.0 * risk
-            raw_tp2 = min(htf_map["h1_low"], ref_close - 3.0 * risk)
-            invalidation_reason = f"15M candle close above LH ({round(raw_sl, decimals)})"
-            room_to_target = ref_close - htf_map["nearest_support"]
-            sr_ratio = 1.0 if room_to_target >= (1.5 * risk) else 0.55
-            if sr_ratio < 1.0:
-                conflicts.append("Nearby HTF support limits target space")
-
-        evidence_breakdown = {
-            "trend": {"status": "PASS" if trend_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("TREND", "trend", trend_ratio), "max": ADAPTIVE_WEIGHTS["TREND"]["trend"]},
-            "structure_bos": {"status": "PASS", "pts": _weighted_points("TREND", "structure_bos", 1.0), "max": ADAPTIVE_WEIGHTS["TREND"]["structure_bos"]},
-            "liquidity": {"status": "PASS" if liq_ratio > 0 else "NOT_REQUIRED", "pts": _weighted_points("TREND", "liquidity", liq_ratio), "max": ADAPTIVE_WEIGHTS["TREND"]["liquidity"]},
-            "fvg_pullback": {"status": "PASS", "pts": _weighted_points("TREND", "fvg_pullback", fvg_ratio), "max": ADAPTIVE_WEIGHTS["TREND"]["fvg_pullback"]},
-            "momentum_volume": {"status": "PASS" if mom_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("TREND", "momentum_volume", mom_ratio), "max": ADAPTIVE_WEIGHTS["TREND"]["momentum_volume"]},
-            "regime_vol": {"status": "PASS", "pts": _weighted_points("TREND", "regime_vol", 1.0), "max": ADAPTIVE_WEIGHTS["TREND"]["regime_vol"]},
-            "sr_context": {"status": "PASS" if sr_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("TREND", "sr_context", sr_ratio), "max": ADAPTIVE_WEIGHTS["TREND"]["sr_context"]},
-        }
-
-    elif route == "LIQUIDITY_REVERSAL":
-        strategy_name = "Strategy B: Liquidity Reversal"
-        prior_low = float(df_15m["Low"].iloc[-36:-6].min())
-        prior_high = float(df_15m["High"].iloc[-36:-6].max())
-        sweep_window = df_15m.iloc[-5:]
-        recent_low = float(sweep_window["Low"].min())
-        recent_high = float(sweep_window["High"].max())
-
-        bull_sweep = (recent_low < prior_low) and (ref_close > prior_low) and (ref_close > float(c_trig["Open"]))
-        bear_sweep = (recent_high > prior_high) and (ref_close < prior_high) and (ref_close < float(c_trig["Open"]))
-
-        if bull_sweep:
-            local_hi = float(df_15m["High"].iloc[-6:-1].max())
-            if ref_close <= local_hi:
-                return {
-                    "pair": pair,
-                    "decision": "WAIT",
-                    "mandatory_checks": mandatory_checks,
-                    "regime": regime_info["label"],
-                    "strategy": strategy_name,
-                    "score": 56,
-                    "wait_reason": f"Sell-side sweep (< {round(prior_low, decimals)}) closed back inside; awaiting CHoCH above {round(local_hi, decimals)}",
-                    "data_source": data_source,
-                    "updated_at": now_str,
-                }
-            direction = "BUY"
-            confirmations.append(f"Sell-Side Sweep (< {round(prior_low, decimals)}) + Reclaimed + CHoCH Body Close")
-            trend_ratio = 1.0 if bias_1h == "BUY" else 0.65
-            if bias_1h != "BUY":
-                confirmations.append("Reversal setup against prior 1H EMA50 slope (allowed)")
-
-            active_fvg = find_active_fvg(df_15m, "BUY")
-            zone_anchor = active_fvg["mid"] if active_fvg else ema20
-            fvg_ratio = 1.0 if active_fvg else 0.75
-            mom_ratio = 1.0 if (rsi <= 52 and macd_hist > macd_prev) else 0.6
-            # Phase 2 (V16): Strategy B only at the range edge.
-            if ref_close > prior_low + 1.0 * atr:
-                return {
-                    "pair": pair,
-                    "decision": "WAIT",
-                    "mandatory_checks": mandatory_checks,
-                    "regime": regime_info["label"],
-                    "strategy": strategy_name,
-                    "score": 58,
-                    "wait_reason": "Liquidity sweep reclaimed mid-range, not at range edge — no reversal",
-                    "data_source": data_source,
-                    "updated_at": now_str,
-                }
-            raw_sl = min(recent_low - 0.45 * atr, ref_close - 1.4 * atr)
-            risk = ref_close - raw_sl
-            raw_tp1 = ref_close + 2.0 * risk
-            raw_tp2 = max(prior_high, ref_close + 3.0 * risk)
-            invalidation_reason = f"Close below sweep wick low ({round(raw_sl, decimals)})"
-            sr_ratio = 1.0 if (prior_high - ref_close) >= (1.5 * risk) else 0.65
-
-        elif bear_sweep:
-            local_lo = float(df_15m["Low"].iloc[-6:-1].min())
-            if ref_close >= local_lo:
-                return {
-                    "pair": pair,
-                    "decision": "WAIT",
-                    "mandatory_checks": mandatory_checks,
-                    "regime": regime_info["label"],
-                    "strategy": strategy_name,
-                    "score": 56,
-                    "wait_reason": f"Buy-side sweep (> {round(prior_high, decimals)}) closed back inside; awaiting CHoCH below {round(local_lo, decimals)}",
-                    "data_source": data_source,
-                    "updated_at": now_str,
-                }
-            direction = "SELL"
-            confirmations.append(f"Buy-Side Sweep (> {round(prior_high, decimals)}) + Reclaimed + CHoCH Body Close")
-            trend_ratio = 1.0 if bias_1h == "SELL" else 0.65
-            if bias_1h != "SELL":
-                confirmations.append("Reversal setup against prior 1H EMA50 slope (allowed)")
-
-            active_fvg = find_active_fvg(df_15m, "SELL")
-            zone_anchor = active_fvg["mid"] if active_fvg else ema20
-            fvg_ratio = 1.0 if active_fvg else 0.75
-            mom_ratio = 1.0 if (rsi >= 48 and macd_hist < macd_prev) else 0.6
-            # Phase 2 (V16): Strategy B only at the range edge.
-            if ref_close < prior_high - 1.0 * atr:
-                return {
-                    "pair": pair,
-                    "decision": "WAIT",
-                    "mandatory_checks": mandatory_checks,
-                    "regime": regime_info["label"],
-                    "strategy": strategy_name,
-                    "score": 58,
-                    "wait_reason": "Liquidity sweep reclaimed mid-range, not at range edge — no reversal",
-                    "data_source": data_source,
-                    "updated_at": now_str,
-                }
-            raw_sl = max(recent_high + 0.45 * atr, ref_close + 1.4 * atr)
-            risk = raw_sl - ref_close
-            raw_tp1 = ref_close - 2.0 * risk
-            raw_tp2 = min(prior_low, ref_close - 3.0 * risk)
-            invalidation_reason = f"Close above sweep wick high ({round(raw_sl, decimals)})"
-            sr_ratio = 1.0 if (ref_close - prior_low) >= (1.5 * risk) else 0.65
-
-        if direction:
-            evidence_breakdown = {
-                "trend": {"status": "PASS" if trend_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("REVERSAL", "trend", trend_ratio), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["trend"]},
-                "structure_bos": {"status": "PASS", "pts": _weighted_points("REVERSAL", "structure_bos", 1.0), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["structure_bos"]},
-                "liquidity": {"status": "PASS", "pts": _weighted_points("REVERSAL", "liquidity", 1.0), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["liquidity"]},
-                "fvg_pullback": {"status": "PASS" if fvg_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("REVERSAL", "fvg_pullback", fvg_ratio), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["fvg_pullback"]},
-                "momentum_volume": {"status": "PASS" if mom_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("REVERSAL", "momentum_volume", mom_ratio), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["momentum_volume"]},
-                "regime_vol": {"status": "PASS", "pts": _weighted_points("REVERSAL", "regime_vol", 1.0), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["regime_vol"]},
-                "sr_context": {"status": "PASS" if sr_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("REVERSAL", "sr_context", sr_ratio), "max": ADAPTIVE_WEIGHTS["REVERSAL"]["sr_context"]},
-            }
-
-    elif route == "RANGE_BREAKOUT":
-        strategy_name = "Strategy C: Range Breakout"
-        for bars_ago in range(1, 5):
-            b_idx = len(df_15m) - 1 - bars_ago
-            if b_idx < 25:
+    # Find fresh zone touched within confirm window, approached from
+    # outside, not invalidated, no earlier touch in available window.
+    best = None
+    for z in _build_zones(df_1h):
+        if z["direction"] != direction:
+            continue
+        if now_ts - z["avail_ts"] > pd.Timedelta(days=PLAYLIST_ZONE_EXPIRY_DAYS):
+            continue
+        touch_i = None
+        for t in range(max(1, i - PLAYLIST_CONFIRM_WINDOW), i + 1):
+            approached = (c[t - 1] > z["hi"]) if sign > 0 else (c[t - 1] < z["lo"])
+            touched = (l[t] <= z["hi"] and h[t] >= z["lo"])
+            if approached and touched:
+                touch_i = t
                 break
-            box_high = float(df_15m["High"].iloc[b_idx - 20:b_idx].max())
-            box_low = float(df_15m["Low"].iloc[b_idx - 20:b_idx].min())
-            b_close = float(df_15m["Close"].iloc[b_idx])
-            b_open = float(df_15m["Open"].iloc[b_idx])
-            b_body = abs(b_close - b_open)
-            b_range = max(float(df_15m["High"].iloc[b_idx] - df_15m["Low"].iloc[b_idx]), 1e-9)
+        if touch_i is None:
+            continue
+        # fresh: no touch before touch_i in available 15m data
+        fresh = True
+        for t in range(1, touch_i):
+            if idx[t] + pd.Timedelta(minutes=15) <= z["avail_ts"]:
+                continue
+            if l[t] <= z["hi"] and h[t] >= z["lo"]:
+                fresh = False
+                break
+        if not fresh:
+            continue
+        # invalidation: strong close through far edge after touch
+        invalid = any((c[t] < z["lo"] - 0.20 * atr_arr[t]) if sign > 0
+                      else (c[t] > z["hi"] + 0.20 * atr_arr[t])
+                      for t in range(touch_i, i + 1)
+                      if math.isfinite(atr_arr[t]))
+        if invalid:
+            continue
+        extreme = float(l[touch_i:i + 1].min()) if sign > 0 \
+            else float(h[touch_i:i + 1].max())
+        sweep = any((l[t] < z["lo"] and c[t] > z["lo"]) if sign > 0
+                    else (h[t] > z["hi"] and c[t] < z["hi"])
+                    for t in range(touch_i, i + 1))
+        cand = dict(zone=z, touch_i=touch_i, extreme=extreme, sweep=sweep)
+        if best is None or touch_i > best["touch_i"]:
+            best = cand
+    if best is None:
+        return wait(f"Playlist {direction} Trend",
+                    "Confirmation present but no fresh 1H zone touch within 8 bars")
 
-            if b_close > box_high + (0.45 * atr) and (b_body / b_range) >= 0.55:
-                if ref_close > box_high and abs(ref_close - box_high) <= (MAX_ENTRY_EXTENSION_ATR * atr):
-                    direction = "BUY"
-                    zone_anchor = box_high
-                    confirmations.append(f"Range High ({round(box_high, decimals)}) Breakout & Retest Holding")
-                    trend_ratio = 1.0 if bias_1h == "BUY" else 0.55
-                    mom_ratio = 1.0 if rsi < 74 and macd_hist >= macd_prev else 0.6
-                    raw_sl = min(box_high - 0.65 * atr, ref_close - 1.4 * atr)
-                    risk = ref_close - raw_sl
-                    raw_tp1 = ref_close + 2.0 * risk
-                    raw_tp2 = ref_close + 3.0 * risk
-                    invalidation_reason = f"Failed breakout — close back below {round(box_high, decimals)}"
-                    sr_ratio = 1.0
-                    break
-
-            elif b_close < box_low - (0.45 * atr) and (b_body / b_range) >= 0.55:
-                if ref_close < box_low and abs(box_low - ref_close) <= (MAX_ENTRY_EXTENSION_ATR * atr):
-                    direction = "SELL"
-                    zone_anchor = box_low
-                    confirmations.append(f"Range Low ({round(box_low, decimals)}) Breakdown & Retest Holding")
-                    trend_ratio = 1.0 if bias_1h == "SELL" else 0.55
-                    mom_ratio = 1.0 if rsi > 26 and macd_hist <= macd_prev else 0.6
-                    raw_sl = max(box_low + 0.65 * atr, ref_close + 1.4 * atr)
-                    risk = raw_sl - ref_close
-                    raw_tp1 = ref_close - 2.0 * risk
-                    raw_tp2 = ref_close - 3.0 * risk
-                    invalidation_reason = f"Failed breakdown — close back above {round(box_low, decimals)}"
-                    sr_ratio = 1.0
-                    break
-
-        if direction:
-            evidence_breakdown = {
-                "trend": {"status": "PASS" if trend_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("BREAKOUT", "trend", trend_ratio), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["trend"]},
-                "structure_bos": {"status": "PASS", "pts": _weighted_points("BREAKOUT", "structure_bos", 1.0), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["structure_bos"]},
-                "liquidity": {"status": "NOT_REQUIRED", "pts": _weighted_points("BREAKOUT", "liquidity", 0.0), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["liquidity"]},
-                "fvg_pullback": {"status": "PASS", "pts": _weighted_points("BREAKOUT", "fvg_pullback", 0.9), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["fvg_pullback"]},
-                "momentum_volume": {"status": "PASS" if mom_ratio >= 0.9 else "PARTIAL", "pts": _weighted_points("BREAKOUT", "momentum_volume", mom_ratio), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["momentum_volume"]},
-                "regime_vol": {"status": "PASS", "pts": _weighted_points("BREAKOUT", "regime_vol", 1.0), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["regime_vol"]},
-                "sr_context": {"status": "PASS", "pts": _weighted_points("BREAKOUT", "sr_context", sr_ratio), "max": ADAPTIVE_WEIGHTS["BREAKOUT"]["sr_context"]},
-            }
-
-    if not direction:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": strategy_name or "Regime Scanner",
-            "score": 46,
-            "wait_reason": f"In {regime_info['label']}, awaiting strategy-specific confirmation within {MAX_ENTRY_EXTENSION_ATR}x ATR",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    # Phase 2 (V16): 1D TREND GATE. No counter-trend trades. The daily
-    # trend decides; 1H/4H are context only. daily_trend=None (not wired
-    # up, e.g. old bot.py) means "no gate" so the engine still runs.
-    if daily_trend in ("BUY", "SELL") and direction != daily_trend:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": strategy_name,
-            "score": 50,
-            "wait_reason": f"1D trend gate — daily trend is {daily_trend}, signal is {direction} (counter-trend blocked)",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    entry_ext_atr = round(abs(ref_close - zone_anchor) / atr, 2)
-    if entry_ext_atr > MAX_ENTRY_EXTENSION_ATR:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": strategy_name,
-            "score": 55,
-            "wait_reason": f"Entry extension {entry_ext_atr}x ATR exceeds {MAX_ENTRY_EXTENSION_ATR}x ATR limit",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    # Session & Execution Quality scores
-    sess_ratio = 1.0 if session_name in ("London / NY Overlap", "London Session", "New York Session", "24/7 Global Crypto") else 0.65
-    exec_ratio = 1.0 if spread_multiplier <= 1.25 else 0.7
-
-    if cfg["cat"] == "CRYPTO" and pair != "BTC/USD" and btc_bias != direction:
-        conflicts.append(f"Diverges from BTC Bias ({btc_bias})")
-    elif cfg["cat"] == "FOREX" and "/" in pair:
-        base_c, quote_c = pair.split("/")
-        b_str = currency_strength.get(base_c, 0.0)
-        q_str = currency_strength.get(quote_c, 0.0)
-        if (direction == "BUY" and b_str >= q_str) or (direction == "SELL" and b_str <= q_str):
-            confirmations.append(f"Relative Strength Supports {direction} ({base_c} vs {quote_c})")
-
-    evidence_breakdown["session_context"] = {
-        "status": "PASS" if sess_ratio >= 0.9 else "PARTIAL",
-        "pts": _weighted_points(profile_key, "session_context", sess_ratio),
-        "max": ADAPTIVE_WEIGHTS[profile_key]["session_context"],
-    }
-    evidence_breakdown["execution_quality"] = {
-        "status": "PASS" if exec_ratio >= 0.9 else "PARTIAL",
-        "pts": _weighted_points(profile_key, "execution_quality", exec_ratio),
-        "max": ADAPTIVE_WEIGHTS[profile_key]["execution_quality"],
-    }
-
-    total_score = min(100, sum(item["pts"] for item in evidence_breakdown.values()))
-
-    cost = friction["total_entry_cost"]
-    # Phase 9 variant A cap2 (user-directed small SL / big TP, backtested
-    # in phase9/EXPERIMENTS.md): SL distance = min(live SL distance,
-    # PHASE9_SL_CAP_ATR x ATR); TP1 1.5R, TP2 3.0R. Key-level block below
-    # generalises to the new TP1 distance, exactly as backtested.
-    if direction == "BUY":
-        exec_entry = round(ref_close + cost, decimals)
-        sl = round(raw_sl, decimals)
-        sl_dist = exec_entry - sl
-        if sl_dist > PHASE9_SL_CAP_ATR * atr:
-            sl_dist = PHASE9_SL_CAP_ATR * atr
-            sl = round(exec_entry - sl_dist, decimals)
-            sl_dist = exec_entry - sl
-        tp1 = round(exec_entry + PHASE9_TP1_RR * sl_dist, decimals)
-        tp2 = round(exec_entry + PHASE9_TP2_RR * sl_dist, decimals)
-    else:
-        exec_entry = round(ref_close - cost, decimals)
-        sl = round(raw_sl, decimals)
-        sl_dist = sl - exec_entry
-        if sl_dist > PHASE9_SL_CAP_ATR * atr:
-            sl_dist = PHASE9_SL_CAP_ATR * atr
-            sl = round(exec_entry + sl_dist, decimals)
-            sl_dist = sl - exec_entry
-        tp1 = round(exec_entry - PHASE9_TP1_RR * sl_dist, decimals)
-        tp2 = round(exec_entry - PHASE9_TP2_RR * sl_dist, decimals)
-
-    if sl_dist <= 0:
-        return {
-            "pair": pair,
-            "decision": "REJECT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": strategy_name,
-            "score": total_score,
-            "wait_reason": "Spread/slippage eroded stop buffer",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
-    rr_val = round(abs(tp1 - exec_entry) / sl_dist, 2)
-    if rr_val < MIN_RR_RATIO:
-        return {
-            "pair": pair,
-            "decision": "WAIT",
-            "mandatory_checks": mandatory_checks,
-            "regime": regime_info["label"],
-            "strategy": strategy_name,
-            "score": total_score,
-            "wait_reason": f"Net R:R after friction ({rr_val}:1) < {MIN_RR_RATIO}:1",
-            "data_source": data_source,
-            "updated_at": now_str,
-        }
-
+    z = best["zone"]
+    ref_close = float(c[i])
+    friction = get_execution_friction(pair, cfg["cat"], ref_close, spread_multiplier)
+    entry = ref_close + sign * friction["total_entry_cost"]
+    sl = best["extreme"] - sign * 0.10 * atr
+    sl_dist = abs(entry - sl)
+    if (entry - sl) * sign <= 0 or sl_dist < PLAYLIST_SL_MIN_ATR * atr:
+        return wait(f"Playlist {direction} Trend",
+                    f"SL too close ({sl_dist / atr:.2f} ATR < {PLAYLIST_SL_MIN_ATR}) — inside noise")
+    if sl_dist > PLAYLIST_SL_MAX_ATR * atr:
+        return wait(f"Playlist {direction} Trend",
+                    f"SL too far ({sl_dist / atr:.2f} ATR > {PLAYLIST_SL_MAX_ATR}) — playlist: small SL only")
+    tp1 = entry + sign * PLAYLIST_TP1_RR * sl_dist
+    tp2 = entry + sign * PLAYLIST_TP2_RR * sl_dist
     mandatory_checks["risk_reward"] = True
 
-    # Phase 7 variant B (key-level block): pro traders do not buy into
-    # nearby resistance / sell into nearby support. Block when the
-    # nearest opposing HTF level AHEAD of entry (H1 24-bar / H4 12-bar
-    # extremes from build_htf_liquidity_map) is closer than the TP1
-    # distance (0.5R) — price would reach the level before TP1. A level
-    # already behind entry is broken, not opposing, and does not block.
-    # Backtest: phase7/EXPERIMENTS.md (expectancy +0.110R/+0.102R vs
-    # baseline +0.109R/+0.096R, but ~half the trades and total R; the
-    # gain is within noise and NOT from the blocked subset, which was
-    # profitable in baseline — deploy only with eyes open).
-    if PHASE7_KEYLEVEL_BLOCK:
-        if direction == "BUY":
-            ahead = [lv - exec_entry for lv in (htf_map["h1_high"], htf_map["h4_high"])
-                     if lv > exec_entry]
-        else:
-            ahead = [exec_entry - lv for lv in (htf_map["h1_low"], htf_map["h4_low"])
-                     if lv < exec_entry]
-        if ahead and min(ahead) < PHASE9_TP1_RR * sl_dist:
-            return {
-                "pair": pair,
-                "decision": "WAIT",
-                "mandatory_checks": mandatory_checks,
-                "regime": regime_info["label"],
-                "strategy": strategy_name,
-                "score": total_score,
-                "wait_reason": (
-                    f"Key-level block — opposing HTF level "
-                    f"{round(min(ahead) / sl_dist, 2)}R ahead is closer "
-                    f"than TP1 ({PHASE9_TP1_RR:g}R)"),
-                "data_source": data_source,
-                "updated_at": now_str,
-            }
-
-    if total_score < WEAK_SETUP_SCORE:
-        decision_out = "REJECT"
-        wait_msg = f"Score {total_score}/100 below {WEAK_SETUP_SCORE}"
-    elif total_score < MIN_CONFLUENCE_SCORE:
-        decision_out = "WAIT"
-        wait_msg = f"Score {total_score}/100 in 65-74 zone — awaiting stronger confirmation"
-    else:
-        decision_out = direction
-        wait_msg = ""
-
-    setup_tier = "STRONG_SETUP" if total_score >= 85 else ("VALID_SETUP" if total_score >= 75 else "WEAK_SETUP")
-
-    recent_15_ohlc = [
-        {
-            "time": ts.strftime("%Y-%m-%d %H:%M"),
-            "o": round(float(r["Open"]), decimals),
-            "h": round(float(r["High"]), decimals),
-            "l": round(float(r["Low"]), decimals),
-            "c": round(float(r["Close"]), decimals),
-        }
-        for ts, r in df_15m.iloc[-15:].iterrows()
-    ]
-
-    candles_window = [
-        {
-            "t": int(ts.timestamp()),
-            "o": round(float(r["Open"]), decimals),
-            "h": round(float(r["High"]), decimals),
-            "l": round(float(r["Low"]), decimals),
-            "c": round(float(r["Close"]), decimals),
-        }
-        for ts, r in df_15m.iloc[-35:].iterrows()
-    ]
-
+    decimals = get_decimals(ref_close)
+    score = 74
+    confirmations = [f"4H swing trend {direction} (HH/HL)" if sign > 0
+                     else f"4H swing trend {direction} (LH/LL)",
+                     f"Fresh 1H {z['kind']} zone touch + 15m confirmation"]
+    if trend1 == direction:
+        score += 8
+        confirmations.append("1D swing trend agrees")
+    if best["sweep"]:
+        score += 8
+        confirmations.append("Liquidity sweep + reclaim at zone")
+    if z["kind"] in ("OB", "FVG"):
+        score += 5
+    score = min(score, 95)
+    strategy_name = f"Playlist {z['kind']} Zone"
+    regime = f"Playlist {direction} Trend"
+    trigger_ts = idx[i]
     return {
         "engine_version": ENGINE_VERSION,
-        "pair": pair,
-        "category": cfg["cat"],
-        "timeframe": "15M",
-        "type": direction,
-        "decision": decision_out,
-        "setup_tier": setup_tier,
-        "wait_reason": wait_msg,
-        "strategy": strategy_name,
-        "regime": regime_info["label"],
-        "score": total_score,
-        "confidence": total_score,
-        "evidence_breakdown": evidence_breakdown,
+        "pair": pair, "category": cfg["cat"], "timeframe": "15M",
+        "type": direction, "decision": direction,
+        "setup_tier": "STRONG_SETUP" if score >= 85 else "VALID_SETUP",
+        "wait_reason": "", "strategy": strategy_name, "regime": regime,
+        "score": score, "confidence": score,
+        "evidence_breakdown": {"htf_trend": trend4, "daily_trend": trend1,
+                               "zone_kind": z["kind"], "sweep": best["sweep"]},
         "mandatory_checks": mandatory_checks,
-        "htf_liquidity_map": htf_map,
+        "htf_liquidity_map": build_htf_liquidity_map(df_1h, df_4h),
         "ref_close": round(ref_close, decimals),
-        "entry": exec_entry,
-        "sl": sl,
-        "pips_sl": round(abs(exec_entry - sl), decimals),
-        "tp1": tp1,
-        "pips_tp1": round(abs(tp1 - exec_entry), decimals),
-        "tp2": tp2,
-        "rr_ratio": f"1:{PHASE9_TP1_RR:g}",
+        "entry": round(entry, decimals), "sl": round(sl, decimals),
+        "pips_sl": round(sl_dist, decimals),
+        "tp1": round(tp1, decimals),
+        "pips_tp1": round(abs(tp1 - entry), decimals),
+        "tp2": round(tp2, decimals),
+        "rr_ratio": f"1:{PLAYLIST_TP1_RR:g}",
         "atr_closed": round(atr, decimals),
-        "entry_extension_atr": entry_ext_atr,
+        "entry_extension_atr": round(abs(ref_close - (z["lo"] + z["hi"]) / 2) / atr, 2),
         "execution_cost_model": friction["label"],
-        "reason": f"[{regime_info['label']} • {strategy_name}] " + " + ".join(confirmations[:3]),
+        "reason": f"[{regime} • {strategy_name}] " + " + ".join(confirmations[:3]),
         "confirmations": confirmations,
-        "conflicts": conflicts if conflicts else ["No major conflicting factors"],
-        "invalidation_price": sl,
-        "invalidation_reason": invalidation_reason,
-        "data_source": data_source,
-        "session": session_name,
+        "conflicts": ["No major conflicting factors"],
+        "invalidation_price": round(sl, decimals),
+        "invalidation_reason": "Close beyond zone extreme invalidates playlist setup",
+        "data_source": data_source, "session": session_name,
         "signal_candle_time": trigger_ts.strftime("%Y-%m-%d %H:%M UTC"),
         "signal_candle_unix": int(trigger_ts.timestamp()),
         "signal_candle_ohlc": {
-            "open": round(float(c_trig["Open"]), decimals),
-            "high": round(float(c_trig["High"]), decimals),
-            "low": round(float(c_trig["Low"]), decimals),
-            "close": round(float(c_trig["Close"]), decimals),
-        },
-        "recent_15_candles": recent_15_ohlc,
-        "candles": candles_window,
+            "open": round(float(o[i]), decimals), "high": round(float(h[i]), decimals),
+            "low": round(float(l[i]), decimals), "close": round(float(c[i]), decimals)},
+        "recent_15_candles": [
+            {"time": ts.strftime("%Y-%m-%d %H:%M"),
+             "o": round(float(r["Open"]), decimals), "h": round(float(r["High"]), decimals),
+             "l": round(float(r["Low"]), decimals), "c": round(float(r["Close"]), decimals)}
+            for ts, r in df_15m.iloc[-15:].iterrows()],
+        "candles": [
+            {"t": int(ts.timestamp()),
+             "o": round(float(r["Open"]), decimals), "h": round(float(r["High"]), decimals),
+             "l": round(float(r["Low"]), decimals), "c": round(float(r["Close"]), decimals)}
+            for ts, r in df_15m.iloc[-35:].iterrows()],
         "sparkline": [float(x) for x in df_15m["Close"].iloc[-24:].tolist()],
     }
 
