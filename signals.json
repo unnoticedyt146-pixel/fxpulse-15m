@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 22:16 UTC",
+  "updated_at": "2026-12-12 22:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 22:16 UTC",
+    "updated_at": "2026-12-12 22:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1825590.23,
-        "sell_usd": 266964.96,
-        "buy_pct": 87.2,
+        "buy_usd": 825222.78,
+        "sell_usd": 160855.59,
+        "buy_pct": 83.7,
         "trades": 1000,
-        "window_minutes_covered": 12.5
+        "window_minutes_covered": 13.3
       },
       "ETH/USD": {
-        "buy_usd": 68552.77,
-        "sell_usd": 27890.39,
-        "buy_pct": 71.1,
-        "trades": 247,
+        "buy_usd": 55623.29,
+        "sell_usd": 83902.71,
+        "buy_pct": 39.9,
+        "trades": 284,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 59671.15,
-        "sell_usd": 9548.82,
-        "buy_pct": 86.2,
-        "trades": 214,
+        "buy_usd": 29578.81,
+        "sell_usd": 32472.57,
+        "buy_pct": 47.7,
+        "trades": 255,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 35043.62,
-        "sell_usd": 5621.95,
-        "buy_pct": 86.2,
-        "trades": 128,
-        "window_minutes_covered": 14.5
+        "buy_usd": 25240.43,
+        "sell_usd": 5042.24,
+        "buy_pct": 83.3,
+        "trades": 122,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 2469.13,
-        "sell_usd": 654.22,
-        "buy_pct": 79.1,
-        "trades": 20,
-        "window_minutes_covered": 13.0
+        "buy_usd": 190.31,
+        "sell_usd": 233.56,
+        "buy_pct": 44.9,
+        "trades": 7,
+        "window_minutes_covered": 14.4
       }
     }
   },
@@ -175,118 +175,118 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "SL too far (2.93 ATR > 2.5) \u2014 playlist: small SL only"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "1D swing trend SELL opposes 4H BUY \u2014 no trade"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "EUR/GBP",
@@ -301,10 +301,10 @@
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "ROLLOVER_PAUSED",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     }
   ],
   "signals": [
