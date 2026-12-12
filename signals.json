@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 01:01 UTC",
+  "updated_at": "2026-12-12 01:16 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 01:01 UTC",
+    "updated_at": "2026-12-12 01:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 261793.76,
-        "sell_usd": 486136.21,
-        "buy_pct": 35.0,
+        "buy_usd": 998293.63,
+        "sell_usd": 622895.46,
+        "buy_pct": 61.6,
         "trades": 1000,
-        "window_minutes_covered": 10.7
+        "window_minutes_covered": 11.0
       },
       "ETH/USD": {
-        "buy_usd": 45088.8,
-        "sell_usd": 166317.55,
-        "buy_pct": 21.3,
-        "trades": 204,
-        "window_minutes_covered": 14.8
+        "buy_usd": 114008.71,
+        "sell_usd": 41554.35,
+        "buy_pct": 73.3,
+        "trades": 252,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 98378.73,
-        "sell_usd": 16183.74,
-        "buy_pct": 85.9,
-        "trades": 270,
-        "window_minutes_covered": 14.8
+        "buy_usd": 263687.17,
+        "sell_usd": 155140.24,
+        "buy_pct": 63.0,
+        "trades": 395,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 10756.75,
-        "sell_usd": 47515.45,
-        "buy_pct": 18.5,
-        "trades": 146,
+        "buy_usd": 33778.82,
+        "sell_usd": 14382.6,
+        "buy_pct": 70.1,
+        "trades": 158,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 1857.77,
-        "sell_usd": 2784.29,
-        "buy_pct": 40.0,
-        "trades": 17,
-        "window_minutes_covered": 14.4
+        "buy_usd": 1560.91,
+        "sell_usd": 2602.82,
+        "buy_pct": 37.5,
+        "trades": 21,
+        "window_minutes_covered": 13.4
       }
     }
   },
