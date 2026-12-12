@@ -1,7 +1,7 @@
 {
-  "engine_version": "V1.9-Phase9",
+  "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 14:00 UTC",
+  "updated_at": "2026-12-12 14:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 14:01 UTC",
+    "updated_at": "2026-12-12 14:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1217021.95,
-        "sell_usd": 259321.58,
-        "buy_pct": 82.4,
+        "buy_usd": 930093.67,
+        "sell_usd": 950596.28,
+        "buy_pct": 49.5,
         "trades": 1000,
-        "window_minutes_covered": 13.1
+        "window_minutes_covered": 10.2
       },
       "ETH/USD": {
-        "buy_usd": 94785.52,
-        "sell_usd": 769366.03,
-        "buy_pct": 11.0,
-        "trades": 341,
+        "buy_usd": 135870.47,
+        "sell_usd": 156872.7,
+        "buy_pct": 46.4,
+        "trades": 347,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 77207.08,
-        "sell_usd": 40793.73,
-        "buy_pct": 65.4,
-        "trades": 293,
+        "buy_usd": 58277.09,
+        "sell_usd": 104007.52,
+        "buy_pct": 35.9,
+        "trades": 335,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 55638.08,
-        "sell_usd": 28434.9,
-        "buy_pct": 66.2,
-        "trades": 206,
+        "buy_usd": 39997.5,
+        "sell_usd": 6244.3,
+        "buy_pct": 86.5,
+        "trades": 191,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 275.58,
-        "sell_usd": 723.61,
-        "buy_pct": 27.6,
-        "trades": 20,
-        "window_minutes_covered": 14.7
+        "buy_usd": 231.75,
+        "sell_usd": 73.21,
+        "buy_pct": 76.0,
+        "trades": 13,
+        "window_minutes_covered": 14.9
       }
     }
   },
@@ -120,10 +120,10 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 1.16x ATR from EMA20 (47694.01) (> 1.0x ATR)"
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
     },
     {
       "pair": "ETH/USD",
@@ -138,145 +138,145 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 17.8, ATR 0.62x) \u2014 awaiting clear regime"
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.4, ATR 0.62x) \u2014 awaiting clear regime"
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 17.6, ATR 0.51x) \u2014 awaiting clear regime"
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 58,
-      "wait_reason": "Pullback extension 2.33x ATR from Active FVG (49158.43-49161.99) (> 1.0x ATR)"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "SL too far (2.93 ATR > 2.5) \u2014 playlist: small SL only"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.8, ATR 0.45x) \u2014 awaiting clear regime"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 23.5, ATR 0.48x) \u2014 awaiting clear regime"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.6, ATR 0.53x) \u2014 awaiting clear regime"
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 8.2, ATR 0.42x) \u2014 awaiting clear regime"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 20.2, ATR 0.62x) \u2014 awaiting clear regime"
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "1D swing trend SELL opposes 4H BUY \u2014 no trade"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 14.5, ATR 0.61x) \u2014 awaiting clear regime"
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 14.7, ATR 0.43x) \u2014 awaiting clear regime"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Trending Market",
-      "strategy": "Strategy A: Trend Continuation",
-      "score": 52,
-      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 7.1, ATR 0.42x) \u2014 awaiting clear regime"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "EUR/GBP",
@@ -291,10 +291,10 @@
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Low Volatility",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Low Volatility (ADX 11.2, ATR 0.56x) \u2014 awaiting clear regime"
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     }
   ],
   "signals": [
