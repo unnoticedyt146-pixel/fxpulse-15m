@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 19:00 UTC",
+  "updated_at": "2026-12-12 19:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 19:01 UTC",
+    "updated_at": "2026-12-12 19:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 212759.58,
-        "sell_usd": 340376.62,
-        "buy_pct": 38.5,
+        "buy_usd": 476051.53,
+        "sell_usd": 952783.75,
+        "buy_pct": 33.3,
         "trades": 1000,
-        "window_minutes_covered": 13.1
+        "window_minutes_covered": 11.5
       },
       "ETH/USD": {
-        "buy_usd": 46424.19,
-        "sell_usd": 43040.45,
-        "buy_pct": 51.9,
-        "trades": 252,
-        "window_minutes_covered": 14.6
-      },
-      "SOL/USD": {
-        "buy_usd": 36827.14,
-        "sell_usd": 18582.22,
-        "buy_pct": 66.5,
-        "trades": 288,
-        "window_minutes_covered": 14.8
-      },
-      "XRP/USD": {
-        "buy_usd": 43470.41,
-        "sell_usd": 54646.22,
-        "buy_pct": 44.3,
-        "trades": 166,
+        "buy_usd": 90652.77,
+        "sell_usd": 67385.69,
+        "buy_pct": 57.4,
+        "trades": 292,
         "window_minutes_covered": 15.0
       },
+      "SOL/USD": {
+        "buy_usd": 28926.17,
+        "sell_usd": 49081.12,
+        "buy_pct": 37.1,
+        "trades": 227,
+        "window_minutes_covered": 15.0
+      },
+      "XRP/USD": {
+        "buy_usd": 18891.91,
+        "sell_usd": 28086.77,
+        "buy_pct": 40.2,
+        "trades": 201,
+        "window_minutes_covered": 14.8
+      },
       "BNB/USD": {
-        "buy_usd": 828.72,
-        "sell_usd": 3014.77,
-        "buy_pct": 21.6,
-        "trades": 22,
-        "window_minutes_covered": 14.9
+        "buy_usd": 1043.34,
+        "sell_usd": 3102.0,
+        "buy_pct": 25.2,
+        "trades": 28,
+        "window_minutes_covered": 13.8
       }
     }
   },
