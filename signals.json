@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 02:00 UTC",
+  "updated_at": "2026-12-12 02:04 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 02:01 UTC",
+    "updated_at": "2026-12-12 02:04 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 990105.97,
-        "sell_usd": 490825.24,
-        "buy_pct": 66.9,
+        "buy_usd": 1809561.0,
+        "sell_usd": 397190.42,
+        "buy_pct": 82.0,
         "trades": 1000,
-        "window_minutes_covered": 10.2
+        "window_minutes_covered": 9.8
       },
       "ETH/USD": {
-        "buy_usd": 414213.6,
-        "sell_usd": 102591.21,
-        "buy_pct": 80.1,
-        "trades": 360,
+        "buy_usd": 432633.23,
+        "sell_usd": 88971.15,
+        "buy_pct": 82.9,
+        "trades": 386,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 38179.63,
-        "sell_usd": 337696.62,
-        "buy_pct": 10.2,
-        "trades": 335,
-        "window_minutes_covered": 14.8
+        "buy_usd": 38772.78,
+        "sell_usd": 71924.73,
+        "buy_pct": 35.0,
+        "trades": 281,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 33247.53,
-        "sell_usd": 7054.0,
-        "buy_pct": 82.5,
-        "trades": 138,
-        "window_minutes_covered": 14.7
+        "buy_usd": 25963.84,
+        "sell_usd": 35794.28,
+        "buy_pct": 42.0,
+        "trades": 144,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 820.01,
-        "sell_usd": 161.85,
-        "buy_pct": 83.5,
-        "trades": 6,
-        "window_minutes_covered": 14.1
+        "buy_usd": 1907.93,
+        "sell_usd": 2017.69,
+        "buy_pct": 48.6,
+        "trades": 9,
+        "window_minutes_covered": 10.4
       }
     }
   },
@@ -156,10 +156,10 @@
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 21.5, ATR 0.74x) \u2014 awaiting clear regime"
+      "regime": "Ranging Market",
+      "strategy": "Strategy B: Liquidity Reversal",
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 447.6) closed back inside; awaiting CHoCH below 446.49"
     },
     {
       "pair": "XAU/USD",
