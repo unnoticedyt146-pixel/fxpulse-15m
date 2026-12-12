@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 04:15 UTC",
+  "updated_at": "2026-12-12 04:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 04:16 UTC",
+    "updated_at": "2026-12-12 04:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2476759.39,
-        "sell_usd": 2047412.56,
-        "buy_pct": 54.7,
+        "buy_usd": 1902224.18,
+        "sell_usd": 2131853.45,
+        "buy_pct": 47.2,
         "trades": 1000,
-        "window_minutes_covered": 9.5
+        "window_minutes_covered": 12.3
       },
       "ETH/USD": {
-        "buy_usd": 234996.8,
-        "sell_usd": 69612.92,
-        "buy_pct": 77.1,
-        "trades": 255,
+        "buy_usd": 104372.65,
+        "sell_usd": 98109.17,
+        "buy_pct": 51.5,
+        "trades": 205,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 80978.6,
-        "sell_usd": 21987.12,
-        "buy_pct": 78.6,
-        "trades": 266,
-        "window_minutes_covered": 15.0
+        "buy_usd": 163966.76,
+        "sell_usd": 17680.08,
+        "buy_pct": 90.3,
+        "trades": 216,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 88752.45,
-        "sell_usd": 16121.94,
-        "buy_pct": 84.6,
-        "trades": 147,
-        "window_minutes_covered": 14.5
+        "buy_usd": 94485.26,
+        "sell_usd": 7257.24,
+        "buy_pct": 92.9,
+        "trades": 154,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 614.12,
-        "sell_usd": 799.78,
-        "buy_pct": 43.4,
-        "trades": 20,
-        "window_minutes_covered": 14.2
+        "buy_usd": 359.08,
+        "sell_usd": 1238.72,
+        "buy_pct": 22.5,
+        "trades": 10,
+        "window_minutes_covered": 12.0
       }
     }
   },
@@ -168,16 +168,16 @@
       "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 19.0, ATR 0.57x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 17.8, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Low Volatility",
+      "regime": "Unclear / Choppy",
       "strategy": "No Strategy (Regime Filter)",
       "score": 35,
-      "wait_reason": "Low Volatility (ADX 15.8, ATR 0.56x) \u2014 awaiting clear regime"
+      "wait_reason": "Unclear / Choppy (ADX 14.4, ATR 0.62x) \u2014 awaiting clear regime"
     },
     {
       "pair": "NAS100",
