@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 21:30 UTC",
+  "updated_at": "2026-12-12 21:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 21:31 UTC",
+    "updated_at": "2026-12-12 21:46 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1439899.3,
-        "sell_usd": 93826.97,
-        "buy_pct": 93.9,
+        "buy_usd": 826318.33,
+        "sell_usd": 635973.42,
+        "buy_pct": 56.5,
         "trades": 1000,
-        "window_minutes_covered": 12.9
+        "window_minutes_covered": 10.1
       },
       "ETH/USD": {
-        "buy_usd": 207676.35,
-        "sell_usd": 34516.84,
-        "buy_pct": 85.7,
-        "trades": 322,
-        "window_minutes_covered": 15.0
+        "buy_usd": 223542.93,
+        "sell_usd": 12020.75,
+        "buy_pct": 94.9,
+        "trades": 297,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 62717.0,
-        "sell_usd": 36567.13,
-        "buy_pct": 63.2,
-        "trades": 273,
-        "window_minutes_covered": 15.0
-      },
-      "XRP/USD": {
-        "buy_usd": 24161.46,
-        "sell_usd": 16351.89,
-        "buy_pct": 59.6,
-        "trades": 127,
+        "buy_usd": 74448.19,
+        "sell_usd": 12500.18,
+        "buy_pct": 85.6,
+        "trades": 269,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 86811.8,
+        "sell_usd": 7825.97,
+        "buy_pct": 91.7,
+        "trades": 157,
+        "window_minutes_covered": 14.7
+      },
       "BNB/USD": {
-        "buy_usd": 401.75,
-        "sell_usd": 268.64,
-        "buy_pct": 59.9,
-        "trades": 9,
-        "window_minutes_covered": 12.9
+        "buy_usd": 4179.47,
+        "sell_usd": 1237.55,
+        "buy_pct": 77.2,
+        "trades": 28,
+        "window_minutes_covered": 11.7
       }
     }
   },
