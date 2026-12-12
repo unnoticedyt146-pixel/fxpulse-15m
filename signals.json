@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 10:15 UTC",
+  "updated_at": "2026-12-12 10:30 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 10:15 UTC",
+    "updated_at": "2026-12-12 10:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 247378.04,
-        "sell_usd": 138414.06,
-        "buy_pct": 64.1,
-        "trades": 1000,
-        "window_minutes_covered": 14.0
+        "buy_usd": 194661.22,
+        "sell_usd": 664423.56,
+        "buy_pct": 22.7,
+        "trades": 951,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 45318.62,
-        "sell_usd": 22892.91,
-        "buy_pct": 66.4,
-        "trades": 209,
-        "window_minutes_covered": 15.0
+        "buy_usd": 27330.93,
+        "sell_usd": 34223.56,
+        "buy_pct": 44.4,
+        "trades": 201,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 166694.18,
-        "sell_usd": 15458.14,
-        "buy_pct": 91.5,
-        "trades": 231,
-        "window_minutes_covered": 14.9
-      },
-      "XRP/USD": {
-        "buy_usd": 16773.42,
-        "sell_usd": 7064.73,
-        "buy_pct": 70.4,
-        "trades": 84,
+        "buy_usd": 16371.74,
+        "sell_usd": 12677.91,
+        "buy_pct": 56.4,
+        "trades": 173,
         "window_minutes_covered": 15.0
       },
+      "XRP/USD": {
+        "buy_usd": 30240.57,
+        "sell_usd": 6704.09,
+        "buy_pct": 81.9,
+        "trades": 120,
+        "window_minutes_covered": 14.4
+      },
       "BNB/USD": {
-        "buy_usd": 330.33,
-        "sell_usd": 158.06,
-        "buy_pct": 67.6,
-        "trades": 15,
-        "window_minutes_covered": 14.9
+        "buy_usd": 677.17,
+        "sell_usd": 278.31,
+        "buy_pct": 70.9,
+        "trades": 14,
+        "window_minutes_covered": 14.3
       }
     }
   },
