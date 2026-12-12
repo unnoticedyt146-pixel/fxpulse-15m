@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 02:31 UTC",
+  "updated_at": "2026-12-12 02:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 02:31 UTC",
+    "updated_at": "2026-12-12 02:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 605201.88,
-        "sell_usd": 359913.21,
-        "buy_pct": 62.7,
+        "buy_usd": 434549.32,
+        "sell_usd": 1170465.65,
+        "buy_pct": 27.1,
         "trades": 1000,
-        "window_minutes_covered": 10.6
+        "window_minutes_covered": 12.5
       },
       "ETH/USD": {
-        "buy_usd": 17955.49,
-        "sell_usd": 43556.09,
-        "buy_pct": 29.2,
-        "trades": 215,
+        "buy_usd": 59055.61,
+        "sell_usd": 41788.08,
+        "buy_pct": 58.6,
+        "trades": 226,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 41474.8,
-        "sell_usd": 30947.87,
-        "buy_pct": 57.3,
-        "trades": 213,
+        "buy_usd": 96644.83,
+        "sell_usd": 77405.76,
+        "buy_pct": 55.5,
+        "trades": 234,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 13369.76,
-        "sell_usd": 15536.4,
-        "buy_pct": 46.3,
-        "trades": 126,
-        "window_minutes_covered": 15.0
+        "buy_usd": 41782.21,
+        "sell_usd": 9789.11,
+        "buy_pct": 81.0,
+        "trades": 128,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 2039.23,
-        "sell_usd": 211.37,
-        "buy_pct": 90.6,
-        "trades": 11,
-        "window_minutes_covered": 13.8
+        "buy_usd": 2861.2,
+        "sell_usd": 1053.95,
+        "buy_pct": 73.1,
+        "trades": 22,
+        "window_minutes_covered": 14.2
       }
     }
   },
@@ -158,8 +158,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 447.6) closed back inside; awaiting CHoCH below 446.49"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "XAU/USD",
