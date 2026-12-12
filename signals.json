@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 03:01 UTC",
+  "updated_at": "2026-12-12 03:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 03:01 UTC",
+    "updated_at": "2026-12-12 03:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 507606.68,
-        "sell_usd": 167322.06,
-        "buy_pct": 75.2,
-        "trades": 954,
-        "window_minutes_covered": 15.0
+        "buy_usd": 248058.28,
+        "sell_usd": 2347737.1,
+        "buy_pct": 9.6,
+        "trades": 1000,
+        "window_minutes_covered": 13.8
       },
       "ETH/USD": {
-        "buy_usd": 28607.46,
-        "sell_usd": 79531.09,
-        "buy_pct": 26.5,
-        "trades": 196,
-        "window_minutes_covered": 14.9
+        "buy_usd": 19782.42,
+        "sell_usd": 57644.14,
+        "buy_pct": 25.5,
+        "trades": 192,
+        "window_minutes_covered": 14.6
       },
       "SOL/USD": {
-        "buy_usd": 28585.08,
-        "sell_usd": 42229.23,
-        "buy_pct": 40.4,
-        "trades": 188,
-        "window_minutes_covered": 14.9
+        "buy_usd": 31112.46,
+        "sell_usd": 95428.89,
+        "buy_pct": 24.6,
+        "trades": 216,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 10980.9,
-        "sell_usd": 18801.68,
-        "buy_pct": 36.9,
-        "trades": 118,
-        "window_minutes_covered": 14.8
+        "buy_usd": 96093.12,
+        "sell_usd": 110659.35,
+        "buy_pct": 46.5,
+        "trades": 214,
+        "window_minutes_covered": 14.7
       },
       "BNB/USD": {
-        "buy_usd": 378.91,
-        "sell_usd": 0.0,
-        "buy_pct": 100.0,
-        "trades": 11,
-        "window_minutes_covered": 14.3
+        "buy_usd": 573.93,
+        "sell_usd": 2320.26,
+        "buy_pct": 19.8,
+        "trades": 27,
+        "window_minutes_covered": 14.9
       }
     }
   },
@@ -147,10 +147,10 @@
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
     },
     {
       "pair": "BNB/USD",
