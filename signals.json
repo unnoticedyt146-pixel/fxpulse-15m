@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 09:45 UTC",
+  "updated_at": "2026-12-12 10:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 09:45 UTC",
+    "updated_at": "2026-12-12 10:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 433798.52,
-        "sell_usd": 202219.47,
-        "buy_pct": 68.2,
-        "trades": 1000,
-        "window_minutes_covered": 13.6
+        "buy_usd": 246450.04,
+        "sell_usd": 148735.65,
+        "buy_pct": 62.4,
+        "trades": 979,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 183061.31,
-        "sell_usd": 53232.75,
-        "buy_pct": 77.5,
-        "trades": 324,
+        "buy_usd": 39600.62,
+        "sell_usd": 3795.09,
+        "buy_pct": 91.3,
+        "trades": 193,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 120059.21,
-        "sell_usd": 38669.23,
-        "buy_pct": 75.6,
-        "trades": 262,
-        "window_minutes_covered": 14.9
-      },
-      "XRP/USD": {
-        "buy_usd": 38759.4,
-        "sell_usd": 10579.09,
-        "buy_pct": 78.6,
-        "trades": 124,
+        "buy_usd": 27175.16,
+        "sell_usd": 28858.53,
+        "buy_pct": 48.5,
+        "trades": 183,
         "window_minutes_covered": 15.0
       },
+      "XRP/USD": {
+        "buy_usd": 12992.18,
+        "sell_usd": 4187.2,
+        "buy_pct": 75.6,
+        "trades": 96,
+        "window_minutes_covered": 14.7
+      },
       "BNB/USD": {
-        "buy_usd": 12330.35,
-        "sell_usd": 231.94,
-        "buy_pct": 98.2,
-        "trades": 49,
-        "window_minutes_covered": 12.7
+        "buy_usd": 4209.63,
+        "sell_usd": 52.88,
+        "buy_pct": 98.8,
+        "trades": 14,
+        "window_minutes_covered": 14.7
       }
     }
   },
@@ -138,19 +138,19 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 24.8, ATR 0.88x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Unclear / Choppy",
-      "strategy": "No Strategy (Regime Filter)",
-      "score": 35,
-      "wait_reason": "Unclear / Choppy (ADX 25.0, ATR 0.86x) \u2014 awaiting clear regime"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 44,
+      "wait_reason": "1H & 15M EMA alignment conflicted"
     },
     {
       "pair": "BNB/USD",
