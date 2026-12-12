@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 22:31 UTC",
+  "updated_at": "2026-12-12 22:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 22:31 UTC",
+    "updated_at": "2026-12-12 22:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 825222.78,
-        "sell_usd": 160855.59,
-        "buy_pct": 83.7,
-        "trades": 1000,
-        "window_minutes_covered": 13.3
+        "buy_usd": 347532.67,
+        "sell_usd": 620147.3,
+        "buy_pct": 35.9,
+        "trades": 821,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 55623.29,
-        "sell_usd": 83902.71,
-        "buy_pct": 39.9,
-        "trades": 284,
+        "buy_usd": 46585.66,
+        "sell_usd": 24502.99,
+        "buy_pct": 65.5,
+        "trades": 394,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 29578.81,
-        "sell_usd": 32472.57,
-        "buy_pct": 47.7,
-        "trades": 255,
+        "buy_usd": 22801.69,
+        "sell_usd": 26552.76,
+        "buy_pct": 46.2,
+        "trades": 244,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 25240.43,
-        "sell_usd": 5042.24,
-        "buy_pct": 83.3,
-        "trades": 122,
-        "window_minutes_covered": 14.8
+        "buy_usd": 24496.58,
+        "sell_usd": 11865.89,
+        "buy_pct": 67.4,
+        "trades": 138,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 190.31,
-        "sell_usd": 233.56,
-        "buy_pct": 44.9,
-        "trades": 7,
-        "window_minutes_covered": 14.4
+        "buy_usd": 1207.2,
+        "sell_usd": 312.96,
+        "buy_pct": 79.4,
+        "trades": 11,
+        "window_minutes_covered": 13.8
       }
     }
   },
