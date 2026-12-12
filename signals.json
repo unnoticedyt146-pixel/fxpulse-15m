@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 13:45 UTC",
+  "updated_at": "2026-12-12 14:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 13:46 UTC",
+    "updated_at": "2026-12-12 14:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2358651.26,
-        "sell_usd": 292927.24,
-        "buy_pct": 89.0,
+        "buy_usd": 1217021.95,
+        "sell_usd": 259321.58,
+        "buy_pct": 82.4,
         "trades": 1000,
-        "window_minutes_covered": 8.5
+        "window_minutes_covered": 13.1
       },
       "ETH/USD": {
-        "buy_usd": 77639.42,
-        "sell_usd": 329113.8,
-        "buy_pct": 19.1,
-        "trades": 333,
-        "window_minutes_covered": 14.9
-      },
-      "SOL/USD": {
-        "buy_usd": 35804.03,
-        "sell_usd": 65610.93,
-        "buy_pct": 35.3,
-        "trades": 316,
+        "buy_usd": 94785.52,
+        "sell_usd": 769366.03,
+        "buy_pct": 11.0,
+        "trades": 341,
         "window_minutes_covered": 15.0
       },
-      "XRP/USD": {
-        "buy_usd": 24258.78,
-        "sell_usd": 41014.04,
-        "buy_pct": 37.2,
-        "trades": 187,
+      "SOL/USD": {
+        "buy_usd": 77207.08,
+        "sell_usd": 40793.73,
+        "buy_pct": 65.4,
+        "trades": 293,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 55638.08,
+        "sell_usd": 28434.9,
+        "buy_pct": 66.2,
+        "trades": 206,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
-        "buy_usd": 8897.54,
-        "sell_usd": 70.1,
-        "buy_pct": 99.2,
-        "trades": 18,
-        "window_minutes_covered": 12.1
+        "buy_usd": 275.58,
+        "sell_usd": 723.61,
+        "buy_pct": 27.6,
+        "trades": 20,
+        "window_minutes_covered": 14.7
       }
     }
   },
@@ -123,7 +123,7 @@
       "regime": "Trending Market",
       "strategy": "Strategy A: Trend Continuation",
       "score": 58,
-      "wait_reason": "Pullback extension 1.43x ATR from EMA20 (47678.84) (> 1.0x ATR)"
+      "wait_reason": "Pullback extension 1.16x ATR from EMA20 (47694.01) (> 1.0x ATR)"
     },
     {
       "pair": "ETH/USD",
@@ -140,8 +140,8 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 58.11) closed back inside; awaiting CHoCH below 57.75"
+      "score": 46,
+      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
     },
     {
       "pair": "XRP/USD",
