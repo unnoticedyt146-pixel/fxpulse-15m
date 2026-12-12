@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 06:45 UTC",
+  "updated_at": "2026-12-12 07:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 06:45 UTC",
+    "updated_at": "2026-12-12 07:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 535113.3,
-        "sell_usd": 203492.21,
-        "buy_pct": 72.4,
+        "buy_usd": 373584.77,
+        "sell_usd": 328055.06,
+        "buy_pct": 53.2,
         "trades": 1000,
-        "window_minutes_covered": 14.4
+        "window_minutes_covered": 14.2
       },
       "ETH/USD": {
-        "buy_usd": 162239.51,
-        "sell_usd": 34520.39,
-        "buy_pct": 82.5,
-        "trades": 211,
-        "window_minutes_covered": 15.0
+        "buy_usd": 111585.02,
+        "sell_usd": 31833.74,
+        "buy_pct": 77.8,
+        "trades": 161,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 44178.82,
-        "sell_usd": 11085.47,
-        "buy_pct": 79.9,
-        "trades": 189,
-        "window_minutes_covered": 14.9
+        "buy_usd": 31259.41,
+        "sell_usd": 46903.75,
+        "buy_pct": 40.0,
+        "trades": 167,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 57717.21,
-        "sell_usd": 7200.67,
-        "buy_pct": 88.9,
-        "trades": 97,
-        "window_minutes_covered": 14.9
+        "buy_usd": 17891.03,
+        "sell_usd": 13368.7,
+        "buy_pct": 57.2,
+        "trades": 86,
+        "window_minutes_covered": 14.3
       },
       "BNB/USD": {
-        "buy_usd": 1212.72,
-        "sell_usd": 1351.66,
-        "buy_pct": 47.3,
-        "trades": 15,
-        "window_minutes_covered": 14.3
+        "buy_usd": 675.48,
+        "sell_usd": 1111.69,
+        "buy_pct": 37.8,
+        "trades": 6,
+        "window_minutes_covered": 13.8
       }
     }
   },
