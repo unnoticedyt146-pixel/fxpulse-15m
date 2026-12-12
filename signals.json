@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 07:15 UTC",
+  "updated_at": "2026-12-12 07:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 07:16 UTC",
+    "updated_at": "2026-12-12 07:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 441155.43,
-        "sell_usd": 260998.78,
-        "buy_pct": 62.8,
-        "trades": 984,
-        "window_minutes_covered": 15.0
+        "buy_usd": 206030.42,
+        "sell_usd": 823972.61,
+        "buy_pct": 20.0,
+        "trades": 1000,
+        "window_minutes_covered": 10.8
       },
       "ETH/USD": {
-        "buy_usd": 117201.32,
-        "sell_usd": 22837.69,
-        "buy_pct": 83.7,
-        "trades": 131,
-        "window_minutes_covered": 14.9
+        "buy_usd": 281035.93,
+        "sell_usd": 144630.09,
+        "buy_pct": 66.0,
+        "trades": 309,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 61167.6,
-        "sell_usd": 11479.39,
-        "buy_pct": 84.2,
-        "trades": 192,
-        "window_minutes_covered": 14.9
+        "buy_usd": 40059.63,
+        "sell_usd": 151297.17,
+        "buy_pct": 20.9,
+        "trades": 232,
+        "window_minutes_covered": 14.8
       },
       "XRP/USD": {
-        "buy_usd": 32995.58,
-        "sell_usd": 23442.23,
-        "buy_pct": 58.5,
-        "trades": 118,
+        "buy_usd": 18090.85,
+        "sell_usd": 60840.0,
+        "buy_pct": 22.9,
+        "trades": 148,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 2031.86,
-        "sell_usd": 4523.7,
-        "buy_pct": 31.0,
-        "trades": 25,
-        "window_minutes_covered": 14.1
+        "buy_usd": 1587.64,
+        "sell_usd": 3599.29,
+        "buy_pct": 30.6,
+        "trades": 22,
+        "window_minutes_covered": 12.4
       }
     }
   },
