@@ -1,7 +1,7 @@
 {
   "engine_version": "V1.9-Phase9",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-12 02:04 UTC",
+  "updated_at": "2026-12-12 02:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-12 02:04 UTC",
+    "updated_at": "2026-12-12 02:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1809561.0,
-        "sell_usd": 397190.42,
-        "buy_pct": 82.0,
+        "buy_usd": 120246.86,
+        "sell_usd": 764348.99,
+        "buy_pct": 13.6,
         "trades": 1000,
-        "window_minutes_covered": 9.8
+        "window_minutes_covered": 9.6
       },
       "ETH/USD": {
-        "buy_usd": 432633.23,
-        "sell_usd": 88971.15,
-        "buy_pct": 82.9,
-        "trades": 386,
+        "buy_usd": 57498.15,
+        "sell_usd": 282098.29,
+        "buy_pct": 16.9,
+        "trades": 327,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 38772.78,
-        "sell_usd": 71924.73,
-        "buy_pct": 35.0,
-        "trades": 281,
-        "window_minutes_covered": 15.0
+        "buy_usd": 43092.61,
+        "sell_usd": 146814.79,
+        "buy_pct": 22.7,
+        "trades": 345,
+        "window_minutes_covered": 14.8
       },
       "XRP/USD": {
-        "buy_usd": 25963.84,
-        "sell_usd": 35794.28,
-        "buy_pct": 42.0,
-        "trades": 144,
-        "window_minutes_covered": 15.0
+        "buy_usd": 47235.91,
+        "sell_usd": 264688.4,
+        "buy_pct": 15.1,
+        "trades": 251,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 1907.93,
-        "sell_usd": 2017.69,
-        "buy_pct": 48.6,
-        "trades": 9,
-        "window_minutes_covered": 10.4
+        "buy_usd": 1161.93,
+        "sell_usd": 3464.57,
+        "buy_pct": 25.1,
+        "trades": 23,
+        "window_minutes_covered": 14.2
       }
     }
   },
@@ -149,17 +149,17 @@
       "decision": "WAIT",
       "regime": "Ranging Market",
       "strategy": "Strategy B: Liquidity Reversal",
-      "score": 46,
-      "wait_reason": "In Ranging Market, awaiting strategy-specific confirmation within 1.0x ATR"
+      "score": 56,
+      "wait_reason": "Buy-side sweep (> 0.7792) closed back inside; awaiting CHoCH below 0.7731"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Ranging Market",
-      "strategy": "Strategy B: Liquidity Reversal",
-      "score": 56,
-      "wait_reason": "Buy-side sweep (> 447.6) closed back inside; awaiting CHoCH below 446.49"
+      "regime": "Trending Market",
+      "strategy": "Strategy A: Trend Continuation",
+      "score": 52,
+      "wait_reason": "No valid body-close BOS within 6-bar pullback window"
     },
     {
       "pair": "XAU/USD",
@@ -961,13 +961,6 @@
       },
       "candles": [
         {
-          "t": 1796976900,
-          "o": 57.04,
-          "h": 57.1,
-          "l": 56.66,
-          "c": 57.08
-        },
-        {
           "t": 1796977800,
           "o": 57.11,
           "h": 57.35,
@@ -1449,6 +1442,13 @@
           "h": 57.64,
           "l": 57.39,
           "c": 57.58
+        },
+        {
+          "t": 1797040800,
+          "o": 57.58,
+          "h": 57.79,
+          "l": 57.4,
+          "c": 57.47
         }
       ],
       "id": "SOLUSD_202612111550",
@@ -1459,7 +1459,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.206,
-      "mae_r": -1.001,
+      "mae_r": -1.041,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -2095,13 +2095,6 @@
       },
       "candles": [
         {
-          "t": 1796976000,
-          "o": 1432.56,
-          "h": 1436.04,
-          "l": 1430.32,
-          "c": 1435.42
-        },
-        {
           "t": 1796976900,
           "o": 1435.57,
           "h": 1442.19,
@@ -2583,6 +2576,13 @@
           "h": 1456.97,
           "l": 1453.9,
           "c": 1456.5
+        },
+        {
+          "t": 1797040800,
+          "o": 1456.5,
+          "h": 1460.12,
+          "l": 1455.0,
+          "c": 1455.96
         }
       ],
       "id": "ETHUSD_202612111531",
