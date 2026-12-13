@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 15:15 UTC",
+  "updated_at": "2026-12-13 15:30 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 15:16 UTC",
+    "updated_at": "2026-12-13 15:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 318689.27,
-        "sell_usd": 217692.14,
-        "buy_pct": 59.4,
+        "buy_usd": 313086.43,
+        "sell_usd": 1504729.39,
+        "buy_pct": 17.2,
         "trades": 1000,
-        "window_minutes_covered": 10.7
+        "window_minutes_covered": 10.5
       },
       "ETH/USD": {
-        "buy_usd": 274748.83,
-        "sell_usd": 188695.99,
-        "buy_pct": 59.3,
-        "trades": 453,
-        "window_minutes_covered": 14.9
-      },
-      "SOL/USD": {
-        "buy_usd": 28116.62,
-        "sell_usd": 49199.7,
-        "buy_pct": 36.4,
-        "trades": 307,
+        "buy_usd": 238183.48,
+        "sell_usd": 62795.14,
+        "buy_pct": 79.1,
+        "trades": 394,
         "window_minutes_covered": 15.0
       },
+      "SOL/USD": {
+        "buy_usd": 32736.51,
+        "sell_usd": 81698.2,
+        "buy_pct": 28.6,
+        "trades": 285,
+        "window_minutes_covered": 14.9
+      },
       "XRP/USD": {
-        "buy_usd": 12275.53,
-        "sell_usd": 18537.64,
-        "buy_pct": 39.8,
-        "trades": 134,
+        "buy_usd": 10451.32,
+        "sell_usd": 54484.35,
+        "buy_pct": 16.1,
+        "trades": 149,
         "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 21011.83,
-        "sell_usd": 2553.52,
-        "buy_pct": 89.2,
-        "trades": 36,
-        "window_minutes_covered": 13.9
+        "buy_usd": 10101.55,
+        "sell_usd": 4098.63,
+        "buy_pct": 71.1,
+        "trades": 18,
+        "window_minutes_covered": 14.1
       }
     }
   },
