@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 00:15 UTC",
-  "btc_bias": "SELL",
+  "updated_at": "2026-12-13 00:30 UTC",
+  "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
     "EUR": 0.054,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 00:16 UTC",
+    "updated_at": "2026-12-13 00:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 361875.18,
-        "sell_usd": 151651.23,
-        "buy_pct": 70.5,
-        "trades": 933,
-        "window_minutes_covered": 15.0
+        "buy_usd": 709680.22,
+        "sell_usd": 249227.71,
+        "buy_pct": 74.0,
+        "trades": 1000,
+        "window_minutes_covered": 14.9
       },
       "ETH/USD": {
-        "buy_usd": 45960.58,
-        "sell_usd": 26522.54,
-        "buy_pct": 63.4,
+        "buy_usd": 103746.31,
+        "sell_usd": 47758.08,
+        "buy_pct": 68.5,
         "trades": 200,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 223013.76,
-        "sell_usd": 13098.06,
-        "buy_pct": 94.5,
-        "trades": 299,
+        "buy_usd": 47266.1,
+        "sell_usd": 18619.18,
+        "buy_pct": 71.7,
+        "trades": 235,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 39452.97,
-        "sell_usd": 8667.08,
-        "buy_pct": 82.0,
+        "buy_usd": 60165.93,
+        "sell_usd": 26280.67,
+        "buy_pct": 69.6,
         "trades": 144,
-        "window_minutes_covered": 14.7
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 2108.05,
-        "sell_usd": 1978.7,
-        "buy_pct": 51.6,
-        "trades": 35,
-        "window_minutes_covered": 13.7
+        "buy_usd": 742.87,
+        "sell_usd": 22.87,
+        "buy_pct": 97.0,
+        "trades": 13,
+        "window_minutes_covered": 9.5
       }
     }
   },
@@ -160,46 +160,46 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
     },
     {
       "pair": "ETH/USD",
-      "category": "CRYPTO",
-      "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
-    },
-    {
-      "pair": "SOL/USD",
-      "category": "CRYPTO",
-      "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
-    },
-    {
-      "pair": "XRP/USD",
-      "category": "CRYPTO",
-      "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
-    },
-    {
-      "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
       "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
       "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
+    },
+    {
+      "pair": "SOL/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
+    },
+    {
+      "pair": "XRP/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
+    },
+    {
+      "pair": "BNB/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "XAU/USD",
