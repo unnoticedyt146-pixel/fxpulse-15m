@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 21:45 UTC",
-  "btc_bias": "SELL",
+  "updated_at": "2026-12-13 22:01 UTC",
+  "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
     "EUR": 0.054,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 21:45 UTC",
+    "updated_at": "2026-12-13 22:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 170619.28,
-        "sell_usd": 217264.41,
-        "buy_pct": 44.0,
-        "trades": 684,
+        "buy_usd": 540309.89,
+        "sell_usd": 196616.68,
+        "buy_pct": 73.3,
+        "trades": 996,
         "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 33570.4,
-        "sell_usd": 44170.34,
-        "buy_pct": 43.2,
-        "trades": 227,
-        "window_minutes_covered": 14.9
-      },
-      "SOL/USD": {
-        "buy_usd": 43470.64,
-        "sell_usd": 106037.06,
-        "buy_pct": 29.1,
-        "trades": 296,
+        "buy_usd": 22966.38,
+        "sell_usd": 8377.95,
+        "buy_pct": 73.3,
+        "trades": 215,
         "window_minutes_covered": 15.0
       },
-      "XRP/USD": {
-        "buy_usd": 87938.16,
-        "sell_usd": 590065.14,
-        "buy_pct": 13.0,
-        "trades": 228,
+      "SOL/USD": {
+        "buy_usd": 87077.7,
+        "sell_usd": 24021.48,
+        "buy_pct": 78.4,
+        "trades": 284,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 18540.07,
+        "sell_usd": 55393.78,
+        "buy_pct": 25.1,
+        "trades": 156,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
-        "buy_usd": 2139.75,
-        "sell_usd": 449.92,
-        "buy_pct": 82.6,
-        "trades": 9,
-        "window_minutes_covered": 10.5
+        "buy_usd": 324.89,
+        "sell_usd": 60.72,
+        "buy_pct": 84.3,
+        "trades": 8,
+        "window_minutes_covered": 9.9
       }
     }
   },
