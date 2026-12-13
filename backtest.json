@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-13 18:37 UTC",
+  "generated_at": "2026-12-13 18:52 UTC",
   "methodology": "V2.4-ZoneBreakout/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -11,25 +11,25 @@
       "win_rate": 34.4,
       "profit_factor": 1.09,
       "expectancy": 0.06,
-      "max_drawdown_r": 12.0
+      "max_drawdown_r": 13.0
     },
     {
       "window": "WF-OOS Fold 2",
       "trades": 124,
       "timeouts": 8,
-      "win_rate": 29.0,
-      "profit_factor": 0.89,
-      "expectancy": -0.08,
-      "max_drawdown_r": 25.0
+      "win_rate": 28.2,
+      "profit_factor": 0.84,
+      "expectancy": -0.11,
+      "max_drawdown_r": 27.0
     },
     {
       "window": "WF-OOS Fold 3",
       "trades": 128,
       "timeouts": 4,
-      "win_rate": 25.0,
-      "profit_factor": 0.67,
-      "expectancy": -0.25,
-      "max_drawdown_r": 42.0
+      "win_rate": 25.8,
+      "profit_factor": 0.69,
+      "expectancy": -0.23,
+      "max_drawdown_r": 40.0
     }
   ],
   "by_strategy": [
@@ -95,11 +95,11 @@
     {
       "pair": "XAU/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 11,
+      "oos_setups": 10,
       "oos_timeouts": 1,
-      "oos_win_rate": 27.3,
-      "oos_profit_factor": 0.75,
-      "oos_expectancy_r": -0.18,
+      "oos_win_rate": 30.0,
+      "oos_profit_factor": 0.86,
+      "oos_expectancy_r": -0.1,
       "oos_max_dd_r": 5.0
     },
     {
@@ -175,21 +175,21 @@
     {
       "pair": "USD/CAD",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 15,
+      "oos_setups": 16,
       "oos_timeouts": 0,
-      "oos_win_rate": 13.3,
-      "oos_profit_factor": 0.31,
-      "oos_expectancy_r": -0.6,
+      "oos_win_rate": 12.5,
+      "oos_profit_factor": 0.29,
+      "oos_expectancy_r": -0.62,
       "oos_max_dd_r": 10.0
     },
     {
       "pair": "GBP/JPY",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 18,
+      "oos_setups": 17,
       "oos_timeouts": 0,
-      "oos_win_rate": 38.9,
-      "oos_profit_factor": 1.27,
-      "oos_expectancy_r": 0.17,
+      "oos_win_rate": 41.2,
+      "oos_profit_factor": 1.4,
+      "oos_expectancy_r": 0.24,
       "oos_max_dd_r": 5.0
     },
     {
