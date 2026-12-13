@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 15:45 UTC",
-  "btc_bias": "BUY",
+  "updated_at": "2026-12-13 16:01 UTC",
+  "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
     "EUR": 0.054,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 15:45 UTC",
+    "updated_at": "2026-12-13 16:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 319380.91,
-        "sell_usd": 917058.34,
-        "buy_pct": 25.8,
+        "buy_usd": 377368.82,
+        "sell_usd": 538827.08,
+        "buy_pct": 41.2,
         "trades": 1000,
-        "window_minutes_covered": 14.5
+        "window_minutes_covered": 11.8
       },
       "ETH/USD": {
-        "buy_usd": 71944.99,
-        "sell_usd": 190248.18,
-        "buy_pct": 27.4,
-        "trades": 381,
-        "window_minutes_covered": 14.9
+        "buy_usd": 312884.51,
+        "sell_usd": 87944.02,
+        "buy_pct": 78.1,
+        "trades": 395,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 46089.39,
-        "sell_usd": 61311.35,
-        "buy_pct": 42.9,
-        "trades": 268,
-        "window_minutes_covered": 14.9
+        "buy_usd": 33440.86,
+        "sell_usd": 47185.12,
+        "buy_pct": 41.5,
+        "trades": 297,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 10829.16,
-        "sell_usd": 30488.97,
-        "buy_pct": 26.2,
-        "trades": 117,
-        "window_minutes_covered": 14.9
+        "buy_usd": 19975.8,
+        "sell_usd": 8833.66,
+        "buy_pct": 69.3,
+        "trades": 131,
+        "window_minutes_covered": 14.5
       },
       "BNB/USD": {
-        "buy_usd": 11732.27,
-        "sell_usd": 5760.82,
-        "buy_pct": 67.1,
-        "trades": 37,
-        "window_minutes_covered": 14.4
+        "buy_usd": 1480.38,
+        "sell_usd": 133.63,
+        "buy_pct": 91.7,
+        "trades": 16,
+        "window_minutes_covered": 14.8
       }
     }
   },
@@ -4365,7 +4365,7 @@
       "mae_r": -1.661,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 1,
+      "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-11T15:50:00+00:00",
       "exit_decision": "SL_HIT",
