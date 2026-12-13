@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 16:31 UTC",
+  "updated_at": "2026-12-13 16:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 16:31 UTC",
+    "updated_at": "2026-12-13 16:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 168445.05,
-        "sell_usd": 229820.11,
-        "buy_pct": 42.3,
+        "buy_usd": 519381.17,
+        "sell_usd": 2062718.91,
+        "buy_pct": 20.1,
         "trades": 1000,
-        "window_minutes_covered": 13.0
+        "window_minutes_covered": 7.2
       },
       "ETH/USD": {
-        "buy_usd": 91269.38,
-        "sell_usd": 753498.07,
-        "buy_pct": 10.8,
-        "trades": 390,
-        "window_minutes_covered": 15.0
+        "buy_usd": 489150.54,
+        "sell_usd": 446247.35,
+        "buy_pct": 52.3,
+        "trades": 645,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 18173.65,
-        "sell_usd": 105900.55,
-        "buy_pct": 14.6,
-        "trades": 321,
-        "window_minutes_covered": 15.0
+        "buy_usd": 187516.59,
+        "sell_usd": 76930.59,
+        "buy_pct": 70.9,
+        "trades": 393,
+        "window_minutes_covered": 14.7
       },
       "XRP/USD": {
-        "buy_usd": 80972.8,
-        "sell_usd": 11761.75,
-        "buy_pct": 87.3,
-        "trades": 156,
-        "window_minutes_covered": 15.0
+        "buy_usd": 269384.68,
+        "sell_usd": 67833.72,
+        "buy_pct": 79.9,
+        "trades": 328,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 619.01,
-        "sell_usd": 412.28,
-        "buy_pct": 60.0,
-        "trades": 16,
-        "window_minutes_covered": 13.9
+        "buy_usd": 2834.23,
+        "sell_usd": 1692.11,
+        "buy_pct": 62.6,
+        "trades": 21,
+        "window_minutes_covered": 14.4
       }
     }
   },
