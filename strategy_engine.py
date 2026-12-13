@@ -2,18 +2,17 @@ import math
 import pandas as pd
 
 # ==========================================
-# FXPULSE 15M V2.2 DAY-CANDLE + PLAYLIST ENGINE
+# FXPULSE 15M V2.3 DAY-CANDLE + PLAYLIST ENGINE (NO DAILY CAP)
 # ==========================================
 # User-directed replacement (2026-12-12): Trading Chart playlist rules
 # only, old V1.9-Phase9 entry rules removed. Backtest (phase11/
 # EXPERIMENTS.md): base RR1:2 TP hit 26.7%/31.3%, expectancy
 # -0.198R/-0.061R OOS — WORSE than V1.9 cap2 (+0.389/+0.359R).
 # Deployed as user preference experiment, least-bad variant:
-# playlist base RR1:2 + daily cap (max 3 signals/day, stop after
-# 2 SL same UTC day; cap enforced in bot.py). OOS +0.167/+0.188R,
-# TP ~39% for that variant. Rollback: restore
+# playlist base RR1:2. Daily cap removed 2026-12-13 at user
+# direction: unlimited signals if quality gates pass. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.2-DayCandle"
+ENGINE_VERSION = "V2.3-NoDailyCap"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 

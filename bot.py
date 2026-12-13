@@ -36,10 +36,8 @@ SIGNAL_EXPIRY_HOURS = UNFILLED_EXPIRY_HOURS
 MAX_OPEN_POSITIONS = 4
 MAX_CURRENCY_EXPOSURE = 2
 MAX_NEW_SIGNALS_PER_RUN = 2
-# Phase 11 playlist daily cap (least-bad variant): max 3 new signals
-# per UTC day, stop after 2 SL exits same UTC day.
-MAX_NEW_SIGNALS_PER_DAY = 3
-MAX_SL_PER_DAY = 2
+# No daily signal cap (user rule 2026-12-13): unlimited signals per
+# day whenever quality gates pass, regardless of earlier SL exits.
 
 # Phase 8: high-impact news pause. ForexFactory weekly calendar via the
 # public faireconomy mirror. nextweek may 404 — each URL is fail-safe.
@@ -1096,14 +1094,7 @@ def main():
     print(f"News calendar: {len(news_events)} events loaded, "
           f"{len(upcoming_news_events(news_events, now_utc))} high-impact in next 24h")
 
-    _today = now_utc.strftime("%Y-%m-%d")
-    signals_today = sum(1 for s in signals
-                        if str(s.get("created_at", "")).startswith(_today))
-    sl_today = sum(1 for s in signals
-                   if s.get("status") == "SL_HIT"
-                   and str(s.get("exit_time", "")).startswith(_today))
-    print(f"Playlist daily cap: {signals_today}/{MAX_NEW_SIGNALS_PER_DAY} "
-          f"signals today, {sl_today}/{MAX_SL_PER_DAY} SL today")
+    print("Daily cap: none — quality gates only")
 
     for pair, cfg in PAIRS.items():
         if pair in active_pairs:
@@ -1153,18 +1144,6 @@ def main():
         )
 
         if result["decision"] in ("BUY", "SELL"):
-            if signals_today >= MAX_NEW_SIGNALS_PER_DAY or sl_today >= MAX_SL_PER_DAY:
-                market_scan.append({
-                    "pair": pair,
-                    "category": cfg["cat"],
-                    "decision": "WAIT",
-                    "regime": result["regime"],
-                    "strategy": result["strategy"],
-                    "score": result["score"],
-                    "wait_reason": "Playlist daily cap reached (max 3/day, stop after 2 SL) — no new signals today",
-                })
-                continue
-
             if new_signals >= MAX_NEW_SIGNALS_PER_RUN:
                 market_scan.append({
                     "pair": pair,
@@ -1225,7 +1204,6 @@ def main():
             active_signals.append(clean_sig)
             send_telegram_signal(result)
             new_signals += 1
-            signals_today += 1
 
             market_scan.append({
                 "pair": pair,
