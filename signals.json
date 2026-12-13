@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 05:30 UTC",
+  "updated_at": "2026-12-13 05:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,41 +16,41 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 05:30 UTC",
+    "updated_at": "2026-12-13 05:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 648935.02,
-        "sell_usd": 266934.78,
-        "buy_pct": 70.9,
-        "trades": 997,
-        "window_minutes_covered": 15.0
+        "buy_usd": 1480823.8,
+        "sell_usd": 1713664.63,
+        "buy_pct": 46.4,
+        "trades": 1000,
+        "window_minutes_covered": 10.8
       },
       "ETH/USD": {
-        "buy_usd": 226957.37,
-        "sell_usd": 95527.33,
-        "buy_pct": 70.4,
-        "trades": 302,
-        "window_minutes_covered": 15.0
+        "buy_usd": 467340.07,
+        "sell_usd": 132834.41,
+        "buy_pct": 77.9,
+        "trades": 244,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 59982.86,
-        "sell_usd": 7976.54,
-        "buy_pct": 88.3,
-        "trades": 166,
-        "window_minutes_covered": 15.0
+        "buy_usd": 46562.94,
+        "sell_usd": 114603.23,
+        "buy_pct": 28.9,
+        "trades": 263,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 96789.67,
-        "sell_usd": 6405.05,
-        "buy_pct": 93.8,
-        "trades": 138,
-        "window_minutes_covered": 14.7
+        "buy_usd": 39033.7,
+        "sell_usd": 49373.05,
+        "buy_pct": 44.2,
+        "trades": 156,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 2790.94,
-        "sell_usd": 376.07,
-        "buy_pct": 88.1,
-        "trades": 18,
+        "buy_usd": 233.11,
+        "sell_usd": 2419.03,
+        "buy_pct": 8.8,
+        "trades": 17,
         "window_minutes_covered": 14.3
       }
     }
