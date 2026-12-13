@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 04:00 UTC",
+  "updated_at": "2026-12-13 04:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 04:01 UTC",
+    "updated_at": "2026-12-13 04:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 294629.65,
-        "sell_usd": 109035.23,
-        "buy_pct": 73.0,
-        "trades": 661,
-        "window_minutes_covered": 14.9
+        "buy_usd": 92199.6,
+        "sell_usd": 171617.68,
+        "buy_pct": 34.9,
+        "trades": 772,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 136133.55,
-        "sell_usd": 23800.4,
-        "buy_pct": 85.1,
-        "trades": 211,
-        "window_minutes_covered": 14.5
+        "buy_usd": 27256.63,
+        "sell_usd": 36336.55,
+        "buy_pct": 42.9,
+        "trades": 279,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 213231.27,
-        "sell_usd": 14283.86,
-        "buy_pct": 93.7,
-        "trades": 190,
+        "buy_usd": 13283.32,
+        "sell_usd": 18246.52,
+        "buy_pct": 42.1,
+        "trades": 122,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 32769.83,
-        "sell_usd": 9447.08,
-        "buy_pct": 77.6,
-        "trades": 140,
-        "window_minutes_covered": 14.9
+        "buy_usd": 7688.23,
+        "sell_usd": 3682.45,
+        "buy_pct": 67.6,
+        "trades": 90,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 222.73,
-        "sell_usd": 273.53,
-        "buy_pct": 44.9,
-        "trades": 18,
-        "window_minutes_covered": 12.5
+        "buy_usd": 907.47,
+        "sell_usd": 894.58,
+        "buy_pct": 50.4,
+        "trades": 8,
+        "window_minutes_covered": 11.9
       }
     }
   },
@@ -159,11 +159,11 @@
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "SELL",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist SR Zone",
-      "score": 82,
-      "wait_reason": "[Playlist SELL Trend \u2022 Playlist SR Zone] 4H swing trend SELL (LH/LL) + Fresh 1H SR zone touch + 15m confirmation + 1D swing trend agrees"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "ETH/USD",
