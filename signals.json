@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 15:01 UTC",
+  "updated_at": "2026-12-13 15:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 15:01 UTC",
+    "updated_at": "2026-12-13 15:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2294487.06,
-        "sell_usd": 160888.37,
-        "buy_pct": 93.4,
+        "buy_usd": 318689.27,
+        "sell_usd": 217692.14,
+        "buy_pct": 59.4,
         "trades": 1000,
-        "window_minutes_covered": 6.1
+        "window_minutes_covered": 10.7
       },
       "ETH/USD": {
-        "buy_usd": 44368.1,
-        "sell_usd": 822434.71,
-        "buy_pct": 5.1,
-        "trades": 492,
-        "window_minutes_covered": 15.0
+        "buy_usd": 274748.83,
+        "sell_usd": 188695.99,
+        "buy_pct": 59.3,
+        "trades": 453,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 33027.55,
-        "sell_usd": 18731.43,
-        "buy_pct": 63.8,
-        "trades": 269,
-        "window_minutes_covered": 14.9
+        "buy_usd": 28116.62,
+        "sell_usd": 49199.7,
+        "buy_pct": 36.4,
+        "trades": 307,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 12366.46,
-        "sell_usd": 10943.16,
-        "buy_pct": 53.1,
-        "trades": 120,
-        "window_minutes_covered": 14.9
+        "buy_usd": 12275.53,
+        "sell_usd": 18537.64,
+        "buy_pct": 39.8,
+        "trades": 134,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 10619.5,
-        "sell_usd": 15932.19,
-        "buy_pct": 40.0,
-        "trades": 58,
-        "window_minutes_covered": 14.1
+        "buy_usd": 21011.83,
+        "sell_usd": 2553.52,
+        "buy_pct": 89.2,
+        "trades": 36,
+        "window_minutes_covered": 13.9
       }
     }
   },
@@ -209,163 +209,163 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "TON/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "ADA/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "DOGE/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "AVAX/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "LINK/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "DOT/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "NEAR/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "LTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "BCH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "UNI/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Zone Breakout",
-      "score": 74,
-      "wait_reason": "[Playlist BUY Trend \u2022 Zone Breakout] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Breakout above resistance zone + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "ATOM/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "FIL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
     },
     {
       "pair": "APT/USD",
       "category": "CRYPTO",
-      "decision": "SELL",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Zone Breakout",
-      "score": 74,
-      "wait_reason": "[Playlist SELL Trend \u2022 Zone Breakout] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Breakout below support zone + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "ARB/USD",
@@ -1184,7 +1184,11 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Waiting for closed 15M candle data"
+      ]
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -1524,7 +1528,11 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Waiting for closed 15M candle data"
+      ]
     },
     {
       "engine_version": "V2.0-Playlist",
