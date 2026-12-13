@@ -1674,7 +1674,7 @@
 #rocketFire{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 110%,rgba(255,120,0,.85),rgba(255,40,0,.45) 45%,transparent 75%),linear-gradient(to top,rgba(255,80,0,.55),transparent 60%);mix-blend-mode:screen}
 #rocketOverlay.burn #rocketFire{animation:rocketBurn 9.4s ease forwards}
 @keyframes rocketBurn{0%{opacity:0}18%{opacity:1}55%{opacity:.95}100%{opacity:0}}
-#rocketShip{position:absolute;left:50%;bottom:-4vh;height:min(96vh,980px);width:auto;transform:translateX(-50%);filter:drop-shadow(0 0 60px rgba(255,140,0,.95))}
+#rocketShip{position:absolute;left:50%;bottom:-108vh;height:min(96vh,980px);width:auto;transform:translateX(-50%);filter:drop-shadow(0 0 60px rgba(255,140,0,.95))}
 #rocketFlash{position:absolute;left:50%;bottom:-12vh;width:130vmax;height:70vmax;transform:translateX(-50%);border-radius:50%;opacity:0;background:radial-gradient(ellipse,rgba(255,255,240,.98),rgba(255,190,60,.85) 28%,rgba(255,90,0,.45) 55%,transparent 72%);mix-blend-mode:screen}
 #rocketOverlay.launch #rocketFlash{animation:ignitionFlash 8.6s ease forwards}
 @keyframes ignitionFlash{0%,10%{opacity:0;transform:translateX(-50%) scale(.35)}13%{opacity:1;transform:translateX(-50%) scale(1)}22%{opacity:.75}48%{opacity:.32}100%{opacity:0;transform:translateX(-50%) scale(1.25)}}
@@ -1705,6 +1705,23 @@ body.rocket-heal{animation:rocketHeal 1.6s ease}
 #rocketSoundBtn{position:fixed;right:14px;bottom:14px;z-index:9998;background:rgba(10,18,34,.82);color:#cfe8ff;border:1px solid rgba(120,200,255,.4);border-radius:999px;padding:7px 13px;font-size:12px;cursor:pointer;backdrop-filter:blur(8px)}
 #rocketBannerSimple{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9999;background:linear-gradient(90deg,#ff7a00,#ffb300);color:#1a0d00;font-weight:900;padding:12px 22px;border-radius:14px;display:none;font-family:Sora,Inter,sans-serif;box-shadow:0 0 34px rgba(255,140,0,.8)}
 @media(max-width:640px){#rocketShip{height:min(88vh,760px)}}
+/* Website break + heal */
+#rocketCracks{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 0 6px rgba(160,220,255,.9))}
+#rocketOverlay.breaking #rocketCracks{animation:cracksIn 6.4s ease forwards}
+@keyframes cracksIn{0%{opacity:0}8%{opacity:1}78%{opacity:1}100%{opacity:0}}
+#rocketCracks path{fill:none;stroke:rgba(220,245,255,.95);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+#rocketOverlay.breaking #rocketCracks path{animation:crackDraw 1.1s ease-out forwards}
+#rocketOverlay.breaking #rocketCracks path:nth-child(2n){animation-delay:.14s}
+#rocketOverlay.breaking #rocketCracks path:nth-child(3n){animation-delay:.28s}
+@keyframes crackDraw{to{stroke-dashoffset:0}}
+.shard{position:absolute;background:linear-gradient(135deg,rgba(210,240,255,.95),rgba(120,190,255,.25));clip-path:polygon(50% 0,100% 100%,0 78%);animation:shardFall ease-in forwards}
+@keyframes shardFall{0%{opacity:1}100%{transform:translate(var(--dx),72vh) rotate(680deg);opacity:0}}
+body.rocket-breaking .hero,body.rocket-breaking .feature,body.rocket-breaking .stat-box,body.rocket-breaking .card,body.rocket-breaking .step,body.rocket-breaking header{
+ transition:transform 1.5s cubic-bezier(.5,-0.2,.8,.6),opacity 1.5s ease;
+ transform:translate(var(--bx,0),var(--by,60px)) rotate(var(--br,3deg)) scale(.97)!important;opacity:.72}
+body.rocket-healing .hero,body.rocket-healing .feature,body.rocket-healing .stat-box,body.rocket-healing .card,body.rocket-healing .step,body.rocket-healing header{
+ transition:transform 1.7s cubic-bezier(.2,1.4,.3,1),opacity 1.2s ease,filter 1.2s ease;
+ transform:none!important;opacity:1;filter:drop-shadow(0 0 18px rgba(45,255,190,.55))}
 </style>
 <div id="rocketOverlay" aria-hidden="true">
   <div id="rocketFire"></div><div id="rocketFlash"></div><div id="rocketCount">3 · 2 · 1</div>
@@ -1731,7 +1748,16 @@ body.rocket-heal{animation:rocketHeal 1.6s ease}
     <rect x="66" y="532" width="88" height="24" rx="5" fill="#1c2a44"/>
     <g fill="#0b1220"><path d="M78 556h18l-4 18H82Z"/><path d="M101 556h18l-4 20h-10Z"/><path d="M124 556h18l-4 18h-10Z"/></g>
   </svg>
-  <div id="rocketBanner"><div class="rb-small">NEW SIGNAL</div><div class="rb-big" id="rbPair">BTC/USD</div><div class="rb-dir" id="rbDir">BUY</div></div>
+  <svg id="rocketCracks" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+<path d="M500 1000 L492 820 L528 700 L486 560 L522 420 L494 280 L516 120 L500 0"/>
+<path d="M500 820 L360 760 L240 790 L90 700 L0 730"/><path d="M528 700 L680 640 L820 680 L1000 590"/>
+<path d="M486 560 L330 500 L190 540 L0 450"/><path d="M522 420 L700 380 L850 420 L1000 330"/>
+<path d="M494 280 L350 230 L210 270 L0 180"/><path d="M516 120 L660 90 L830 130 L1000 60"/>
+<path d="M492 820 L420 920 L300 960 L150 1000"/><path d="M528 700 L620 800 L760 850 L920 1000"/>
+<path d="M360 760 L330 620 L380 500"/><path d="M680 640 L650 500 L700 380"/>
+<path d="M240 790 L280 920"/><path d="M820 680 L790 820 L850 960"/>
+</svg>
+<div id="rocketBanner"><div class="rb-small">NEW SIGNAL</div><div class="rb-big" id="rbPair">BTC/USD</div><div class="rb-dir" id="rbDir">BUY</div></div>
 </div>
 <div id="rocketBannerSimple"></div>
 <button id="rocketSoundBtn" type="button" title="Rocket sound on/off">🔊 Sound on</button>
@@ -1772,12 +1798,12 @@ body.rocket-heal{animation:rocketHeal 1.6s ease}
     var ov=document.getElementById('rocketOverlay');
     for(var i=0;i<n;i++){
       var p=document.createElement('div'); p.className=cls;
-      var s=cls==='ember'?(3+Math.random()*8):cls==='debris'?(4+Math.random()*10):(70+Math.random()*150);
+      var s=cls==='ember'?(3+Math.random()*8):cls==='debris'?(4+Math.random()*10):cls==='shard'?(10+Math.random()*34):(70+Math.random()*150);
       p.style.width=p.style.height=s+'px';
-      p.style.left=(cls==='smoke'?(18+Math.random()*64):(38+Math.random()*24))+'%'; p.style.bottom=bottomPct+'%';
+      p.style.left=(cls==='smoke'?(18+Math.random()*64):cls==='shard'?(Math.random()*96):(38+Math.random()*24))+'%'; p.style.bottom=bottomPct+'%';
       var side=parseFloat(p.style.left)<50?-1:1; p.style.setProperty('--dx',(cls==='smoke'?side*(24+Math.random()*38):(Math.random()-0.5)*56)+'vw'); p.style.setProperty('--dy',(-(8+Math.random()*42))+'vh');
-      p.style.animationDuration=(cls==='ember'?(3+Math.random()*4):cls==='debris'?(1.4+Math.random()*1.8):(3.4+Math.random()*2.6))+'s';
-      p.style.animationDelay=(1.05+Math.random()*1.4)+'s'; p.style.opacity='0.95';
+      p.style.animationDuration=(cls==='ember'?(3+Math.random()*4):cls==='debris'?(1.4+Math.random()*1.8):cls==='shard'?(2.2+Math.random()*2.4):(3.4+Math.random()*2.6))+'s';
+      p.style.animationDelay=(cls==='shard'?Math.random()*0.7:(1.05+Math.random()*1.4))+'s'; p.style.opacity='0.95';
       ov.appendChild(p); setTimeout(function(el){return function(){el.remove();};}(p),10200);
     }
   }
@@ -1796,9 +1822,20 @@ body.rocket-heal{animation:rocketHeal 1.6s ease}
     document.body.classList.add('rocket-shake');
     spawn('smoke',54,-4); spawn('ember',120,0); spawn('debris',70,1);
     setTimeout(function(){spawn('smoke',34,-2);spawn('ember',80,14);spawn('debris',40,4);},2100);
+    /* rocket tears through: website cracks + panels shatter */
+    setTimeout(function(){
+      ov.classList.add('breaking');
+      document.querySelectorAll('.hero,.feature,.stat-box,.card,.step,header').forEach(function(el,i){
+        el.style.setProperty('--bx',((Math.random()-0.5)*130)+'px');
+        el.style.setProperty('--by',(40+Math.random()*170)+'px');
+        el.style.setProperty('--br',((Math.random()-0.5)*11)+'deg');
+      });
+      document.body.classList.add('rocket-breaking');
+      spawn('shard',90,55); spawn('shard',50,80);
+    },3300);
     rocketSound();
-    setTimeout(function(){document.body.classList.remove('rocket-shake');document.body.classList.add('rocket-heal');},7600);
-    setTimeout(function(){ov.className='';document.body.classList.remove('rocket-heal');playing=false;},9800);
+    setTimeout(function(){document.body.classList.remove('rocket-shake','rocket-breaking');document.body.classList.add('rocket-healing','rocket-heal');},7600);
+    setTimeout(function(){ov.className='';document.body.classList.remove('rocket-heal','rocket-healing');playing=false;},9800);
   };
   function seenIds(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
   function check(){
