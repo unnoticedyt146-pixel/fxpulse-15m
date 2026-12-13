@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 05:15 UTC",
+  "updated_at": "2026-12-13 05:30 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 05:15 UTC",
+    "updated_at": "2026-12-13 05:30 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 898705.2,
-        "sell_usd": 2245228.15,
-        "buy_pct": 28.6,
-        "trades": 1000,
-        "window_minutes_covered": 10.9
+        "buy_usd": 648935.02,
+        "sell_usd": 266934.78,
+        "buy_pct": 70.9,
+        "trades": 997,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 1439365.55,
-        "sell_usd": 1048395.79,
-        "buy_pct": 57.9,
-        "trades": 1000,
-        "window_minutes_covered": 14.9
+        "buy_usd": 226957.37,
+        "sell_usd": 95527.33,
+        "buy_pct": 70.4,
+        "trades": 302,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 298586.13,
-        "sell_usd": 251410.96,
-        "buy_pct": 54.3,
-        "trades": 462,
+        "buy_usd": 59982.86,
+        "sell_usd": 7976.54,
+        "buy_pct": 88.3,
+        "trades": 166,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 563989.77,
-        "sell_usd": 280322.69,
-        "buy_pct": 66.8,
-        "trades": 539,
-        "window_minutes_covered": 15.0
+        "buy_usd": 96789.67,
+        "sell_usd": 6405.05,
+        "buy_pct": 93.8,
+        "trades": 138,
+        "window_minutes_covered": 14.7
       },
       "BNB/USD": {
-        "buy_usd": 1124.05,
-        "sell_usd": 1533.76,
-        "buy_pct": 42.3,
-        "trades": 32,
-        "window_minutes_covered": 14.9
+        "buy_usd": 2790.94,
+        "sell_usd": 376.07,
+        "buy_pct": 88.1,
+        "trades": 18,
+        "window_minutes_covered": 14.3
       }
     }
   },
