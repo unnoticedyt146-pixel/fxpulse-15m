@@ -1,7 +1,7 @@
 {
-  "engine_version": "V2.1-DailyTrend",
+  "engine_version": "V2.2-DayCandle",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 12:30 UTC",
+  "updated_at": "2026-12-13 12:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 12:31 UTC",
+    "updated_at": "2026-12-13 12:46 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 285211.38,
-        "sell_usd": 652061.92,
-        "buy_pct": 30.4,
-        "trades": 1000,
-        "window_minutes_covered": 14.8
+        "buy_usd": 358627.87,
+        "sell_usd": 31283.16,
+        "buy_pct": 92.0,
+        "trades": 976,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 36815.02,
-        "sell_usd": 66708.36,
-        "buy_pct": 35.6,
-        "trades": 266,
-        "window_minutes_covered": 14.6
+        "buy_usd": 110739.4,
+        "sell_usd": 18866.41,
+        "buy_pct": 85.4,
+        "trades": 248,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 33592.51,
-        "sell_usd": 68169.03,
-        "buy_pct": 33.0,
-        "trades": 259,
+        "buy_usd": 43492.14,
+        "sell_usd": 28751.48,
+        "buy_pct": 60.2,
+        "trades": 265,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 15340.08,
-        "sell_usd": 25832.26,
-        "buy_pct": 37.3,
-        "trades": 134,
-        "window_minutes_covered": 15.0
+        "buy_usd": 137017.77,
+        "sell_usd": 12124.08,
+        "buy_pct": 91.9,
+        "trades": 153,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 2648.73,
-        "sell_usd": 7859.1,
-        "buy_pct": 25.2,
-        "trades": 20,
-        "window_minutes_covered": 13.3
+        "buy_usd": 1335.05,
+        "sell_usd": 240.5,
+        "buy_pct": 84.7,
+        "trades": 14,
+        "window_minutes_covered": 11.0
       }
     }
   },
@@ -202,7 +202,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     },
     {
       "pair": "SOL/USD",
@@ -232,26 +232,8 @@
       "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
-      "pair": "XAU/USD",
-      "category": "METALS_INDICES",
-      "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "Daily trend BUY but 4H swing SELL opposes \u2014 wait for alignment"
-    },
-    {
-      "pair": "XAG/USD",
-      "category": "METALS_INDICES",
-      "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "Daily trend BUY but 4H swing SELL opposes \u2014 wait for alignment"
-    },
-    {
-      "pair": "NAS100",
-      "category": "METALS_INDICES",
+      "pair": "TON/USD",
+      "category": "CRYPTO",
       "decision": "WAIT",
       "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
@@ -259,35 +241,242 @@
       "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
-      "pair": "US30",
-      "category": "METALS_INDICES",
+      "pair": "ADA/USD",
+      "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     },
     {
-      "pair": "EUR/USD",
-      "category": "FOREX",
+      "pair": "DOGE/USD",
+      "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
-      "pair": "GBP/USD",
-      "category": "FOREX",
+      "pair": "AVAX/USD",
+      "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     },
     {
-      "pair": "USD/JPY",
-      "category": "FOREX",
+      "pair": "LINK/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "DOT/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "NEAR/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "LTC/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
+      "pair": "BCH/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "UNI/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
+      "pair": "ATOM/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "FIL/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "APT/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "ARB/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "OP/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "INJ/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "SUI/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
+      "pair": "PEPE/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "SHIB/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "TRX/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "XLM/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
+    },
+    {
+      "pair": "HBAR/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "ICP/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "ETC/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "AAVE/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "MKR/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "GRT/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "ALGO/USD",
+      "category": "CRYPTO",
       "decision": "WAIT",
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
@@ -295,76 +484,346 @@
       "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
+      "pair": "VET/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "SEI/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist FVG Zone",
+      "score": 79,
+      "wait_reason": "Playlist daily cap reached (max 3/day, stop after 2 SL) \u2014 no new signals today"
+    },
+    {
+      "pair": "TIA/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "RUNE/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "STX/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "IMX/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "SAND/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "MANA/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "AXS/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "FLOW/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "XTZ/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "EOS/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "KAVA/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
+      "pair": "ZEC/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "DASH/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "WLD/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "JUP/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "PYTH/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "ONDO/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "ENA/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
+      "pair": "WIF/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+    },
+    {
+      "pair": "BONK/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "FLOKI/USD",
+      "category": "CRYPTO",
+      "decision": "WAIT",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+    },
+    {
+      "pair": "XAU/USD",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "XAG/USD",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "NAS100",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "US30",
+      "category": "METALS_INDICES",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "EUR/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "GBP/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
+      "pair": "USD/JPY",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "NO_DAY_CANDLE",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+    },
+    {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily trend SELL but 4H swing BUY opposes \u2014 wait for alignment"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Daily trend BUY but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     }
   ],
   "signals": [
