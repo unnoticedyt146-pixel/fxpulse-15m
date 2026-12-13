@@ -587,10 +587,10 @@
       <div class="chart-top-bar">
         <div class="chart-title">Live 15M Chart: <span id="activeChartPair">BTC/USD</span></div>
         <div class="cat-tabs" id="catTabs">
-          <button class="cat-btn active" onclick="setCategory('ALL')">All (20)</button>
-          <button class="cat-btn" onclick="setCategory('CRYPTO')">Crypto (5)</button>
-          <button class="cat-btn" onclick="setCategory('METALS_INDICES')">Metals &amp; Indices (4)</button>
-          <button class="cat-btn" onclick="setCategory('FOREX')">Forex (11)</button>
+          <button class="cat-btn active" data-cat="ALL" data-label="All" onclick="setCategory('ALL')">All (71)</button>
+          <button class="cat-btn" data-cat="CRYPTO" data-label="Crypto" onclick="setCategory('CRYPTO')">Crypto (56)</button>
+          <button class="cat-btn" data-cat="METALS_INDICES" data-label="Metals &amp; Indices" onclick="setCategory('METALS_INDICES')">Metals &amp; Indices (4)</button>
+          <button class="cat-btn" data-cat="FOREX" data-label="Forex" onclick="setCategory('FOREX')">Forex (11)</button>
         </div>
       </div>
       <div class="pair-tabs" id="pairTabs"></div>
@@ -934,6 +934,15 @@
       "EUR/GBP": { tv: "FX:EURGBP",          cat: "FOREX",          unit: "p" },
       "AUD/JPY": { tv: "FX:AUDJPY",          cat: "FOREX",          unit: "p" }
     };
+
+    // Filter counts always match PAIR_CONFIG, even as pairs are added.
+    document.querySelectorAll(".cat-btn[data-cat]").forEach(btn => {
+      const cat = btn.dataset.cat;
+      const count = cat === "ALL"
+        ? Object.keys(PAIR_CONFIG).length
+        : Object.values(PAIR_CONFIG).filter(cfg => cfg.cat === cat).length;
+      btn.textContent = `${btn.dataset.label} (${count})`;
+    });
 
     let currentCategory = "ALL";
     let currentPair = "BTC/USD";
