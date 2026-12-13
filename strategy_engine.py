@@ -2,7 +2,7 @@ import math
 import pandas as pd
 
 # ==========================================
-# FXPULSE 15M V2.3 DAY-CANDLE + PLAYLIST ENGINE (NO DAILY CAP)
+# FXPULSE 15M V2.4 DAY-CANDLE + ZONE-BREAKOUT ENGINE (NO DAILY CAP)
 # ==========================================
 # User-directed replacement (2026-12-12): Trading Chart playlist rules
 # only, old V1.9-Phase9 entry rules removed. Backtest (phase11/
@@ -12,7 +12,7 @@ import pandas as pd
 # playlist base RR1:2. Daily cap removed 2026-12-13 at user
 # direction: unlimited signals if quality gates pass. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.3-NoDailyCap"
+ENGINE_VERSION = "V2.4-ZoneBreakout"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
@@ -394,6 +394,66 @@ def _build_zones(df1h):
     return zones
 
 
+def _breakout_plan(zones, closes, sign, entry, atr):
+    """Live-chart zone plan verification.
+
+    BUY only on a fresh closed-candle break ABOVE a resistance zone
+    (pivot-high S/R zone); SELL only below a support zone. TP2 is the
+    next zone beyond price (or a measured range move), TP1 is the
+    nearer halfway partial target. Invalidation is a close back
+    INSIDE the broken zone; SL sits at the zone's far inner edge.
+    Returns plan dict or None (price inside/near zone = no breakout).
+    """
+    if atr <= 0 or len(closes) < 3:
+        return None
+    buf = 0.05 * atr
+    # Resistance zones are SELL-direction SR (pivot highs);
+    # support zones are BUY-direction SR (pivot lows).
+    broken_kind = "SELL" if sign > 0 else "BUY"
+    cands = []
+    for z in zones:
+        if z.get("kind") != "SR" or z.get("direction") != broken_kind:
+            continue
+        trigger = z["hi"] if sign > 0 else z["lo"]
+        # Fresh break within confirm window: was inside/below trigger
+        # (BUY) then closed beyond it, and has not closed back inside.
+        window = closes[-(PLAYLIST_CONFIRM_WINDOW + 1):]
+        was_inside = any((x <= trigger + buf) if sign > 0 else (x >= trigger - buf)
+                         for x in window[:-1])
+        now_out = (closes[-1] > trigger + buf) if sign > 0 else (closes[-1] < trigger - buf)
+        if was_inside and now_out:
+            cands.append(z)
+    if not cands:
+        return None
+    # Nearest broken zone to price = the one just broken.
+    z = max(cands, key=lambda zz: zz["hi"]) if sign > 0 else min(cands, key=lambda zz: zz["lo"])
+    trigger = z["hi"] if sign > 0 else z["lo"]
+    invalidation = trigger  # close back inside zone
+    sl = z["lo"] if sign > 0 else z["hi"]
+    sl_dist = abs(entry - sl)
+    if sl_dist < PLAYLIST_SL_MIN_ATR * atr or sl_dist > PLAYLIST_SL_MAX_ATR * atr:
+        return None
+    # TP2: next meaningful zone beyond entry, else measured move.
+    far = []
+    for zz in zones:
+        if zz.get("kind") != "SR":
+            continue
+        edge = zz["lo"] if sign > 0 else zz["hi"]
+        if (edge - entry) * sign >= max(2.0 * sl_dist, 1.0 * atr):
+            far.append(edge)
+    if far:
+        tp2 = min(far) if sign > 0 else max(far)
+    else:
+        # Measured move: broken-zone range projection, min 2R.
+        tp2 = entry + sign * max(2.0 * sl_dist, abs(z["hi"] - z["lo"]) + 1.5 * atr)
+    tp1 = entry + 0.5 * (tp2 - entry)  # nearer partial target
+    if (tp1 - entry) * sign <= 0 or (tp2 - tp1) * sign <= 0:
+        return None
+    return dict(zone=z, trigger=float(trigger), sl=float(sl), tp1=float(tp1),
+                tp2=float(tp2), invalidation=float(invalidation),
+                zone_lo=float(z["lo"]), zone_hi=float(z["hi"]))
+
+
 def _confirmation(o, h, l, c, po, pc, sign):
     rng = h - l
     if rng <= 0:
@@ -429,7 +489,7 @@ def evaluate_market_snapshot(
     active_exposure_count: int = 0,
     max_correlated_trades: int = 2,
 ) -> dict:
-    """V2.2: day-candle colour direction (green BUY / red SELL only)
+    """V2.4: day-candle colour direction (green BUY / red SELL only)
     decides BUY-only/SELL-only; playlist zone+confirmation entry.
     daily_trend arg (EMA50) unused. News/exposure/spread gates kept."""
     now_ts = pd.to_datetime(now_utc, utc=True, errors="coerce")
@@ -502,10 +562,18 @@ def evaluate_market_snapshot(
         return wait(f"Playlist {direction} Trend",
                     "No 15m candlestick confirmation on last closed candle")
 
+    # Live-chart zone plan first: breakout above resistance (BUY) /
+    # below support (SELL), TP1 nearer, TP2 farther, invalid inside.
+    all_zones = [zz for zz in _build_zones(df_1h)
+                 if now_ts - zz["avail_ts"] <= pd.Timedelta(days=PLAYLIST_ZONE_EXPIRY_DAYS)]
+    _ref = float(c[i])
+    _fric = get_execution_friction(pair, cfg["cat"], _ref, spread_multiplier)
+    breakout = _breakout_plan(all_zones, c, sign,
+                              _ref + sign * _fric["total_entry_cost"], atr)
     # Find fresh zone touched within confirm window, approached from
     # outside, not invalidated, no earlier touch in available window.
     best = None
-    for z in _build_zones(df_1h):
+    for z in (all_zones if breakout is None else []):
         if z["direction"] != direction:
             continue
         if now_ts - z["avail_ts"] > pd.Timedelta(days=PLAYLIST_ZONE_EXPIRY_DAYS):
@@ -544,15 +612,19 @@ def evaluate_market_snapshot(
         cand = dict(zone=z, touch_i=touch_i, extreme=extreme, sweep=sweep)
         if best is None or touch_i > best["touch_i"]:
             best = cand
-    if best is None:
+    if best is None and breakout is None:
         return wait(f"Playlist {direction} Trend",
-                    "Confirmation present but no fresh 1H zone touch within 8 bars")
+                    "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars")
 
-    z = best["zone"]
+    if breakout is not None:
+        z = breakout["zone"]
+        best = dict(zone=z, touch_i=i, extreme=breakout["sl"], sweep=False)
+    else:
+        z = best["zone"]
     ref_close = float(c[i])
     friction = get_execution_friction(pair, cfg["cat"], ref_close, spread_multiplier)
     entry = ref_close + sign * friction["total_entry_cost"]
-    sl = best["extreme"] - sign * 0.10 * atr
+    sl = breakout["sl"] if breakout is not None else best["extreme"] - sign * 0.10 * atr
     sl_dist = abs(entry - sl)
     if (entry - sl) * sign <= 0 or sl_dist < PLAYLIST_SL_MIN_ATR * atr:
         return wait(f"Playlist {direction} Trend",
@@ -560,8 +632,11 @@ def evaluate_market_snapshot(
     if sl_dist > PLAYLIST_SL_MAX_ATR * atr:
         return wait(f"Playlist {direction} Trend",
                     f"SL too far ({sl_dist / atr:.2f} ATR > {PLAYLIST_SL_MAX_ATR}) — playlist: small SL only")
-    tp1 = entry + sign * PLAYLIST_TP1_RR * sl_dist
-    tp2 = entry + sign * PLAYLIST_TP2_RR * sl_dist
+    if breakout is not None:
+        tp1, tp2 = breakout["tp1"], breakout["tp2"]
+    else:
+        tp1 = entry + sign * PLAYLIST_TP1_RR * sl_dist
+        tp2 = entry + sign * PLAYLIST_TP2_RR * sl_dist
     mandatory_checks["risk_reward"] = True
 
     decimals = get_decimals(ref_close)
@@ -569,14 +644,16 @@ def evaluate_market_snapshot(
     confirmations = [f"Day candle {daily_info['candle_colour']} today — {direction} only",
                      f"4H swing trend {direction} (HH/HL)" if sign > 0
                      else f"4H swing trend {direction} (LH/LL)",
-                     f"Fresh 1H {z['kind']} zone touch + 30m aligned + 15m confirmation"]
+                     (f"Breakout {'above resistance' if sign > 0 else 'below support'} zone + 30m aligned + 15m confirmation"
+                      if breakout is not None else
+                      f"Fresh 1H {z['kind']} zone touch + 30m aligned + 15m confirmation")]
     if best["sweep"]:
         score += 8
         confirmations.append("Liquidity sweep + reclaim at zone")
     if z["kind"] in ("OB", "FVG"):
         score += 5
     score = min(score, 95)
-    strategy_name = f"Playlist {z['kind']} Zone"
+    strategy_name = "Zone Breakout" if breakout is not None else f"Playlist {z['kind']} Zone"
     regime = f"Playlist {direction} Trend"
     trigger_ts = idx[i]
     return {
@@ -587,7 +664,8 @@ def evaluate_market_snapshot(
         "wait_reason": "", "strategy": strategy_name, "regime": regime,
         "score": score, "confidence": score,
         "evidence_breakdown": {"daily_bias": direction, "daily_candle": daily_info["candle_dir"], "candle_colour": daily_info["candle_colour"], "htf_trend": trend4, "tf30_aligned": True,
-                               "zone_kind": z["kind"], "sweep": best["sweep"]},
+                               "zone_kind": z["kind"], "sweep": best["sweep"],
+                               "zone_plan": ({"type": "breakout", "zone_lo": round(breakout["zone_lo"], decimals), "zone_hi": round(breakout["zone_hi"], decimals), "trigger": round(breakout["trigger"], decimals), "tp1": round(tp1, decimals), "tp2": round(tp2, decimals), "invalidation_inside_zone": round(breakout["invalidation"], decimals)} if breakout is not None else {"type": "zone_touch", "zone_lo": round(float(z["lo"]), decimals), "zone_hi": round(float(z["hi"]), decimals), "tp1": round(tp1, decimals), "tp2": round(tp2, decimals)})},
         "mandatory_checks": mandatory_checks,
         "htf_liquidity_map": build_htf_liquidity_map(df_1h, df_4h),
         "ref_close": round(ref_close, decimals),
@@ -596,15 +674,15 @@ def evaluate_market_snapshot(
         "tp1": round(tp1, decimals),
         "pips_tp1": round(abs(tp1 - entry), decimals),
         "tp2": round(tp2, decimals),
-        "rr_ratio": f"1:{PLAYLIST_TP1_RR:g}",
+        "rr_ratio": f"1:{abs(tp1 - entry) / sl_dist:.2g}",
         "atr_closed": round(atr, decimals),
         "entry_extension_atr": round(abs(ref_close - (z["lo"] + z["hi"]) / 2) / atr, 2),
         "execution_cost_model": friction["label"],
         "reason": f"[{regime} • {strategy_name}] " + " + ".join(confirmations[:3]),
         "confirmations": confirmations,
         "conflicts": ["No major conflicting factors"],
-        "invalidation_price": round(sl, decimals),
-        "invalidation_reason": "Close beyond zone extreme invalidates playlist setup",
+        "invalidation_price": round(breakout["invalidation"], decimals) if breakout is not None else round(sl, decimals),
+        "invalidation_reason": ("Close back inside broken zone invalidates breakout setup" if breakout is not None else "Close beyond zone extreme invalidates playlist setup"),
         "data_source": data_source, "session": session_name,
         "signal_candle_time": trigger_ts.strftime("%Y-%m-%d %H:%M UTC"),
         "signal_candle_unix": int(trigger_ts.timestamp()),
