@@ -46,6 +46,20 @@
         "trades": 70,
         "window_minutes_covered": 13.5
       },
+      "SOL/USD": {
+        "buy_usd": 30248.8,
+        "sell_usd": 35513.5,
+        "buy_pct": 46.0,
+        "trades": 199,
+        "window_minutes_covered": 14.8
+      },
+      "XRP/USD": {
+        "buy_usd": 5587.13,
+        "sell_usd": 29449.68,
+        "buy_pct": 15.9,
+        "trades": 86,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
         "buy_usd": 447.52,
         "sell_usd": 1423.04,
