@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 02:00 UTC",
-  "btc_bias": "BUY",
+  "updated_at": "2026-12-13 02:16 UTC",
+  "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
     "EUR": 0.054,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 02:01 UTC",
+    "updated_at": "2026-12-13 02:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 136007.67,
-        "sell_usd": 447338.38,
-        "buy_pct": 23.3,
-        "trades": 980,
+        "buy_usd": 848706.38,
+        "sell_usd": 66546.9,
+        "buy_pct": 92.7,
+        "trades": 746,
         "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 196666.99,
-        "sell_usd": 233668.94,
-        "buy_pct": 45.7,
-        "trades": 373,
+        "buy_usd": 30354.32,
+        "sell_usd": 199395.68,
+        "buy_pct": 13.2,
+        "trades": 196,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 22072.81,
-        "sell_usd": 77561.9,
-        "buy_pct": 22.2,
-        "trades": 258,
+        "buy_usd": 28129.38,
+        "sell_usd": 32571.18,
+        "buy_pct": 46.3,
+        "trades": 202,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 22040.96,
-        "sell_usd": 186515.6,
-        "buy_pct": 10.6,
-        "trades": 191,
-        "window_minutes_covered": 14.4
+        "buy_usd": 13159.59,
+        "sell_usd": 14241.82,
+        "buy_pct": 48.0,
+        "trades": 106,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 444.41,
-        "sell_usd": 1199.22,
-        "buy_pct": 27.0,
-        "trades": 17,
-        "window_minutes_covered": 13.8
+        "buy_usd": 293.52,
+        "sell_usd": 74.29,
+        "buy_pct": 79.8,
+        "trades": 5,
+        "window_minutes_covered": 12.8
       }
     }
   },
@@ -172,7 +172,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "SL too far (3.55 ATR > 2.5) \u2014 playlist: small SL only"
+      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "SOL/USD",
