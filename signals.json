@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 20:45 UTC",
+  "updated_at": "2026-12-13 21:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 20:45 UTC",
+    "updated_at": "2026-12-13 21:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 232400.01,
-        "sell_usd": 92636.42,
-        "buy_pct": 71.5,
-        "trades": 938,
-        "window_minutes_covered": 15.0
-      },
-      "ETH/USD": {
-        "buy_usd": 56275.51,
-        "sell_usd": 10233.67,
-        "buy_pct": 84.6,
-        "trades": 240,
-        "window_minutes_covered": 15.0
-      },
-      "SOL/USD": {
-        "buy_usd": 53733.77,
-        "sell_usd": 31140.97,
-        "buy_pct": 63.3,
-        "trades": 288,
+        "buy_usd": 216970.85,
+        "sell_usd": 513427.17,
+        "buy_pct": 29.7,
+        "trades": 962,
         "window_minutes_covered": 14.9
       },
+      "ETH/USD": {
+        "buy_usd": 78239.87,
+        "sell_usd": 81786.47,
+        "buy_pct": 48.9,
+        "trades": 284,
+        "window_minutes_covered": 14.9
+      },
+      "SOL/USD": {
+        "buy_usd": 202722.45,
+        "sell_usd": 27127.05,
+        "buy_pct": 88.2,
+        "trades": 271,
+        "window_minutes_covered": 15.0
+      },
       "XRP/USD": {
-        "buy_usd": 33760.64,
-        "sell_usd": 11300.95,
-        "buy_pct": 74.9,
-        "trades": 172,
+        "buy_usd": 47508.92,
+        "sell_usd": 19601.32,
+        "buy_pct": 70.8,
+        "trades": 176,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 791.47,
-        "sell_usd": 144.19,
-        "buy_pct": 84.6,
-        "trades": 13,
-        "window_minutes_covered": 14.4
+        "buy_usd": 1686.91,
+        "sell_usd": 601.58,
+        "buy_pct": 73.7,
+        "trades": 27,
+        "window_minutes_covered": 14.5
       }
     }
   },
@@ -713,136 +713,136 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     }
   ],
   "signals": [
