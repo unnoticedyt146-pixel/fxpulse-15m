@@ -2,7 +2,7 @@ import math
 import pandas as pd
 
 # ==========================================
-# FXPULSE 15M V2.1 DAILY-TREND + PLAYLIST ENGINE
+# FXPULSE 15M V2.2 DAY-CANDLE + PLAYLIST ENGINE
 # ==========================================
 # User-directed replacement (2026-12-12): Trading Chart playlist rules
 # only, old V1.9-Phase9 entry rules removed. Backtest (phase11/
@@ -13,7 +13,7 @@ import pandas as pd
 # 2 SL same UTC day; cap enforced in bot.py). OOS +0.167/+0.188R,
 # TP ~39% for that variant. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.1-DailyTrend"
+ENGINE_VERSION = "V2.2-DayCandle"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
@@ -36,6 +36,59 @@ PAIRS = {
     "SOL/USD": {"yf": "SOL-USD",  "bybit": "SOLUSDT",  "cat": "CRYPTO"},
     "XRP/USD": {"yf": "XRP-USD",  "bybit": "XRPUSDT",  "cat": "CRYPTO"},
     "BNB/USD": {"yf": "BNB-USD",  "bybit": "BNBUSDT",  "cat": "CRYPTO"},
+    # Expanded 2026-12-13 (user: add TON + all major coins; Yahoo
+    # tickers verified 15m/1H/1D, suffixed where Yahoo needs it).
+    "TON/USD": {"yf": "TON11419-USD", "bybit": "TONUSDT", "cat": "CRYPTO"},
+    "ADA/USD": {"yf": "ADA-USD", "bybit": "ADAUSDT", "cat": "CRYPTO"},
+    "DOGE/USD": {"yf": "DOGE-USD", "bybit": "DOGEUSDT", "cat": "CRYPTO"},
+    "AVAX/USD": {"yf": "AVAX-USD", "bybit": "AVAXUSDT", "cat": "CRYPTO"},
+    "LINK/USD": {"yf": "LINK-USD", "bybit": "LINKUSDT", "cat": "CRYPTO"},
+    "DOT/USD": {"yf": "DOT-USD", "bybit": "DOTUSDT", "cat": "CRYPTO"},
+    "NEAR/USD": {"yf": "NEAR-USD", "bybit": "NEARUSDT", "cat": "CRYPTO"},
+    "LTC/USD": {"yf": "LTC-USD", "bybit": "LTCUSDT", "cat": "CRYPTO"},
+    "BCH/USD": {"yf": "BCH-USD", "bybit": "BCHUSDT", "cat": "CRYPTO"},
+    "UNI/USD": {"yf": "UNI7083-USD", "bybit": "UNIUSDT", "cat": "CRYPTO"},
+    "ATOM/USD": {"yf": "ATOM-USD", "bybit": "ATOMUSDT", "cat": "CRYPTO"},
+    "FIL/USD": {"yf": "FIL-USD", "bybit": "FILUSDT", "cat": "CRYPTO"},
+    "APT/USD": {"yf": "APT21794-USD", "bybit": "APTUSDT", "cat": "CRYPTO"},
+    "ARB/USD": {"yf": "ARB11841-USD", "bybit": "ARBUSDT", "cat": "CRYPTO"},
+    "OP/USD": {"yf": "OP-USD", "bybit": "OPUSDT", "cat": "CRYPTO"},
+    "INJ/USD": {"yf": "INJ-USD", "bybit": "INJUSDT", "cat": "CRYPTO"},
+    "SUI/USD": {"yf": "SUI20947-USD", "bybit": "SUIUSDT", "cat": "CRYPTO"},
+    "PEPE/USD": {"yf": "PEPE24478-USD", "bybit": "PEPEUSDT", "cat": "CRYPTO"},
+    "SHIB/USD": {"yf": "SHIB-USD", "bybit": "SHIBUSDT", "cat": "CRYPTO"},
+    "TRX/USD": {"yf": "TRX-USD", "bybit": "TRXUSDT", "cat": "CRYPTO"},
+    "XLM/USD": {"yf": "XLM-USD", "bybit": "XLMUSDT", "cat": "CRYPTO"},
+    "HBAR/USD": {"yf": "HBAR-USD", "bybit": "HBARUSDT", "cat": "CRYPTO"},
+    "ICP/USD": {"yf": "ICP-USD", "bybit": "ICPUSDT", "cat": "CRYPTO"},
+    "ETC/USD": {"yf": "ETC-USD", "bybit": "ETCUSDT", "cat": "CRYPTO"},
+    "AAVE/USD": {"yf": "AAVE-USD", "bybit": "AAVEUSDT", "cat": "CRYPTO"},
+    "MKR/USD": {"yf": "MKR-USD", "bybit": "MKRUSDT", "cat": "CRYPTO"},
+    "GRT/USD": {"yf": "GRT6719-USD", "bybit": "GRTUSDT", "cat": "CRYPTO"},
+    "ALGO/USD": {"yf": "ALGO-USD", "bybit": "ALGOUSDT", "cat": "CRYPTO"},
+    "VET/USD": {"yf": "VET-USD", "bybit": "VETUSDT", "cat": "CRYPTO"},
+    "SEI/USD": {"yf": "SEI-USD", "bybit": "SEIUSDT", "cat": "CRYPTO"},
+    "TIA/USD": {"yf": "TIA-USD", "bybit": "TIAUSDT", "cat": "CRYPTO"},
+    "RUNE/USD": {"yf": "RUNE-USD", "bybit": "RUNEUSDT", "cat": "CRYPTO"},
+    "STX/USD": {"yf": "STX4847-USD", "bybit": "STXUSDT", "cat": "CRYPTO"},
+    "IMX/USD": {"yf": "IMX10603-USD", "bybit": "IMXUSDT", "cat": "CRYPTO"},
+    "SAND/USD": {"yf": "SAND-USD", "bybit": "SANDUSDT", "cat": "CRYPTO"},
+    "MANA/USD": {"yf": "MANA-USD", "bybit": "MANAUSDT", "cat": "CRYPTO"},
+    "AXS/USD": {"yf": "AXS-USD", "bybit": "AXSUSDT", "cat": "CRYPTO"},
+    "FLOW/USD": {"yf": "FLOW-USD", "bybit": "FLOWUSDT", "cat": "CRYPTO"},
+    "XTZ/USD": {"yf": "XTZ-USD", "bybit": "XTZUSDT", "cat": "CRYPTO"},
+    "EOS/USD": {"yf": "EOS-USD", "bybit": "EOSUSDT", "cat": "CRYPTO"},
+    "KAVA/USD": {"yf": "KAVA-USD", "bybit": "KAVAUSDT", "cat": "CRYPTO"},
+    "ZEC/USD": {"yf": "ZEC-USD", "bybit": "ZECUSDT", "cat": "CRYPTO"},
+    "DASH/USD": {"yf": "DASH-USD", "bybit": "DASHUSDT", "cat": "CRYPTO"},
+    "WLD/USD": {"yf": "WLD-USD", "bybit": "WLDUSDT", "cat": "CRYPTO"},
+    "JUP/USD": {"yf": "JUP29210-USD", "bybit": "JUPUSDT", "cat": "CRYPTO"},
+    "PYTH/USD": {"yf": "PYTH-USD", "bybit": "PYTHUSDT", "cat": "CRYPTO"},
+    "ONDO/USD": {"yf": "ONDO-USD", "bybit": "ONDOUSDT", "cat": "CRYPTO"},
+    "ENA/USD": {"yf": "ENA-USD", "bybit": "ENAUSDT", "cat": "CRYPTO"},
+    "WIF/USD": {"yf": "WIF-USD", "bybit": "WIFUSDT", "cat": "CRYPTO"},
+    "BONK/USD": {"yf": "BONK-USD", "bybit": "BONKUSDT", "cat": "CRYPTO"},
+    "FLOKI/USD": {"yf": "FLOKI-USD", "bybit": "FLOKIUSDT", "cat": "CRYPTO"},
 
     # Metals & Indices
     "XAU/USD": {"yf": "GC=F",     "bybit": None,       "cat": "METALS_INDICES"},
@@ -104,7 +157,9 @@ def get_decimals(price: float) -> int:
         return 3
     if price >= 1:
         return 4
-    return 5
+    if price >= 0.01:
+        return 6
+    return 8  # PEPE/SHIB/BONK-class tiny prices
 
 
 # ==========================================
@@ -241,45 +296,44 @@ def _swing_trend(df_htf, now_ts):
     return trend
 
 
-def _daily_bias(df_1h, df_1d_closed, now_ts, structure_trend):
-    """User rule 2026-12-13: today's daily trend direction decides
-    today's trades (down day -> SELL only, up day -> BUY only).
-    Daily candle = current UTC day built from closed 1H bars:
-    price (last close) vs daily open. Move <10% of avg daily range
-    (last 10 closed days) = flat.
-    - candle dir + structure agree (or structure None) -> candle dir
-    - candle flat + structure exists -> structure
-    - candle vs structure conflict -> None (no trade)
-    - both flat/None -> None (no trade)
+def _daily_bias(df_1h, now_ts):
+    """User rule corrected 2026-12-13: NO 1D timeframe structure
+    trend verification. Only today's daily candle colour decides:
+    green (price above daily open) -> BUY small trades only,
+    red (price below daily open) -> SELL only, exactly flat -> None.
+    Daily candle = current UTC day from closed 1H bars (day starts
+    06:00 Asia/Dhaka). Inside the day: 4H + 1H zone + 30m + 15m.
     Returns (bias|None, info dict)."""
     info = {"daily_open": None, "daily_price": None, "candle_dir": None,
-            "structure": structure_trend, "move_frac": None}
+            "candle_colour": None}
     if df_1h is None or len(df_1h) == 0:
         return None, info
     day_start = now_ts.normalize()
     today = df_1h[df_1h.index >= day_start]
     if len(today) == 0:
-        # No bars yet today (weekend): fall back to structure only.
-        return structure_trend, info
+        return None, info
     d_open = float(today["Open"].iloc[0]); price = float(today["Close"].iloc[-1])
     info["daily_open"], info["daily_price"] = d_open, price
-    avg_range = None
-    if df_1d_closed is not None and len(df_1d_closed) >= 3:
-        rng = (df_1d_closed["High"] - df_1d_closed["Low"]).tail(10)
-        avg_range = float(rng.mean())
-    move = price - d_open
-    if avg_range and avg_range > 0:
-        info["move_frac"] = move / avg_range
-        flat = abs(move) < 0.10 * avg_range
+    if price > d_open:
+        info["candle_dir"] = "BUY"; info["candle_colour"] = "green"
+    elif price < d_open:
+        info["candle_dir"] = "SELL"; info["candle_colour"] = "red"
     else:
-        flat = move == 0
-    candle_dir = None if flat else ("BUY" if move > 0 else "SELL")
-    info["candle_dir"] = candle_dir
-    if candle_dir is None:
-        return structure_trend, info
-    if structure_trend is not None and structure_trend != candle_dir:
-        return None, info
-    return candle_dir, info
+        info["candle_colour"] = "flat"
+    return info["candle_dir"], info
+
+def _tf30_aligned(df_15m, now_ts, sign):
+    """30min layer inside the day: last CLOSED 30m candle (built
+    from 15m bars) must close in trade direction (green for BUY,
+    red for SELL). Returns True/False, None if no closed 30m bar."""
+    agg = {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
+    df_30m = get_closed_candles(
+        df_15m.resample("30min").agg(agg).dropna(), now_ts, 30)
+    if df_30m is None or len(df_30m) == 0:
+        return None
+    last = df_30m.iloc[-1]
+    body = (float(last["Close"]) - float(last["Open"])) * sign
+    return body > 0
 
 def _build_zones(df1h):
     o, h, l, c = (df1h[x].values for x in ("Open", "High", "Low", "Close"))
@@ -376,7 +430,7 @@ def evaluate_market_snapshot(
     active_exposure_count: int = 0,
     max_correlated_trades: int = 2,
 ) -> dict:
-    """V2.1: daily-trend direction (today's 1D candle + 1D structure)
+    """V2.2: day-candle colour direction (green BUY / red SELL only)
     decides BUY-only/SELL-only; playlist zone+confirmation entry.
     daily_trend arg (EMA50) unused. News/exposure/spread gates kept."""
     now_ts = pd.to_datetime(now_utc, utc=True, errors="coerce")
@@ -420,20 +474,18 @@ def evaluate_market_snapshot(
 
     agg = {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
     df_4h = get_closed_candles(df_1h.resample("4h").agg(agg).dropna(), now_ts, 240)
-    df_1d = get_closed_candles(df_1h.resample("1D").agg(agg).dropna(), now_ts, 1440)
     trend4 = _swing_trend(df_4h, now_ts)
-    trend1 = _swing_trend(df_1d, now_ts)
-    # V2.1 user rule: daily trend decides today's direction.
-    direction, daily_info = _daily_bias(df_1h, df_1d, now_ts, trend1)
+    # V2.2 user rule: today's daily candle colour only — green BUY
+    # only, red SELL only. No 1D structure verification.
+    direction, daily_info = _daily_bias(df_1h, now_ts)
     if direction is None:
-        return wait("NO_DAILY_TREND",
-                    f"No clear daily trend today (candle {daily_info['candle_dir']}, "
-                    f"1D structure {trend1}) — no trade")
+        return wait("NO_DAY_CANDLE",
+                    "Today's daily candle is flat / no bars today — no trade")
     if trend4 is None:
         return wait("NO_HTF_TREND", "No 4H swing trend (HH/HL or LH/LL) — no trade")
     if trend4 != direction:
         return wait("HTF_CONFLICT",
-                    f"Daily trend {direction} but 4H swing {trend4} opposes — wait for alignment")
+                    f"Day candle {daily_info['candle_colour']} ({direction}) but 4H swing {trend4} opposes — wait for alignment")
     sign = 1 if direction == "BUY" else -1
 
     o, h, l, c = (df_15m[x].values for x in ("Open", "High", "Low", "Close"))
@@ -443,6 +495,10 @@ def evaluate_market_snapshot(
     atr = float(atr_arr[i])
     if not math.isfinite(atr) or atr <= 0:
         return wait("DATA_UNAVAILABLE", "ATR unavailable", strategy="None")
+    tf30 = _tf30_aligned(df_15m, now_ts, sign)
+    if tf30 is not True:
+        return wait(f"Playlist {direction} Trend",
+                    "30min candle not aligned with day-candle direction — wait")
     if not _confirmation(o[i], h[i], l[i], c[i], o[i - 1], c[i - 1], sign):
         return wait(f"Playlist {direction} Trend",
                     "No 15m candlestick confirmation on last closed candle")
@@ -511,12 +567,10 @@ def evaluate_market_snapshot(
 
     decimals = get_decimals(ref_close)
     score = 74
-    confirmations = [f"Daily trend {direction} today (1D candle)", f"4H swing trend {direction} (HH/HL)" if sign > 0
+    confirmations = [f"Day candle {daily_info['candle_colour']} today — {direction} only",
+                     f"4H swing trend {direction} (HH/HL)" if sign > 0
                      else f"4H swing trend {direction} (LH/LL)",
-                     f"Fresh 1H {z['kind']} zone touch + 15m confirmation"]
-    if trend1 == direction:
-        score += 8
-        confirmations.append("1D swing trend agrees")
+                     f"Fresh 1H {z['kind']} zone touch + 30m aligned + 15m confirmation"]
     if best["sweep"]:
         score += 8
         confirmations.append("Liquidity sweep + reclaim at zone")
@@ -533,7 +587,7 @@ def evaluate_market_snapshot(
         "setup_tier": "STRONG_SETUP" if score >= 85 else "VALID_SETUP",
         "wait_reason": "", "strategy": strategy_name, "regime": regime,
         "score": score, "confidence": score,
-        "evidence_breakdown": {"daily_bias": direction, "daily_candle": daily_info["candle_dir"], "htf_trend": trend4, "daily_trend": trend1,
+        "evidence_breakdown": {"daily_bias": direction, "daily_candle": daily_info["candle_dir"], "candle_colour": daily_info["candle_colour"], "htf_trend": trend4, "tf30_aligned": True,
                                "zone_kind": z["kind"], "sweep": best["sweep"]},
         "mandatory_checks": mandatory_checks,
         "htf_liquidity_map": build_htf_liquidity_map(df_1h, df_4h),

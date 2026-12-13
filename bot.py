@@ -221,7 +221,43 @@ def validate_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+_YF_CACHE: dict = {}
+
+
+def prefetch_yahoo_batch() -> None:
+    """Batch-download every PAIRS ticker for the scan intervals in 3
+    Yahoo calls instead of ~3 per pair (70 pairs -> rate-limit risk).
+    fetch_yfinance_ohlcv serves from this cache, single-fetch fallback."""
+    tickers = sorted({c["yf"] for c in PAIRS.values()})
+    for interval, period in (("1h", "1mo"), ("15m", "5d"), ("1d", "1y")):
+        try:
+            df = yf.download(tickers, interval=interval, period=period,
+                             progress=False, auto_adjust=True,
+                             group_by="ticker", threads=True)
+            if df is None or df.empty:
+                continue
+            for t in tickers:
+                try:
+                    sub = df[t].dropna(how="all")
+                except Exception:
+                    continue
+                if sub.empty:
+                    continue
+                if sub.index.tz is None:
+                    sub.index = sub.index.tz_localize("UTC")
+                else:
+                    sub.index = sub.index.tz_convert("UTC")
+                _YF_CACHE[(t, interval, period)] = validate_ohlcv(sub.copy())
+            print(f"Yahoo batch {interval}/{period}: "
+                  f"{sum(1 for k in _YF_CACHE if k[1] == interval)} tickers cached")
+        except Exception as e:
+            print(f"Yahoo batch error ({interval}): {e}")
+
+
 def fetch_yfinance_ohlcv(ticker: str, interval: str, period: str) -> pd.DataFrame:
+    cached = _YF_CACHE.get((ticker, interval, period))
+    if cached is not None:
+        return cached
     try:
         df = yf.download(ticker, interval=interval, period=period, progress=False, auto_adjust=True)
         if df is None or df.empty:
@@ -1039,6 +1075,8 @@ def main():
         btc_1h_raw = fetch_yfinance_ohlcv("BTC-USD", "1h", "7d")
     btc_1h = get_closed_candles(btc_1h_raw, now_utc, 60)
     btc_bias = "BUY" if (len(btc_1h) >= 12 and float(btc_1h["Close"].iloc[-1]) > float(btc_1h["Close"].iloc[-12])) else "SELL"
+
+    prefetch_yahoo_batch()
 
     fx_returns = {}
     for p, c in PAIRS.items():
