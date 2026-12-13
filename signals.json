@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.1-DailyTrend",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 08:30 UTC",
+  "updated_at": "2026-12-13 08:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 08:31 UTC",
+    "updated_at": "2026-12-13 08:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 234876.81,
-        "sell_usd": 219114.58,
-        "buy_pct": 51.7,
-        "trades": 866,
+        "buy_usd": 305039.97,
+        "sell_usd": 126103.26,
+        "buy_pct": 70.8,
+        "trades": 786,
         "window_minutes_covered": 14.9
       },
       "ETH/USD": {
-        "buy_usd": 18714.04,
-        "sell_usd": 28175.83,
-        "buy_pct": 39.9,
-        "trades": 157,
-        "window_minutes_covered": 14.3
-      },
-      "SOL/USD": {
-        "buy_usd": 11380.42,
-        "sell_usd": 25060.27,
-        "buy_pct": 31.2,
-        "trades": 179,
-        "window_minutes_covered": 14.8
-      },
-      "XRP/USD": {
-        "buy_usd": 10846.17,
-        "sell_usd": 4770.11,
-        "buy_pct": 69.5,
-        "trades": 80,
+        "buy_usd": 51008.02,
+        "sell_usd": 17049.99,
+        "buy_pct": 74.9,
+        "trades": 160,
         "window_minutes_covered": 14.9
       },
+      "SOL/USD": {
+        "buy_usd": 15337.5,
+        "sell_usd": 7849.68,
+        "buy_pct": 66.1,
+        "trades": 183,
+        "window_minutes_covered": 15.0
+      },
+      "XRP/USD": {
+        "buy_usd": 3025.37,
+        "sell_usd": 5337.23,
+        "buy_pct": 36.2,
+        "trades": 53,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
-        "buy_usd": 155.08,
-        "sell_usd": 461.91,
-        "buy_pct": 25.1,
-        "trades": 14,
-        "window_minutes_covered": 14.2
+        "buy_usd": 995.29,
+        "sell_usd": 969.17,
+        "buy_pct": 50.7,
+        "trades": 13,
+        "window_minutes_covered": 14.6
       }
     }
   },
@@ -208,7 +208,7 @@
       "regime": "HTF_CONFLICT",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
+      "wait_reason": "Daily trend BUY but 4H swing SELL opposes \u2014 wait for alignment"
     },
     {
       "pair": "XAG/USD",
@@ -217,7 +217,7 @@
       "regime": "HTF_CONFLICT",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
+      "wait_reason": "Daily trend BUY but 4H swing SELL opposes \u2014 wait for alignment"
     },
     {
       "pair": "NAS100",
@@ -226,25 +226,25 @@
       "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "SL too far (2.93 ATR > 2.5) \u2014 playlist: small SL only"
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     },
     {
       "pair": "GBP/USD",
@@ -268,10 +268,10 @@
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     },
     {
       "pair": "USD/CAD",
@@ -280,7 +280,7 @@
       "regime": "HTF_CONFLICT",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "1D swing trend SELL opposes 4H BUY \u2014 no trade"
+      "wait_reason": "Daily trend SELL but 4H swing BUY opposes \u2014 wait for alignment"
     },
     {
       "pair": "GBP/JPY",
@@ -289,25 +289,25 @@
       "regime": "HTF_CONFLICT",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "1D swing trend BUY opposes 4H SELL \u2014 no trade"
+      "wait_reason": "Daily trend BUY but 4H swing SELL opposes \u2014 wait for alignment"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     },
     {
       "pair": "NZD/USD",
@@ -321,20 +321,20 @@
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "NO_DAILY_TREND",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
     }
   ],
   "signals": [
@@ -664,7 +664,11 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Waiting for closed 15M candle data"
+      ]
     },
     {
       "engine_version": "V2.0-Playlist",
@@ -992,7 +996,11 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Waiting for closed 15M candle data"
+      ]
     },
     {
       "engine_version": "V2.0-Playlist",
