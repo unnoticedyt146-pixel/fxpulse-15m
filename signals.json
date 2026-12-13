@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.1-DailyTrend",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 10:01 UTC",
+  "updated_at": "2026-12-13 10:16 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 10:01 UTC",
+    "updated_at": "2026-12-13 10:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 230679.59,
-        "sell_usd": 481700.15,
-        "buy_pct": 32.4,
-        "trades": 947,
-        "window_minutes_covered": 15.0
+        "buy_usd": 645344.57,
+        "sell_usd": 755178.16,
+        "buy_pct": 46.1,
+        "trades": 1000,
+        "window_minutes_covered": 10.7
       },
       "ETH/USD": {
-        "buy_usd": 108581.07,
-        "sell_usd": 59273.13,
-        "buy_pct": 64.7,
-        "trades": 230,
+        "buy_usd": 75066.71,
+        "sell_usd": 241015.77,
+        "buy_pct": 23.7,
+        "trades": 382,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 10197.34,
-        "sell_usd": 54862.42,
-        "buy_pct": 15.7,
-        "trades": 179,
-        "window_minutes_covered": 14.8
+        "buy_usd": 79134.52,
+        "sell_usd": 45089.6,
+        "buy_pct": 63.7,
+        "trades": 219,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 28767.48,
-        "sell_usd": 65331.3,
-        "buy_pct": 30.6,
-        "trades": 140,
-        "window_minutes_covered": 14.8
+        "buy_usd": 162719.08,
+        "sell_usd": 28095.16,
+        "buy_pct": 85.3,
+        "trades": 203,
+        "window_minutes_covered": 14.7
       },
       "BNB/USD": {
-        "buy_usd": 586.16,
-        "sell_usd": 1724.52,
-        "buy_pct": 25.4,
+        "buy_usd": 4025.16,
+        "sell_usd": 528.74,
+        "buy_pct": 88.4,
         "trades": 21,
-        "window_minutes_covered": 14.1
+        "window_minutes_covered": 12.9
       }
     }
   },
@@ -190,10 +190,10 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "No clear daily trend today (candle BUY, 1D structure SELL) \u2014 no trade"
     },
     {
       "pair": "ETH/USD",
@@ -208,28 +208,28 @@
       "pair": "SOL/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "No clear daily trend today (candle BUY, 1D structure SELL) \u2014 no trade"
     },
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
+      "regime": "NO_DAILY_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "No clear daily trend today (candle BUY, 1D structure SELL) \u2014 no trade"
     },
     {
       "pair": "BNB/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_DAILY_TREND",
+      "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No clear daily trend today (candle None, 1D structure None) \u2014 no trade"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
       "pair": "XAU/USD",
