@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.2-DayCandle",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 14:01 UTC",
+  "updated_at": "2026-12-13 14:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 14:01 UTC",
+    "updated_at": "2026-12-13 14:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 242114.91,
-        "sell_usd": 2138545.87,
-        "buy_pct": 10.2,
+        "buy_usd": 332618.53,
+        "sell_usd": 213090.45,
+        "buy_pct": 61.0,
         "trades": 1000,
-        "window_minutes_covered": 10.1
+        "window_minutes_covered": 12.3
       },
       "ETH/USD": {
-        "buy_usd": 72382.54,
-        "sell_usd": 85481.78,
-        "buy_pct": 45.9,
-        "trades": 497,
-        "window_minutes_covered": 15.0
+        "buy_usd": 193136.89,
+        "sell_usd": 100253.16,
+        "buy_pct": 65.8,
+        "trades": 328,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 26770.27,
-        "sell_usd": 43624.29,
-        "buy_pct": 38.0,
-        "trades": 339,
-        "window_minutes_covered": 15.0
+        "buy_usd": 21823.13,
+        "sell_usd": 84380.88,
+        "buy_pct": 20.5,
+        "trades": 271,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 5987.33,
-        "sell_usd": 17446.36,
-        "buy_pct": 25.6,
-        "trades": 195,
-        "window_minutes_covered": 14.0
+        "buy_usd": 29149.33,
+        "sell_usd": 41420.49,
+        "buy_pct": 41.3,
+        "trades": 180,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 1126.98,
-        "sell_usd": 306.55,
-        "buy_pct": 78.6,
-        "trades": 16,
-        "window_minutes_covered": 14.9
+        "buy_usd": 712.96,
+        "sell_usd": 612.3,
+        "buy_pct": 53.8,
+        "trades": 13,
+        "window_minutes_covered": 15.0
       }
     }
   },
@@ -221,7 +221,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "SL too far (3.50 ATR > 2.5) \u2014 playlist: small SL only"
     },
     {
       "pair": "SOL/USD",
@@ -338,7 +338,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "ATOM/USD",
@@ -500,7 +500,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "VET/USD",
@@ -698,7 +698,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "SL too far (3.02 ATR > 2.5) \u2014 playlist: small SL only"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "FLOKI/USD",
