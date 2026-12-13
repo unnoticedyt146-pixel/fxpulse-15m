@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.1-DailyTrend",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 11:01 UTC",
+  "updated_at": "2026-12-13 11:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 11:01 UTC",
+    "updated_at": "2026-12-13 11:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 713053.05,
-        "sell_usd": 178143.55,
-        "buy_pct": 80.0,
+        "buy_usd": 257097.04,
+        "sell_usd": 1288268.56,
+        "buy_pct": 16.6,
         "trades": 1000,
-        "window_minutes_covered": 13.3
+        "window_minutes_covered": 12.8
       },
       "ETH/USD": {
-        "buy_usd": 31009.43,
-        "sell_usd": 9926.81,
-        "buy_pct": 75.8,
-        "trades": 196,
-        "window_minutes_covered": 14.7
+        "buy_usd": 67119.56,
+        "sell_usd": 11644.94,
+        "buy_pct": 85.2,
+        "trades": 220,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 46445.57,
-        "sell_usd": 56782.51,
-        "buy_pct": 45.0,
-        "trades": 196,
+        "buy_usd": 70603.77,
+        "sell_usd": 38128.58,
+        "buy_pct": 64.9,
+        "trades": 237,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 12459.74,
-        "sell_usd": 18357.46,
-        "buy_pct": 40.4,
-        "trades": 73,
-        "window_minutes_covered": 15.0
+        "buy_usd": 19166.16,
+        "sell_usd": 9858.56,
+        "buy_pct": 66.0,
+        "trades": 97,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 38948.41,
-        "sell_usd": 58429.72,
-        "buy_pct": 40.0,
-        "trades": 195,
-        "window_minutes_covered": 13.4
+        "buy_usd": 2546.28,
+        "sell_usd": 752.2,
+        "buy_pct": 77.2,
+        "trades": 15,
+        "window_minutes_covered": 14.6
       }
     }
   },
@@ -202,7 +202,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "SOL/USD",
