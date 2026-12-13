@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.2-DayCandle",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 13:01 UTC",
+  "updated_at": "2026-12-13 13:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 13:01 UTC",
+    "updated_at": "2026-12-13 13:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 510366.4,
-        "sell_usd": 48475.64,
-        "buy_pct": 91.3,
+        "buy_usd": 133427.11,
+        "sell_usd": 111037.83,
+        "buy_pct": 54.6,
         "trades": 1000,
-        "window_minutes_covered": 14.1
+        "window_minutes_covered": 14.0
       },
       "ETH/USD": {
-        "buy_usd": 23755.56,
-        "sell_usd": 40222.87,
-        "buy_pct": 37.1,
-        "trades": 226,
-        "window_minutes_covered": 15.0
+        "buy_usd": 57017.83,
+        "sell_usd": 153626.7,
+        "buy_pct": 27.1,
+        "trades": 367,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 13814.54,
-        "sell_usd": 45171.54,
-        "buy_pct": 23.4,
-        "trades": 211,
+        "buy_usd": 21826.62,
+        "sell_usd": 111344.67,
+        "buy_pct": 16.4,
+        "trades": 292,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 332620.6,
-        "sell_usd": 17224.02,
-        "buy_pct": 95.1,
-        "trades": 179,
-        "window_minutes_covered": 14.8
+        "buy_usd": 56290.76,
+        "sell_usd": 370554.97,
+        "buy_pct": 13.2,
+        "trades": 217,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 559.06,
-        "sell_usd": 378.48,
-        "buy_pct": 59.6,
-        "trades": 15,
-        "window_minutes_covered": 14.7
+        "buy_usd": 499.28,
+        "sell_usd": 1345.0,
+        "buy_pct": 27.1,
+        "trades": 21,
+        "window_minutes_covered": 14.3
       }
     }
   },
@@ -265,7 +265,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "LINK/USD",
@@ -298,10 +298,10 @@
       "pair": "LTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
+      "regime": "NO_HTF_TREND",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
       "pair": "BCH/USD",
@@ -659,9 +659,9 @@
       "category": "CRYPTO",
       "decision": "WAIT",
       "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "strategy": "Playlist FVG Zone",
+      "score": 79,
+      "wait_reason": "Playlist daily cap reached (max 3/day, stop after 2 SL) \u2014 no new signals today"
     },
     {
       "pair": "WIF/USD",
