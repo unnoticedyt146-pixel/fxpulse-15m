@@ -330,16 +330,35 @@
     .market-detail-row small{color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;padding-top:2px}
     .market-detail-row div{color:var(--text);font-size:.92rem;overflow-wrap:anywhere}
     .market-bubble-rail{display:none}
+    @media (min-width:1240px) and (max-width:1499px){
+      .container{max-width:min(1340px,calc(100vw - 72px))}
+    }
     @media (min-width:1500px){
-      /* Content is capped at 1180px, leaving a 160px margin on each side at
-         this breakpoint. A 92px rail positioned 24px from the content edge
-         therefore fits without overlapping the centered page or header. */
-      .market-bubble-rail{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:92px;padding:8px;
-        display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--border);
-        border-radius:999px;background:linear-gradient(180deg,rgba(45,212,191,.09),rgba(15,23,42,.58) 45%,rgba(56,189,248,.08));
+      /* Wide screens: fill the viewport instead of leaving empty black
+         margins. Content widens to 1620px, bubble rails pin to the
+         viewport edges, and ambient side glows fill the remaining space. */
+      body{padding:0 18px 34px;
+        background:
+          radial-gradient(1100px 560px at 6% -8%,rgba(45,212,191,.20),transparent 60%),
+          radial-gradient(1000px 540px at 94% -6%,rgba(56,189,248,.18),transparent 60%),
+          radial-gradient(520px 900px at 0% 55%,rgba(45,212,191,.10),transparent 65%),
+          radial-gradient(520px 900px at 100% 55%,rgba(56,189,248,.10),transparent 65%),
+          radial-gradient(900px 620px at 50% 115%,rgba(168,85,247,.12),transparent 62%),
+          linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+        background-attachment:fixed}
+      .container{max-width:min(1620px,calc(100vw - 276px))}
+      .hero{padding:60px 40px 50px}
+      .hero-title{max-width:980px;font-size:clamp(2.6rem,3.6vw,3.9rem)}
+      .hero-sub{max-width:760px}
+      .features{grid-template-columns:repeat(4,1fr)}
+      .steps{grid-template-columns:repeat(3,1fr)}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+      .market-bubble-rail{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:104px;padding:10px;
+        display:flex;flex-direction:column;align-items:center;gap:9px;border:1px solid var(--border);
+        border-radius:999px;background:linear-gradient(180deg,rgba(45,212,191,.12),rgba(15,23,42,.62) 45%,rgba(56,189,248,.11));
         backdrop-filter:blur(12px);box-shadow:0 16px 42px rgba(0,0,0,.38)}
-      .market-bubble-rail-left{left:max(16px,calc(50% - 706px))}
-      .market-bubble-rail-right{right:max(16px,calc(50% - 706px))}
+      .market-bubble-rail-left{left:18px}
+      .market-bubble-rail-right{right:18px}
       .market-bubble-rail:empty{display:none}
       .market-bubble-rail .market-bubble{width:min(var(--bubble-size),calc((100vh - 112px)/10));
         height:min(var(--bubble-size),calc((100vh - 112px)/10));padding:6px;flex:0 0 auto}
