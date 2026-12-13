@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 18:15 UTC",
+  "updated_at": "2026-12-13 18:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 18:15 UTC",
+    "updated_at": "2026-12-13 18:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 196860.93,
-        "sell_usd": 187239.38,
-        "buy_pct": 51.3,
-        "trades": 991,
-        "window_minutes_covered": 15.0
+        "buy_usd": 3205006.84,
+        "sell_usd": 1116280.85,
+        "buy_pct": 74.2,
+        "trades": 1000,
+        "window_minutes_covered": 7.8
       },
       "ETH/USD": {
-        "buy_usd": 229991.37,
-        "sell_usd": 76319.99,
-        "buy_pct": 75.1,
-        "trades": 346,
-        "window_minutes_covered": 14.8
+        "buy_usd": 171286.21,
+        "sell_usd": 68226.99,
+        "buy_pct": 71.5,
+        "trades": 267,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 57170.23,
-        "sell_usd": 56010.04,
-        "buy_pct": 50.5,
-        "trades": 298,
-        "window_minutes_covered": 14.9
+        "buy_usd": 138970.85,
+        "sell_usd": 1081858.79,
+        "buy_pct": 11.4,
+        "trades": 449,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 20173.19,
-        "sell_usd": 21874.15,
-        "buy_pct": 48.0,
-        "trades": 140,
-        "window_minutes_covered": 14.9
+        "buy_usd": 120133.15,
+        "sell_usd": 15201.35,
+        "buy_pct": 88.8,
+        "trades": 212,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 1076.37,
-        "sell_usd": 1572.71,
-        "buy_pct": 40.6,
-        "trades": 15,
-        "window_minutes_covered": 14.0
+        "buy_usd": 823.39,
+        "sell_usd": 1663.7,
+        "buy_pct": 33.1,
+        "trades": 24,
+        "window_minutes_covered": 15.0
       }
     }
   },
