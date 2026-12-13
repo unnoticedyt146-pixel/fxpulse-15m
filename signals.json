@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 00:45 UTC",
-  "btc_bias": "BUY",
+  "updated_at": "2026-12-13 01:01 UTC",
+  "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.021,
     "EUR": 0.054,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 00:45 UTC",
+    "updated_at": "2026-12-13 01:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 415699.82,
-        "sell_usd": 479692.3,
+        "buy_usd": 394975.38,
+        "sell_usd": 455941.83,
         "buy_pct": 46.4,
-        "trades": 952,
-        "window_minutes_covered": 14.8
+        "trades": 857,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 59083.14,
-        "sell_usd": 707586.7,
-        "buy_pct": 7.7,
-        "trades": 321,
+        "buy_usd": 13222.7,
+        "sell_usd": 25888.1,
+        "buy_pct": 33.8,
+        "trades": 179,
         "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 42642.29,
-        "sell_usd": 95570.77,
-        "buy_pct": 30.9,
-        "trades": 276,
+        "buy_usd": 25844.2,
+        "sell_usd": 13294.44,
+        "buy_pct": 66.0,
+        "trades": 248,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 11296.28,
-        "sell_usd": 59912.57,
-        "buy_pct": 15.9,
-        "trades": 142,
-        "window_minutes_covered": 14.8
+        "buy_usd": 19218.6,
+        "sell_usd": 54508.85,
+        "buy_pct": 26.1,
+        "trades": 186,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 392.0,
-        "sell_usd": 975.7,
-        "buy_pct": 28.7,
-        "trades": 20,
-        "window_minutes_covered": 13.6
+        "buy_usd": 253.92,
+        "sell_usd": 1909.17,
+        "buy_pct": 11.7,
+        "trades": 11,
+        "window_minutes_covered": 12.0
       }
     }
   },
@@ -169,10 +169,10 @@
       "pair": "ETH/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
+      "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
+      "wait_reason": "Confirmation present but no fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "SOL/USD",
@@ -186,11 +186,11 @@
     {
       "pair": "XRP/USD",
       "category": "CRYPTO",
-      "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 playlist: no trend, no trade"
+      "decision": "SELL",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist OB Zone",
+      "score": 87,
+      "wait_reason": "[Playlist SELL Trend \u2022 Playlist OB Zone] 4H swing trend SELL (LH/LL) + Fresh 1H OB zone touch + 15m confirmation + 1D swing trend agrees"
     },
     {
       "pair": "BNB/USD",
@@ -338,6 +338,334 @@
     }
   ],
   "signals": [
+    {
+      "engine_version": "V2.0-Playlist",
+      "pair": "XRP/USD",
+      "category": "CRYPTO",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "setup_tier": "STRONG_SETUP",
+      "wait_reason": "",
+      "strategy": "Playlist OB Zone",
+      "regime": "Playlist SELL Trend",
+      "score": 87,
+      "confidence": 87,
+      "evidence_breakdown": {
+        "htf_trend": "SELL",
+        "daily_trend": "SELL",
+        "zone_kind": "OB",
+        "sweep": false
+      },
+      "mandatory_checks": {
+        "closed_candle": true,
+        "session_liquidity": true,
+        "news_safety": true,
+        "exposure_limit": true,
+        "spread_limit": true,
+        "risk_reward": true
+      },
+      "htf_liquidity_map": {
+        "h1_high": 0.7878999710083008,
+        "h1_low": 0.7731999754905701,
+        "h4_high": 0.7878999710083008,
+        "h4_low": 0.7601000070571899,
+        "nearest_resistance": 0.7878999710083008,
+        "nearest_support": 0.7731999754905701
+      },
+      "ref_close": 0.7807,
+      "entry": 0.78035,
+      "sl": 0.78284,
+      "pips_sl": 0.00249,
+      "tp1": 0.77537,
+      "pips_tp1": 0.00498,
+      "tp2": 0.77288,
+      "rr_ratio": "1:2",
+      "atr_closed": 0.00239,
+      "entry_extension_atr": 0.59,
+      "execution_cost_model": "0.05% Spread (1.0x) + 0.04% Slip + 0.08% Comm",
+      "reason": "[Playlist SELL Trend \u2022 Playlist OB Zone] 4H swing trend SELL (LH/LL) + Fresh 1H OB zone touch + 15m confirmation + 1D swing trend agrees",
+      "confirmations": [
+        "4H swing trend SELL (LH/LL)",
+        "Fresh 1H OB zone touch + 15m confirmation",
+        "1D swing trend agrees"
+      ],
+      "conflicts": [
+        "No major conflicting factors"
+      ],
+      "invalidation_price": 0.78284,
+      "invalidation_reason": "Close beyond zone extreme invalidates playlist setup",
+      "data_source": "Yahoo Finance Feed (XRP-USD)",
+      "session": "24/7 Global Crypto",
+      "signal_candle_time": "2026-12-13 00:45 UTC",
+      "signal_candle_unix": 1797122700,
+      "signal_candle_ohlc": {
+        "open": 0.7812,
+        "high": 0.7818,
+        "low": 0.7804,
+        "close": 0.7807
+      },
+      "candles": [
+        {
+          "t": 1797092100,
+          "o": 0.787,
+          "h": 0.787,
+          "l": 0.7851,
+          "c": 0.7861
+        },
+        {
+          "t": 1797093000,
+          "o": 0.786,
+          "h": 0.7868,
+          "l": 0.7855,
+          "c": 0.7862
+        },
+        {
+          "t": 1797093900,
+          "o": 0.7862,
+          "h": 0.7865,
+          "l": 0.7843,
+          "c": 0.7859
+        },
+        {
+          "t": 1797094800,
+          "o": 0.7859,
+          "h": 0.7859,
+          "l": 0.7827,
+          "c": 0.7828
+        },
+        {
+          "t": 1797095700,
+          "o": 0.7826,
+          "h": 0.7833,
+          "l": 0.7823,
+          "c": 0.7831
+        },
+        {
+          "t": 1797096600,
+          "o": 0.7832,
+          "h": 0.785,
+          "l": 0.7832,
+          "c": 0.7837
+        },
+        {
+          "t": 1797097500,
+          "o": 0.7837,
+          "h": 0.7848,
+          "l": 0.7834,
+          "c": 0.7834
+        },
+        {
+          "t": 1797098400,
+          "o": 0.7837,
+          "h": 0.7841,
+          "l": 0.7818,
+          "c": 0.7823
+        },
+        {
+          "t": 1797099300,
+          "o": 0.7823,
+          "h": 0.7823,
+          "l": 0.7789,
+          "c": 0.7791
+        },
+        {
+          "t": 1797100200,
+          "o": 0.7788,
+          "h": 0.7799,
+          "l": 0.7783,
+          "c": 0.7798
+        },
+        {
+          "t": 1797101100,
+          "o": 0.7798,
+          "h": 0.7805,
+          "l": 0.7784,
+          "c": 0.7786
+        },
+        {
+          "t": 1797102000,
+          "o": 0.7786,
+          "h": 0.781,
+          "l": 0.7785,
+          "c": 0.781
+        },
+        {
+          "t": 1797102900,
+          "o": 0.7809,
+          "h": 0.7812,
+          "l": 0.7795,
+          "c": 0.7797
+        },
+        {
+          "t": 1797103800,
+          "o": 0.7797,
+          "h": 0.7805,
+          "l": 0.779,
+          "c": 0.7805
+        },
+        {
+          "t": 1797104700,
+          "o": 0.7805,
+          "h": 0.7819,
+          "l": 0.7799,
+          "c": 0.7817
+        },
+        {
+          "t": 1797105600,
+          "o": 0.7818,
+          "h": 0.782,
+          "l": 0.7812,
+          "c": 0.7816
+        },
+        {
+          "t": 1797106500,
+          "o": 0.7816,
+          "h": 0.7819,
+          "l": 0.7807,
+          "c": 0.7815
+        },
+        {
+          "t": 1797107400,
+          "o": 0.7815,
+          "h": 0.7821,
+          "l": 0.7807,
+          "c": 0.7819
+        },
+        {
+          "t": 1797108300,
+          "o": 0.7818,
+          "h": 0.7823,
+          "l": 0.7806,
+          "c": 0.7808
+        },
+        {
+          "t": 1797109200,
+          "o": 0.7808,
+          "h": 0.7814,
+          "l": 0.7801,
+          "c": 0.7806
+        },
+        {
+          "t": 1797110100,
+          "o": 0.7805,
+          "h": 0.7813,
+          "l": 0.7798,
+          "c": 0.7812
+        },
+        {
+          "t": 1797111000,
+          "o": 0.7812,
+          "h": 0.7844,
+          "l": 0.7811,
+          "c": 0.7839
+        },
+        {
+          "t": 1797111900,
+          "o": 0.7838,
+          "h": 0.7841,
+          "l": 0.7819,
+          "c": 0.782
+        },
+        {
+          "t": 1797112800,
+          "o": 0.7821,
+          "h": 0.7826,
+          "l": 0.7815,
+          "c": 0.7822
+        },
+        {
+          "t": 1797113700,
+          "o": 0.7821,
+          "h": 0.7837,
+          "l": 0.782,
+          "c": 0.7835
+        },
+        {
+          "t": 1797114600,
+          "o": 0.7837,
+          "h": 0.7839,
+          "l": 0.7826,
+          "c": 0.783
+        },
+        {
+          "t": 1797115500,
+          "o": 0.783,
+          "h": 0.7833,
+          "l": 0.7816,
+          "c": 0.7821
+        },
+        {
+          "t": 1797116400,
+          "o": 0.7819,
+          "h": 0.7822,
+          "l": 0.7747,
+          "c": 0.7751
+        },
+        {
+          "t": 1797117300,
+          "o": 0.7749,
+          "h": 0.7768,
+          "l": 0.7741,
+          "c": 0.7765
+        },
+        {
+          "t": 1797118200,
+          "o": 0.7765,
+          "h": 0.777,
+          "l": 0.7758,
+          "c": 0.7759
+        },
+        {
+          "t": 1797119100,
+          "o": 0.7759,
+          "h": 0.7777,
+          "l": 0.7759,
+          "c": 0.7772
+        },
+        {
+          "t": 1797120000,
+          "o": 0.7773,
+          "h": 0.7796,
+          "l": 0.7768,
+          "c": 0.7794
+        },
+        {
+          "t": 1797120900,
+          "o": 0.7794,
+          "h": 0.7826,
+          "l": 0.7793,
+          "c": 0.7814
+        },
+        {
+          "t": 1797121800,
+          "o": 0.7813,
+          "h": 0.7822,
+          "l": 0.7807,
+          "c": 0.7811
+        },
+        {
+          "t": 1797122700,
+          "o": 0.7812,
+          "h": 0.7818,
+          "l": 0.7804,
+          "c": 0.7807
+        }
+      ],
+      "id": "XRPUSD_202612130101",
+      "symbol": "XRP/USD",
+      "direction": "SELL",
+      "created_at": "2026-12-13 01:01 UTC",
+      "expires_at": "2026-12-13 05:01 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+    },
     {
       "engine_version": "V2.0-Playlist",
       "pair": "BNB/USD",
