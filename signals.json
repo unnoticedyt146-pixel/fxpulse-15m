@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.0-Playlist",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-13 06:15 UTC",
+  "updated_at": "2026-12-13 06:30 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.021,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-13 06:15 UTC",
+    "updated_at": "2026-12-13 06:30 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 975042.27,
-        "sell_usd": 687965.86,
-        "buy_pct": 58.6,
+        "buy_usd": 874373.82,
+        "sell_usd": 478711.63,
+        "buy_pct": 64.6,
         "trades": 1000,
-        "window_minutes_covered": 13.9
+        "window_minutes_covered": 14.4
       },
       "ETH/USD": {
-        "buy_usd": 185487.97,
-        "sell_usd": 196777.5,
-        "buy_pct": 48.5,
-        "trades": 262,
-        "window_minutes_covered": 14.6
+        "buy_usd": 224626.65,
+        "sell_usd": 303573.26,
+        "buy_pct": 42.5,
+        "trades": 360,
+        "window_minutes_covered": 14.4
       },
       "SOL/USD": {
-        "buy_usd": 301033.04,
-        "sell_usd": 16093.07,
-        "buy_pct": 94.9,
-        "trades": 232,
-        "window_minutes_covered": 14.7
+        "buy_usd": 34932.64,
+        "sell_usd": 92343.14,
+        "buy_pct": 27.4,
+        "trades": 218,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 70555.35,
-        "sell_usd": 39140.76,
-        "buy_pct": 64.3,
-        "trades": 140,
-        "window_minutes_covered": 14.7
+        "buy_usd": 5306.17,
+        "sell_usd": 42806.73,
+        "buy_pct": 11.0,
+        "trades": 121,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 3990.42,
-        "sell_usd": 579.5,
-        "buy_pct": 87.3,
-        "trades": 16,
-        "window_minutes_covered": 10.9
+        "buy_usd": 651.46,
+        "sell_usd": 3296.79,
+        "buy_pct": 16.5,
+        "trades": 11,
+        "window_minutes_covered": 12.3
       }
     }
   },
