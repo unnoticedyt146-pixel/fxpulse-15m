@@ -769,8 +769,9 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
 
         df_raw = fetch_bybit_ohlcv(cfg["bybit"], "15", 120) if (cfg["cat"] == "CRYPTO" and cfg["bybit"]) else fetch_yfinance_ohlcv(cfg["yf"], "15m", "3d")
         df_15m = get_closed_candles(df_raw, now_utc, 15)
-        if df_15m.empty:
-            continue
+        # Empty df (weekend-frozen forex / feed gap): still evaluate below so
+        # expiry/time-exit deadlines fire on the clock instead of stranding
+        # the card ACTIVE indefinitely.
 
         decimals = get_decimals(float(sig["entry"]))
         if isinstance(sig.get("candles"), list) and sig["candles"]:
@@ -821,6 +822,8 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
             "mfe_r": sig.get("mfe_r", 0.0),
             "mae_r": sig.get("mae_r", 0.0),
             "status": current_status,
+            "candles": sig.get("candles"),
+            "ref_close": sig.get("ref_close"),
         }
 
         ev = evaluate_trade_exit(trade_ctx, df_15m, now_utc)

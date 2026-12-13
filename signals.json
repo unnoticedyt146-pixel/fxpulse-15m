@@ -1,5 +1,5 @@
 {
-  "engine_version": "V2.0-Playlist",
+  "engine_version": "V2.1-DailyTrend",
   "exit_engine_version": "V1.2-NoEarlyExit",
   "updated_at": "2026-12-13 08:30 UTC",
   "btc_bias": "BUY",
@@ -152,7 +152,7 @@
       }
     },
     "expired_count": 0,
-    "timeout_count": 0,
+    "timeout_count": 1,
     "orphan_count": 0
   },
   "market_scan": [
@@ -2111,7 +2111,7 @@
       "direction": "SELL",
       "created_at": "2026-12-11 16:16 UTC",
       "expires_at": "2026-12-11 20:16 UTC",
-      "status": "ACTIVE",
+      "status": "TIME_EXIT_RECOMMENDED",
       "entry_filled": 1,
       "mfe_r": 0.486,
       "mae_r": -0.667,
@@ -2120,10 +2120,14 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-11T16:16:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "TIME_EXIT_RECOMMENDED",
       "exit_reasons": [
-        "Trade structure intact within 24h horizon"
-      ]
+        "48h active horizon reached without TP/SL hit (TIMEOUT, weekend/feed-frozen price)"
+      ],
+      "outcome_type": "TIMEOUT",
+      "exit_price": 0.83445,
+      "r_multiple": 0.144,
+      "exit_time": "2026-12-13 08:43 UTC"
     },
     {
       "engine_version": "V1.7-Phase5",

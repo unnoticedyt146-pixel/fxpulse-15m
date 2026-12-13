@@ -2,7 +2,7 @@ import math
 import pandas as pd
 
 # ==========================================
-# FXPULSE 15M V2.0 PLAYLIST ENGINE
+# FXPULSE 15M V2.1 DAILY-TREND + PLAYLIST ENGINE
 # ==========================================
 # User-directed replacement (2026-12-12): Trading Chart playlist rules
 # only, old V1.9-Phase9 entry rules removed. Backtest (phase11/
@@ -13,7 +13,7 @@ import pandas as pd
 # 2 SL same UTC day; cap enforced in bot.py). OOS +0.167/+0.188R,
 # TP ~39% for that variant. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.0-Playlist"
+ENGINE_VERSION = "V2.1-DailyTrend"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
@@ -241,6 +241,46 @@ def _swing_trend(df_htf, now_ts):
     return trend
 
 
+def _daily_bias(df_1h, df_1d_closed, now_ts, structure_trend):
+    """User rule 2026-12-13: today's daily trend direction decides
+    today's trades (down day -> SELL only, up day -> BUY only).
+    Daily candle = current UTC day built from closed 1H bars:
+    price (last close) vs daily open. Move <10% of avg daily range
+    (last 10 closed days) = flat.
+    - candle dir + structure agree (or structure None) -> candle dir
+    - candle flat + structure exists -> structure
+    - candle vs structure conflict -> None (no trade)
+    - both flat/None -> None (no trade)
+    Returns (bias|None, info dict)."""
+    info = {"daily_open": None, "daily_price": None, "candle_dir": None,
+            "structure": structure_trend, "move_frac": None}
+    if df_1h is None or len(df_1h) == 0:
+        return None, info
+    day_start = now_ts.normalize()
+    today = df_1h[df_1h.index >= day_start]
+    if len(today) == 0:
+        # No bars yet today (weekend): fall back to structure only.
+        return structure_trend, info
+    d_open = float(today["Open"].iloc[0]); price = float(today["Close"].iloc[-1])
+    info["daily_open"], info["daily_price"] = d_open, price
+    avg_range = None
+    if df_1d_closed is not None and len(df_1d_closed) >= 3:
+        rng = (df_1d_closed["High"] - df_1d_closed["Low"]).tail(10)
+        avg_range = float(rng.mean())
+    move = price - d_open
+    if avg_range and avg_range > 0:
+        info["move_frac"] = move / avg_range
+        flat = abs(move) < 0.10 * avg_range
+    else:
+        flat = move == 0
+    candle_dir = None if flat else ("BUY" if move > 0 else "SELL")
+    info["candle_dir"] = candle_dir
+    if candle_dir is None:
+        return structure_trend, info
+    if structure_trend is not None and structure_trend != candle_dir:
+        return None, info
+    return candle_dir, info
+
 def _build_zones(df1h):
     o, h, l, c = (df1h[x].values for x in ("Open", "High", "Low", "Close"))
     atr = df1h["ATR"].values
@@ -336,9 +376,9 @@ def evaluate_market_snapshot(
     active_exposure_count: int = 0,
     max_correlated_trades: int = 2,
 ) -> dict:
-    """Playlist-rules engine. daily_trend (EMA50) intentionally unused:
-    trend is swing-structure based per playlist. News/exposure/spread
-    safety gates kept from live bot plumbing."""
+    """V2.1: daily-trend direction (today's 1D candle + 1D structure)
+    decides BUY-only/SELL-only; playlist zone+confirmation entry.
+    daily_trend arg (EMA50) unused. News/exposure/spread gates kept."""
     now_ts = pd.to_datetime(now_utc, utc=True, errors="coerce")
     if pd.isna(now_ts):
         now_ts = pd.Timestamp.now(tz="UTC")
@@ -383,11 +423,17 @@ def evaluate_market_snapshot(
     df_1d = get_closed_candles(df_1h.resample("1D").agg(agg).dropna(), now_ts, 1440)
     trend4 = _swing_trend(df_4h, now_ts)
     trend1 = _swing_trend(df_1d, now_ts)
+    # V2.1 user rule: daily trend decides today's direction.
+    direction, daily_info = _daily_bias(df_1h, df_1d, now_ts, trend1)
+    if direction is None:
+        return wait("NO_DAILY_TREND",
+                    f"No clear daily trend today (candle {daily_info['candle_dir']}, "
+                    f"1D structure {trend1}) — no trade")
     if trend4 is None:
-        return wait("NO_HTF_TREND", "No 4H swing trend (HH/HL or LH/LL) — playlist: no trend, no trade")
-    if trend1 is not None and trend1 != trend4:
-        return wait("HTF_CONFLICT", f"1D swing trend {trend1} opposes 4H {trend4} — no trade")
-    direction = trend4
+        return wait("NO_HTF_TREND", "No 4H swing trend (HH/HL or LH/LL) — no trade")
+    if trend4 != direction:
+        return wait("HTF_CONFLICT",
+                    f"Daily trend {direction} but 4H swing {trend4} opposes — wait for alignment")
     sign = 1 if direction == "BUY" else -1
 
     o, h, l, c = (df_15m[x].values for x in ("Open", "High", "Low", "Close"))
@@ -465,7 +511,7 @@ def evaluate_market_snapshot(
 
     decimals = get_decimals(ref_close)
     score = 74
-    confirmations = [f"4H swing trend {direction} (HH/HL)" if sign > 0
+    confirmations = [f"Daily trend {direction} today (1D candle)", f"4H swing trend {direction} (HH/HL)" if sign > 0
                      else f"4H swing trend {direction} (LH/LL)",
                      f"Fresh 1H {z['kind']} zone touch + 15m confirmation"]
     if trend1 == direction:
@@ -487,7 +533,7 @@ def evaluate_market_snapshot(
         "setup_tier": "STRONG_SETUP" if score >= 85 else "VALID_SETUP",
         "wait_reason": "", "strategy": strategy_name, "regime": regime,
         "score": score, "confidence": score,
-        "evidence_breakdown": {"htf_trend": trend4, "daily_trend": trend1,
+        "evidence_breakdown": {"daily_bias": direction, "daily_candle": daily_info["candle_dir"], "htf_trend": trend4, "daily_trend": trend1,
                                "zone_kind": z["kind"], "sweep": best["sweep"]},
         "mandatory_checks": mandatory_checks,
         "htf_liquidity_map": build_htf_liquidity_map(df_1h, df_4h),
@@ -541,6 +587,40 @@ def _compute_r_multiple(direction: str, entry: float, sl: float, price: float) -
 def evaluate_trade_exit(trade: dict, df_15m_raw: pd.DataFrame, now_utc: pd.Timestamp) -> dict:
     df_15m = get_closed_candles(df_15m_raw, now_utc, BAR_MINUTES_15M)
     if df_15m is None or df_15m.empty:
+        # No fresh candles (weekend-frozen forex / feed gap) must not strand
+        # a trade past its deadline: expiry/time-exit still fire on the clock,
+        # priced at the last known close.
+        now_ts0 = pd.to_datetime(now_utc, utc=True, errors="coerce")
+        if pd.isna(now_ts0):
+            now_ts0 = pd.Timestamp.now(tz="UTC")
+        created_ts0 = pd.to_datetime(trade.get("created_at"), utc=True, errors="coerce")
+        if not pd.isna(created_ts0):
+            entry0 = float(trade.get("entry") or 0.0)
+            sl0 = float(trade.get("sl") or 0.0)
+            direction0 = str(trade.get("direction") or trade.get("type") or "BUY").upper()
+            last_price = entry0
+            candles0 = trade.get("candles") or []
+            if candles0:
+                last_price = float(candles0[-1].get("c") or entry0)
+            elif trade.get("ref_close"):
+                last_price = float(trade["ref_close"])
+            if not trade.get("entry_filled") and now_ts0 >= created_ts0 + pd.Timedelta(hours=UNFILLED_EXPIRY_HOURS):
+                return {
+                    "decision": "EXPIRED", "status": "EXPIRED", "outcome_type": "EXPIRED",
+                    "unrealized_r": 0.0, "mfe_r": 0.0, "mae_r": 0.0, "entry_filled": False,
+                    "reasons": [f"Entry not triggered within {UNFILLED_EXPIRY_HOURS}h window (no fresh candle data)"],
+                }
+            if trade.get("entry_filled") and now_ts0 >= created_ts0 + pd.Timedelta(hours=ACTIVE_HORIZON_HOURS):
+                return {
+                    "decision": "TIME_EXIT_RECOMMENDED", "status": "TIME_EXIT_RECOMMENDED",
+                    "outcome_type": "TIMEOUT",
+                    "unrealized_r": _compute_r_multiple(direction0, entry0, sl0, last_price),
+                    "exit_price": last_price,
+                    "mfe_r": float(trade.get("mfe_r", 0.0) or 0.0),
+                    "mae_r": float(trade.get("mae_r", 0.0) or 0.0),
+                    "entry_filled": True,
+                    "reasons": [f"{ACTIVE_HORIZON_HOURS}h active horizon reached without TP/SL hit (TIMEOUT, weekend/feed-frozen price)"],
+                }
         return {
             "decision": "HOLD",
             "status": trade.get("status", "PENDING"),
@@ -789,7 +869,7 @@ def evaluate_trade_exit(trade: dict, df_15m_raw: pd.DataFrame, now_utc: pd.Times
         "mae_r": mae_r,
         "entry_filled": True,
         "filled_at": active_start.isoformat(),
-        "reasons": ["Trade structure intact within 24h horizon"],
+        "reasons": [f"Trade structure intact within {ACTIVE_HORIZON_HOURS}h horizon"],
         "trigger_candle": trigger_payload,
     }
 
