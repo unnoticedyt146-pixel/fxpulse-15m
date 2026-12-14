@@ -1,57 +1,57 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 15:47 UTC",
+  "updated_at": "2026-12-14 16:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.191,
-    "EUR": -0.074,
-    "GBP": -0.164,
-    "JPY": 0.263,
-    "AUD": -0.544,
-    "CAD": -0.257,
-    "CHF": -0.127,
-    "NZD": -0.204
+    "USD": 0.287,
+    "EUR": -0.119,
+    "GBP": -0.176,
+    "JPY": 0.254,
+    "AUD": -0.528,
+    "CAD": -0.394,
+    "CHF": -0.372,
+    "NZD": -0.316
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 15:48 UTC",
+    "updated_at": "2026-12-14 16:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 618487.9,
-        "sell_usd": 524988.97,
-        "buy_pct": 54.1,
+        "buy_usd": 623714.08,
+        "sell_usd": 330509.49,
+        "buy_pct": 65.4,
         "trades": 1000,
-        "window_minutes_covered": 8.1
+        "window_minutes_covered": 8.8
       },
       "ETH/USD": {
-        "buy_usd": 271729.13,
-        "sell_usd": 114188.49,
-        "buy_pct": 70.4,
-        "trades": 413,
-        "window_minutes_covered": 14.9
+        "buy_usd": 133716.65,
+        "sell_usd": 291018.66,
+        "buy_pct": 31.5,
+        "trades": 481,
+        "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 228972.6,
-        "sell_usd": 32957.28,
-        "buy_pct": 87.4,
-        "trades": 286,
+        "buy_usd": 66271.21,
+        "sell_usd": 23998.42,
+        "buy_pct": 73.4,
+        "trades": 311,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 43365.42,
-        "sell_usd": 44610.16,
-        "buy_pct": 49.3,
-        "trades": 207,
-        "window_minutes_covered": 14.8
+        "buy_usd": 524434.33,
+        "sell_usd": 105286.05,
+        "buy_pct": 83.3,
+        "trades": 366,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 3922.2,
-        "sell_usd": 563.81,
-        "buy_pct": 87.4,
-        "trades": 31,
-        "window_minutes_covered": 12.7
+        "buy_usd": 3740.32,
+        "sell_usd": 9615.49,
+        "buy_pct": 28.0,
+        "trades": 41,
+        "window_minutes_covered": 14.9
       }
     }
   },
@@ -76,24 +76,24 @@
     }
   ],
   "performance": {
-    "closed_trades": 18,
-    "win_rate": 55.6,
-    "profit_factor": 1.49,
-    "avg_r": 0.22,
-    "expectancy": 0.22,
+    "closed_trades": 19,
+    "win_rate": 52.6,
+    "profit_factor": 1.33,
+    "avg_r": 0.15,
+    "expectancy": 0.15,
     "max_drawdown_r": 3.0,
     "max_consec_wins": 5,
     "max_consec_losses": 3,
     "by_strategy": {
       "Zone Breakout": {
-        "closed_trades": 11,
-        "win_rate": 72.7,
-        "profit_factor": 3.14,
-        "avg_r": 0.58,
-        "expectancy": 0.58,
-        "max_drawdown_r": 1.0,
+        "closed_trades": 12,
+        "win_rate": 66.7,
+        "profit_factor": 2.36,
+        "avg_r": 0.45,
+        "expectancy": 0.45,
+        "max_drawdown_r": 2.0,
         "max_consec_wins": 5,
-        "max_consec_losses": 1
+        "max_consec_losses": 2
       },
       "Playlist FVG Zone": {
         "closed_trades": 1,
@@ -137,6 +137,16 @@
       }
     },
     "by_pair": {
+      "EUR/GBP": {
+        "closed_trades": 1,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 1
+      },
       "XAG/USD": {
         "closed_trades": 2,
         "win_rate": 0.0,
@@ -269,6 +279,16 @@
       }
     },
     "by_regime": {
+      "Playlist BUY Trend": {
+        "closed_trades": 6,
+        "win_rate": 66.7,
+        "profit_factor": 2.07,
+        "avg_r": 0.36,
+        "expectancy": 0.36,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 4,
+        "max_consec_losses": 1
+      },
       "Playlist SELL Trend": {
         "closed_trades": 10,
         "win_rate": 50.0,
@@ -278,16 +298,6 @@
         "max_drawdown_r": 2.0,
         "max_consec_wins": 3,
         "max_consec_losses": 2
-      },
-      "Playlist BUY Trend": {
-        "closed_trades": 5,
-        "win_rate": 80.0,
-        "profit_factor": 4.13,
-        "avg_r": 0.63,
-        "expectancy": 0.63,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 4,
-        "max_consec_losses": 1
       },
       "Trending Market": {
         "closed_trades": 3,
@@ -870,7 +880,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "SL too far (2.77 ATR > 2.5) \u2014 playlist: small SL only"
     },
     {
       "pair": "AUD/USD",
@@ -879,7 +889,7 @@
       "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     },
     {
       "pair": "USD/CAD",
@@ -888,7 +898,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "GBP/JPY",
@@ -911,24 +921,6 @@
     {
       "pair": "USD/CHF",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Zone Breakout",
-      "score": 74,
-      "wait_reason": "[Playlist BUY Trend \u2022 Zone Breakout] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Breakout above resistance zone + 30m aligned + 15m confirmation"
-    },
-    {
-      "pair": "NZD/USD",
-      "category": "FOREX",
-      "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
-      "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
-    },
-    {
-      "pair": "EUR/GBP",
-      "category": "FOREX",
       "decision": "ACTIVE",
       "regime": "Active Trade",
       "strategy": "Managing Open Position",
@@ -936,13 +928,31 @@
       "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
+      "pair": "NZD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
+      "pair": "EUR/GBP",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+    },
+    {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Day candle red (SELL) but 4H swing BUY opposes \u2014 wait for alignment"
     }
   ],
   "signals": [
@@ -1270,6 +1280,13 @@
           "h": 0.8672,
           "l": 0.8663,
           "c": 0.86716
+        },
+        {
+          "t": 1797263100,
+          "o": 0.86716,
+          "h": 0.86805,
+          "l": 0.86715,
+          "c": 0.86766
         }
       ],
       "id": "USDCHF_202612141547",
@@ -1284,7 +1301,12 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-14T15:47:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 48h horizon"
+      ]
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -2331,6 +2353,13 @@
           "h": 0.8357,
           "l": 0.83523,
           "c": 0.8353
+        },
+        {
+          "t": 1797263100,
+          "o": 0.8353,
+          "h": 0.83558,
+          "l": 0.83506,
+          "c": 0.83522
         }
       ],
       "id": "EURGBP_202612141501",
@@ -2338,19 +2367,21 @@
       "direction": "BUY",
       "created_at": "2026-12-14 15:01 UTC",
       "expires_at": "2026-12-14 19:01 UTC",
-      "status": "ACTIVE",
+      "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": -0.921,
+      "mae_r": -1.234,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T15:01:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "SL_HIT",
       "exit_reasons": [
-        "Trade structure intact within 48h horizon"
-      ]
+        "Stop Loss hit (conservative same-candle SL-first check)"
+      ],
+      "exit_time": "2026-12-14 16:01 UTC",
+      "r_multiple": -1.0
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -2702,8 +2733,15 @@
           "t": 1797262200,
           "o": 42.54,
           "h": 42.61,
-          "l": 42.53,
-          "c": 42.575
+          "l": 42.45,
+          "c": 42.455
+        },
+        {
+          "t": 1797263100,
+          "o": 42.45,
+          "h": 42.48,
+          "l": 42.325,
+          "c": 42.39
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -2713,9 +2751,9 @@
       "expires_at": "2026-12-14 18:45 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 0.874,
+      "mfe_r": 1.259,
       "mae_r": -1.154,
-      "missed_tp1": 0,
+      "missed_tp1": 1,
       "missed_tp2": 0,
       "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
@@ -4347,8 +4385,15 @@
           "t": 1797262200,
           "o": 3696.4,
           "h": 3702.5,
-          "l": 3695.8,
-          "c": 3701.5
+          "l": 3694.3,
+          "c": 3695.5
+        },
+        {
+          "t": 1797263100,
+          "o": 3695.1,
+          "h": 3696.5,
+          "l": 3689.8,
+          "c": 3692.4
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -4358,7 +4403,7 @@
       "expires_at": "2026-12-14 14:30 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 0.863,
+      "mfe_r": 1.083,
       "mae_r": -2.449,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -4897,8 +4942,15 @@
           "t": 1797262200,
           "o": 42.54,
           "h": 42.61,
-          "l": 42.53,
-          "c": 42.575
+          "l": 42.45,
+          "c": 42.455
+        },
+        {
+          "t": 1797263100,
+          "o": 42.45,
+          "h": 42.48,
+          "l": 42.325,
+          "c": 42.39
         }
       ],
       "id": "XAGUSD_202612140830",
@@ -4908,7 +4960,7 @@
       "expires_at": "2026-12-14 12:30 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 1.544,
+      "mfe_r": 1.789,
       "mae_r": -2.088,
       "missed_tp1": 1,
       "missed_tp2": 0,
