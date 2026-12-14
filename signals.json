@@ -1,57 +1,57 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 06:45 UTC",
+  "updated_at": "2026-12-14 07:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.075,
-    "EUR": 0.001,
-    "GBP": 0.03,
-    "JPY": -0.041,
-    "AUD": -0.128,
-    "CAD": -0.036,
-    "CHF": -0.043,
-    "NZD": -0.118
+    "USD": -0.032,
+    "EUR": 0.049,
+    "GBP": 0.093,
+    "JPY": -0.185,
+    "AUD": 0.166,
+    "CAD": 0.058,
+    "CHF": 0.034,
+    "NZD": 0.113
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 06:45 UTC",
+    "updated_at": "2026-12-14 07:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 448036.23,
-        "sell_usd": 109840.91,
-        "buy_pct": 80.3,
+        "buy_usd": 337842.93,
+        "sell_usd": 126053.2,
+        "buy_pct": 72.8,
         "trades": 1000,
-        "window_minutes_covered": 13.5
+        "window_minutes_covered": 11.1
       },
       "ETH/USD": {
-        "buy_usd": 19699.03,
-        "sell_usd": 25469.89,
-        "buy_pct": 43.6,
-        "trades": 136,
-        "window_minutes_covered": 14.9
+        "buy_usd": 13908.7,
+        "sell_usd": 493705.76,
+        "buy_pct": 2.7,
+        "trades": 285,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 35601.63,
-        "sell_usd": 5421.03,
-        "buy_pct": 86.8,
-        "trades": 117,
-        "window_minutes_covered": 15.0
-      },
-      "XRP/USD": {
-        "buy_usd": 1505.04,
-        "sell_usd": 3844.65,
-        "buy_pct": 28.1,
-        "trades": 52,
+        "buy_usd": 10760.73,
+        "sell_usd": 22824.49,
+        "buy_pct": 32.0,
+        "trades": 161,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 18298.37,
+        "sell_usd": 13401.66,
+        "buy_pct": 57.7,
+        "trades": 88,
+        "window_minutes_covered": 14.7
+      },
       "BNB/USD": {
-        "buy_usd": 129.28,
-        "sell_usd": 0.0,
-        "buy_pct": 100.0,
-        "trades": 1,
-        "window_minutes_covered": 9.4
+        "buy_usd": 3105.2,
+        "sell_usd": 2.41,
+        "buy_pct": 99.9,
+        "trades": 9,
+        "window_minutes_covered": 14.7
       }
     }
   },
@@ -73,6 +73,12 @@
       "currency": "CAD",
       "impact": "High",
       "time_utc": "2026-12-14 13:30 UTC"
+    },
+    {
+      "title": "Unemployment Rate",
+      "currency": "GBP",
+      "impact": "High",
+      "time_utc": "2026-12-15 07:00 UTC"
     }
   ],
   "performance": {
@@ -1231,6 +1237,13 @@
           "h": 161.601,
           "l": 161.565,
           "c": 161.585
+        },
+        {
+          "t": 1797230700,
+          "o": 161.586,
+          "h": 161.603,
+          "l": 161.573,
+          "c": 161.582
         }
       ],
       "id": "USDJPY_202612140600",
@@ -1699,9 +1712,16 @@
         {
           "t": 1797229800,
           "o": 3725.9,
-          "h": 3730.8,
+          "h": 3731.2,
           "l": 3725.8,
-          "c": 3729.9
+          "c": 3729.2
+        },
+        {
+          "t": 1797230700,
+          "o": 3729.4,
+          "h": 3732.2,
+          "l": 3729.1,
+          "c": 3729.8
         }
       ],
       "id": "XAUUSD_202612140215",
