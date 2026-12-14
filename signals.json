@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 22:30 UTC",
+  "updated_at": "2026-12-14 22:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.015,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 22:31 UTC",
+    "updated_at": "2026-12-14 22:46 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 785532.34,
-        "sell_usd": 335427.23,
-        "buy_pct": 70.1,
+        "buy_usd": 508574.4,
+        "sell_usd": 1432563.57,
+        "buy_pct": 26.2,
         "trades": 1000,
-        "window_minutes_covered": 10.3
+        "window_minutes_covered": 3.1
       },
       "ETH/USD": {
-        "buy_usd": 70972.14,
-        "sell_usd": 58137.89,
-        "buy_pct": 55.0,
-        "trades": 355,
-        "window_minutes_covered": 14.9
+        "buy_usd": 604590.32,
+        "sell_usd": 601606.62,
+        "buy_pct": 50.1,
+        "trades": 1000,
+        "window_minutes_covered": 11.1
       },
       "SOL/USD": {
-        "buy_usd": 87718.56,
-        "sell_usd": 69043.61,
-        "buy_pct": 56.0,
-        "trades": 390,
-        "window_minutes_covered": 14.9
+        "buy_usd": 473359.07,
+        "sell_usd": 1712333.13,
+        "buy_pct": 21.7,
+        "trades": 1000,
+        "window_minutes_covered": 12.2
       },
       "XRP/USD": {
-        "buy_usd": 23199.2,
-        "sell_usd": 38947.35,
-        "buy_pct": 37.3,
-        "trades": 216,
-        "window_minutes_covered": 15.0
+        "buy_usd": 293570.64,
+        "sell_usd": 1233471.59,
+        "buy_pct": 19.2,
+        "trades": 1000,
+        "window_minutes_covered": 11.8
       },
       "BNB/USD": {
-        "buy_usd": 6066.43,
-        "sell_usd": 1779.88,
-        "buy_pct": 77.3,
-        "trades": 22,
-        "window_minutes_covered": 14.9
+        "buy_usd": 200233.03,
+        "sell_usd": 84384.64,
+        "buy_pct": 70.4,
+        "trades": 611,
+        "window_minutes_covered": 13.6
       }
     }
   },
@@ -1929,6 +1929,13 @@
           "h": 0.86635,
           "l": 0.8655,
           "c": 0.86559
+        },
+        {
+          "t": 1797287400,
+          "o": 0.8656,
+          "h": 0.86646,
+          "l": 0.86554,
+          "c": 0.86635
         }
       ],
       "id": "USDCHF_202612141547",
@@ -3186,6 +3193,13 @@
           "h": 0.83606,
           "l": 0.83529,
           "c": 0.83573
+        },
+        {
+          "t": 1797287400,
+          "o": 0.83573,
+          "h": 0.83611,
+          "l": 0.83534,
+          "c": 0.8355
         }
       ],
       "id": "EURGBP_202612141501",
