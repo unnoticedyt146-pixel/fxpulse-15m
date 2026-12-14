@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 16:01 UTC",
+  "updated_at": "2026-12-14 16:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.287,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 16:01 UTC",
+    "updated_at": "2026-12-14 16:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 623714.08,
-        "sell_usd": 330509.49,
-        "buy_pct": 65.4,
+        "buy_usd": 450021.88,
+        "sell_usd": 820175.39,
+        "buy_pct": 35.4,
         "trades": 1000,
-        "window_minutes_covered": 8.8
+        "window_minutes_covered": 8.2
       },
       "ETH/USD": {
-        "buy_usd": 133716.65,
-        "sell_usd": 291018.66,
-        "buy_pct": 31.5,
-        "trades": 481,
+        "buy_usd": 569155.32,
+        "sell_usd": 149926.2,
+        "buy_pct": 79.2,
+        "trades": 462,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 66271.21,
-        "sell_usd": 23998.42,
-        "buy_pct": 73.4,
-        "trades": 311,
-        "window_minutes_covered": 15.0
+        "buy_usd": 119824.65,
+        "sell_usd": 18778.35,
+        "buy_pct": 86.5,
+        "trades": 274,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 524434.33,
-        "sell_usd": 105286.05,
-        "buy_pct": 83.3,
-        "trades": 366,
-        "window_minutes_covered": 15.0
+        "buy_usd": 152876.91,
+        "sell_usd": 160342.71,
+        "buy_pct": 48.8,
+        "trades": 303,
+        "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 3740.32,
-        "sell_usd": 9615.49,
-        "buy_pct": 28.0,
-        "trades": 41,
-        "window_minutes_covered": 14.9
+        "buy_usd": 7332.09,
+        "sell_usd": 143.39,
+        "buy_pct": 98.1,
+        "trades": 34,
+        "window_minutes_covered": 15.0
       }
     }
   },
@@ -880,7 +880,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "SL too far (2.77 ATR > 2.5) \u2014 playlist: small SL only"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "AUD/USD",
@@ -898,7 +898,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "GBP/JPY",
@@ -1287,6 +1287,13 @@
           "h": 0.86805,
           "l": 0.86715,
           "c": 0.86766
+        },
+        {
+          "t": 1797264000,
+          "o": 0.86766,
+          "h": 0.8677,
+          "l": 0.86592,
+          "c": 0.86595
         }
       ],
       "id": "USDCHF_202612141547",
@@ -1296,8 +1303,8 @@
       "expires_at": "2026-12-14 19:47 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.278,
+      "mae_r": -0.846,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
@@ -2360,6 +2367,13 @@
           "h": 0.83558,
           "l": 0.83506,
           "c": 0.83522
+        },
+        {
+          "t": 1797264000,
+          "o": 0.83522,
+          "h": 0.83532,
+          "l": 0.83508,
+          "c": 0.83516
         }
       ],
       "id": "EURGBP_202612141501",
@@ -2740,8 +2754,15 @@
           "t": 1797263100,
           "o": 42.45,
           "h": 42.48,
-          "l": 42.325,
-          "c": 42.39
+          "l": 42.18,
+          "c": 42.31
+        },
+        {
+          "t": 1797264000,
+          "o": 42.31,
+          "h": 42.475,
+          "l": 42.26,
+          "c": 42.45
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -2751,7 +2772,7 @@
       "expires_at": "2026-12-14 18:45 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 1.259,
+      "mfe_r": 1.766,
       "mae_r": -1.154,
       "missed_tp1": 1,
       "missed_tp2": 0,
@@ -4392,8 +4413,15 @@
           "t": 1797263100,
           "o": 3695.1,
           "h": 3696.5,
-          "l": 3689.8,
+          "l": 3686.4,
           "c": 3692.4
+        },
+        {
+          "t": 1797264000,
+          "o": 3692.3,
+          "h": 3698.9,
+          "l": 3690.8,
+          "c": 3697.6
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -4403,7 +4431,7 @@
       "expires_at": "2026-12-14 14:30 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 1.083,
+      "mfe_r": 1.323,
       "mae_r": -2.449,
       "missed_tp1": 0,
       "missed_tp2": 0,
@@ -4949,8 +4977,15 @@
           "t": 1797263100,
           "o": 42.45,
           "h": 42.48,
-          "l": 42.325,
-          "c": 42.39
+          "l": 42.18,
+          "c": 42.31
+        },
+        {
+          "t": 1797264000,
+          "o": 42.31,
+          "h": 42.475,
+          "l": 42.26,
+          "c": 42.45
         }
       ],
       "id": "XAGUSD_202612140830",
@@ -4960,10 +4995,10 @@
       "expires_at": "2026-12-14 12:30 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 1.789,
+      "mfe_r": 2.298,
       "mae_r": -2.088,
       "missed_tp1": 1,
-      "missed_tp2": 0,
+      "missed_tp2": 1,
       "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T08:30:00+00:00",
