@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 03:00 UTC",
+  "updated_at": "2026-12-14 03:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.069,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 03:01 UTC",
+    "updated_at": "2026-12-14 03:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 352360.6,
-        "sell_usd": 737516.17,
-        "buy_pct": 32.3,
+        "buy_usd": 214613.52,
+        "sell_usd": 924494.09,
+        "buy_pct": 18.8,
         "trades": 1000,
-        "window_minutes_covered": 12.9
+        "window_minutes_covered": 14.4
       },
       "ETH/USD": {
-        "buy_usd": 210828.18,
-        "sell_usd": 93176.16,
-        "buy_pct": 69.4,
-        "trades": 274,
+        "buy_usd": 89484.21,
+        "sell_usd": 47593.62,
+        "buy_pct": 65.3,
+        "trades": 187,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 26570.95,
-        "sell_usd": 27715.02,
-        "buy_pct": 48.9,
-        "trades": 171,
+        "buy_usd": 48384.71,
+        "sell_usd": 81187.51,
+        "buy_pct": 37.3,
+        "trades": 203,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 71819.22,
-        "sell_usd": 7841.19,
-        "buy_pct": 90.2,
-        "trades": 153,
-        "window_minutes_covered": 14.9
+        "buy_usd": 8133.41,
+        "sell_usd": 6798.16,
+        "buy_pct": 54.5,
+        "trades": 86,
+        "window_minutes_covered": 14.8
       },
       "BNB/USD": {
-        "buy_usd": 5676.59,
-        "sell_usd": 585.75,
-        "buy_pct": 90.6,
-        "trades": 13,
-        "window_minutes_covered": 15.0
+        "buy_usd": 381.44,
+        "sell_usd": 1378.79,
+        "buy_pct": 21.7,
+        "trades": 17,
+        "window_minutes_covered": 13.5
       }
     }
   },
@@ -1209,8 +1209,15 @@
           "t": 1797216300,
           "o": 3739.3,
           "h": 3739.3,
-          "l": 3734.6,
-          "c": 3735.3
+          "l": 3733.5,
+          "c": 3735.8
+        },
+        {
+          "t": 1797217200,
+          "o": 3736.1,
+          "h": 3736.7,
+          "l": 3731.6,
+          "c": 3732.0
         }
       ],
       "id": "XAUUSD_202612140215",
@@ -1980,6 +1987,13 @@
           "h": 161.408,
           "l": 161.37,
           "c": 161.387
+        },
+        {
+          "t": 1797217200,
+          "o": 161.392,
+          "h": 161.407,
+          "l": 161.362,
+          "c": 161.389
         }
       ],
       "id": "USDJPY_202612140101",
