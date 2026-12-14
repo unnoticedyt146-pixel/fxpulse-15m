@@ -1,14 +1,14 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 01:15 UTC",
-  "btc_bias": "SELL",
+  "updated_at": "2026-12-14 01:30 UTC",
+  "btc_bias": "BUY",
   "currency_strength": {
     "USD": -0.002,
     "EUR": 0.021,
     "GBP": 0.025,
-    "JPY": -0.029,
-    "AUD": 0.02,
+    "JPY": -0.03,
+    "AUD": 0.022,
     "CAD": -0.003,
     "CHF": -0.05,
     "NZD": 0.0
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 01:15 UTC",
+    "updated_at": "2026-12-14 01:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 743007.17,
-        "sell_usd": 1025542.14,
-        "buy_pct": 42.0,
-        "trades": 1000,
-        "window_minutes_covered": 8.7
+        "buy_usd": 707581.83,
+        "sell_usd": 769466.44,
+        "buy_pct": 47.9,
+        "trades": 986,
+        "window_minutes_covered": 15.0
       },
       "ETH/USD": {
-        "buy_usd": 51403.31,
-        "sell_usd": 425918.39,
-        "buy_pct": 10.8,
-        "trades": 291,
-        "window_minutes_covered": 15.0
+        "buy_usd": 57771.35,
+        "sell_usd": 27338.21,
+        "buy_pct": 67.9,
+        "trades": 225,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 61819.03,
-        "sell_usd": 23720.51,
-        "buy_pct": 72.3,
-        "trades": 214,
-        "window_minutes_covered": 15.0
+        "buy_usd": 28553.49,
+        "sell_usd": 54889.36,
+        "buy_pct": 34.2,
+        "trades": 168,
+        "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 97876.06,
-        "sell_usd": 9957.26,
-        "buy_pct": 90.8,
-        "trades": 224,
+        "buy_usd": 74867.76,
+        "sell_usd": 42535.83,
+        "buy_pct": 63.8,
+        "trades": 126,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 1491.87,
-        "sell_usd": 415.71,
-        "buy_pct": 78.2,
-        "trades": 29,
-        "window_minutes_covered": 13.9
+        "buy_usd": 1442.29,
+        "sell_usd": 515.23,
+        "buy_pct": 73.7,
+        "trades": 20,
+        "window_minutes_covered": 14.9
       }
     }
   },
@@ -712,56 +712,56 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "WAIT",
+      "decision": "SELL",
       "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "strategy": "Zone Breakout",
+      "score": 74,
+      "wait_reason": "[Playlist SELL Trend \u2022 Zone Breakout] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Breakout below support zone + 30m aligned + 15m confirmation"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/JPY",
@@ -776,76 +776,416 @@
       "pair": "AUD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle red (SELL) but 4H swing BUY opposes \u2014 wait for alignment"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/CHF",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NZD/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Max open positions limit reached (4/4)"
     }
   ],
   "signals": [
+    {
+      "engine_version": "V2.4-ZoneBreakout",
+      "pair": "XAU/USD",
+      "category": "METALS_INDICES",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "setup_tier": "VALID_SETUP",
+      "wait_reason": "",
+      "strategy": "Zone Breakout",
+      "regime": "Playlist SELL Trend",
+      "score": 74,
+      "confidence": 74,
+      "evidence_breakdown": {
+        "daily_bias": "SELL",
+        "daily_candle": "SELL",
+        "candle_colour": "red",
+        "htf_trend": "SELL",
+        "tf30_aligned": true,
+        "zone_kind": "SR",
+        "sweep": false,
+        "zone_plan": {
+          "type": "breakout",
+          "zone_lo": 3757.85,
+          "zone_hi": 3766.68,
+          "trigger": 3757.85,
+          "tp1": 3730.68,
+          "tp2": 3712.27,
+          "invalidation_inside_zone": 3757.85
+        }
+      },
+      "mandatory_checks": {
+        "closed_candle": true,
+        "session_liquidity": true,
+        "news_safety": true,
+        "exposure_limit": true,
+        "spread_limit": true,
+        "risk_reward": true
+      },
+      "htf_liquidity_map": {
+        "h1_high": 3770.5,
+        "h1_low": 3662.300048828125,
+        "h4_high": 3858.0,
+        "h4_low": 3662.300048828125,
+        "nearest_resistance": 3770.5,
+        "nearest_support": 3662.300048828125
+      },
+      "ref_close": 3749.4,
+      "entry": 3749.1,
+      "sl": 3766.68,
+      "pips_sl": 17.58,
+      "tp1": 3730.68,
+      "pips_tp1": 18.42,
+      "tp2": 3712.27,
+      "rr_ratio": "1:1",
+      "atr_closed": 9.7,
+      "entry_extension_atr": 1.33,
+      "execution_cost_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
+      "reason": "[Playlist SELL Trend \u2022 Zone Breakout] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Breakout below support zone + 30m aligned + 15m confirmation",
+      "confirmations": [
+        "Day candle red today \u2014 SELL only",
+        "4H swing trend SELL (LH/LL)",
+        "Breakout below support zone + 30m aligned + 15m confirmation"
+      ],
+      "conflicts": [
+        "No major conflicting factors"
+      ],
+      "invalidation_price": 3757.85,
+      "invalidation_reason": "Close back inside broken zone invalidates breakout setup",
+      "data_source": "Yahoo Finance Feed (GC=F)",
+      "session": "Asian Session",
+      "signal_candle_time": "2026-12-14 01:15 UTC",
+      "signal_candle_unix": 1797210900,
+      "signal_candle_ohlc": {
+        "open": 3751.3,
+        "high": 3752.9,
+        "low": 3746.3,
+        "close": 3749.4
+      },
+      "candles": [
+        {
+          "t": 1797003900,
+          "o": 3718.5,
+          "h": 3723.2,
+          "l": 3714.4,
+          "c": 3715.7
+        },
+        {
+          "t": 1797004800,
+          "o": 3716.0,
+          "h": 3728.8,
+          "l": 3713.5,
+          "c": 3727.8
+        },
+        {
+          "t": 1797005700,
+          "o": 3728.1,
+          "h": 3743.5,
+          "l": 3727.0,
+          "c": 3733.8
+        },
+        {
+          "t": 1797006600,
+          "o": 3734.3,
+          "h": 3738.8,
+          "l": 3732.0,
+          "c": 3733.2
+        },
+        {
+          "t": 1797007500,
+          "o": 3733.8,
+          "h": 3744.5,
+          "l": 3729.1,
+          "c": 3743.0
+        },
+        {
+          "t": 1797008400,
+          "o": 3742.4,
+          "h": 3744.7,
+          "l": 3737.0,
+          "c": 3738.4
+        },
+        {
+          "t": 1797009300,
+          "o": 3738.3,
+          "h": 3738.6,
+          "l": 3734.2,
+          "c": 3735.8
+        },
+        {
+          "t": 1797010200,
+          "o": 3735.3,
+          "h": 3739.0,
+          "l": 3731.6,
+          "c": 3738.8
+        },
+        {
+          "t": 1797011100,
+          "o": 3738.9,
+          "h": 3743.6,
+          "l": 3737.0,
+          "c": 3742.2
+        },
+        {
+          "t": 1797012000,
+          "o": 3741.9,
+          "h": 3749.4,
+          "l": 3741.8,
+          "c": 3744.4
+        },
+        {
+          "t": 1797012900,
+          "o": 3744.2,
+          "h": 3746.3,
+          "l": 3741.9,
+          "c": 3743.2
+        },
+        {
+          "t": 1797013800,
+          "o": 3743.4,
+          "h": 3748.9,
+          "l": 3742.8,
+          "c": 3748.4
+        },
+        {
+          "t": 1797014700,
+          "o": 3748.5,
+          "h": 3749.4,
+          "l": 3744.4,
+          "c": 3749.0
+        },
+        {
+          "t": 1797015600,
+          "o": 3748.7,
+          "h": 3749.8,
+          "l": 3744.4,
+          "c": 3745.0
+        },
+        {
+          "t": 1797016500,
+          "o": 3744.6,
+          "h": 3745.1,
+          "l": 3738.1,
+          "c": 3744.3
+        },
+        {
+          "t": 1797017400,
+          "o": 3744.2,
+          "h": 3744.7,
+          "l": 3738.4,
+          "c": 3739.1
+        },
+        {
+          "t": 1797018300,
+          "o": 3739.2,
+          "h": 3744.5,
+          "l": 3738.1,
+          "c": 3743.7
+        },
+        {
+          "t": 1797019200,
+          "o": 3743.7,
+          "h": 3745.5,
+          "l": 3739.5,
+          "c": 3740.0
+        },
+        {
+          "t": 1797020100,
+          "o": 3740.5,
+          "h": 3744.2,
+          "l": 3740.0,
+          "c": 3742.4
+        },
+        {
+          "t": 1797021000,
+          "o": 3742.5,
+          "h": 3747.7,
+          "l": 3742.2,
+          "c": 3742.8
+        },
+        {
+          "t": 1797021900,
+          "o": 3742.7,
+          "h": 3744.5,
+          "l": 3741.0,
+          "c": 3742.9
+        },
+        {
+          "t": 1797022800,
+          "o": 3742.8,
+          "h": 3749.3,
+          "l": 3742.1,
+          "c": 3748.4
+        },
+        {
+          "t": 1797023700,
+          "o": 3747.3,
+          "h": 3752.7,
+          "l": 3747.2,
+          "c": 3748.8
+        },
+        {
+          "t": 1797024600,
+          "o": 3748.8,
+          "h": 3753.4,
+          "l": 3748.2,
+          "c": 3751.8
+        },
+        {
+          "t": 1797025500,
+          "o": 3750.9,
+          "h": 3755.0,
+          "l": 3743.7,
+          "c": 3743.7
+        },
+        {
+          "t": 1797202800,
+          "o": 3752.0,
+          "h": 3754.1,
+          "l": 3750.0,
+          "c": 3752.5
+        },
+        {
+          "t": 1797203700,
+          "o": 3752.3,
+          "h": 3764.5,
+          "l": 3750.0,
+          "c": 3759.6
+        },
+        {
+          "t": 1797204600,
+          "o": 3759.3,
+          "h": 3761.3,
+          "l": 3755.4,
+          "c": 3757.7
+        },
+        {
+          "t": 1797205500,
+          "o": 3757.8,
+          "h": 3764.1,
+          "l": 3754.1,
+          "c": 3760.0
+        },
+        {
+          "t": 1797206400,
+          "o": 3760.0,
+          "h": 3769.7,
+          "l": 3757.3,
+          "c": 3766.3
+        },
+        {
+          "t": 1797207300,
+          "o": 3766.3,
+          "h": 3770.5,
+          "l": 3760.1,
+          "c": 3761.0
+        },
+        {
+          "t": 1797208200,
+          "o": 3761.7,
+          "h": 3768.2,
+          "l": 3755.2,
+          "c": 3756.2
+        },
+        {
+          "t": 1797209100,
+          "o": 3756.1,
+          "h": 3761.7,
+          "l": 3755.8,
+          "c": 3755.9
+        },
+        {
+          "t": 1797210000,
+          "o": 3754.7,
+          "h": 3767.5,
+          "l": 3750.4,
+          "c": 3753.3
+        },
+        {
+          "t": 1797210900,
+          "o": 3751.3,
+          "h": 3752.9,
+          "l": 3746.3,
+          "c": 3749.4
+        }
+      ],
+      "id": "XAUUSD_202612140130",
+      "symbol": "XAU/USD",
+      "direction": "SELL",
+      "created_at": "2026-12-14 01:30 UTC",
+      "expires_at": "2026-12-14 05:30 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+    },
     {
       "engine_version": "V2.4-ZoneBreakout",
       "pair": "USD/JPY",
@@ -1117,7 +1457,7 @@
         },
         {
           "t": 1797022800,
-          "o": 161.375,
+          "o": 161.393,
           "h": 161.401,
           "l": 161.357,
           "c": 161.374
@@ -1177,6 +1517,13 @@
           "h": 161.467,
           "l": 161.393,
           "c": 161.419
+        },
+        {
+          "t": 1797210900,
+          "o": 161.418,
+          "h": 161.476,
+          "l": 161.404,
+          "c": 161.469
         }
       ],
       "id": "USDJPY_202612140101",
@@ -1186,16 +1533,16 @@
       "expires_at": "2026-12-14 05:01 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.355,
+      "mae_r": -0.156,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T01:01:00+00:00",
-      "exit_decision": "WARNING",
+      "exit_decision": "HOLD",
       "exit_reasons": [
-        "Bearish momentum shift (RSI/MACD)"
+        "Trade structure intact within 48h horizon"
       ]
     },
     {
