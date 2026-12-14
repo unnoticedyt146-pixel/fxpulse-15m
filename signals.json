@@ -1,57 +1,57 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 02:45 UTC",
+  "updated_at": "2026-12-14 03:00 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.081,
-    "EUR": -0.023,
-    "GBP": -0.047,
-    "JPY": 0.104,
-    "AUD": -0.233,
-    "CAD": -0.065,
-    "CHF": -0.05,
-    "NZD": -0.193
+    "USD": 0.069,
+    "EUR": -0.015,
+    "GBP": -0.011,
+    "JPY": 0.049,
+    "AUD": -0.153,
+    "CAD": -0.053,
+    "CHF": -0.107,
+    "NZD": -0.134
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 02:45 UTC",
+    "updated_at": "2026-12-14 03:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 576926.56,
-        "sell_usd": 803653.48,
-        "buy_pct": 41.8,
+        "buy_usd": 352360.6,
+        "sell_usd": 737516.17,
+        "buy_pct": 32.3,
         "trades": 1000,
         "window_minutes_covered": 12.9
       },
       "ETH/USD": {
-        "buy_usd": 108411.23,
-        "sell_usd": 59967.73,
-        "buy_pct": 64.4,
-        "trades": 290,
-        "window_minutes_covered": 15.0
+        "buy_usd": 210828.18,
+        "sell_usd": 93176.16,
+        "buy_pct": 69.4,
+        "trades": 274,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 53712.29,
-        "sell_usd": 69905.85,
-        "buy_pct": 43.5,
-        "trades": 219,
+        "buy_usd": 26570.95,
+        "sell_usd": 27715.02,
+        "buy_pct": 48.9,
+        "trades": 171,
         "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 63242.32,
-        "sell_usd": 396585.8,
-        "buy_pct": 13.8,
-        "trades": 313,
+        "buy_usd": 71819.22,
+        "sell_usd": 7841.19,
+        "buy_pct": 90.2,
+        "trades": 153,
         "window_minutes_covered": 14.9
       },
       "BNB/USD": {
-        "buy_usd": 949.91,
-        "sell_usd": 1631.85,
-        "buy_pct": 36.8,
-        "trades": 20,
-        "window_minutes_covered": 12.6
+        "buy_usd": 5676.59,
+        "sell_usd": 585.75,
+        "buy_pct": 90.6,
+        "trades": 13,
+        "window_minutes_covered": 15.0
       }
     }
   },
@@ -1201,9 +1201,16 @@
         {
           "t": 1797215400,
           "o": 3737.9,
-          "h": 3742.9,
+          "h": 3744.5,
           "l": 3736.5,
-          "c": 3739.3
+          "c": 3739.5
+        },
+        {
+          "t": 1797216300,
+          "o": 3739.3,
+          "h": 3739.3,
+          "l": 3734.6,
+          "c": 3735.3
         }
       ],
       "id": "XAUUSD_202612140215",
@@ -1214,7 +1221,7 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": -0.805,
+      "mae_r": -0.868,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
@@ -1966,6 +1973,13 @@
           "h": 161.431,
           "l": 161.358,
           "c": 161.383
+        },
+        {
+          "t": 1797216300,
+          "o": 161.377,
+          "h": 161.408,
+          "l": 161.37,
+          "c": 161.387
         }
       ],
       "id": "USDJPY_202612140101",
