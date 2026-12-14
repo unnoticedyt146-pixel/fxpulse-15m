@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 07:15 UTC",
+  "updated_at": "2026-12-14 07:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.032,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 07:15 UTC",
+    "updated_at": "2026-12-14 07:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 301477.53,
-        "sell_usd": 105152.37,
-        "buy_pct": 74.1,
-        "trades": 995,
-        "window_minutes_covered": 15.0
+        "buy_usd": 241968.13,
+        "sell_usd": 234205.94,
+        "buy_pct": 50.8,
+        "trades": 1000,
+        "window_minutes_covered": 10.8
       },
       "ETH/USD": {
-        "buy_usd": 85074.03,
-        "sell_usd": 103762.51,
-        "buy_pct": 45.1,
-        "trades": 279,
-        "window_minutes_covered": 14.9
+        "buy_usd": 34737.0,
+        "sell_usd": 246543.66,
+        "buy_pct": 12.3,
+        "trades": 198,
+        "window_minutes_covered": 14.8
       },
       "SOL/USD": {
-        "buy_usd": 68468.66,
-        "sell_usd": 2114.52,
-        "buy_pct": 97.0,
-        "trades": 167,
+        "buy_usd": 26556.21,
+        "sell_usd": 64479.71,
+        "buy_pct": 29.2,
+        "trades": 170,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 35766.49,
-        "sell_usd": 9280.26,
-        "buy_pct": 79.4,
-        "trades": 82,
-        "window_minutes_covered": 14.8
+        "buy_usd": 9443.2,
+        "sell_usd": 6989.92,
+        "buy_pct": 57.5,
+        "trades": 109,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 6353.59,
-        "sell_usd": 850.15,
-        "buy_pct": 88.2,
-        "trades": 17,
-        "window_minutes_covered": 14.9
+        "buy_usd": 200.86,
+        "sell_usd": 299.88,
+        "buy_pct": 40.1,
+        "trades": 13,
+        "window_minutes_covered": 14.6
       }
     }
   },
@@ -1251,6 +1251,13 @@
           "h": 161.604,
           "l": 161.574,
           "c": 161.587
+        },
+        {
+          "t": 1797232500,
+          "o": 161.591,
+          "h": 161.599,
+          "l": 161.57,
+          "c": 161.597
         }
       ],
       "id": "USDJPY_202612140600",
@@ -1735,7 +1742,14 @@
           "o": 3730.7,
           "h": 3737.5,
           "l": 3728.6,
-          "c": 3734.7
+          "c": 3736.3
+        },
+        {
+          "t": 1797232500,
+          "o": 3736.0,
+          "h": 3736.1,
+          "l": 3730.8,
+          "c": 3731.0
         }
       ],
       "id": "XAUUSD_202612140215",
@@ -1752,9 +1766,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T02:15:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 48h horizon"
+        "Bullish momentum shift (RSI/MACD)"
       ]
     },
     {
