@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 14:30 UTC",
+  "updated_at": "2026-12-14 14:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.095,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 14:31 UTC",
+    "updated_at": "2026-12-14 14:46 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 438815.02,
-        "sell_usd": 2441868.39,
-        "buy_pct": 15.2,
+        "buy_usd": 573121.17,
+        "sell_usd": 487406.46,
+        "buy_pct": 54.0,
         "trades": 1000,
-        "window_minutes_covered": 7.2
+        "window_minutes_covered": 6.2
       },
       "ETH/USD": {
-        "buy_usd": 659084.77,
-        "sell_usd": 261013.35,
-        "buy_pct": 71.6,
-        "trades": 369,
+        "buy_usd": 126893.62,
+        "sell_usd": 247508.93,
+        "buy_pct": 33.9,
+        "trades": 462,
         "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 76982.61,
-        "sell_usd": 82590.44,
-        "buy_pct": 48.2,
-        "trades": 309,
-        "window_minutes_covered": 15.0
-      },
-      "XRP/USD": {
-        "buy_usd": 18129.74,
-        "sell_usd": 214828.98,
-        "buy_pct": 7.8,
-        "trades": 221,
+        "buy_usd": 37186.87,
+        "sell_usd": 145364.45,
+        "buy_pct": 20.4,
+        "trades": 279,
         "window_minutes_covered": 14.9
       },
+      "XRP/USD": {
+        "buy_usd": 23505.71,
+        "sell_usd": 43025.04,
+        "buy_pct": 35.3,
+        "trades": 148,
+        "window_minutes_covered": 15.0
+      },
       "BNB/USD": {
-        "buy_usd": 1427.02,
-        "sell_usd": 4820.68,
-        "buy_pct": 22.8,
-        "trades": 28,
-        "window_minutes_covered": 12.9
+        "buy_usd": 2427.31,
+        "sell_usd": 5142.36,
+        "buy_pct": 32.1,
+        "trades": 24,
+        "window_minutes_covered": 12.3
       }
     }
   },
@@ -76,21 +76,21 @@
     }
   ],
   "performance": {
-    "closed_trades": 13,
-    "win_rate": 53.8,
-    "profit_factor": 1.27,
-    "avg_r": 0.12,
-    "expectancy": 0.12,
+    "closed_trades": 14,
+    "win_rate": 57.1,
+    "profit_factor": 1.6,
+    "avg_r": 0.26,
+    "expectancy": 0.26,
     "max_drawdown_r": 2.0,
     "max_consec_wins": 4,
     "max_consec_losses": 2,
     "by_strategy": {
       "Zone Breakout": {
-        "closed_trades": 6,
-        "win_rate": 83.3,
-        "profit_factor": 5.11,
-        "avg_r": 0.69,
-        "expectancy": 0.69,
+        "closed_trades": 7,
+        "win_rate": 85.7,
+        "profit_factor": 7.11,
+        "avg_r": 0.87,
+        "expectancy": 0.87,
         "max_drawdown_r": 1.0,
         "max_consec_wins": 4,
         "max_consec_losses": 1
@@ -143,6 +143,16 @@
         "profit_factor": 1.0,
         "avg_r": 1.0,
         "expectancy": 1.0,
+        "max_drawdown_r": 0.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 0
+      },
+      "AUD/USD": {
+        "closed_trades": 1,
+        "win_rate": 100.0,
+        "profit_factor": 2.0,
+        "avg_r": 2.0,
+        "expectancy": 2.0,
         "max_drawdown_r": 0.0,
         "max_consec_wins": 1,
         "max_consec_losses": 0
@@ -250,11 +260,11 @@
         "max_consec_losses": 0
       },
       "Playlist SELL Trend": {
-        "closed_trades": 7,
-        "win_rate": 42.9,
-        "profit_factor": 1.03,
-        "avg_r": 0.02,
-        "expectancy": 0.02,
+        "closed_trades": 8,
+        "win_rate": 50.0,
+        "profit_factor": 1.53,
+        "avg_r": 0.26,
+        "expectancy": 0.26,
         "max_drawdown_r": 2.0,
         "max_consec_wins": 2,
         "max_consec_losses": 2
@@ -791,74 +801,74 @@
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
-      "decision": "WAIT",
+      "decision": "SELL",
       "regime": "Playlist SELL Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "strategy": "Zone Breakout",
+      "score": 74,
+      "wait_reason": "[Playlist SELL Trend \u2022 Zone Breakout] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Breakout below support zone + 30m aligned + 15m confirmation"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/USD",
+      "category": "FOREX",
+      "decision": "WAIT",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
+      "score": 0,
+      "wait_reason": "Max open positions limit reached (4/4)"
+    },
+    {
+      "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "ACTIVE",
       "regime": "Active Trade",
       "strategy": "Managing Open Position",
       "score": 85,
       "wait_reason": "Position currently active/monitoring on dashboard"
-    },
-    {
-      "pair": "USD/CAD",
-      "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Zone Breakout",
-      "score": 74,
-      "wait_reason": "[Playlist BUY Trend \u2022 Zone Breakout] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Breakout above resistance zone + 30m aligned + 15m confirmation"
     },
     {
       "pair": "GBP/JPY",
@@ -916,6 +926,346 @@
     }
   ],
   "signals": [
+    {
+      "engine_version": "V2.4-ZoneBreakout",
+      "pair": "XAG/USD",
+      "category": "METALS_INDICES",
+      "timeframe": "15M",
+      "type": "SELL",
+      "decision": "SELL",
+      "setup_tier": "VALID_SETUP",
+      "wait_reason": "",
+      "strategy": "Zone Breakout",
+      "regime": "Playlist SELL Trend",
+      "score": 74,
+      "confidence": 74,
+      "evidence_breakdown": {
+        "daily_bias": "SELL",
+        "daily_candle": "SELL",
+        "candle_colour": "red",
+        "htf_trend": "SELL",
+        "tf30_aligned": true,
+        "zone_kind": "SR",
+        "sweep": false,
+        "zone_plan": {
+          "type": "breakout",
+          "zone_lo": 42.727,
+          "zone_hi": 42.971,
+          "trigger": 42.727,
+          "tp1": 42.344,
+          "tp2": 42.004,
+          "invalidation_inside_zone": 42.727
+        }
+      },
+      "mandatory_checks": {
+        "closed_candle": true,
+        "session_liquidity": true,
+        "news_safety": true,
+        "exposure_limit": true,
+        "spread_limit": true,
+        "risk_reward": true
+      },
+      "htf_liquidity_map": {
+        "h1_high": 44.334999084472656,
+        "h1_low": 42.53499984741211,
+        "h4_high": 44.790000915527344,
+        "h4_low": 42.505001068115234,
+        "nearest_resistance": 44.334999084472656,
+        "nearest_support": 42.53499984741211
+      },
+      "ref_close": 42.71,
+      "entry": 42.685,
+      "sl": 42.971,
+      "pips_sl": 0.286,
+      "tp1": 42.344,
+      "pips_tp1": 0.341,
+      "tp2": 42.004,
+      "rr_ratio": "1:1.2",
+      "atr_closed": 0.205,
+      "entry_extension_atr": 0.68,
+      "execution_cost_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
+      "reason": "[Playlist SELL Trend \u2022 Zone Breakout] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Breakout below support zone + 30m aligned + 15m confirmation",
+      "confirmations": [
+        "Day candle red today \u2014 SELL only",
+        "4H swing trend SELL (LH/LL)",
+        "Breakout below support zone + 30m aligned + 15m confirmation"
+      ],
+      "conflicts": [
+        "No major conflicting factors"
+      ],
+      "invalidation_price": 42.727,
+      "invalidation_reason": "Close back inside broken zone invalidates breakout setup",
+      "data_source": "Yahoo Finance Feed (SI=F)",
+      "session": "London / NY Overlap",
+      "signal_candle_time": "2026-12-14 14:30 UTC",
+      "signal_candle_unix": 1797258600,
+      "signal_candle_ohlc": {
+        "open": 42.795,
+        "high": 42.88,
+        "low": 42.7,
+        "close": 42.71
+      },
+      "candles": [
+        {
+          "t": 1797228000,
+          "o": 43.345,
+          "h": 43.475,
+          "l": 43.285,
+          "c": 43.35
+        },
+        {
+          "t": 1797228900,
+          "o": 43.3,
+          "h": 43.35,
+          "l": 43.21,
+          "c": 43.255
+        },
+        {
+          "t": 1797229800,
+          "o": 43.245,
+          "h": 43.335,
+          "l": 43.185,
+          "c": 43.265
+        },
+        {
+          "t": 1797230700,
+          "o": 43.3,
+          "h": 43.375,
+          "l": 43.22,
+          "c": 43.355
+        },
+        {
+          "t": 1797231600,
+          "o": 43.345,
+          "h": 43.485,
+          "l": 43.295,
+          "c": 43.46
+        },
+        {
+          "t": 1797232500,
+          "o": 43.435,
+          "h": 43.435,
+          "l": 43.165,
+          "c": 43.185
+        },
+        {
+          "t": 1797233400,
+          "o": 43.245,
+          "h": 43.325,
+          "l": 43.145,
+          "c": 43.275
+        },
+        {
+          "t": 1797234300,
+          "o": 43.28,
+          "h": 43.31,
+          "l": 43.12,
+          "c": 43.12
+        },
+        {
+          "t": 1797235200,
+          "o": 43.125,
+          "h": 43.19,
+          "l": 43.005,
+          "c": 43.08
+        },
+        {
+          "t": 1797236100,
+          "o": 43.04,
+          "h": 43.05,
+          "l": 42.81,
+          "c": 42.905
+        },
+        {
+          "t": 1797237000,
+          "o": 42.89,
+          "h": 43.01,
+          "l": 42.83,
+          "c": 42.87
+        },
+        {
+          "t": 1797237900,
+          "o": 42.87,
+          "h": 42.98,
+          "l": 42.825,
+          "c": 42.885
+        },
+        {
+          "t": 1797238800,
+          "o": 42.86,
+          "h": 42.95,
+          "l": 42.82,
+          "c": 42.935
+        },
+        {
+          "t": 1797239700,
+          "o": 42.95,
+          "h": 43.03,
+          "l": 42.925,
+          "c": 42.955
+        },
+        {
+          "t": 1797240600,
+          "o": 42.95,
+          "h": 43.005,
+          "l": 42.92,
+          "c": 42.965
+        },
+        {
+          "t": 1797241500,
+          "o": 42.955,
+          "h": 43.01,
+          "l": 42.875,
+          "c": 42.875
+        },
+        {
+          "t": 1797242400,
+          "o": 42.885,
+          "h": 42.985,
+          "l": 42.875,
+          "c": 42.895
+        },
+        {
+          "t": 1797243300,
+          "o": 42.895,
+          "h": 42.895,
+          "l": 42.56,
+          "c": 42.57
+        },
+        {
+          "t": 1797244200,
+          "o": 42.57,
+          "h": 42.715,
+          "l": 42.535,
+          "c": 42.715
+        },
+        {
+          "t": 1797245100,
+          "o": 42.725,
+          "h": 42.82,
+          "l": 42.72,
+          "c": 42.74
+        },
+        {
+          "t": 1797246000,
+          "o": 42.745,
+          "h": 42.81,
+          "l": 42.665,
+          "c": 42.775
+        },
+        {
+          "t": 1797246900,
+          "o": 42.79,
+          "h": 42.895,
+          "l": 42.79,
+          "c": 42.865
+        },
+        {
+          "t": 1797247800,
+          "o": 42.865,
+          "h": 43.01,
+          "l": 42.865,
+          "c": 42.93
+        },
+        {
+          "t": 1797248700,
+          "o": 42.94,
+          "h": 43.005,
+          "l": 42.925,
+          "c": 42.95
+        },
+        {
+          "t": 1797249600,
+          "o": 42.915,
+          "h": 43.02,
+          "l": 42.735,
+          "c": 43.015
+        },
+        {
+          "t": 1797250500,
+          "o": 43.0,
+          "h": 43.2,
+          "l": 42.99,
+          "c": 43.16
+        },
+        {
+          "t": 1797251400,
+          "o": 43.155,
+          "h": 43.28,
+          "l": 43.12,
+          "c": 43.235
+        },
+        {
+          "t": 1797252300,
+          "o": 43.235,
+          "h": 43.43,
+          "l": 43.21,
+          "c": 43.3
+        },
+        {
+          "t": 1797253200,
+          "o": 43.315,
+          "h": 43.315,
+          "l": 42.99,
+          "c": 43.03
+        },
+        {
+          "t": 1797254100,
+          "o": 43.02,
+          "h": 43.235,
+          "l": 42.98,
+          "c": 43.18
+        },
+        {
+          "t": 1797255000,
+          "o": 43.175,
+          "h": 43.33,
+          "l": 43.17,
+          "c": 43.255
+        },
+        {
+          "t": 1797255900,
+          "o": 43.255,
+          "h": 43.385,
+          "l": 43.245,
+          "c": 43.295
+        },
+        {
+          "t": 1797256800,
+          "o": 43.3,
+          "h": 43.36,
+          "l": 43.105,
+          "c": 43.125
+        },
+        {
+          "t": 1797257700,
+          "o": 43.125,
+          "h": 43.13,
+          "l": 42.795,
+          "c": 42.795
+        },
+        {
+          "t": 1797258600,
+          "o": 42.795,
+          "h": 42.88,
+          "l": 42.7,
+          "c": 42.71
+        }
+      ],
+      "id": "XAGUSD_202612141445",
+      "symbol": "XAG/USD",
+      "direction": "SELL",
+      "created_at": "2026-12-14 14:45 UTC",
+      "expires_at": "2026-12-14 18:45 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+    },
     {
       "engine_version": "V2.4-ZoneBreakout",
       "pair": "USD/CAD",
@@ -1240,6 +1590,13 @@
           "h": 1.4422,
           "l": 1.4408,
           "c": 1.442
+        },
+        {
+          "t": 1797258600,
+          "o": 1.442,
+          "h": 1.4423,
+          "l": 1.4408,
+          "c": 1.4421
         }
       ],
       "id": "USDCAD_202612141430",
@@ -1249,12 +1606,17 @@
       "expires_at": "2026-12-14 18:30 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.107,
+      "mae_r": -0.867,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-14T14:30:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 48h horizon"
+      ]
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -2004,6 +2366,13 @@
           "h": 0.649098,
           "l": 0.648845,
           "c": 0.648845
+        },
+        {
+          "t": 1797258600,
+          "o": 0.648677,
+          "h": 0.648677,
+          "l": 0.647417,
+          "c": 0.647459
         }
       ],
       "id": "AUDUSD_202612141245",
@@ -2011,19 +2380,21 @@
       "direction": "SELL",
       "created_at": "2026-12-14 12:45 UTC",
       "expires_at": "2026-12-14 16:45 UTC",
-      "status": "ACTIVE",
+      "status": "TP2_HIT",
       "entry_filled": 1,
-      "mfe_r": 0.179,
+      "mfe_r": 2.01,
       "mae_r": -0.91,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T12:45:00+00:00",
-      "exit_decision": "WARNING",
+      "exit_decision": "TP2_HIT",
       "exit_reasons": [
-        "Bullish momentum shift (RSI/MACD)"
-      ]
+        "TP2 target reached"
+      ],
+      "exit_time": "2026-12-14 14:45 UTC",
+      "r_multiple": 2.0
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -2457,8 +2828,15 @@
           "t": 1797257700,
           "o": 3726.8,
           "h": 3727.5,
-          "l": 3720.5,
-          "c": 3723.3
+          "l": 3717.7,
+          "c": 3718.2
+        },
+        {
+          "t": 1797258600,
+          "o": 3718.2,
+          "h": 3719.1,
+          "l": 3709.1,
+          "c": 3711.5
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -2972,8 +3350,15 @@
           "t": 1797257700,
           "o": 43.125,
           "h": 43.13,
-          "l": 42.89,
-          "c": 43.005
+          "l": 42.795,
+          "c": 42.795
+        },
+        {
+          "t": 1797258600,
+          "o": 42.795,
+          "h": 42.88,
+          "l": 42.7,
+          "c": 42.715
         }
       ],
       "id": "XAGUSD_202612140830",
