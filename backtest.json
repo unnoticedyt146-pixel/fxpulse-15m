@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-14 00:55 UTC",
+  "generated_at": "2026-12-14 06:06 UTC",
   "methodology": "V2.4-ZoneBreakout/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -107,10 +107,10 @@
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
       "oos_setups": 8,
       "oos_timeouts": 1,
-      "oos_win_rate": 25.0,
-      "oos_profit_factor": 0.67,
-      "oos_expectancy_r": -0.25,
-      "oos_max_dd_r": 5.0
+      "oos_win_rate": 12.5,
+      "oos_profit_factor": 0.29,
+      "oos_expectancy_r": -0.62,
+      "oos_max_dd_r": 6.0
     },
     {
       "pair": "NAS100",
@@ -197,9 +197,9 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 16,
       "oos_timeouts": 0,
-      "oos_win_rate": 37.5,
-      "oos_profit_factor": 1.2,
-      "oos_expectancy_r": 0.12,
+      "oos_win_rate": 31.2,
+      "oos_profit_factor": 0.91,
+      "oos_expectancy_r": -0.06,
       "oos_max_dd_r": 7.0
     },
     {
