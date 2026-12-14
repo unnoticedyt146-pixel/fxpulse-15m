@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 01:01 UTC",
+  "updated_at": "2026-12-14 01:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.002,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 01:01 UTC",
+    "updated_at": "2026-12-14 01:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 627995.59,
-        "sell_usd": 411745.7,
-        "buy_pct": 60.4,
+        "buy_usd": 743007.17,
+        "sell_usd": 1025542.14,
+        "buy_pct": 42.0,
         "trades": 1000,
-        "window_minutes_covered": 10.5
+        "window_minutes_covered": 8.7
       },
       "ETH/USD": {
-        "buy_usd": 111153.58,
-        "sell_usd": 60336.53,
-        "buy_pct": 64.8,
-        "trades": 341,
+        "buy_usd": 51403.31,
+        "sell_usd": 425918.39,
+        "buy_pct": 10.8,
+        "trades": 291,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 37726.81,
-        "sell_usd": 28826.06,
-        "buy_pct": 56.7,
-        "trades": 335,
-        "window_minutes_covered": 14.9
-      },
-      "XRP/USD": {
-        "buy_usd": 18176.07,
-        "sell_usd": 19720.91,
-        "buy_pct": 48.0,
-        "trades": 162,
+        "buy_usd": 61819.03,
+        "sell_usd": 23720.51,
+        "buy_pct": 72.3,
+        "trades": 214,
         "window_minutes_covered": 15.0
       },
+      "XRP/USD": {
+        "buy_usd": 97876.06,
+        "sell_usd": 9957.26,
+        "buy_pct": 90.8,
+        "trades": 224,
+        "window_minutes_covered": 14.9
+      },
       "BNB/USD": {
-        "buy_usd": 785.91,
-        "sell_usd": 306.85,
-        "buy_pct": 71.9,
-        "trades": 24,
-        "window_minutes_covered": 14.0
+        "buy_usd": 1491.87,
+        "sell_usd": 415.71,
+        "buy_pct": 78.2,
+        "trades": 29,
+        "window_minutes_covered": 13.9
       }
     }
   },
@@ -713,10 +713,10 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
+      "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "XAG/USD",
@@ -766,11 +766,11 @@
     {
       "pair": "USD/JPY",
       "category": "FOREX",
-      "decision": "BUY",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Zone Breakout",
-      "score": 74,
-      "wait_reason": "[Playlist BUY Trend \u2022 Zone Breakout] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Breakout above resistance zone + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "AUD/USD",
@@ -815,7 +815,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "NZD/USD",
@@ -824,7 +824,7 @@
       "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
     },
     {
       "pair": "EUR/GBP",
@@ -1170,6 +1170,13 @@
           "h": 161.434,
           "l": 161.362,
           "c": 161.416
+        },
+        {
+          "t": 1797210000,
+          "o": 161.416,
+          "h": 161.467,
+          "l": 161.393,
+          "c": 161.419
         }
       ],
       "id": "USDJPY_202612140101",
@@ -1184,7 +1191,12 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-14T01:01:00+00:00",
+      "exit_decision": "WARNING",
+      "exit_reasons": [
+        "Bearish momentum shift (RSI/MACD)"
+      ]
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
