@@ -1,34 +1,34 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-14 12:51 UTC",
+  "generated_at": "2026-12-14 18:07 UTC",
   "methodology": "V2.4-ZoneBreakout/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 118,
+      "trades": 119,
       "timeouts": 10,
-      "win_rate": 33.9,
-      "profit_factor": 1.08,
-      "expectancy": 0.05,
+      "win_rate": 35.3,
+      "profit_factor": 1.16,
+      "expectancy": 0.1,
       "max_drawdown_r": 18.0
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 120,
+      "trades": 121,
       "timeouts": 8,
-      "win_rate": 26.7,
-      "profit_factor": 0.78,
-      "expectancy": -0.16,
-      "max_drawdown_r": 36.0
+      "win_rate": 25.6,
+      "profit_factor": 0.73,
+      "expectancy": -0.2,
+      "max_drawdown_r": 38.0
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 124,
+      "trades": 125,
       "timeouts": 4,
-      "win_rate": 27.4,
-      "profit_factor": 0.76,
-      "expectancy": -0.18,
+      "win_rate": 28.0,
+      "profit_factor": 0.79,
+      "expectancy": -0.15,
       "max_drawdown_r": 40.0
     }
   ],
@@ -158,9 +158,9 @@
       "oos_setups": 15,
       "oos_timeouts": 0,
       "oos_win_rate": 26.7,
-      "oos_profit_factor": 0.73,
-      "oos_expectancy_r": -0.2,
-      "oos_max_dd_r": 9.0
+      "oos_profit_factor": 0.82,
+      "oos_expectancy_r": -0.13,
+      "oos_max_dd_r": 10.0
     },
     {
       "pair": "AUD/USD",
@@ -225,11 +225,11 @@
     {
       "pair": "EUR/GBP",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 11,
+      "oos_setups": 12,
       "oos_timeouts": 0,
-      "oos_win_rate": 27.3,
-      "oos_profit_factor": 0.75,
-      "oos_expectancy_r": -0.18,
+      "oos_win_rate": 25.0,
+      "oos_profit_factor": 0.67,
+      "oos_expectancy_r": -0.25,
       "oos_max_dd_r": 5.0
     },
     {
