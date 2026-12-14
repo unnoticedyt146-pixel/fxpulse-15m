@@ -1,57 +1,57 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-14 13:45 UTC",
+  "updated_at": "2026-12-14 14:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.113,
-    "EUR": -0.003,
-    "GBP": -0.035,
-    "JPY": -0.015,
-    "AUD": -0.181,
-    "CAD": -0.168,
-    "CHF": -0.05,
-    "NZD": -0.038
+    "USD": 0.095,
+    "EUR": -0.04,
+    "GBP": -0.021,
+    "JPY": 0.064,
+    "AUD": -0.214,
+    "CAD": -0.238,
+    "CHF": 0.017,
+    "NZD": -0.091
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-14 13:45 UTC",
+    "updated_at": "2026-12-14 14:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 483855.24,
-        "sell_usd": 1105442.79,
-        "buy_pct": 30.4,
+        "buy_usd": 185350.29,
+        "sell_usd": 198725.93,
+        "buy_pct": 48.3,
         "trades": 1000,
-        "window_minutes_covered": 10.2
+        "window_minutes_covered": 9.6
       },
       "ETH/USD": {
-        "buy_usd": 219682.66,
-        "sell_usd": 803567.63,
-        "buy_pct": 21.5,
-        "trades": 404,
+        "buy_usd": 667359.12,
+        "sell_usd": 72676.32,
+        "buy_pct": 90.2,
+        "trades": 383,
         "window_minutes_covered": 15.0
       },
       "SOL/USD": {
-        "buy_usd": 92963.99,
-        "sell_usd": 34761.22,
-        "buy_pct": 72.8,
-        "trades": 248,
-        "window_minutes_covered": 14.9
-      },
-      "XRP/USD": {
-        "buy_usd": 23892.74,
-        "sell_usd": 61911.74,
-        "buy_pct": 27.8,
-        "trades": 148,
+        "buy_usd": 41203.3,
+        "sell_usd": 71842.81,
+        "buy_pct": 36.4,
+        "trades": 268,
         "window_minutes_covered": 15.0
       },
+      "XRP/USD": {
+        "buy_usd": 65049.28,
+        "sell_usd": 24216.2,
+        "buy_pct": 72.9,
+        "trades": 198,
+        "window_minutes_covered": 14.9
+      },
       "BNB/USD": {
-        "buy_usd": 1287.84,
-        "sell_usd": 1027.0,
-        "buy_pct": 55.6,
-        "trades": 23,
-        "window_minutes_covered": 14.3
+        "buy_usd": 4343.15,
+        "sell_usd": 2538.69,
+        "buy_pct": 63.1,
+        "trades": 43,
+        "window_minutes_covered": 13.7
       }
     }
   },
@@ -795,7 +795,7 @@
       "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     },
     {
       "pair": "NAS100",
@@ -855,10 +855,10 @@
       "pair": "USD/CAD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NEWS_RISK",
-      "strategy": "None",
+      "regime": "Playlist BUY Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "High-impact news safety filter active \u2014 new entry blocked"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "GBP/JPY",
@@ -885,7 +885,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     },
     {
       "pair": "NZD/USD",
@@ -1643,6 +1643,13 @@
           "h": 0.649014,
           "l": 0.64855,
           "c": 0.648929
+        },
+        {
+          "t": 1797255900,
+          "o": 0.648803,
+          "h": 0.649224,
+          "l": 0.648803,
+          "c": 0.648845
         }
       ],
       "id": "AUDUSD_202612141245",
@@ -1653,15 +1660,15 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.179,
-      "mae_r": -0.569,
+      "mae_r": -0.91,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T12:45:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 48h horizon"
+        "Bullish momentum shift (RSI/MACD)"
       ]
     },
     {
@@ -1842,21 +1849,21 @@
         },
         {
           "t": 1797225300,
-          "o": 3730.6,
+          "o": 3731.9,
           "h": 3736.1,
           "l": 3729.1,
           "c": 3731.1
         },
         {
           "t": 1797226200,
-          "o": 3731.1,
+          "o": 3731.0,
           "h": 3733.5,
           "l": 3725.3,
-          "c": 3726.4
+          "c": 3726.5
         },
         {
           "t": 1797227100,
-          "o": 3726.2,
+          "o": 3726.1,
           "h": 3731.5,
           "l": 3724.8,
           "c": 3729.4
@@ -1870,7 +1877,7 @@
         },
         {
           "t": 1797228900,
-          "o": 3728.2,
+          "o": 3728.9,
           "h": 3731.8,
           "l": 3725.4,
           "c": 3726.1
@@ -1885,13 +1892,13 @@
         {
           "t": 1797230700,
           "o": 3729.4,
-          "h": 3734.5,
+          "h": 3734.6,
           "l": 3728.3,
           "c": 3731.4
         },
         {
           "t": 1797231600,
-          "o": 3730.7,
+          "o": 3731.4,
           "h": 3737.5,
           "l": 3728.6,
           "c": 3736.3
@@ -1943,11 +1950,11 @@
           "o": 3710.4,
           "h": 3716.9,
           "l": 3708.6,
-          "c": 3714.6
+          "c": 3714.4
         },
         {
           "t": 1797238800,
-          "o": 3714.3,
+          "o": 3714.4,
           "h": 3715.9,
           "l": 3710.3,
           "c": 3712.7
@@ -2017,7 +2024,7 @@
         },
         {
           "t": 1797247800,
-          "o": 3707.9,
+          "o": 3707.8,
           "h": 3713.5,
           "l": 3706.7,
           "c": 3707.9
@@ -2038,21 +2045,21 @@
         },
         {
           "t": 1797250500,
-          "o": 3718.6,
+          "o": 3718.8,
           "h": 3725.8,
           "l": 3718.6,
           "c": 3724.8
         },
         {
           "t": 1797251400,
-          "o": 3724.0,
+          "o": 3724.6,
           "h": 3729.9,
           "l": 3722.2,
-          "c": 3727.4
+          "c": 3727.3
         },
         {
           "t": 1797252300,
-          "o": 3727.4,
+          "o": 3727.5,
           "h": 3739.7,
           "l": 3726.6,
           "c": 3732.1
@@ -2066,7 +2073,7 @@
         },
         {
           "t": 1797254100,
-          "o": 3718.2,
+          "o": 3717.8,
           "h": 3728.4,
           "l": 3715.8,
           "c": 3727.1
@@ -2074,9 +2081,16 @@
         {
           "t": 1797255000,
           "o": 3726.5,
-          "h": 3733.1,
+          "h": 3733.7,
           "l": 3725.9,
-          "c": 3728.7
+          "c": 3727.2
+        },
+        {
+          "t": 1797255900,
+          "o": 3727.0,
+          "h": 3731.8,
+          "l": 3724.9,
+          "c": 3730.8
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -2364,14 +2378,14 @@
         },
         {
           "t": 1797228900,
-          "o": 43.3,
+          "o": 43.295,
           "h": 43.35,
           "l": 43.21,
           "c": 43.255
         },
         {
           "t": 1797229800,
-          "o": 43.245,
+          "o": 43.25,
           "h": 43.335,
           "l": 43.185,
           "c": 43.265
@@ -2483,7 +2497,7 @@
         },
         {
           "t": 1797244200,
-          "o": 42.57,
+          "o": 42.595,
           "h": 42.715,
           "l": 42.535,
           "c": 42.715
@@ -2525,7 +2539,7 @@
         },
         {
           "t": 1797249600,
-          "o": 42.915,
+          "o": 42.92,
           "h": 43.02,
           "l": 42.735,
           "c": 43.015
@@ -2546,7 +2560,7 @@
         },
         {
           "t": 1797252300,
-          "o": 43.235,
+          "o": 43.24,
           "h": 43.43,
           "l": 43.21,
           "c": 43.3
@@ -2568,9 +2582,16 @@
         {
           "t": 1797255000,
           "o": 43.175,
-          "h": 43.31,
+          "h": 43.33,
           "l": 43.17,
-          "c": 43.215
+          "c": 43.255
+        },
+        {
+          "t": 1797255900,
+          "o": 43.255,
+          "h": 43.34,
+          "l": 43.245,
+          "c": 43.315
         }
       ],
       "id": "XAGUSD_202612140830",
