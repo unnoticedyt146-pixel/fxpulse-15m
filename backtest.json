@@ -1,34 +1,34 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-14 06:40 UTC",
+  "generated_at": "2026-12-14 06:55 UTC",
   "methodology": "V2.4-ZoneBreakout/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 117,
+      "trades": 118,
       "timeouts": 10,
-      "win_rate": 34.2,
-      "profit_factor": 1.09,
-      "expectancy": 0.06,
+      "win_rate": 33.9,
+      "profit_factor": 1.08,
+      "expectancy": 0.05,
       "max_drawdown_r": 18.0
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 119,
+      "trades": 120,
       "timeouts": 8,
-      "win_rate": 26.9,
-      "profit_factor": 0.79,
-      "expectancy": -0.15,
-      "max_drawdown_r": 33.0
+      "win_rate": 26.7,
+      "profit_factor": 0.78,
+      "expectancy": -0.16,
+      "max_drawdown_r": 36.0
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 123,
+      "trades": 124,
       "timeouts": 4,
-      "win_rate": 26.8,
-      "profit_factor": 0.73,
-      "expectancy": -0.2,
+      "win_rate": 27.4,
+      "profit_factor": 0.76,
+      "expectancy": -0.18,
       "max_drawdown_r": 40.0
     }
   ],
@@ -137,9 +137,9 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 9,
       "oos_timeouts": 0,
-      "oos_win_rate": 33.3,
-      "oos_profit_factor": 1.0,
-      "oos_expectancy_r": 0.0,
+      "oos_win_rate": 44.4,
+      "oos_profit_factor": 1.6,
+      "oos_expectancy_r": 0.33,
       "oos_max_dd_r": 3.0
     },
     {
