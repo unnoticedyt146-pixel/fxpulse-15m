@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-15 07:15 UTC",
+  "updated_at": "2026-12-15 07:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.044,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-15 07:15 UTC",
+    "updated_at": "2026-12-15 07:30 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1758938.53,
-        "sell_usd": 1199304.96,
-        "buy_pct": 59.5,
+        "buy_usd": 694830.73,
+        "sell_usd": 648956.16,
+        "buy_pct": 51.7,
         "trades": 1000,
-        "window_minutes_covered": 3.8
+        "window_minutes_covered": 7.5
       },
       "ETH/USD": {
-        "buy_usd": 991094.33,
-        "sell_usd": 374192.32,
-        "buy_pct": 72.6,
-        "trades": 878,
-        "window_minutes_covered": 15.0
+        "buy_usd": 81431.41,
+        "sell_usd": 69111.14,
+        "buy_pct": 54.1,
+        "trades": 310,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 436501.3,
-        "sell_usd": 244207.11,
-        "buy_pct": 64.1,
-        "trades": 579,
+        "buy_usd": 30772.41,
+        "sell_usd": 36040.45,
+        "buy_pct": 46.1,
+        "trades": 258,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 342304.7,
-        "sell_usd": 92482.39,
-        "buy_pct": 78.7,
-        "trades": 624,
-        "window_minutes_covered": 14.9
+        "buy_usd": 250838.89,
+        "sell_usd": 63450.48,
+        "buy_pct": 79.8,
+        "trades": 334,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 27895.28,
-        "sell_usd": 1269.67,
-        "buy_pct": 95.6,
-        "trades": 91,
-        "window_minutes_covered": 14.6
+        "buy_usd": 269.5,
+        "sell_usd": 9260.78,
+        "buy_pct": 2.8,
+        "trades": 32,
+        "window_minutes_covered": 13.9
       }
     }
   },
@@ -1304,6 +1304,13 @@
           "h": 0.8685,
           "l": 0.86797,
           "c": 0.86817
+        },
+        {
+          "t": 1797318900,
+          "o": 0.86817,
+          "h": 0.86818,
+          "l": 0.86773,
+          "c": 0.86796
         }
       ],
       "id": "USDCHF_202612150646",
@@ -1314,15 +1321,15 @@
       "status": "ACTIVE",
       "entry_filled": 1,
       "mfe_r": 0.035,
-      "mae_r": -0.579,
+      "mae_r": -0.857,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-15T06:46:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "WARNING",
       "exit_reasons": [
-        "Trade structure intact within 48h horizon"
+        "Bearish momentum shift (RSI/MACD)"
       ]
     },
     {
@@ -1859,6 +1866,13 @@
           "h": 0.83724,
           "l": 0.83571,
           "c": 0.83663
+        },
+        {
+          "t": 1797318900,
+          "o": 0.83661,
+          "h": 0.83693,
+          "l": 0.83654,
+          "c": 0.83676
         }
       ],
       "id": "EURGBP_202612142345",
@@ -1870,7 +1884,7 @@
       "entry_filled": 1,
       "mfe_r": 2.302,
       "mae_r": -1.716,
-      "missed_tp1": 0,
+      "missed_tp1": 1,
       "missed_tp2": 0,
       "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
@@ -2774,13 +2788,6 @@
       },
       "candles": [
         {
-          "t": 1797255900,
-          "o": 0.86486,
-          "h": 0.8649,
-          "l": 0.86407,
-          "c": 0.86426
-        },
-        {
           "t": 1797256800,
           "o": 0.86424,
           "h": 0.8646,
@@ -3262,6 +3269,13 @@
           "h": 0.8685,
           "l": 0.86797,
           "c": 0.86817
+        },
+        {
+          "t": 1797318900,
+          "o": 0.86817,
+          "h": 0.86818,
+          "l": 0.86773,
+          "c": 0.86796
         }
       ],
       "id": "USDCHF_202612141547",
@@ -4066,13 +4080,6 @@
       },
       "candles": [
         {
-          "t": 1797255900,
-          "o": 0.8352,
-          "h": 0.83525,
-          "l": 0.8349,
-          "c": 0.83497
-        },
-        {
           "t": 1797256800,
           "o": 0.83497,
           "h": 0.8352,
@@ -4554,6 +4561,13 @@
           "h": 0.83724,
           "l": 0.83571,
           "c": 0.83663
+        },
+        {
+          "t": 1797318900,
+          "o": 0.83661,
+          "h": 0.83693,
+          "l": 0.83654,
+          "c": 0.83676
         }
       ],
       "id": "EURGBP_202612141501",
@@ -4657,13 +4671,6 @@
         "close": 42.71
       },
       "candles": [
-        {
-          "t": 1797252300,
-          "o": 43.24,
-          "h": 43.43,
-          "l": 43.21,
-          "c": 43.3
-        },
         {
           "t": 1797253200,
           "o": 43.315,
@@ -5143,9 +5150,16 @@
         {
           "t": 1797318000,
           "o": 42.69,
-          "h": 42.83,
+          "h": 42.97,
           "l": 42.685,
-          "c": 42.79
+          "c": 42.955
+        },
+        {
+          "t": 1797318900,
+          "o": 42.935,
+          "h": 43.035,
+          "l": 42.935,
+          "c": 42.955
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -5156,7 +5170,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 3.077,
-      "mae_r": -1.154,
+      "mae_r": -1.224,
       "missed_tp1": 1,
       "missed_tp2": 1,
       "post_exit_watch": 1,
@@ -6401,13 +6415,6 @@
       },
       "candles": [
         {
-          "t": 1797252300,
-          "o": 3727.5,
-          "h": 3739.7,
-          "l": 3726.6,
-          "c": 3732.1
-        },
-        {
           "t": 1797253200,
           "o": 3732.4,
           "h": 3733.0,
@@ -6886,9 +6893,16 @@
         {
           "t": 1797318000,
           "o": 3717.3,
-          "h": 3722.4,
+          "h": 3728.0,
           "l": 3717.0,
-          "c": 3721.5
+          "c": 3726.9
+        },
+        {
+          "t": 1797318900,
+          "o": 3726.5,
+          "h": 3731.0,
+          "l": 3724.9,
+          "c": 3725.6
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -6992,13 +7006,6 @@
         "close": 42.86
       },
       "candles": [
-        {
-          "t": 1797252300,
-          "o": 43.24,
-          "h": 43.43,
-          "l": 43.21,
-          "c": 43.3
-        },
         {
           "t": 1797253200,
           "o": 43.315,
@@ -7478,9 +7485,16 @@
         {
           "t": 1797318000,
           "o": 42.69,
-          "h": 42.83,
+          "h": 42.97,
           "l": 42.685,
-          "c": 42.79
+          "c": 42.955
+        },
+        {
+          "t": 1797318900,
+          "o": 42.935,
+          "h": 43.035,
+          "l": 42.935,
+          "c": 42.955
         }
       ],
       "id": "XAGUSD_202612140830",
