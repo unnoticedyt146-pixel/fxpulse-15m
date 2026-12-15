@@ -1,57 +1,57 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-15 03:45 UTC",
+  "updated_at": "2026-12-15 04:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
-    "USD": 0.076,
-    "EUR": -0.059,
-    "GBP": -0.067,
-    "JPY": 0.129,
-    "AUD": -0.243,
-    "CAD": -0.051,
-    "CHF": -0.1,
-    "NZD": -0.027
+    "USD": 0.05,
+    "EUR": 0.007,
+    "GBP": -0.055,
+    "JPY": 0.032,
+    "AUD": -0.128,
+    "CAD": -0.034,
+    "CHF": -0.134,
+    "NZD": 0.086
   },
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-15 03:45 UTC",
+    "updated_at": "2026-12-15 04:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1302849.95,
-        "sell_usd": 573351.0,
-        "buy_pct": 69.4,
+        "buy_usd": 244964.39,
+        "sell_usd": 981878.79,
+        "buy_pct": 20.0,
         "trades": 1000,
-        "window_minutes_covered": 10.0
+        "window_minutes_covered": 10.1
       },
       "ETH/USD": {
-        "buy_usd": 49388.38,
-        "sell_usd": 6232.92,
-        "buy_pct": 88.8,
-        "trades": 176,
-        "window_minutes_covered": 14.9
+        "buy_usd": 110332.22,
+        "sell_usd": 116555.13,
+        "buy_pct": 48.6,
+        "trades": 292,
+        "window_minutes_covered": 14.7
       },
       "SOL/USD": {
-        "buy_usd": 23289.61,
-        "sell_usd": 103851.72,
-        "buy_pct": 18.3,
-        "trades": 191,
+        "buy_usd": 36267.87,
+        "sell_usd": 37271.77,
+        "buy_pct": 49.3,
+        "trades": 243,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 54532.75,
-        "sell_usd": 119914.64,
-        "buy_pct": 31.3,
-        "trades": 216,
+        "buy_usd": 28792.33,
+        "sell_usd": 23576.6,
+        "buy_pct": 55.0,
+        "trades": 155,
         "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 3678.64,
-        "sell_usd": 13788.44,
-        "buy_pct": 21.1,
-        "trades": 32,
-        "window_minutes_covered": 14.6
+        "buy_usd": 1148.32,
+        "sell_usd": 440.13,
+        "buy_pct": 72.3,
+        "trades": 14,
+        "window_minutes_covered": 14.8
       }
     }
   },
@@ -1402,6 +1402,13 @@
           "h": 0.83632,
           "l": 0.83614,
           "c": 0.83626
+        },
+        {
+          "t": 1797306300,
+          "o": 0.8363,
+          "h": 0.8363,
+          "l": 0.83605,
+          "c": 0.83613
         }
       ],
       "id": "EURGBP_202612142345",
@@ -1418,9 +1425,9 @@
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-14T23:45:00+00:00",
-      "exit_decision": "WARNING",
+      "exit_decision": "HOLD",
       "exit_reasons": [
-        "Bearish momentum shift (RSI/MACD)"
+        "Trade structure intact within 48h horizon"
       ]
     },
     {
@@ -2315,13 +2322,6 @@
       },
       "candles": [
         {
-          "t": 1797243300,
-          "o": 0.86499,
-          "h": 0.86526,
-          "l": 0.86459,
-          "c": 0.86468
-        },
-        {
           "t": 1797244200,
           "o": 0.86467,
           "h": 0.86526,
@@ -2803,6 +2803,13 @@
           "h": 0.86757,
           "l": 0.86699,
           "c": 0.86748
+        },
+        {
+          "t": 1797306300,
+          "o": 0.86748,
+          "h": 0.86762,
+          "l": 0.86737,
+          "c": 0.86739
         }
       ],
       "id": "USDCHF_202612141547",
@@ -3607,13 +3614,6 @@
       },
       "candles": [
         {
-          "t": 1797243300,
-          "o": 0.83482,
-          "h": 0.83503,
-          "l": 0.83446,
-          "c": 0.83491
-        },
-        {
           "t": 1797244200,
           "o": 0.8349,
           "h": 0.83501,
@@ -4095,6 +4095,13 @@
           "h": 0.83632,
           "l": 0.83614,
           "c": 0.83626
+        },
+        {
+          "t": 1797306300,
+          "o": 0.8363,
+          "h": 0.8363,
+          "l": 0.83605,
+          "c": 0.83613
         }
       ],
       "id": "EURGBP_202612141501",
@@ -4198,13 +4205,6 @@
         "close": 42.71
       },
       "candles": [
-        {
-          "t": 1797239700,
-          "o": 42.95,
-          "h": 43.03,
-          "l": 42.925,
-          "c": 42.955
-        },
         {
           "t": 1797240600,
           "o": 42.95,
@@ -4684,9 +4684,16 @@
         {
           "t": 1797305400,
           "o": 42.555,
-          "h": 42.56,
+          "h": 42.575,
           "l": 42.455,
-          "c": 42.5
+          "c": 42.535
+        },
+        {
+          "t": 1797306300,
+          "o": 42.545,
+          "h": 42.605,
+          "l": 42.505,
+          "c": 42.515
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -5942,13 +5949,6 @@
       },
       "candles": [
         {
-          "t": 1797239700,
-          "o": 3713.4,
-          "h": 3716.5,
-          "l": 3712.6,
-          "c": 3714.6
-        },
-        {
           "t": 1797240600,
           "o": 3714.5,
           "h": 3718.5,
@@ -6427,9 +6427,16 @@
         {
           "t": 1797305400,
           "o": 3715.6,
-          "h": 3717.9,
+          "h": 3718.0,
           "l": 3714.0,
-          "c": 3715.4
+          "c": 3715.0
+        },
+        {
+          "t": 1797306300,
+          "o": 3714.9,
+          "h": 3718.5,
+          "l": 3713.1,
+          "c": 3713.4
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -6533,13 +6540,6 @@
         "close": 42.86
       },
       "candles": [
-        {
-          "t": 1797239700,
-          "o": 42.95,
-          "h": 43.03,
-          "l": 42.925,
-          "c": 42.955
-        },
         {
           "t": 1797240600,
           "o": 42.95,
@@ -7019,9 +7019,16 @@
         {
           "t": 1797305400,
           "o": 42.555,
-          "h": 42.56,
+          "h": 42.575,
           "l": 42.455,
-          "c": 42.5
+          "c": 42.535
+        },
+        {
+          "t": 1797306300,
+          "o": 42.545,
+          "h": 42.605,
+          "l": 42.505,
+          "c": 42.515
         }
       ],
       "id": "XAGUSD_202612140830",
@@ -10649,7 +10656,7 @@
       "mae_r": -1.137,
       "missed_tp1": 1,
       "missed_tp2": 1,
-      "post_exit_watch": 1,
+      "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "exit_decision": "SL_HIT",
       "exit_reasons": [
