@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-15 06:15 UTC",
+  "updated_at": "2026-12-15 06:30 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.031,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-15 06:15 UTC",
+    "updated_at": "2026-12-15 06:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 519624.27,
-        "sell_usd": 1101691.61,
-        "buy_pct": 32.0,
+        "buy_usd": 1032014.14,
+        "sell_usd": 1697033.13,
+        "buy_pct": 37.8,
         "trades": 1000,
-        "window_minutes_covered": 7.7
+        "window_minutes_covered": 3.6
       },
       "ETH/USD": {
-        "buy_usd": 378539.76,
-        "sell_usd": 679950.79,
-        "buy_pct": 35.8,
-        "trades": 455,
-        "window_minutes_covered": 15.0
+        "buy_usd": 201225.77,
+        "sell_usd": 56575.91,
+        "buy_pct": 78.1,
+        "trades": 288,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 20005.79,
-        "sell_usd": 95849.44,
-        "buy_pct": 17.3,
-        "trades": 255,
+        "buy_usd": 28012.17,
+        "sell_usd": 181739.75,
+        "buy_pct": 13.4,
+        "trades": 278,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 61839.17,
-        "sell_usd": 156193.54,
-        "buy_pct": 28.4,
-        "trades": 322,
-        "window_minutes_covered": 14.9
+        "buy_usd": 55209.11,
+        "sell_usd": 36048.76,
+        "buy_pct": 60.5,
+        "trades": 248,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 1434.75,
-        "sell_usd": 10121.09,
-        "buy_pct": 12.4,
-        "trades": 34,
-        "window_minutes_covered": 14.7
+        "buy_usd": 8488.65,
+        "sell_usd": 3157.75,
+        "buy_pct": 72.9,
+        "trades": 24,
+        "window_minutes_covered": 14.6
       }
     }
   },
@@ -878,10 +878,10 @@
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "NEWS_RISK",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "High-impact news safety filter active \u2014 new entry blocked"
     },
     {
       "pair": "USD/JPY",
@@ -890,7 +890,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "AUD/USD",
@@ -908,16 +908,16 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "GBP/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "NEWS_RISK",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "High-impact news safety filter active \u2014 new entry blocked"
     },
     {
       "pair": "EUR/JPY",
@@ -935,7 +935,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "No 15m candlestick confirmation on last closed candle"
     },
     {
       "pair": "NZD/USD",
@@ -950,10 +950,10 @@
       "pair": "EUR/GBP",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "NEWS_RISK",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "Day candle red (SELL) but 4H swing BUY opposes \u2014 wait for alignment"
+      "wait_reason": "High-impact news safety filter active \u2014 new entry blocked"
     },
     {
       "pair": "AUD/JPY",
@@ -962,7 +962,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     }
   ],
   "signals": [
@@ -1472,6 +1472,13 @@
           "h": 0.83573,
           "l": 0.83546,
           "c": 0.83567
+        },
+        {
+          "t": 1797315300,
+          "o": 0.83567,
+          "h": 0.8359,
+          "l": 0.83559,
+          "c": 0.83581
         }
       ],
       "id": "EURGBP_202612142345",
@@ -2387,13 +2394,6 @@
       },
       "candles": [
         {
-          "t": 1797252300,
-          "o": 0.8649,
-          "h": 0.86511,
-          "l": 0.86449,
-          "c": 0.86511
-        },
-        {
           "t": 1797253200,
           "o": 0.8651,
           "h": 0.8655,
@@ -2875,6 +2875,13 @@
           "h": 0.86878,
           "l": 0.86794,
           "c": 0.86824
+        },
+        {
+          "t": 1797315300,
+          "o": 0.86824,
+          "h": 0.8684,
+          "l": 0.86802,
+          "c": 0.86818
         }
       ],
       "id": "USDCHF_202612141547",
@@ -3679,13 +3686,6 @@
       },
       "candles": [
         {
-          "t": 1797252300,
-          "o": 0.83561,
-          "h": 0.8357,
-          "l": 0.83531,
-          "c": 0.83537
-        },
-        {
           "t": 1797253200,
           "o": 0.8354,
           "h": 0.8355,
@@ -4167,6 +4167,13 @@
           "h": 0.83573,
           "l": 0.83546,
           "c": 0.83567
+        },
+        {
+          "t": 1797315300,
+          "o": 0.83567,
+          "h": 0.8359,
+          "l": 0.83559,
+          "c": 0.83581
         }
       ],
       "id": "EURGBP_202612141501",
@@ -4270,13 +4277,6 @@
         "close": 42.71
       },
       "candles": [
-        {
-          "t": 1797248700,
-          "o": 42.94,
-          "h": 43.005,
-          "l": 42.925,
-          "c": 42.95
-        },
         {
           "t": 1797249600,
           "o": 42.92,
@@ -4757,8 +4757,15 @@
           "t": 1797314400,
           "o": 42.78,
           "h": 42.815,
-          "l": 42.7,
-          "c": 42.72
+          "l": 42.58,
+          "c": 42.66
+        },
+        {
+          "t": 1797315300,
+          "o": 42.685,
+          "h": 42.71,
+          "l": 42.6,
+          "c": 42.625
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -6014,13 +6021,6 @@
       },
       "candles": [
         {
-          "t": 1797248700,
-          "o": 3708.1,
-          "h": 3713.5,
-          "l": 3707.5,
-          "c": 3712.5
-        },
-        {
           "t": 1797249600,
           "o": 3711.6,
           "h": 3719.8,
@@ -6500,8 +6500,15 @@
           "t": 1797314400,
           "o": 3718.1,
           "h": 3720.1,
-          "l": 3715.6,
-          "c": 3716.0
+          "l": 3712.1,
+          "c": 3716.2
+        },
+        {
+          "t": 1797315300,
+          "o": 3716.3,
+          "h": 3718.4,
+          "l": 3714.9,
+          "c": 3715.9
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -6605,13 +6612,6 @@
         "close": 42.86
       },
       "candles": [
-        {
-          "t": 1797248700,
-          "o": 42.94,
-          "h": 43.005,
-          "l": 42.925,
-          "c": 42.95
-        },
         {
           "t": 1797249600,
           "o": 42.92,
@@ -7092,8 +7092,15 @@
           "t": 1797314400,
           "o": 42.78,
           "h": 42.815,
-          "l": 42.7,
-          "c": 42.72
+          "l": 42.58,
+          "c": 42.66
+        },
+        {
+          "t": 1797315300,
+          "o": 42.685,
+          "h": 42.71,
+          "l": 42.6,
+          "c": 42.625
         }
       ],
       "id": "XAGUSD_202612140830",
