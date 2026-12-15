@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-15 06:52 UTC",
+  "generated_at": "2026-12-15 12:07 UTC",
   "methodology": "V2.4-ZoneBreakout/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -187,9 +187,9 @@
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
       "oos_setups": 17,
       "oos_timeouts": 0,
-      "oos_win_rate": 41.2,
-      "oos_profit_factor": 1.4,
-      "oos_expectancy_r": 0.24,
+      "oos_win_rate": 35.3,
+      "oos_profit_factor": 1.09,
+      "oos_expectancy_r": 0.06,
       "oos_max_dd_r": 5.0
     },
     {
