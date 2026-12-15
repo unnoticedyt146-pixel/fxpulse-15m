@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-15 00:35 UTC",
+  "generated_at": "2026-12-15 00:52 UTC",
   "methodology": "V2.4-ZoneBreakout/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -9,9 +9,9 @@
       "trades": 113,
       "timeouts": 11,
       "win_rate": 35.4,
-      "profit_factor": 1.14,
-      "expectancy": 0.09,
-      "max_drawdown_r": 18.0
+      "profit_factor": 1.12,
+      "expectancy": 0.08,
+      "max_drawdown_r": 17.0
     },
     {
       "window": "WF-OOS Fold 2",
@@ -95,11 +95,11 @@
     {
       "pair": "XAU/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 11,
+      "oos_setups": 10,
       "oos_timeouts": 1,
-      "oos_win_rate": 27.3,
-      "oos_profit_factor": 0.75,
-      "oos_expectancy_r": -0.18,
+      "oos_win_rate": 30.0,
+      "oos_profit_factor": 0.86,
+      "oos_expectancy_r": -0.1,
       "oos_max_dd_r": 5.0
     },
     {
@@ -235,12 +235,12 @@
     {
       "pair": "AUD/JPY",
       "spread_slippage_model": "FX Spread (1.0x) + Slip + Comm",
-      "oos_setups": 8,
+      "oos_setups": 7,
       "oos_timeouts": 1,
-      "oos_win_rate": 12.5,
-      "oos_profit_factor": 0.29,
-      "oos_expectancy_r": -0.62,
-      "oos_max_dd_r": 6.0
+      "oos_win_rate": 14.3,
+      "oos_profit_factor": 0.33,
+      "oos_expectancy_r": -0.57,
+      "oos_max_dd_r": 5.0
     }
   ]
 }
