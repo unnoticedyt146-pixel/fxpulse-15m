@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.5-BtcGoldOnly",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-15 17:01 UTC",
+  "updated_at": "2026-12-15 17:16 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-15 17:01 UTC",
+    "updated_at": "2026-12-15 17:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 412947.06,
-        "sell_usd": 454875.62,
-        "buy_pct": 47.6,
+        "buy_usd": 460768.77,
+        "sell_usd": 1138387.9,
+        "buy_pct": 28.8,
         "trades": 1000,
-        "window_minutes_covered": 7.4
+        "window_minutes_covered": 6.4
       }
     }
   },
@@ -48,15 +48,25 @@
     }
   ],
   "performance": {
-    "closed_trades": 29,
-    "win_rate": 44.8,
-    "profit_factor": 0.93,
-    "avg_r": -0.04,
-    "expectancy": -0.04,
-    "max_drawdown_r": 6.0,
+    "closed_trades": 30,
+    "win_rate": 43.3,
+    "profit_factor": 0.88,
+    "avg_r": -0.07,
+    "expectancy": -0.07,
+    "max_drawdown_r": 7.0,
     "max_consec_wins": 5,
-    "max_consec_losses": 3,
+    "max_consec_losses": 4,
     "by_strategy": {
+      "Playlist FVG Zone": {
+        "closed_trades": 2,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_r": -1.0,
+        "expectancy": -1.0,
+        "max_drawdown_r": 2.0,
+        "max_consec_wins": 0,
+        "max_consec_losses": 2
+      },
       "Zone Breakout": {
         "closed_trades": 22,
         "win_rate": 50.0,
@@ -66,16 +76,6 @@
         "max_drawdown_r": 6.0,
         "max_consec_wins": 5,
         "max_consec_losses": 3
-      },
-      "Playlist FVG Zone": {
-        "closed_trades": 1,
-        "win_rate": 0.0,
-        "profit_factor": 0.0,
-        "avg_r": -1.0,
-        "expectancy": -1.0,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 0,
-        "max_consec_losses": 1
       },
       "Playlist SR Zone": {
         "closed_trades": 2,
@@ -109,6 +109,16 @@
       }
     },
     "by_pair": {
+      "USD/JPY": {
+        "closed_trades": 5,
+        "win_rate": 60.0,
+        "profit_factor": 1.5,
+        "avg_r": 0.2,
+        "expectancy": 0.2,
+        "max_drawdown_r": 2.0,
+        "max_consec_wins": 3,
+        "max_consec_losses": 2
+      },
       "EUR/GBP": {
         "closed_trades": 3,
         "win_rate": 0.0,
@@ -127,16 +137,6 @@
         "expectancy": -1.0,
         "max_drawdown_r": 1.0,
         "max_consec_wins": 0,
-        "max_consec_losses": 1
-      },
-      "USD/JPY": {
-        "closed_trades": 4,
-        "win_rate": 75.0,
-        "profit_factor": 3.0,
-        "avg_r": 0.5,
-        "expectancy": 0.5,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 3,
         "max_consec_losses": 1
       },
       "AUD/USD": {
@@ -282,14 +282,14 @@
     },
     "by_regime": {
       "Playlist BUY Trend": {
-        "closed_trades": 12,
-        "win_rate": 41.7,
-        "profit_factor": 0.73,
-        "avg_r": -0.16,
-        "expectancy": -0.16,
-        "max_drawdown_r": 5.0,
+        "closed_trades": 13,
+        "win_rate": 38.5,
+        "profit_factor": 0.64,
+        "avg_r": -0.22,
+        "expectancy": -0.22,
+        "max_drawdown_r": 6.0,
         "max_consec_wins": 4,
-        "max_consec_losses": 4
+        "max_consec_losses": 5
       },
       "Playlist SELL Trend": {
         "closed_trades": 14,
@@ -321,10 +321,10 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Risk Guard",
-      "strategy": "Exposure Filter",
+      "regime": "NO_HTF_TREND",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
     },
     {
       "pair": "XAU/USD",
@@ -333,7 +333,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max open positions limit reached (4/4)"
+      "wait_reason": "Max USD exposure reached (3 active)"
     }
   ],
   "signals": [
@@ -702,6 +702,13 @@
           "h": 161.96,
           "l": 161.9,
           "c": 161.926
+        },
+        {
+          "t": 1797354000,
+          "o": 161.931,
+          "h": 161.949,
+          "l": 161.818,
+          "c": 161.838
         }
       ],
       "id": "USDJPY_202612151530",
@@ -709,19 +716,21 @@
       "direction": "BUY",
       "created_at": "2026-12-15 15:30 UTC",
       "expires_at": "2026-12-15 19:30 UTC",
-      "status": "ACTIVE",
+      "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.266,
-      "mae_r": -0.787,
+      "mae_r": -1.66,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-15T15:30:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "SL_HIT",
       "exit_reasons": [
-        "Trade structure intact within 48h horizon"
-      ]
+        "Stop Loss hit (conservative same-candle SL-first check)"
+      ],
+      "exit_time": "2026-12-15 17:16 UTC",
+      "r_multiple": -1.0
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -1101,6 +1110,13 @@
           "o": 0.644205,
           "h": 0.644454,
           "l": 0.644205,
+          "c": 0.64433
+        },
+        {
+          "t": 1797354000,
+          "o": 0.644454,
+          "h": 0.644538,
+          "l": 0.64433,
           "c": 0.64433
         }
       ],
@@ -1510,6 +1526,13 @@
           "h": 0.83802,
           "l": 0.83764,
           "c": 0.838
+        },
+        {
+          "t": 1797354000,
+          "o": 0.838,
+          "h": 0.83804,
+          "l": 0.83777,
+          "c": 0.83779
         }
       ],
       "id": "EURGBP_202612151446",
@@ -1955,6 +1978,13 @@
           "h": 207.957,
           "l": 207.891,
           "c": 207.923
+        },
+        {
+          "t": 1797354000,
+          "o": 207.925,
+          "h": 208.024,
+          "l": 207.911,
+          "c": 207.963
         }
       ],
       "id": "GBPJPY_202612151331",
@@ -2435,6 +2465,13 @@
           "h": 161.96,
           "l": 161.9,
           "c": 161.926
+        },
+        {
+          "t": 1797354000,
+          "o": 161.931,
+          "h": 161.949,
+          "l": 161.818,
+          "c": 161.838
         }
       ],
       "id": "USDJPY_202612151215",
@@ -2445,7 +2482,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 1.024,
-      "mae_r": -2.036,
+      "mae_r": -2.903,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -2977,13 +3014,6 @@
       },
       "candles": [
         {
-          "t": 1797291000,
-          "o": 173.809,
-          "h": 173.852,
-          "l": 173.788,
-          "c": 173.822
-        },
-        {
           "t": 1797291900,
           "o": 173.815,
           "h": 173.843,
@@ -3465,6 +3495,13 @@
           "h": 174.252,
           "l": 174.169,
           "c": 174.249
+        },
+        {
+          "t": 1797354000,
+          "o": 174.248,
+          "h": 174.302,
+          "l": 174.232,
+          "c": 174.243
         }
       ],
       "id": "EURJPY_202612150801",
@@ -3475,7 +3512,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.537,
-      "mae_r": -4.172,
+      "mae_r": -4.545,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 1,
@@ -3568,13 +3605,6 @@
         "close": 0.86837
       },
       "candles": [
-        {
-          "t": 1797291000,
-          "o": 0.8668,
-          "h": 0.8669,
-          "l": 0.86658,
-          "c": 0.86668
-        },
         {
           "t": 1797291900,
           "o": 0.8667,
@@ -4057,6 +4087,13 @@
           "h": 0.86841,
           "l": 0.86787,
           "c": 0.86817
+        },
+        {
+          "t": 1797354000,
+          "o": 0.86817,
+          "h": 0.86819,
+          "l": 0.86748,
+          "c": 0.86778
         }
       ],
       "id": "USDCHF_202612150646",
@@ -4160,13 +4197,6 @@
         "close": 0.83612
       },
       "candles": [
-        {
-          "t": 1797291000,
-          "o": 0.83604,
-          "h": 0.83615,
-          "l": 0.836,
-          "c": 0.83612
-        },
         {
           "t": 1797291900,
           "o": 0.83612,
@@ -4649,6 +4679,13 @@
           "h": 0.83802,
           "l": 0.83764,
           "c": 0.838
+        },
+        {
+          "t": 1797354000,
+          "o": 0.838,
+          "h": 0.83804,
+          "l": 0.83777,
+          "c": 0.83779
         }
       ],
       "id": "EURGBP_202612142345",
@@ -5573,13 +5610,6 @@
       },
       "candles": [
         {
-          "t": 1797291000,
-          "o": 0.8668,
-          "h": 0.8669,
-          "l": 0.86658,
-          "c": 0.86668
-        },
-        {
           "t": 1797291900,
           "o": 0.8667,
           "h": 0.8668,
@@ -6061,6 +6091,13 @@
           "h": 0.86841,
           "l": 0.86787,
           "c": 0.86817
+        },
+        {
+          "t": 1797354000,
+          "o": 0.86817,
+          "h": 0.86819,
+          "l": 0.86748,
+          "c": 0.86778
         }
       ],
       "id": "USDCHF_202612141547",
@@ -6865,13 +6902,6 @@
       },
       "candles": [
         {
-          "t": 1797291000,
-          "o": 0.83604,
-          "h": 0.83615,
-          "l": 0.836,
-          "c": 0.83612
-        },
-        {
           "t": 1797291900,
           "o": 0.83612,
           "h": 0.8363,
@@ -7353,6 +7383,13 @@
           "h": 0.83802,
           "l": 0.83764,
           "c": 0.838
+        },
+        {
+          "t": 1797354000,
+          "o": 0.838,
+          "h": 0.83804,
+          "l": 0.83777,
+          "c": 0.83779
         }
       ],
       "id": "EURGBP_202612141501",
@@ -7456,13 +7493,6 @@
         "close": 42.71
       },
       "candles": [
-        {
-          "t": 1797291000,
-          "o": 41.98,
-          "h": 41.98,
-          "l": 41.895,
-          "c": 41.95
-        },
         {
           "t": 1797291900,
           "o": 41.99,
@@ -7942,9 +7972,16 @@
         {
           "t": 1797353100,
           "o": 42.995,
-          "h": 43.15,
+          "h": 43.2,
           "l": 42.96,
-          "c": 43.11
+          "c": 43.09
+        },
+        {
+          "t": 1797354000,
+          "o": 43.095,
+          "h": 43.185,
+          "l": 43.09,
+          "c": 43.17
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -9200,13 +9237,6 @@
       },
       "candles": [
         {
-          "t": 1797291000,
-          "o": 3681.2,
-          "h": 3681.4,
-          "l": 3673.3,
-          "c": 3679.3
-        },
-        {
           "t": 1797291900,
           "o": 3679.2,
           "h": 3686.6,
@@ -9685,9 +9715,16 @@
         {
           "t": 1797353100,
           "o": 3716.1,
-          "h": 3721.7,
+          "h": 3723.5,
           "l": 3713.9,
-          "c": 3719.8
+          "c": 3721.7
+        },
+        {
+          "t": 1797354000,
+          "o": 3721.2,
+          "h": 3727.1,
+          "l": 3721.2,
+          "c": 3727.0
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -9791,13 +9828,6 @@
         "close": 42.86
       },
       "candles": [
-        {
-          "t": 1797291000,
-          "o": 41.98,
-          "h": 41.98,
-          "l": 41.895,
-          "c": 41.95
-        },
         {
           "t": 1797291900,
           "o": 41.99,
@@ -10277,9 +10307,16 @@
         {
           "t": 1797353100,
           "o": 42.995,
-          "h": 43.15,
+          "h": 43.2,
           "l": 42.96,
-          "c": 43.11
+          "c": 43.09
+        },
+        {
+          "t": 1797354000,
+          "o": 43.095,
+          "h": 43.185,
+          "l": 43.09,
+          "c": 43.17
         }
       ],
       "id": "XAGUSD_202612140830",
