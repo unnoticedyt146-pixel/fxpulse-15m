@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-15 09:01 UTC",
+  "updated_at": "2026-12-15 09:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": -0.029,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-15 09:01 UTC",
+    "updated_at": "2026-12-15 09:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 600132.22,
-        "sell_usd": 243781.8,
-        "buy_pct": 71.1,
+        "buy_usd": 1314270.85,
+        "sell_usd": 72020.37,
+        "buy_pct": 94.8,
         "trades": 1000,
-        "window_minutes_covered": 9.5
+        "window_minutes_covered": 7.4
       },
       "ETH/USD": {
-        "buy_usd": 389012.42,
-        "sell_usd": 65461.11,
-        "buy_pct": 85.6,
-        "trades": 430,
-        "window_minutes_covered": 15.0
+        "buy_usd": 490766.7,
+        "sell_usd": 275885.39,
+        "buy_pct": 64.0,
+        "trades": 404,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 168667.92,
-        "sell_usd": 57090.85,
-        "buy_pct": 74.7,
-        "trades": 381,
-        "window_minutes_covered": 14.9
+        "buy_usd": 103040.4,
+        "sell_usd": 18692.65,
+        "buy_pct": 84.6,
+        "trades": 308,
+        "window_minutes_covered": 15.0
       },
       "XRP/USD": {
-        "buy_usd": 80065.27,
-        "sell_usd": 21794.23,
-        "buy_pct": 78.6,
-        "trades": 294,
-        "window_minutes_covered": 14.8
+        "buy_usd": 22306.48,
+        "sell_usd": 13597.64,
+        "buy_pct": 62.1,
+        "trades": 162,
+        "window_minutes_covered": 15.0
       },
       "BNB/USD": {
-        "buy_usd": 8521.39,
-        "sell_usd": 1846.71,
-        "buy_pct": 82.2,
-        "trades": 36,
-        "window_minutes_covered": 14.9
+        "buy_usd": 3808.73,
+        "sell_usd": 4461.06,
+        "buy_pct": 46.1,
+        "trades": 38,
+        "window_minutes_covered": 15.0
       }
     }
   },
@@ -342,7 +342,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ETH/USD",
@@ -351,7 +351,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SOL/USD",
@@ -360,7 +360,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XRP/USD",
@@ -369,7 +369,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "BNB/USD",
@@ -378,7 +378,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "TON/USD",
@@ -387,7 +387,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ADA/USD",
@@ -396,7 +396,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "DOGE/USD",
@@ -405,7 +405,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AVAX/USD",
@@ -414,7 +414,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "LINK/USD",
@@ -423,7 +423,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "DOT/USD",
@@ -432,7 +432,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NEAR/USD",
@@ -441,7 +441,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "LTC/USD",
@@ -450,7 +450,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "BCH/USD",
@@ -459,7 +459,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "UNI/USD",
@@ -468,7 +468,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ATOM/USD",
@@ -477,7 +477,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "FIL/USD",
@@ -486,7 +486,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "APT/USD",
@@ -495,7 +495,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ARB/USD",
@@ -504,7 +504,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "OP/USD",
@@ -522,7 +522,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SUI/USD",
@@ -531,7 +531,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "PEPE/USD",
@@ -540,7 +540,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SHIB/USD",
@@ -549,7 +549,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "TRX/USD",
@@ -558,7 +558,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XLM/USD",
@@ -567,7 +567,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "HBAR/USD",
@@ -576,7 +576,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ICP/USD",
@@ -585,7 +585,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ETC/USD",
@@ -594,7 +594,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AAVE/USD",
@@ -603,7 +603,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "MKR/USD",
@@ -612,7 +612,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GRT/USD",
@@ -621,7 +621,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ALGO/USD",
@@ -630,7 +630,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "VET/USD",
@@ -648,7 +648,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "TIA/USD",
@@ -657,7 +657,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "RUNE/USD",
@@ -666,7 +666,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "STX/USD",
@@ -675,7 +675,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "IMX/USD",
@@ -684,7 +684,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "SAND/USD",
@@ -693,7 +693,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "MANA/USD",
@@ -702,7 +702,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AXS/USD",
@@ -711,7 +711,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "FLOW/USD",
@@ -720,7 +720,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XTZ/USD",
@@ -729,7 +729,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "EOS/USD",
@@ -738,7 +738,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "KAVA/USD",
@@ -747,7 +747,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ZEC/USD",
@@ -756,7 +756,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "DASH/USD",
@@ -765,7 +765,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "WLD/USD",
@@ -774,7 +774,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "JUP/USD",
@@ -783,7 +783,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "PYTH/USD",
@@ -792,7 +792,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ONDO/USD",
@@ -801,7 +801,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "ENA/USD",
@@ -810,7 +810,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "WIF/USD",
@@ -819,7 +819,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "BONK/USD",
@@ -828,7 +828,7 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "FLOKI/USD",
@@ -837,34 +837,34 @@
       "regime": "Risk Guard",
       "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Max correlated exposure reached for CRYPTO_MKT (2 active)"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "XAG/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "NAS100",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "US30",
@@ -879,37 +879,37 @@
       "pair": "EUR/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "GBP/USD",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "USD/JPY",
       "category": "FOREX",
       "decision": "WAIT",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
+      "regime": "Risk Guard",
+      "strategy": "Exposure Filter",
       "score": 0,
-      "wait_reason": "No 15m candlestick confirmation on last closed candle"
+      "wait_reason": "Max open positions limit reached (4/4)"
     },
     {
       "pair": "AUD/USD",
       "category": "FOREX",
-      "decision": "SELL",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Zone Breakout",
-      "score": 74,
-      "wait_reason": "[Playlist SELL Trend \u2022 Zone Breakout] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Breakout below support zone + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "USD/CAD",
@@ -1300,6 +1300,13 @@
           "h": 0.645578,
           "l": 0.644995,
           "c": 0.644995
+        },
+        {
+          "t": 1797325200,
+          "o": 0.645078,
+          "h": 0.645245,
+          "l": 0.644995,
+          "c": 0.64512
         }
       ],
       "id": "AUDUSD_202612150901",
@@ -1314,7 +1321,12 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-15T09:01:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 48h horizon"
+      ]
     },
     {
       "engine_version": "V2.4-ZoneBreakout",
@@ -1668,6 +1680,13 @@
           "h": 173.85,
           "l": 173.74,
           "c": 173.755
+        },
+        {
+          "t": 1797325200,
+          "o": 173.755,
+          "h": 173.807,
+          "l": 173.72,
+          "c": 173.747
         }
       ],
       "id": "EURJPY_202612150801",
@@ -2078,6 +2097,13 @@
           "h": 0.86685,
           "l": 0.86611,
           "c": 0.8665
+        },
+        {
+          "t": 1797325200,
+          "o": 0.86649,
+          "h": 0.86674,
+          "l": 0.86609,
+          "c": 0.8665
         }
       ],
       "id": "USDCHF_202612150646",
@@ -2181,13 +2207,6 @@
         "close": 0.83612
       },
       "candles": [
-        {
-          "t": 1797262200,
-          "o": 0.83559,
-          "h": 0.8357,
-          "l": 0.83523,
-          "c": 0.8353
-        },
         {
           "t": 1797263100,
           "o": 0.8353,
@@ -2670,6 +2689,13 @@
           "h": 0.83672,
           "l": 0.83627,
           "c": 0.83667
+        },
+        {
+          "t": 1797325200,
+          "o": 0.83667,
+          "h": 0.83681,
+          "l": 0.83648,
+          "c": 0.8367
         }
       ],
       "id": "EURGBP_202612142345",
@@ -3585,13 +3611,6 @@
       },
       "candles": [
         {
-          "t": 1797262200,
-          "o": 0.86678,
-          "h": 0.8672,
-          "l": 0.8663,
-          "c": 0.86716
-        },
-        {
           "t": 1797263100,
           "o": 0.86716,
           "h": 0.86805,
@@ -4072,6 +4091,13 @@
           "o": 0.86622,
           "h": 0.86685,
           "l": 0.86611,
+          "c": 0.8665
+        },
+        {
+          "t": 1797325200,
+          "o": 0.86649,
+          "h": 0.86674,
+          "l": 0.86609,
           "c": 0.8665
         }
       ],
@@ -4877,13 +4903,6 @@
       },
       "candles": [
         {
-          "t": 1797262200,
-          "o": 0.83559,
-          "h": 0.8357,
-          "l": 0.83523,
-          "c": 0.8353
-        },
-        {
           "t": 1797263100,
           "o": 0.8353,
           "h": 0.83558,
@@ -5365,6 +5384,13 @@
           "h": 0.83672,
           "l": 0.83627,
           "c": 0.83667
+        },
+        {
+          "t": 1797325200,
+          "o": 0.83667,
+          "h": 0.83681,
+          "l": 0.83648,
+          "c": 0.8367
         }
       ],
       "id": "EURGBP_202612141501",
@@ -5468,13 +5494,6 @@
         "close": 42.71
       },
       "candles": [
-        {
-          "t": 1797258600,
-          "o": 42.805,
-          "h": 42.93,
-          "l": 42.57,
-          "c": 42.92
-        },
         {
           "t": 1797259500,
           "o": 42.925,
@@ -5816,7 +5835,7 @@
           "o": 42.545,
           "h": 42.605,
           "l": 42.495,
-          "c": 42.5
+          "c": 42.555
         },
         {
           "t": 1797307200,
@@ -5842,9 +5861,9 @@
         {
           "t": 1797309900,
           "o": 42.56,
-          "h": 42.56,
-          "l": 42.56,
-          "c": 42.56
+          "h": 42.675,
+          "l": 42.55,
+          "c": 42.675
         },
         {
           "t": 1797310800,
@@ -5955,8 +5974,15 @@
           "t": 1797324300,
           "o": 42.885,
           "h": 42.9,
-          "l": 42.845,
-          "c": 42.87
+          "l": 42.78,
+          "c": 42.79
+        },
+        {
+          "t": 1797325200,
+          "o": 42.795,
+          "h": 42.855,
+          "l": 42.79,
+          "c": 42.855
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -7212,13 +7238,6 @@
       },
       "candles": [
         {
-          "t": 1797258600,
-          "o": 3718.6,
-          "h": 3719.1,
-          "l": 3706.1,
-          "c": 3718.5
-        },
-        {
           "t": 1797259500,
           "o": 3718.5,
           "h": 3722.3,
@@ -7559,7 +7578,7 @@
           "o": 3714.9,
           "h": 3718.5,
           "l": 3712.4,
-          "c": 3713.9
+          "c": 3716.1
         },
         {
           "t": 1797307200,
@@ -7585,9 +7604,9 @@
         {
           "t": 1797309900,
           "o": 3718.5,
-          "h": 3718.8,
+          "h": 3725.1,
           "l": 3717.1,
-          "c": 3718.8
+          "c": 3724.9
         },
         {
           "t": 1797310800,
@@ -7698,8 +7717,15 @@
           "t": 1797324300,
           "o": 3724.1,
           "h": 3724.9,
-          "l": 3723.0,
-          "c": 3724.3
+          "l": 3720.8,
+          "c": 3721.0
+        },
+        {
+          "t": 1797325200,
+          "o": 3721.1,
+          "h": 3724.7,
+          "l": 3721.0,
+          "c": 3724.4
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -7803,13 +7829,6 @@
         "close": 42.86
       },
       "candles": [
-        {
-          "t": 1797258600,
-          "o": 42.805,
-          "h": 42.93,
-          "l": 42.57,
-          "c": 42.92
-        },
         {
           "t": 1797259500,
           "o": 42.925,
@@ -8151,7 +8170,7 @@
           "o": 42.545,
           "h": 42.605,
           "l": 42.495,
-          "c": 42.5
+          "c": 42.555
         },
         {
           "t": 1797307200,
@@ -8177,9 +8196,9 @@
         {
           "t": 1797309900,
           "o": 42.56,
-          "h": 42.56,
-          "l": 42.56,
-          "c": 42.56
+          "h": 42.675,
+          "l": 42.55,
+          "c": 42.675
         },
         {
           "t": 1797310800,
@@ -8290,8 +8309,15 @@
           "t": 1797324300,
           "o": 42.885,
           "h": 42.9,
-          "l": 42.845,
-          "c": 42.87
+          "l": 42.78,
+          "c": 42.79
+        },
+        {
+          "t": 1797325200,
+          "o": 42.795,
+          "h": 42.855,
+          "l": 42.79,
+          "c": 42.855
         }
       ],
       "id": "XAGUSD_202612140830",
