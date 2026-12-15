@@ -8,13 +8,13 @@
   <link rel="canonical" href="https://fxpulse15m.pages.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FXPulse 15M" />
-  <meta property="og:title" content="FXPulse 15M — Multi-Market Crypto, Forex, Gold &amp; Indices Terminal" />
+  <meta property="og:title" content="FXPulse 15M — Bitcoin &amp; Gold Signals Terminal" />
   <meta property="og:description" content="Live 15-minute forex, crypto, gold and indices trading signals with a 1D trend filter, backtested performance and AI-reviewed trade analysis." />
   <meta property="og:url" content="https://fxpulse15m.pages.dev/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="FXPulse 15M — Multi-Market Crypto, Forex, Gold &amp; Indices Terminal" />
+  <meta name="twitter:title" content="FXPulse 15M — Bitcoin &amp; Gold Signals Terminal" />
   <meta name="twitter:description" content="Live 15-minute forex, crypto, gold and indices trading signals with a 1D trend filter, backtested performance and AI-reviewed trade analysis." />
-  <title>FXPulse 15M — Multi-Market Crypto, Forex, Gold &amp; Indices Terminal</title>
+  <title>FXPulse 15M — Bitcoin &amp; Gold Signals Terminal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -525,7 +525,7 @@
         <div class="hero-chip"><small>Active Signals</small><strong id="heroActive">—</strong></div>
         <div class="hero-chip"><small>Live Win Rate</small><strong id="heroWin">—</strong></div>
         <div class="hero-chip"><small>Expectancy</small><strong id="heroExp">—</strong></div>
-        <div class="hero-chip"><small>Markets Scanned</small><strong>20 pairs</strong></div>
+        <div class="hero-chip"><small>Markets Scanned</small><strong>2 pairs</strong></div>
       </div>
       <p class="hero-note">Live figures update automatically from the latest scan. Past performance does not guarantee future results.</p>
     </section>
@@ -545,7 +545,7 @@
       <div class="feature">
         <div class="f-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></div>
         <h3>Transparent scan &amp; stats</h3>
-        <p>See why each of the 20 pairs is a trade or a wait, plus live performance and backtest breakdowns.</p>
+        <p>See why each of the 2 pairs (BTC &amp; Gold) is a trade or a wait, plus live performance and backtest breakdowns.</p>
       </div>
       <div class="feature">
         <div class="f-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/><path d="M9 8h6M9 12h6"/></svg></div>
@@ -587,10 +587,9 @@
       <div class="chart-top-bar">
         <div class="chart-title">Live 15M Chart: <span id="activeChartPair">BTC/USD</span></div>
         <div class="cat-tabs" id="catTabs">
-          <button class="cat-btn active" data-cat="ALL" data-label="All" onclick="setCategory('ALL')">All (71)</button>
-          <button class="cat-btn" data-cat="CRYPTO" data-label="Crypto" onclick="setCategory('CRYPTO')">Crypto (56)</button>
-          <button class="cat-btn" data-cat="METALS_INDICES" data-label="Metals &amp; Indices" onclick="setCategory('METALS_INDICES')">Metals &amp; Indices (4)</button>
-          <button class="cat-btn" data-cat="FOREX" data-label="Forex" onclick="setCategory('FOREX')">Forex (11)</button>
+          <button class="cat-btn active" data-cat="ALL" data-label="All" onclick="setCategory('ALL')">All (2)</button>
+          <button class="cat-btn" data-cat="CRYPTO" data-label="Bitcoin" onclick="setCategory('CRYPTO')">Bitcoin (1)</button>
+          <button class="cat-btn" data-cat="METALS_INDICES" data-label="Gold" onclick="setCategory('METALS_INDICES')">Gold (1)</button>
         </div>
       </div>
       <div class="pair-tabs" id="pairTabs"></div>
@@ -861,78 +860,7 @@
 
     const PAIR_CONFIG = {
       "BTC/USD": { tv: "COINBASE:BTCUSD",    cat: "CRYPTO",         unit: "pts" },
-      "ETH/USD": { tv: "COINBASE:ETHUSD",    cat: "CRYPTO",         unit: "pts" },
-      "SOL/USD": { tv: "COINBASE:SOLUSD",    cat: "CRYPTO",         unit: "pts" },
-      "XRP/USD": { tv: "BITSTAMP:XRPUSD",    cat: "CRYPTO",         unit: "pts" },
-      "BNB/USD": { tv: "BINANCE:BNBUSDT",    cat: "CRYPTO",         unit: "pts" },
-      "TON/USD": { tv: "BINANCE:TONUSDT", cat: "CRYPTO", unit: "pts" },
-      "ADA/USD": { tv: "BINANCE:ADAUSDT", cat: "CRYPTO", unit: "pts" },
-      "DOGE/USD": { tv: "BINANCE:DOGEUSDT", cat: "CRYPTO", unit: "pts" },
-      "AVAX/USD": { tv: "BINANCE:AVAXUSDT", cat: "CRYPTO", unit: "pts" },
-      "LINK/USD": { tv: "BINANCE:LINKUSDT", cat: "CRYPTO", unit: "pts" },
-      "DOT/USD": { tv: "BINANCE:DOTUSDT", cat: "CRYPTO", unit: "pts" },
-      "NEAR/USD": { tv: "BINANCE:NEARUSDT", cat: "CRYPTO", unit: "pts" },
-      "LTC/USD": { tv: "BINANCE:LTCUSDT", cat: "CRYPTO", unit: "pts" },
-      "BCH/USD": { tv: "BINANCE:BCHUSDT", cat: "CRYPTO", unit: "pts" },
-      "UNI/USD": { tv: "BINANCE:UNIUSDT", cat: "CRYPTO", unit: "pts" },
-      "ATOM/USD": { tv: "BINANCE:ATOMUSDT", cat: "CRYPTO", unit: "pts" },
-      "FIL/USD": { tv: "BINANCE:FILUSDT", cat: "CRYPTO", unit: "pts" },
-      "APT/USD": { tv: "BINANCE:APTUSDT", cat: "CRYPTO", unit: "pts" },
-      "ARB/USD": { tv: "BINANCE:ARBUSDT", cat: "CRYPTO", unit: "pts" },
-      "OP/USD": { tv: "BINANCE:OPUSDT", cat: "CRYPTO", unit: "pts" },
-      "INJ/USD": { tv: "BINANCE:INJUSDT", cat: "CRYPTO", unit: "pts" },
-      "SUI/USD": { tv: "BINANCE:SUIUSDT", cat: "CRYPTO", unit: "pts" },
-      "PEPE/USD": { tv: "BINANCE:PEPEUSDT", cat: "CRYPTO", unit: "pts" },
-      "SHIB/USD": { tv: "BINANCE:SHIBUSDT", cat: "CRYPTO", unit: "pts" },
-      "TRX/USD": { tv: "BINANCE:TRXUSDT", cat: "CRYPTO", unit: "pts" },
-      "XLM/USD": { tv: "BINANCE:XLMUSDT", cat: "CRYPTO", unit: "pts" },
-      "HBAR/USD": { tv: "BINANCE:HBARUSDT", cat: "CRYPTO", unit: "pts" },
-      "ICP/USD": { tv: "BINANCE:ICPUSDT", cat: "CRYPTO", unit: "pts" },
-      "ETC/USD": { tv: "BINANCE:ETCUSDT", cat: "CRYPTO", unit: "pts" },
-      "AAVE/USD": { tv: "BINANCE:AAVEUSDT", cat: "CRYPTO", unit: "pts" },
-      "MKR/USD": { tv: "BINANCE:MKRUSDT", cat: "CRYPTO", unit: "pts" },
-      "GRT/USD": { tv: "BINANCE:GRTUSDT", cat: "CRYPTO", unit: "pts" },
-      "ALGO/USD": { tv: "BINANCE:ALGOUSDT", cat: "CRYPTO", unit: "pts" },
-      "VET/USD": { tv: "BINANCE:VETUSDT", cat: "CRYPTO", unit: "pts" },
-      "SEI/USD": { tv: "BINANCE:SEIUSDT", cat: "CRYPTO", unit: "pts" },
-      "TIA/USD": { tv: "BINANCE:TIAUSDT", cat: "CRYPTO", unit: "pts" },
-      "RUNE/USD": { tv: "BINANCE:RUNEUSDT", cat: "CRYPTO", unit: "pts" },
-      "STX/USD": { tv: "BINANCE:STXUSDT", cat: "CRYPTO", unit: "pts" },
-      "IMX/USD": { tv: "BINANCE:IMXUSDT", cat: "CRYPTO", unit: "pts" },
-      "SAND/USD": { tv: "BINANCE:SANDUSDT", cat: "CRYPTO", unit: "pts" },
-      "MANA/USD": { tv: "BINANCE:MANAUSDT", cat: "CRYPTO", unit: "pts" },
-      "AXS/USD": { tv: "BINANCE:AXSUSDT", cat: "CRYPTO", unit: "pts" },
-      "FLOW/USD": { tv: "BINANCE:FLOWUSDT", cat: "CRYPTO", unit: "pts" },
-      "XTZ/USD": { tv: "BINANCE:XTZUSDT", cat: "CRYPTO", unit: "pts" },
-      "EOS/USD": { tv: "BINANCE:EOSUSDT", cat: "CRYPTO", unit: "pts" },
-      "KAVA/USD": { tv: "BINANCE:KAVAUSDT", cat: "CRYPTO", unit: "pts" },
-      "ZEC/USD": { tv: "BINANCE:ZECUSDT", cat: "CRYPTO", unit: "pts" },
-      "DASH/USD": { tv: "BINANCE:DASHUSDT", cat: "CRYPTO", unit: "pts" },
-      "WLD/USD": { tv: "BINANCE:WLDUSDT", cat: "CRYPTO", unit: "pts" },
-      "JUP/USD": { tv: "BINANCE:JUPUSDT", cat: "CRYPTO", unit: "pts" },
-      "PYTH/USD": { tv: "BINANCE:PYTHUSDT", cat: "CRYPTO", unit: "pts" },
-      "ONDO/USD": { tv: "BINANCE:ONDOUSDT", cat: "CRYPTO", unit: "pts" },
-      "ENA/USD": { tv: "BINANCE:ENAUSDT", cat: "CRYPTO", unit: "pts" },
-      "WIF/USD": { tv: "BINANCE:WIFUSDT", cat: "CRYPTO", unit: "pts" },
-      "BONK/USD": { tv: "BINANCE:BONKUSDT", cat: "CRYPTO", unit: "pts" },
-      "FLOKI/USD": { tv: "BINANCE:FLOKIUSDT", cat: "CRYPTO", unit: "pts" },
-
       "XAU/USD": { tv: "OANDA:XAUUSD",       cat: "METALS_INDICES", unit: "pts" },
-      "XAG/USD": { tv: "OANDA:XAGUSD",       cat: "METALS_INDICES", unit: "pts" },
-      "NAS100":  { tv: "OANDA:NAS100USD",    cat: "METALS_INDICES", unit: "pts" },
-      "US30":    { tv: "OANDA:US30USD",      cat: "METALS_INDICES", unit: "pts" },
-
-      "EUR/USD": { tv: "FX:EURUSD",          cat: "FOREX",          unit: "p" },
-      "GBP/USD": { tv: "FX:GBPUSD",          cat: "FOREX",          unit: "p" },
-      "USD/JPY": { tv: "FX:USDJPY",          cat: "FOREX",          unit: "p" },
-      "AUD/USD": { tv: "FX:AUDUSD",          cat: "FOREX",          unit: "p" },
-      "USD/CAD": { tv: "FX:USDCAD",          cat: "FOREX",          unit: "p" },
-      "GBP/JPY": { tv: "FX:GBPJPY",          cat: "FOREX",          unit: "p" },
-      "EUR/JPY": { tv: "FX:EURJPY",          cat: "FOREX",          unit: "p" },
-      "USD/CHF": { tv: "FX:USDCHF",          cat: "FOREX",          unit: "p" },
-      "NZD/USD": { tv: "FX:NZDUSD",          cat: "FOREX",          unit: "p" },
-      "EUR/GBP": { tv: "FX:EURGBP",          cat: "FOREX",          unit: "p" },
-      "AUD/JPY": { tv: "FX:AUDJPY",          cat: "FOREX",          unit: "p" }
     };
 
     // Filter counts always match PAIR_CONFIG, even as pairs are added.
@@ -1449,7 +1377,7 @@
         const grid = document.getElementById('signalGrid');
         if (!list.length) {
           grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
-            WAIT / NO TRADE across all 20 pairs — awaiting playlist zone setup with minimum 1:2 R:R.
+            WAIT / NO TRADE across BTC &amp; Gold — awaiting playlist zone setup with minimum 1:2 R:R.
           </div>`;
         } else {
           grid.innerHTML = list.slice(0, 18).map((s, idx) => {

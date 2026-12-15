@@ -2,7 +2,10 @@ import math
 import pandas as pd
 
 # ==========================================
-# FXPULSE 15M V2.4 DAY-CANDLE + ZONE-BREAKOUT ENGINE (NO DAILY CAP)
+# FXPULSE 15M V2.5 BTC+GOLD ONLY DAY-CANDLE + ZONE-BREAKOUT (NO CAP)
+# User 2026-12-15: 'ar btc ar gould sudhu signal din' — new signals
+# ONLY BTC/USD and XAU/USD (Gold). ALL_PAIRS kept so pre-existing
+# active signals on other pairs still track to TP/SL/time exit.
 # ==========================================
 # User-directed replacement (2026-12-12): Trading Chart playlist rules
 # only, old V1.9-Phase9 entry rules removed. Backtest (phase11/
@@ -12,7 +15,7 @@ import pandas as pd
 # playlist base RR1:2. Daily cap removed 2026-12-13 at user
 # direction: unlimited signals if quality gates pass. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.4-ZoneBreakout"
+ENGINE_VERSION = "V2.5-BtcGoldOnly"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
@@ -28,7 +31,7 @@ UNFILLED_EXPIRY_HOURS = 4
 ACTIVE_HORIZON_HOURS = 48
 BAR_MINUTES_15M = 15
 
-PAIRS = {
+ALL_PAIRS = {
     # Crypto (24/7)
     "BTC/USD": {"yf": "BTC-USD",  "bybit": "BTCUSDT",  "cat": "CRYPTO"},
     "ETH/USD": {"yf": "ETH-USD",  "bybit": "ETHUSDT",  "cat": "CRYPTO"},
@@ -108,6 +111,11 @@ PAIRS = {
     "EUR/GBP": {"yf": "EURGBP=X", "bybit": None,       "cat": "FOREX"},
     "AUD/JPY": {"yf": "AUDJPY=X", "bybit": None,       "cat": "FOREX"},
 }
+
+
+# Scan/generate new signals ONLY for these (user 2026-12-15).
+SIGNAL_PAIRS = ("BTC/USD", "XAU/USD")
+PAIRS = {k: ALL_PAIRS[k] for k in SIGNAL_PAIRS}
 
 
 # ==========================================

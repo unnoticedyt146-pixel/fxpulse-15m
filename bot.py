@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from strategy_engine import (
     PAIRS,
+    ALL_PAIRS,
     ENGINE_VERSION,
     EXIT_ENGINE_VERSION,
     UNFILLED_EXPIRY_HOURS,
@@ -361,11 +362,7 @@ def fetch_crypto_derivatives(symbol: str) -> dict:
 # Buyers vs Sellers — Kraken public trades (crypto only; forex/metals have no
 # central buy/sell volume). Fail-safe: never raises, returns empty pairs on error.
 KRAKEN_PAIRS = {
-    "BTC/USD": "XBTUSD",
-    "ETH/USD": "ETHUSD",
-    "SOL/USD": "SOLUSD",
-    "XRP/USD": "XRPUSD",
-    "BNB/USD": "BNBUSD",
+    "BTC/USD": "XBTUSD",  # BTC+Gold only (Gold has no Kraken volume)
 }
 
 
@@ -766,7 +763,7 @@ def update_signal_lifecycles(signals: list, now_utc: pd.Timestamp, brain: FXPuls
 
     for sig in signals:
         pair = sig.get("pair")
-        cfg = PAIRS.get(pair)
+        cfg = ALL_PAIRS.get(pair)  # track old actives too
         if not cfg:
             continue
 
@@ -1094,7 +1091,7 @@ def main():
     print(f"News calendar: {len(news_events)} events loaded, "
           f"{len(upcoming_news_events(news_events, now_utc))} high-impact in next 24h")
 
-    print("Daily cap: none — quality gates only")
+    print("Daily cap: none — BTC+Gold only, quality gates only")
 
     for pair, cfg in PAIRS.items():
         if pair in active_pairs:
