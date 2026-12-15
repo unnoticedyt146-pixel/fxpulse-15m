@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.4-ZoneBreakout",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-15 07:45 UTC",
+  "updated_at": "2026-12-15 07:52 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.044,
@@ -16,42 +16,42 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-15 07:45 UTC",
+    "updated_at": "2026-12-15 07:52 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 521006.98,
-        "sell_usd": 452438.04,
-        "buy_pct": 53.5,
+        "buy_usd": 346099.07,
+        "sell_usd": 610142.53,
+        "buy_pct": 36.2,
         "trades": 1000,
-        "window_minutes_covered": 6.6
+        "window_minutes_covered": 8.1
       },
       "ETH/USD": {
-        "buy_usd": 125601.42,
-        "sell_usd": 65479.15,
-        "buy_pct": 65.7,
-        "trades": 304,
-        "window_minutes_covered": 15.0
+        "buy_usd": 140712.82,
+        "sell_usd": 96879.08,
+        "buy_pct": 59.2,
+        "trades": 302,
+        "window_minutes_covered": 14.9
       },
       "SOL/USD": {
-        "buy_usd": 34956.36,
-        "sell_usd": 80413.75,
-        "buy_pct": 30.3,
-        "trades": 259,
+        "buy_usd": 30380.2,
+        "sell_usd": 162506.23,
+        "buy_pct": 15.8,
+        "trades": 267,
         "window_minutes_covered": 14.9
       },
       "XRP/USD": {
-        "buy_usd": 26545.56,
-        "sell_usd": 83194.37,
-        "buy_pct": 24.2,
-        "trades": 150,
-        "window_minutes_covered": 14.9
+        "buy_usd": 23207.96,
+        "sell_usd": 28403.61,
+        "buy_pct": 45.0,
+        "trades": 138,
+        "window_minutes_covered": 14.4
       },
       "BNB/USD": {
-        "buy_usd": 2898.74,
-        "sell_usd": 5926.26,
-        "buy_pct": 32.8,
-        "trades": 24,
-        "window_minutes_covered": 14.9
+        "buy_usd": 2322.01,
+        "sell_usd": 1222.69,
+        "buy_pct": 65.5,
+        "trades": 16,
+        "window_minutes_covered": 14.4
       }
     }
   },
@@ -5173,9 +5173,9 @@
         {
           "t": 1797319800,
           "o": 42.96,
-          "h": 43.0,
-          "l": 42.95,
-          "c": 42.96
+          "h": 43.085,
+          "l": 42.905,
+          "c": 43.04
         }
       ],
       "id": "XAGUSD_202612141445",
@@ -5186,7 +5186,7 @@
       "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 3.077,
-      "mae_r": -1.259,
+      "mae_r": -1.399,
       "missed_tp1": 1,
       "missed_tp2": 1,
       "post_exit_watch": 1,
@@ -6916,9 +6916,9 @@
         {
           "t": 1797319800,
           "o": 3726.1,
-          "h": 3727.5,
-          "l": 3724.5,
-          "c": 3725.2
+          "h": 3730.9,
+          "l": 3723.8,
+          "c": 3728.2
         }
       ],
       "id": "XAUUSD_202612141030",
@@ -7508,9 +7508,9 @@
         {
           "t": 1797319800,
           "o": 42.96,
-          "h": 43.0,
-          "l": 42.95,
-          "c": 42.96
+          "h": 43.085,
+          "l": 42.905,
+          "c": 43.04
         }
       ],
       "id": "XAGUSD_202612140830",
