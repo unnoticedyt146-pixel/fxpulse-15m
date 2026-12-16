@@ -1,34 +1,34 @@
 {
   "engine_version": "V2.5-BtcGoldOnly",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-16 00:46 UTC",
+  "generated_at": "2026-12-16 06:01 UTC",
   "methodology": "V2.5-BtcGoldOnly/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
       "window": "WF-OOS Fold 1",
-      "trades": 8,
+      "trades": 7,
       "timeouts": 1,
-      "win_rate": 37.5,
-      "profit_factor": 1.2,
-      "expectancy": 0.12,
+      "win_rate": 28.6,
+      "profit_factor": 0.8,
+      "expectancy": -0.14,
       "max_drawdown_r": 4.0
     },
     {
       "window": "WF-OOS Fold 2",
-      "trades": 9,
+      "trades": 8,
       "timeouts": 0,
-      "win_rate": 22.2,
-      "profit_factor": 0.71,
-      "expectancy": -0.22,
+      "win_rate": 25.0,
+      "profit_factor": 0.83,
+      "expectancy": -0.12,
       "max_drawdown_r": 3.0
     },
     {
       "window": "WF-OOS Fold 3",
-      "trades": 8,
+      "trades": 7,
       "timeouts": 1,
-      "win_rate": 25.0,
-      "profit_factor": 0.67,
-      "expectancy": -0.25,
+      "win_rate": 28.6,
+      "profit_factor": 0.8,
+      "expectancy": -0.14,
       "max_drawdown_r": 5.0
     }
   ],
@@ -97,9 +97,9 @@
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
       "oos_setups": 10,
       "oos_timeouts": 1,
-      "oos_win_rate": 20.0,
-      "oos_profit_factor": 0.5,
-      "oos_expectancy_r": -0.4,
+      "oos_win_rate": 30.0,
+      "oos_profit_factor": 0.86,
+      "oos_expectancy_r": -0.1,
       "oos_max_dd_r": 5.0
     }
   ]
