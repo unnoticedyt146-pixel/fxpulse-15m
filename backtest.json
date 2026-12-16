@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.5-BtcGoldOnly",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "generated_at": "2026-12-16 12:16 UTC",
+  "generated_at": "2026-12-16 12:31 UTC",
   "methodology": "V2.5-BtcGoldOnly/V1.2-NoEarlyExit \u2022 Chronological 70/30 Split + 3-Fold Walk-Forward \u2022 4h Unfilled Exp / 48h Active Horizon \u2022 Next-Bar Open + Spread/Slippage/Comm \u2022 Conservative SL-First",
   "walk_forward_folds": [
     {
@@ -9,27 +9,27 @@
       "trades": 8,
       "timeouts": 1,
       "win_rate": 25.0,
-      "profit_factor": 0.67,
-      "expectancy": -0.25,
+      "profit_factor": 0.83,
+      "expectancy": -0.12,
       "max_drawdown_r": 4.0
     },
     {
       "window": "WF-OOS Fold 2",
       "trades": 9,
       "timeouts": 0,
-      "win_rate": 33.3,
-      "profit_factor": 1.17,
-      "expectancy": 0.11,
+      "win_rate": 22.2,
+      "profit_factor": 0.57,
+      "expectancy": -0.33,
       "max_drawdown_r": 3.0
     },
     {
       "window": "WF-OOS Fold 3",
       "trades": 8,
       "timeouts": 1,
-      "win_rate": 12.5,
-      "profit_factor": 0.29,
-      "expectancy": -0.62,
-      "max_drawdown_r": 5.0
+      "win_rate": 25.0,
+      "profit_factor": 0.67,
+      "expectancy": -0.25,
+      "max_drawdown_r": 3.0
     }
   ],
   "by_strategy": [
@@ -95,11 +95,11 @@
     {
       "pair": "XAU/USD",
       "spread_slippage_model": "Gold/Silver Spread (1.0x) + Slip + Comm",
-      "oos_setups": 11,
+      "oos_setups": 10,
       "oos_timeouts": 1,
-      "oos_win_rate": 27.3,
-      "oos_profit_factor": 0.75,
-      "oos_expectancy_r": -0.18,
+      "oos_win_rate": 20.0,
+      "oos_profit_factor": 0.5,
+      "oos_expectancy_r": -0.4,
       "oos_max_dd_r": 5.0
     }
   ]
