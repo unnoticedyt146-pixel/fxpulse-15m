@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.5-BtcGoldOnly",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-16 14:31 UTC",
+  "updated_at": "2026-12-16 14:42 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-16 14:31 UTC",
+    "updated_at": "2026-12-16 14:42 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 992648.03,
-        "sell_usd": 239213.46,
-        "buy_pct": 80.6,
+        "buy_usd": 749519.71,
+        "sell_usd": 200934.38,
+        "buy_pct": 78.9,
         "trades": 1000,
-        "window_minutes_covered": 2.9
+        "window_minutes_covered": 5.7
       }
     }
   },
@@ -9159,9 +9159,9 @@
         {
           "t": 1797430500,
           "o": 42.185,
-          "h": 42.31,
+          "h": 42.34,
           "l": 42.16,
-          "c": 42.29
+          "c": 42.275
         }
       ],
       "id": "XAGUSD_202612141445",
