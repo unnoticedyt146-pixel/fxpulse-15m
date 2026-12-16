@@ -15,14 +15,29 @@ import pandas as pd
 # playlist base RR1:2. Daily cap removed 2026-12-13 at user
 # direction: unlimited signals if quality gates pass. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.5-BtcGoldOnly"
+ENGINE_VERSION = "V2.7-MarketAwareTPSL"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
 PLAYLIST_TP1_RR = 2.0   # playlist minimum RR 1:2
 PLAYLIST_TP2_RR = 3.0   # playlist target RR 1:3
 PLAYLIST_SL_MIN_ATR = 0.3
-PLAYLIST_SL_MAX_ATR = 2.5
+# User 2026-12-16: 'tp theke sl beshi ekhon' — SL was >= TP1 distance
+# (breakout TP1 was halfway to a 2R TP2 = 1R, site labelled 1:2).
+# Small SL only: cap SL distance, TP1 >= 2R, TP2 >= 3R, hard guard.
+PLAYLIST_SL_MAX_ATR = 1.5
+BREAKOUT_SL_BUFFER_ATR = 0.15  # beyond real invalidation (swing/zone edge)
+# V2.7 market-aware (user 2026-12-16: 'amni sudhu sl choto tp boro
+# dile to hobe na market sob dekhe to dite hobe'): TP is NOT forced
+# 2R/3R. TP1/TP2 sit just before real opposing S/R zones / prior
+# HH-LL liquidity. If the first opposing wall is too close there is
+# no room -> WAIT, never aim TP through a wall. SL sits beyond real
+# invalidation (retest swing HL/LH or broken-zone edge) + buffer;
+# if that is naturally wide -> WAIT, never squeeze SL into noise.
+MARKET_TP1_MIN_R = 1.8    # first wall must give at least this room
+MARKET_TP_BUFFER_ATR = 0.10  # TP just before the opposing zone edge
+MARKET_MAX_ENTRY_EXTENSION_ATR = 1.0  # don't chase far from zone
+MARKET_ATR_SPIKE_RATIO = 1.8  # ATR vs its 50-bar mean: news/spike skip
 PLAYLIST_CONFIRM_WINDOW = 8      # 15m bars after zone touch
 PLAYLIST_ZONE_EXPIRY_DAYS = 21
 MIN_RR_RATIO = 1.95
@@ -402,29 +417,90 @@ def _build_zones(df1h):
     return zones
 
 
-def _breakout_plan(zones, closes, sign, entry, atr):
-    """Live-chart zone plan verification.
+def _opposing_levels(zones, sign, entry):
+    """Real opposing walls ahead of entry, nearest first.
+    BUY: resistance (SELL SR pivot-high) zone near edge = lo.
+    SELL: support (BUY SR pivot-low) zone near edge = hi.
+    Dedup levels closer than 0.25*typical spacing handled by caller."""
+    levels = []
+    for zz in zones:
+        if zz.get("kind") != "SR":
+            continue
+        if sign > 0 and zz.get("direction") == "SELL":
+            edge = float(zz["lo"])
+        elif sign < 0 and zz.get("direction") == "BUY":
+            edge = float(zz["hi"])
+        else:
+            continue
+        if (edge - entry) * sign > 0:
+            levels.append(edge)
+    levels.sort(key=lambda e: abs(e - entry))
+    dedup = []
+    for e in levels:
+        if not dedup or abs(e - dedup[-1]) > 1e-9:
+            dedup.append(e)
+    return dedup
 
-    BUY only on a fresh closed-candle break ABOVE a resistance zone
-    (pivot-high S/R zone); SELL only below a support zone. TP2 is the
-    next zone beyond price (or a measured range move), TP1 is the
-    nearer halfway partial target. Invalidation is a close back
-    INSIDE the broken zone; SL sits at the zone's far inner edge.
-    Returns plan dict or None (price inside/near zone = no breakout).
-    """
+
+def _market_targets(zones, sign, entry, sl_dist, atr):
+    """TP1/TP2 from real market levels, not forced R multiples.
+    Returns (tp1, tp2, info) or (None, None, reason).
+    - First opposing wall closer than MARKET_TP1_MIN_R: no room, WAIT.
+    - TP1 just before first wall, TP2 just before second wall.
+    - Only one wall: TP2 = far side liquidity beyond it is unknown,
+      so TP2 = TP1 level extended by measured room (wall distance),
+      still capped by any farther wall if present.
+    - No wall within 6R (blue-sky breakout): measured-move TP1 2R /
+      TP2 3R is honest because nothing blocks price."""
+    levels = _opposing_levels(zones, sign, entry)
+    # collapse clustered levels (<0.3 ATR apart = same wall)
+    walls = []
+    for e in levels:
+        if not walls or abs(e - walls[-1]) >= 0.3 * atr:
+            walls.append(e)
+    buf = MARKET_TP_BUFFER_ATR * atr
+    if not walls or abs(walls[0] - entry) > 6.0 * sl_dist:
+        return (entry + sign * 2.0 * sl_dist,
+                entry + sign * 3.0 * sl_dist,
+                {"tp_basis": "measured_move_no_wall_within_6R",
+                 "walls": walls[:3]})
+    room_r = abs(walls[0] - entry) / sl_dist
+    if room_r < MARKET_TP1_MIN_R:
+        return None, None, {"tp_basis": "wall_too_close",
+                            "room_r": round(room_r, 2), "walls": walls[:3]}
+    tp1 = walls[0] - sign * buf
+    if len(walls) >= 2:
+        tp2 = walls[1] - sign * buf
+        basis = "opposing_zones"
+    else:
+        tp2 = entry + sign * min(abs(walls[0] - entry) * 1.6, 4.0 * sl_dist)
+        basis = "first_zone_plus_measured"
+    if (tp2 - tp1) * sign < 0.4 * sl_dist:
+        return None, None, {"tp_basis": "walls_too_clustered",
+                            "room_r": round(room_r, 2), "walls": walls[:3]}
+    return tp1, tp2, {"tp_basis": basis, "room_r": round(room_r, 2),
+                      "walls": walls[:3]}
+
+
+def _breakout_plan(zones, closes, sign, entry, atr, lows=None, highs=None):
+    """Market-aware zone-breakout plan (V2.7).
+
+    BUY only on fresh closed break ABOVE resistance, SELL below
+    support. Entry must not be extended >1 ATR from the trigger
+    (no chasing). SL beyond real invalidation: the deeper of the
+    broken-zone trigger edge and the retest swing extreme (HL for
+    BUY / LH for SELL since the break) + 0.15 ATR buffer. Naturally
+    wide SL (>1.5 ATR) or noise-tight SL (<0.3 ATR) -> no plan.
+    TP1/TP2 from _market_targets (real opposing zones)."""
     if atr <= 0 or len(closes) < 3:
         return None
     buf = 0.05 * atr
-    # Resistance zones are SELL-direction SR (pivot highs);
-    # support zones are BUY-direction SR (pivot lows).
     broken_kind = "SELL" if sign > 0 else "BUY"
     cands = []
     for z in zones:
         if z.get("kind") != "SR" or z.get("direction") != broken_kind:
             continue
         trigger = z["hi"] if sign > 0 else z["lo"]
-        # Fresh break within confirm window: was inside/below trigger
-        # (BUY) then closed beyond it, and has not closed back inside.
         window = closes[-(PLAYLIST_CONFIRM_WINDOW + 1):]
         was_inside = any((x <= trigger + buf) if sign > 0 else (x >= trigger - buf)
                          for x in window[:-1])
@@ -433,34 +509,28 @@ def _breakout_plan(zones, closes, sign, entry, atr):
             cands.append(z)
     if not cands:
         return None
-    # Nearest broken zone to price = the one just broken.
     z = max(cands, key=lambda zz: zz["hi"]) if sign > 0 else min(cands, key=lambda zz: zz["lo"])
     trigger = z["hi"] if sign > 0 else z["lo"]
-    invalidation = trigger  # close back inside zone
-    sl = z["lo"] if sign > 0 else z["hi"]
+    if abs(entry - trigger) > MARKET_MAX_ENTRY_EXTENSION_ATR * atr:
+        return None  # extended / chasing, wait for retest
+    # Retest swing extreme since break window (real invalidation)
+    swing = trigger
+    if sign > 0 and lows is not None and len(lows):
+        swing = min(float(min(lows[-(PLAYLIST_CONFIRM_WINDOW + 1):])), trigger)
+    if sign < 0 and highs is not None and len(highs):
+        swing = max(float(max(highs[-(PLAYLIST_CONFIRM_WINDOW + 1):])), trigger)
+    invalidation = swing
+    sl = swing - sign * BREAKOUT_SL_BUFFER_ATR * atr
     sl_dist = abs(entry - sl)
     if sl_dist < PLAYLIST_SL_MIN_ATR * atr or sl_dist > PLAYLIST_SL_MAX_ATR * atr:
         return None
-    # TP2: next meaningful zone beyond entry, else measured move.
-    far = []
-    for zz in zones:
-        if zz.get("kind") != "SR":
-            continue
-        edge = zz["lo"] if sign > 0 else zz["hi"]
-        if (edge - entry) * sign >= max(2.0 * sl_dist, 1.0 * atr):
-            far.append(edge)
-    if far:
-        tp2 = min(far) if sign > 0 else max(far)
-    else:
-        # Measured move: broken-zone range projection, min 2R.
-        tp2 = entry + sign * max(2.0 * sl_dist, abs(z["hi"] - z["lo"]) + 1.5 * atr)
-    tp1 = entry + 0.5 * (tp2 - entry)  # nearer partial target
-    if (tp1 - entry) * sign <= 0 or (tp2 - tp1) * sign <= 0:
+    tp1, tp2, tp_info = _market_targets(zones, sign, entry, sl_dist, atr)
+    if tp1 is None:
         return None
     return dict(zone=z, trigger=float(trigger), sl=float(sl), tp1=float(tp1),
                 tp2=float(tp2), invalidation=float(invalidation),
-                zone_lo=float(z["lo"]), zone_hi=float(z["hi"]))
-
+                zone_lo=float(z["lo"]), zone_hi=float(z["hi"]),
+                tp_info=tp_info)
 
 def _confirmation(o, h, l, c, po, pc, sign):
     rng = h - l
@@ -554,6 +624,10 @@ def evaluate_market_snapshot(
         return wait("HTF_CONFLICT",
                     f"Day candle {daily_info['candle_colour']} ({direction}) but 4H swing {trend4} opposes — wait for alignment")
     sign = 1 if direction == "BUY" else -1
+    trend1 = _swing_trend(df_1h, now_ts)
+    if trend1 is not None and trend1 != direction:
+        return wait("HTF_CONFLICT",
+                    f"1H swing {trend1} opposes day-candle {direction} — wait for alignment")
 
     o, h, l, c = (df_15m[x].values for x in ("Open", "High", "Low", "Close"))
     atr_arr = df_15m["ATR"].values
@@ -562,6 +636,10 @@ def evaluate_market_snapshot(
     atr = float(atr_arr[i])
     if not math.isfinite(atr) or atr <= 0:
         return wait("DATA_UNAVAILABLE", "ATR unavailable", strategy="None")
+    atr_ma = float(df_15m["ATR_MA50"].iloc[i]) if "ATR_MA50" in df_15m else float("nan")
+    if math.isfinite(atr_ma) and atr_ma > 0 and atr / atr_ma > MARKET_ATR_SPIKE_RATIO:
+        return wait(f"Playlist {direction} Trend",
+                    f"Volatility spike (ATR {atr/atr_ma:.1f}x normal) — wait for calm")
     tf30 = _tf30_aligned(df_15m, now_ts, sign)
     if tf30 is not True:
         return wait(f"Playlist {direction} Trend",
@@ -577,7 +655,8 @@ def evaluate_market_snapshot(
     _ref = float(c[i])
     _fric = get_execution_friction(pair, cfg["cat"], _ref, spread_multiplier)
     breakout = _breakout_plan(all_zones, c, sign,
-                              _ref + sign * _fric["total_entry_cost"], atr)
+                              _ref + sign * _fric["total_entry_cost"], atr,
+                              lows=l, highs=h)
     # Find fresh zone touched within confirm window, approached from
     # outside, not invalidated, no earlier touch in available window.
     best = None
@@ -642,9 +721,19 @@ def evaluate_market_snapshot(
                     f"SL too far ({sl_dist / atr:.2f} ATR > {PLAYLIST_SL_MAX_ATR}) — playlist: small SL only")
     if breakout is not None:
         tp1, tp2 = breakout["tp1"], breakout["tp2"]
+        tp_info = breakout.get("tp_info", {})
     else:
-        tp1 = entry + sign * PLAYLIST_TP1_RR * sl_dist
-        tp2 = entry + sign * PLAYLIST_TP2_RR * sl_dist
+        tp1, tp2, tp_info = _market_targets(all_zones, sign, entry, sl_dist, atr)
+        if tp1 is None:
+            return wait(f"Playlist {direction} Trend",
+                        f"Opposing zone too close (room {tp_info.get('room_r')}R) — "
+                        "no room to TP, wait for better location")
+    # Hard guard: TP1 room at least MARKET_TP1_MIN_R vs real SL, and
+    # TP2 beyond TP1. Never SL >= TP, never TP through a wall.
+    if abs(tp1 - entry) < MARKET_TP1_MIN_R * sl_dist - 1e-9 \
+            or (tp2 - tp1) * sign <= 0:
+        return wait(f"Playlist {direction} Trend",
+                    f"TP room too small vs SL (TP1 {abs(tp1-entry)/sl_dist:.2f}R) — wait")
     mandatory_checks["risk_reward"] = True
 
     decimals = get_decimals(ref_close)
@@ -672,7 +761,7 @@ def evaluate_market_snapshot(
         "wait_reason": "", "strategy": strategy_name, "regime": regime,
         "score": score, "confidence": score,
         "evidence_breakdown": {"daily_bias": direction, "daily_candle": daily_info["candle_dir"], "candle_colour": daily_info["candle_colour"], "htf_trend": trend4, "tf30_aligned": True,
-                               "zone_kind": z["kind"], "sweep": best["sweep"],
+                               "zone_kind": z["kind"], "sweep": best["sweep"], "tp_info": tp_info, "trend_1h": trend1,
                                "zone_plan": ({"type": "breakout", "zone_lo": round(breakout["zone_lo"], decimals), "zone_hi": round(breakout["zone_hi"], decimals), "trigger": round(breakout["trigger"], decimals), "tp1": round(tp1, decimals), "tp2": round(tp2, decimals), "invalidation_inside_zone": round(breakout["invalidation"], decimals)} if breakout is not None else {"type": "zone_touch", "zone_lo": round(float(z["lo"]), decimals), "zone_hi": round(float(z["hi"]), decimals), "tp1": round(tp1, decimals), "tp2": round(tp2, decimals)})},
         "mandatory_checks": mandatory_checks,
         "htf_liquidity_map": build_htf_liquidity_map(df_1h, df_4h),
@@ -682,6 +771,7 @@ def evaluate_market_snapshot(
         "tp1": round(tp1, decimals),
         "pips_tp1": round(abs(tp1 - entry), decimals),
         "tp2": round(tp2, decimals),
+        "pips_tp2": round(abs(tp2 - entry), decimals),
         "rr_ratio": f"1:{abs(tp1 - entry) / sl_dist:.2g}",
         "atr_closed": round(atr, decimals),
         "entry_extension_atr": round(abs(ref_close - (z["lo"] + z["hi"]) / 2) / atr, 2),
