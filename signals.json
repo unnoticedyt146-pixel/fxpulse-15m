@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7-MarketAwareTPSL",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-17 14:46 UTC",
+  "updated_at": "2026-12-17 15:01 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-17 14:46 UTC",
+    "updated_at": "2026-12-17 15:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 300377.83,
-        "sell_usd": 770444.54,
-        "buy_pct": 28.1,
+        "buy_usd": 658564.25,
+        "sell_usd": 1219906.85,
+        "buy_pct": 35.1,
         "trades": 1000,
-        "window_minutes_covered": 7.4
+        "window_minutes_covered": 4.7
       }
     }
   },
@@ -1397,13 +1397,6 @@
       },
       "candles": [
         {
-          "t": 1797455700,
-          "o": 162.198,
-          "h": 162.209,
-          "l": 162.183,
-          "c": 162.196
-        },
-        {
           "t": 1797456600,
           "o": 162.196,
           "h": 162.208,
@@ -1885,6 +1878,13 @@
           "h": 161.466,
           "l": 161.394,
           "c": 161.461
+        },
+        {
+          "t": 1797518700,
+          "o": 161.464,
+          "h": 161.54,
+          "l": 161.431,
+          "c": 161.465
         }
       ],
       "id": "USDJPY_202612151530",
