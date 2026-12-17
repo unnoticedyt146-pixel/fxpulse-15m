@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7-MarketAwareTPSL",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-17 15:15 UTC",
+  "updated_at": "2026-12-17 15:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-17 15:15 UTC",
+    "updated_at": "2026-12-17 15:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 620130.78,
-        "sell_usd": 1013188.22,
-        "buy_pct": 38.0,
+        "buy_usd": 282473.46,
+        "sell_usd": 1224971.59,
+        "buy_pct": 18.7,
         "trades": 1000,
-        "window_minutes_covered": 6.6
+        "window_minutes_covered": 5.9
       }
     }
   },
@@ -1397,13 +1397,6 @@
       },
       "candles": [
         {
-          "t": 1797457500,
-          "o": 162.199,
-          "h": 162.224,
-          "l": 162.141,
-          "c": 162.151
-        },
-        {
           "t": 1797458400,
           "o": 162.145,
           "h": 162.179,
@@ -1695,11 +1688,11 @@
           "o": 162.113,
           "h": 162.124,
           "l": 162.064,
-          "c": 162.093
+          "c": 162.084
         },
         {
           "t": 1797496200,
-          "o": 162.09,
+          "o": 162.085,
           "h": 162.109,
           "l": 162.07,
           "c": 162.087
@@ -1751,7 +1744,7 @@
           "o": 161.925,
           "h": 161.971,
           "l": 161.899,
-          "c": 161.952
+          "c": 161.95
         },
         {
           "t": 1797503400,
@@ -1885,6 +1878,13 @@
           "h": 161.526,
           "l": 161.458,
           "c": 161.487
+        },
+        {
+          "t": 1797520500,
+          "o": 161.494,
+          "h": 161.577,
+          "l": 161.475,
+          "c": 161.489
         }
       ],
       "id": "USDJPY_202612151530",
@@ -1898,7 +1898,7 @@
       "mae_r": -9.936,
       "missed_tp1": 1,
       "missed_tp2": 1,
-      "post_exit_watch": 1,
+      "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-15T15:30:00+00:00",
       "exit_decision": "SL_HIT",
