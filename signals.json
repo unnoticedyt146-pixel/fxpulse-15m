@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7-MarketAwareTPSL",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-17 20:46 UTC",
+  "updated_at": "2026-12-17 21:01 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-17 20:46 UTC",
+    "updated_at": "2026-12-17 21:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 2741875.04,
-        "sell_usd": 244049.66,
-        "buy_pct": 91.8,
+        "buy_usd": 247166.95,
+        "sell_usd": 653788.87,
+        "buy_pct": 27.4,
         "trades": 1000,
-        "window_minutes_covered": 9.8
+        "window_minutes_covered": 7.2
       }
     }
   },
@@ -350,10 +350,10 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_HTF_TREND",
-      "strategy": "Playlist Zone",
+      "regime": "ROLLOVER_PAUSED",
+      "strategy": "None",
       "score": 0,
-      "wait_reason": "No 4H swing trend (HH/HL or LH/LL) \u2014 no trade"
+      "wait_reason": "Daily rollover \u2014 wide spreads, trading paused"
     }
   ],
   "signals": [
