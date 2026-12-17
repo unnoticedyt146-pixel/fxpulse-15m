@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.7-MarketAwareTPSL",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-16 23:45 UTC",
-  "btc_bias": "SELL",
+  "updated_at": "2026-12-17 00:01 UTC",
+  "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
     "EUR": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-16 23:45 UTC",
+    "updated_at": "2026-12-17 00:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 223053.94,
-        "sell_usd": 592088.82,
-        "buy_pct": 27.4,
+        "buy_usd": 713200.89,
+        "sell_usd": 366067.8,
+        "buy_pct": 66.1,
         "trades": 1000,
-        "window_minutes_covered": 11.4
+        "window_minutes_covered": 10.2
       }
     }
   },
@@ -371,19 +371,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
+      "regime": "NO_DAY_CANDLE",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Day candle red (SELL) but 4H swing BUY opposes \u2014 wait for alignment"
+      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
     }
   ],
   "signals": [
@@ -1856,9 +1856,9 @@
         {
           "t": 1797456600,
           "o": 162.196,
-          "h": 162.208,
-          "l": 162.181,
-          "c": 162.208
+          "h": 162.202,
+          "l": 162.184,
+          "c": 162.188
         },
         {
           "t": 1797457500,
@@ -2793,7 +2793,7 @@
         },
         {
           "t": 1797425100,
-          "o": 0.83904,
+          "o": 0.83903,
           "h": 0.8391,
           "l": 0.83882,
           "c": 0.83895
@@ -2803,7 +2803,7 @@
           "o": 0.83895,
           "h": 0.83903,
           "l": 0.83869,
-          "c": 0.83873
+          "c": 0.83874
         },
         {
           "t": 1797426900,
@@ -3039,9 +3039,9 @@
         {
           "t": 1797456600,
           "o": 0.8362,
-          "h": 0.83631,
+          "h": 0.8363,
           "l": 0.83618,
-          "c": 0.83623
+          "c": 0.83627
         },
         {
           "t": 1797457500,
@@ -3631,9 +3631,9 @@
         {
           "t": 1797456600,
           "o": 206.911,
-          "h": 206.94,
-          "l": 206.897,
-          "c": 206.933
+          "h": 206.926,
+          "l": 206.899,
+          "c": 206.911
         },
         {
           "t": 1797457500,
@@ -4223,9 +4223,9 @@
         {
           "t": 1797456600,
           "o": 162.196,
-          "h": 162.208,
-          "l": 162.181,
-          "c": 162.208
+          "h": 162.202,
+          "l": 162.184,
+          "c": 162.188
         },
         {
           "t": 1797457500,
@@ -5253,9 +5253,9 @@
         {
           "t": 1797456600,
           "o": 173.03,
-          "h": 173.067,
+          "h": 173.054,
           "l": 173.027,
-          "c": 173.06
+          "c": 173.041
         },
         {
           "t": 1797457500,
@@ -5609,7 +5609,7 @@
           "o": 0.87107,
           "h": 0.87148,
           "l": 0.87095,
-          "c": 0.87117
+          "c": 0.87118
         },
         {
           "t": 1797426900,
@@ -5845,9 +5845,9 @@
         {
           "t": 1797456600,
           "o": 0.87301,
-          "h": 0.87303,
+          "h": 0.87302,
           "l": 0.8729,
-          "c": 0.87297
+          "c": 0.87295
         },
         {
           "t": 1797457500,
