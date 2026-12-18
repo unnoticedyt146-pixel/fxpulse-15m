@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-18 17:01 UTC",
+  "updated_at": "2026-12-18 17:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-18 17:01 UTC",
+    "updated_at": "2026-12-18 17:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 517804.55,
-        "sell_usd": 545634.08,
-        "buy_pct": 48.7,
+        "buy_usd": 907719.3,
+        "sell_usd": 608096.59,
+        "buy_pct": 59.9,
         "trades": 1000,
-        "window_minutes_covered": 8.0
+        "window_minutes_covered": 7.1
       }
     }
   },
