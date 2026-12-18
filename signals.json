@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7-MarketAwareTPSL",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-18 03:15 UTC",
+  "updated_at": "2026-12-18 03:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,37 +16,18 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-18 03:15 UTC",
+    "updated_at": "2026-12-18 03:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1060859.4,
-        "sell_usd": 1359887.13,
-        "buy_pct": 43.8,
+        "buy_usd": 1495810.21,
+        "sell_usd": 267966.83,
+        "buy_pct": 84.8,
         "trades": 1000,
-        "window_minutes_covered": 10.4
+        "window_minutes_covered": 9.7
       }
     }
   },
-  "news_events": [
-    {
-      "title": "BOJ Policy Rate",
-      "currency": "JPY",
-      "impact": "High",
-      "time_utc": "2026-12-18 03:30 UTC"
-    },
-    {
-      "title": "Monetary Policy Statement",
-      "currency": "JPY",
-      "impact": "High",
-      "time_utc": "2026-12-18 03:30 UTC"
-    },
-    {
-      "title": "BOJ Press Conference",
-      "currency": "JPY",
-      "impact": "High",
-      "time_utc": "2026-12-18 06:30 UTC"
-    }
-  ],
+  "news_events": [],
   "performance": {
     "closed_trades": 35,
     "win_rate": 42.9,
