@@ -15,7 +15,7 @@ import pandas as pd
 # playlist base RR1:2. Daily cap removed 2026-12-13 at user
 # direction: unlimited signals if quality gates pass. Rollback: restore
 # phase11/backup/strategy_engine_V1.9-Phase9.py.
-ENGINE_VERSION = "V2.7-MarketAwareTPSL"
+ENGINE_VERSION = "V2.7.1-TrendMemoryFix"
 EXIT_ENGINE_VERSION = "V1.2-NoEarlyExit"
 PHASE4_EXIT_OFF = True  # no EXIT_RECOMMENDED; TP/SL/48h time exit only
 
@@ -302,19 +302,27 @@ def _pivots(df, k=2):
 
 
 def _swing_trend(df_htf, now_ts):
-    """Latest HH/HL (BUY) or LH/LL (SELL) swing trend confirmed by now."""
-    highs, lows, trend = [], [], None
+    """Latest HH/HL (BUY) or LH/LL (SELL) swing trend confirmed by now.
+
+    V2.7.1 fix: a mixed pivot (e.g. HH but LL in a range) no longer
+    erases the trend to None. Structure trend stands until the
+    opposite HH/HL or LH/LL sequence confirms, expiring if the last
+    trend-confirming pivot is older than 7 days. Before this, ranging
+    markets almost always read NO_HTF_TREND (BTC 200/673 and Gold
+    258/673 of 30-min checks in the 14d replay to 2026-12-18), even
+    with a clear last structure direction."""
+    highs, lows, trend, trend_ts = [], [], None, None
     for p in _pivots(df_htf, 2):
         if p["confirm_ts"] > now_ts:
             break
         (highs if p["kind"] == "high" else lows).append(p["price"])
         if len(highs) >= 2 and len(lows) >= 2:
             if highs[-1] > highs[-2] and lows[-1] > lows[-2]:
-                trend = "BUY"
+                trend, trend_ts = "BUY", p["confirm_ts"]
             elif highs[-1] < highs[-2] and lows[-1] < lows[-2]:
-                trend = "SELL"
-            else:
-                trend = None
+                trend, trend_ts = "SELL", p["confirm_ts"]
+    if trend_ts is not None and now_ts - trend_ts > pd.Timedelta(days=7):
+        return None
     return trend
 
 
@@ -644,7 +652,10 @@ def evaluate_market_snapshot(
     if tf30 is not True:
         return wait(f"Playlist {direction} Trend",
                     "30min candle not aligned with day-candle direction — wait")
-    if not _confirmation(o[i], h[i], l[i], c[i], o[i - 1], c[i - 1], sign):
+    # Bot scans every 30m, so a confirmation on either of the last
+    # 3 closed 15m bars counts (otherwise half of them are missed).
+    if not any(_confirmation(o[j], h[j], l[j], c[j], o[j - 1], c[j - 1], sign)
+               for j in range(max(1, i - 2), i + 1)):
         return wait(f"Playlist {direction} Trend",
                     "No 15m candlestick confirmation on last closed candle")
 
