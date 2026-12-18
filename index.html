@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FXPulse 15M — live 15-minute forex, crypto, gold and indices trading signals with a 1D trend filter, backtested performance and AI-reviewed trade analysis." />
+  <meta name="description" content="FXPulse 15M — live 15-minute Bitcoin and Gold trading signals filtered by today's daily candle, with transparent scan reasons and verified closed-trade performance." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://fxpulse15m.pages.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FXPulse 15M" />
   <meta property="og:title" content="FXPulse 15M — Bitcoin &amp; Gold Signals Terminal" />
-  <meta property="og:description" content="Live 15-minute forex, crypto, gold and indices trading signals with a 1D trend filter, backtested performance and AI-reviewed trade analysis." />
+  <meta property="og:description" content="Live 15-minute Bitcoin and Gold trading signals filtered by today's daily candle, with transparent scan reasons and verified closed-trade performance." />
   <meta property="og:url" content="https://fxpulse15m.pages.dev/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="FXPulse 15M — Bitcoin &amp; Gold Signals Terminal" />
-  <meta name="twitter:description" content="Live 15-minute forex, crypto, gold and indices trading signals with a 1D trend filter, backtested performance and AI-reviewed trade analysis." />
+  <meta name="twitter:description" content="Live 15-minute Bitcoin and Gold trading signals filtered by today's daily candle, with transparent scan reasons and verified closed-trade performance." />
   <title>FXPulse 15M — Bitcoin &amp; Gold Signals Terminal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -522,14 +522,14 @@
       <div class="candles3d left" aria-hidden="true"><i class="dn" style="height:34px;animation-delay:0.0s"></i><i class="up" style="height:52px;animation-delay:0.35s"></i><i class="up" style="height:44px;animation-delay:0.7s"></i><i class="dn" style="height:70px;animation-delay:1.0499999999999998s"></i><i class="up" style="height:60px;animation-delay:1.4s"></i><i class="up" style="height:88px;animation-delay:1.75s"></i></div><div class="candles3d right" aria-hidden="true"><i class="dn" style="height:34px;animation-delay:0.0s"></i><i class="up" style="height:52px;animation-delay:0.35s"></i><i class="up" style="height:44px;animation-delay:0.7s"></i><i class="dn" style="height:70px;animation-delay:1.0499999999999998s"></i><i class="up" style="height:60px;animation-delay:1.4s"></i><i class="up" style="height:88px;animation-delay:1.75s"></i></div>
       <div class="hero-eyebrow"><span class="live-dot"></span> Live 15-minute signal terminal</div>
       <h2 class="hero-title">Trade the trend.<br /><span class="grad">Skip the noise.</span></h2>
-      <p class="hero-sub">Clear 15-minute signals across forex, crypto, gold and indices — filtered by the daily (1D) trend, with exact entry, take-profit and stop-loss levels on every setup. No setup, no signal: the engine waits instead of forcing trades.</p>
+      <p class="hero-sub">Clear 15-minute Bitcoin &amp; Gold signals only — filtered by today's daily candle (green = BUY side, red = SELL side), with exact entry, take-profit and stop-loss levels on every setup. No setup, no signal: the engine waits instead of forcing trades.</p>
       <div class="hero-cta">
         <a class="btn-primary" href="https://t.me/FXPulse15MSignals" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.8Z"/></svg> Get Signals on Telegram</a>
         <a class="btn-ghost" href="#signalsSection">View Live Signals</a>
       </div>
       <div class="hero-chips">
         <div class="hero-chip"><small>Active Signals</small><strong id="heroActive">—</strong></div>
-        <div class="hero-chip"><small>Live Win Rate</small><strong id="heroWin">—</strong></div>
+        <div class="hero-chip"><small>Closed Win Rate</small><strong id="heroWin">—</strong></div>
         <div class="hero-chip"><small>Expectancy</small><strong id="heroExp">—</strong></div>
         <div class="hero-chip"><small>Markets Scanned</small><strong>2 pairs</strong></div>
       </div>
@@ -540,8 +540,8 @@
     <section class="features" aria-label="What FXPulse does">
       <div class="feature">
         <div class="f-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>15M signals, 1D trend filter</h3>
-        <p>Setups are taken on the 15-minute chart only when they agree with the daily trend — never against it.</p>
+        <h3>15M signals, day-candle filter</h3>
+        <p>Green day candle = BUY side only, red day candle = SELL side only. Small intraday setups come from 4H, 1H, 30m and 15m — never against the day.</p>
       </div>
       <div class="feature">
         <div class="f-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5"/><path d="M4 15c3-2 5 1 8-1s5 1 8-1V6c-3 2-5-1-8 1S7 6 4 8"/></svg></div>
@@ -562,9 +562,9 @@
 
     <div class="stats">
       <div class="stat-box"><small>Active Signals</small><strong id="activeCount">0</strong></div>
-      <div class="stat-box"><small>Closed Live Win Rate</small><strong id="winRateStat" style="color:var(--buy)">0%</strong></div>
-      <div class="stat-box"><small>Profit Factor / Expectancy</small><strong id="pfStat">0.00 / 0.0R</strong></div>
-      <div class="stat-box"><small>Max DD / Streak (W/L)</small><strong id="ddStat">0.0R • 0/0</strong></div>
+      <div class="stat-box"><small>Closed Win Rate (history)</small><strong id="winRateStat" style="color:var(--buy)">—</strong></div>
+      <div class="stat-box"><small>Profit Factor / Expectancy</small><strong id="pfStat">—</strong></div>
+      <div class="stat-box"><small>Max DD / Streak (W/L)</small><strong id="ddStat">—</strong></div>
       <div class="stat-box"><small>Risk Standard</small><strong>0.5% Risk • 1:2 R:R</strong></div>
     </div>
 
@@ -574,16 +574,16 @@
       <div class="market-bubbles-layout">
         <div class="market-bubbles-copy">
           <h2 id="todayMarketTitle">Today's <span>Market</span></h2>
-          <p>See the current bias across all 20 markets at a glance. Tap any bubble for the scan details behind its color.</p>
+          <p>See the current bias for Bitcoin and Gold at a glance. Tap any bubble for the scan details behind its color.</p>
           <div class="market-legend" aria-label="Bubble color legend">
             <span><i class="legend-dot buy"></i> Green — bullish / buy bias</span>
             <span><i class="legend-dot sell"></i> Red — bearish / sell bias</span>
             <span><i class="legend-dot neutral"></i> Gray — ranging or no clear direction</span>
           </div>
-          <p class="market-bubble-meta" id="marketBubbleMeta">Waiting for the next market scan…</p>
+          <p class="market-bubble-meta" id="marketBubbleMeta">Loading latest scan…</p>
         </div>
         <div class="market-bubbles" id="marketBubbles" aria-live="polite">
-          <div class="market-bubbles-empty">Waiting for the next scan…</div>
+          <div class="market-bubbles-empty">Loading latest scan…</div>
         </div>
       </div>
     </section>
@@ -609,9 +609,9 @@
         <span id="bsMeta">Kraken live trades • last 15 min</span>
       </div>
       <div id="buySellBody">
-        <div class="stat-box">Waiting for the next bot run to fetch buyer/seller data…</div>
+        <div class="stat-box">Loading buyer/seller data…</div>
       </div>
-      <p class="bs-note">Buy/sell volume from Kraken public trades (taker side, USD). Forex &amp; Gold have no central exchange, so no real buy/sell volume exists for them — this panel covers crypto only.</p>
+      <p class="bs-note">Buy/sell volume from Kraken public trades (taker side, USD). Gold has no central exchange, so no real buy/sell volume exists for them — this panel covers crypto only.</p>
     </section>
 
     <!-- Upcoming high-impact news (Phase 8; hidden when none) -->
@@ -645,7 +645,7 @@
         <div class="risk-field">
           <label>Market Type</label>
           <select id="calcMarketType" onchange="recalcRisk()">
-            <option value="FOREX">Forex Standard ($10/pip/lot)</option>
+            <option value="FOREX">Legacy Forex ($10/pip/lot)</option>
             <option value="GOLD">Gold XAU/USD ($100/pt/lot)</option>
             <option value="CRYPTO">Crypto / Index ($1/pt/unit)</option>
           </select>
@@ -669,9 +669,15 @@
 
     <div class="section-head" id="signalsSection">
       <h2>Live <span>Signals</span></h2>
-      <p>Tap any price level to copy it • TP1 sits at 1:2 R:R with a small, zone-based stop loss</p>
+      <p id="signalsSub">Tap any price level to copy it • TP before the real wall, SL at real invalidation</p>
     </div>
+    <div id="noActiveSignal"></div>
     <div class="grid" id="signalGrid"></div>
+    <div class="section-head" id="historySection" style="display:none">
+      <h2>Recent <span>Closed</span> Signals</h2>
+      <p>History only — these trades are finished, do not enter them. Older pairs predate the BTC &amp; Gold-only engine.</p>
+    </div>
+    <div class="grid" id="historyGrid"></div>
 
     <!-- FXPULSE AI BRAIN (V1.1 OBSERVE_ONLY) -->
     <section class="matrix-section" id="aiBrainSection">
@@ -692,10 +698,10 @@
       </div>
     </section>
 
-    <!-- 20-Pair Live Market Regime & WAIT Engine Diagnostics -->
+    <!-- BTC &amp; Gold Live Regime & WAIT Engine Diagnostics -->
     <section class="matrix-section">
       <div class="panel-header">
-        <h2>20-Pair Live Market Regime &amp; Smart WAIT Diagnostics</h2>
+        <h2>BTC &amp; Gold Live Regime &amp; Smart WAIT Diagnostics</h2>
         <span>Transparent decisions — never forces trades in unclear markets</span>
       </div>
       <table>
@@ -782,13 +788,13 @@
     <section class="steps" aria-label="How FXPulse works">
       <div class="step">
         <div class="step-num">1</div>
-        <h3>The engine scans 20 markets</h3>
-        <p>Every 30 minutes it checks forex, crypto, gold and indices for market structure, liquidity sweeps, pullbacks and momentum confluence on the 15-minute chart.</p>
+        <h3>The engine scans Bitcoin &amp; Gold</h3>
+        <p>Every 15 minutes it checks BTC/USD and XAU/USD for a fresh zone breakout, retest and confirmation on the 15-minute chart.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h3>The daily trend has the final say</h3>
-        <p>A setup only becomes a signal if its direction matches the 1D trend and the confluence score clears the threshold. Otherwise the pair stays on WAIT — no forced trades.</p>
+        <h3>Today's candle has the final say</h3>
+        <p>Green day candle = BUY only, red = SELL only. TP sits before the real support/resistance wall and SL at real invalidation — if there is no room, the pair stays on WAIT. No forced trades.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
@@ -819,9 +825,9 @@
         <a class="btn-primary" href="https://www.facebook.com/fxpulse15m" target="_blank" rel="noopener" style="margin-left:10px;">Follow on Facebook</a>
       </div>
       <div class="disclaimer">
-        <strong>Risk disclaimer:</strong> Trading forex, crypto, gold and indices involves substantial risk of loss and is not suitable for every investor. FXPulse 15M provides educational, technical-research signals only — this is not financial advice, and no signal, score or past result guarantees future profit. The confluence score reflects setup quality, not win probability. Always do your own analysis, use position sizing you can afford, and never trade with money you cannot afford to lose.
+        <strong>Risk disclaimer:</strong> Trading Bitcoin and Gold involves substantial risk of loss and is not suitable for every investor. FXPulse 15M provides educational, technical-research signals only — this is not financial advice, and no signal, score or past result guarantees future profit. The confluence score reflects setup quality, not win probability. Always do your own analysis, use position sizing you can afford, and never trade with money you cannot afford to lose.
       </div>
-      <p class="copyright">© 2026 FXPulse 15M — Multi-Market Quantitative Analysis Terminal • Educational &amp; technical research only</p>
+      <p class="copyright">© 2026 FXPulse 15M — Bitcoin &amp; Gold Quantitative Analysis Terminal • Educational &amp; technical research only</p>
     </footer>
   </div>
 
@@ -947,9 +953,9 @@
       if (!rows.length) {
         const empty = document.createElement('div');
         empty.className = 'market-bubbles-empty';
-        empty.textContent = 'Waiting for the next scan…';
+        empty.textContent = 'Loading latest scan…';
         wrap.appendChild(empty);
-        if (meta) meta.textContent = 'Waiting for the next market scan…';
+        if (meta) meta.textContent = 'Loading latest scan…';
         return;
       }
       const splitIndex = Math.ceil(rows.length / 2);
@@ -1381,12 +1387,19 @@
         }
 
         const grid = document.getElementById('signalGrid');
-        if (!list.length) {
-          grid.innerHTML = `<div class="stat-box" style="grid-column:1/-1">
-            WAIT / NO TRADE across BTC &amp; Gold — awaiting playlist zone setup with minimum 1:2 R:R.
-          </div>`;
-        } else {
-          grid.innerHTML = list.slice(0, 18).map((s, idx) => {
+        const activeList = list.filter(x => x.status === 'ACTIVE' || x.status === 'PENDING');
+        const closedList = list.filter(x => !(x.status === 'ACTIVE' || x.status === 'PENDING'));
+        const scanForBanner = data.market_scan || [];
+        const banner = document.getElementById('noActiveSignal');
+        if (banner) {
+          banner.innerHTML = activeList.length ? '' :
+            `<div class="stat-box" style="margin-bottom:16px;text-align:left">
+               <strong>⏸️ No active signal right now — WAIT on BTC &amp; Gold.</strong><br>
+               ${scanForBanner.map(r => `${r.pair}: ${r.decision} — ${r.wait_reason || r.regime || ''}`).join('<br>')}
+               <br><span style="color:var(--muted)">Last scan ${data.updated_at || ''} UTC • next scan within 15 minutes • a signal appears only when a zone breakout + retest gives real room to TP.</span>
+             </div>`;
+        }
+        const cardHtml = (s) => { const idx = list.indexOf(s);
             const st = s.status || 'ACTIVE';
             const stClass = st.replace(/[^A-Z0-9_]/g, '');
             const cat = (PAIR_CONFIG[s.pair] && PAIR_CONFIG[s.pair].cat) ? PAIR_CONFIG[s.pair].cat : 'FOREX';
@@ -1399,9 +1412,9 @@
               return `${val.toFixed(2)} pts`;
             };
 
-            const score = s.score || s.confidence || 75;
-            const regime = s.regime || 'Trending';
-            const strategy = s.strategy || 'Multi-Timeframe SMC';
+            const score = (s.score ?? s.confidence ?? '—');
+            const regime = s.regime || '—';
+            const strategy = s.strategy || '—';
             const confs = Array.isArray(s.confirmations) ? s.confirmations.join(' • ') : (s.reason || '');
             const conflicts = Array.isArray(s.conflicts) ? s.conflicts.join(' • ') : 'None';
             const candleTime = s.signal_candle_time || s.created_at;
@@ -1445,7 +1458,7 @@
                 <div class="levels">
                   <div class="lvl" onclick="copyVal('${s.entry}', this)"><span>ENTRY ZONE</span><b>${s.entry}</b></div>
                   <div class="lvl sl" onclick="copyVal('${s.sl}', this)"><span>STOP LOSS (-${fmtDist(s.pips_sl)})</span><b>${s.sl}</b></div>
-                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${fmtDist(s.pips_tp1)} • 1:2)</span><b>${s.tp1}</b></div>
+                  <div class="lvl tp" onclick="copyVal('${s.tp1}', this)"><span>TP 1 (+${fmtDist(s.pips_tp1)}${s.rr_ratio ? ' • ' + s.rr_ratio : ''})</span><b>${s.tp1}</b></div>
                   <div class="lvl tp" onclick="copyVal('${s.tp2}', this)"><span>TP 2 (LIQUIDITY)</span><b>${s.tp2}</b></div>
                 </div>
                 ${sizeLineHtml}
@@ -1459,7 +1472,7 @@
                   <div><strong>Source:</strong> ${s.data_source || 'Market Feed'} • <strong>4h Unfilled Exp:</strong> ${s.expires_at || '4H'}</div>
                 </div>
                 <div class="footer-row">
-                  <span>${s.created_at}</span>
+                  <span>${s.created_at || s.signal_candle_time || ''}</span>
                   <button class="chart-link-btn candle-btn" onclick="openCandleModal(${idx})">🕯️ Candle</button>
                   <button class="chart-link-btn" onclick="applyCardToCalc('${s.pair}', ${s.pips_sl})">⚖️ Size</button>
                   <button class="chart-link-btn" onclick="loadChart('${s.pair}', true)">📊 TV</button>
@@ -1467,7 +1480,13 @@
                 </div>
               </div>
             `;
-          }).join('');
+        };
+        grid.innerHTML = activeList.map(cardHtml).join('');
+        const historyGrid = document.getElementById('historyGrid');
+        const historySection = document.getElementById('historySection');
+        if (historyGrid && closedList.length) {
+          historyGrid.innerHTML = closedList.slice(0, 6).map(cardHtml).join('');
+          if (historySection) historySection.style.display = '';
         }
 
         const scanRows = data.market_scan || [];
@@ -1519,7 +1538,12 @@
     async function loadBrainState() {
       try {
         const res = await fetch('./brain_state.json?t=' + Date.now());
-        if (!res.ok) return;
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('json')) {
+          const sec = document.getElementById('aiBrainSection');
+          if (sec) sec.style.display = 'none';
+          return;
+        }
         const b = await res.json();
         const m = b.metrics || {};
         document.getElementById("brainModeBadge").innerText = `MODE: ${b.learning_mode || "OBSERVE_ONLY"}`;
