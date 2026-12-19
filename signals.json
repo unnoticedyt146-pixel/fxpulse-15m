@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-19 04:15 UTC",
+  "updated_at": "2026-12-19 04:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-19 04:15 UTC",
+    "updated_at": "2026-12-19 04:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 414941.34,
-        "sell_usd": 89112.56,
-        "buy_pct": 82.3,
-        "trades": 809,
-        "window_minutes_covered": 15.0
+        "buy_usd": 531190.42,
+        "sell_usd": 403892.76,
+        "buy_pct": 56.8,
+        "trades": 1000,
+        "window_minutes_covered": 14.3
       }
     }
   },
@@ -325,7 +325,7 @@
       "regime": "Playlist BUY Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "SL too far (1.57 ATR > 1.5) \u2014 playlist: small SL only"
+      "wait_reason": "Opposing zone too close (room 0.15R) \u2014 no room to TP, wait for better location"
     },
     {
       "pair": "XAU/USD",
