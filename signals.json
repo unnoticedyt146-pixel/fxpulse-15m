@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-21 08:46 UTC",
+  "updated_at": "2026-12-21 09:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-21 08:46 UTC",
+    "updated_at": "2026-12-21 09:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 721145.96,
-        "sell_usd": 320094.95,
-        "buy_pct": 69.3,
+        "buy_usd": 342480.42,
+        "sell_usd": 1329266.08,
+        "buy_pct": 20.5,
         "trades": 1000,
-        "window_minutes_covered": 10.8
+        "window_minutes_covered": 4.1
       }
     }
   },
@@ -331,10 +331,10 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "HTF_CONFLICT",
+      "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "1H swing BUY opposes day-candle SELL \u2014 wait for alignment"
+      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
     }
   ],
   "signals": [
