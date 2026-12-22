@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-22 13:16 UTC",
+  "updated_at": "2026-12-22 13:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,18 +16,37 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-22 13:16 UTC",
+    "updated_at": "2026-12-22 13:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 321541.45,
-        "sell_usd": 583092.95,
-        "buy_pct": 35.5,
+        "buy_usd": 170947.02,
+        "sell_usd": 806144.18,
+        "buy_pct": 17.5,
         "trades": 1000,
-        "window_minutes_covered": 9.9
+        "window_minutes_covered": 8.6
       }
     }
   },
-  "news_events": [],
+  "news_events": [
+    {
+      "title": "GDP m/m",
+      "currency": "CAD",
+      "impact": "High",
+      "time_utc": "2026-12-23 13:30 UTC"
+    },
+    {
+      "title": "Core PCE Price Index m/m",
+      "currency": "USD",
+      "impact": "High",
+      "time_utc": "2026-12-23 13:30 UTC"
+    },
+    {
+      "title": "Final GDP q/q",
+      "currency": "USD",
+      "impact": "High",
+      "time_utc": "2026-12-23 13:30 UTC"
+    }
+  ],
   "performance": {
     "closed_trades": 36,
     "win_rate": 44.4,
@@ -334,7 +353,7 @@
       "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     }
   ],
   "signals": [
