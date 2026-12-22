@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-22 12:15 UTC",
+  "updated_at": "2026-12-22 12:31 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-22 12:16 UTC",
+    "updated_at": "2026-12-22 12:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 588542.28,
-        "sell_usd": 88339.66,
-        "buy_pct": 86.9,
+        "buy_usd": 375108.01,
+        "sell_usd": 978210.25,
+        "buy_pct": 27.7,
         "trades": 1000,
-        "window_minutes_covered": 11.2
+        "window_minutes_covered": 10.6
       }
     }
   },
@@ -330,11 +330,11 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "SELL",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist OB Zone",
-      "score": 79,
-      "wait_reason": "[Playlist SELL Trend \u2022 Playlist OB Zone] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Fresh 1H OB zone touch + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     }
   ],
   "signals": [
@@ -668,7 +668,14 @@
           "o": 3606.1,
           "h": 3609.7,
           "l": 3604.4,
-          "c": 3608.9
+          "c": 3606.0
+        },
+        {
+          "t": 1797941700,
+          "o": 3606.3,
+          "h": 3607.7,
+          "l": 3603.8,
+          "c": 3607.2
         }
       ],
       "id": "XAUUSD_202612221215",
@@ -678,12 +685,17 @@
       "expires_at": "2026-12-22 16:15 UTC",
       "status": "ACTIVE",
       "entry_filled": 1,
-      "mfe_r": 0.0,
+      "mfe_r": 1.589,
       "mae_r": 0.0,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-22T12:15:00+00:00",
+      "exit_decision": "WARNING",
+      "exit_reasons": [
+        "Bullish momentum shift (RSI/MACD)"
+      ]
     },
     {
       "engine_version": "V2.5-BtcGoldOnly",
