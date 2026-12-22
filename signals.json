@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-22 12:31 UTC",
+  "updated_at": "2026-12-22 12:45 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,28 +16,38 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-22 12:31 UTC",
+    "updated_at": "2026-12-22 12:46 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 375108.01,
-        "sell_usd": 978210.25,
-        "buy_pct": 27.7,
+        "buy_usd": 125291.35,
+        "sell_usd": 1196213.14,
+        "buy_pct": 9.5,
         "trades": 1000,
-        "window_minutes_covered": 10.6
+        "window_minutes_covered": 8.4
       }
     }
   },
   "news_events": [],
   "performance": {
-    "closed_trades": 35,
-    "win_rate": 42.9,
-    "profit_factor": 0.9,
-    "avg_r": -0.06,
-    "expectancy": -0.06,
+    "closed_trades": 36,
+    "win_rate": 44.4,
+    "profit_factor": 1.0,
+    "avg_r": 0.0,
+    "expectancy": 0.0,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 5,
     "max_consec_losses": 5,
     "by_strategy": {
+      "Playlist OB Zone": {
+        "closed_trades": 2,
+        "win_rate": 50.0,
+        "profit_factor": 2.14,
+        "avg_r": 0.57,
+        "expectancy": 0.57,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 1
+      },
       "Zone Breakout": {
         "closed_trades": 25,
         "win_rate": 48.0,
@@ -68,16 +78,6 @@
         "max_consec_wins": 1,
         "max_consec_losses": 2
       },
-      "Playlist OB Zone": {
-        "closed_trades": 1,
-        "win_rate": 0.0,
-        "profit_factor": 0.0,
-        "avg_r": -1.0,
-        "expectancy": -1.0,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 0,
-        "max_consec_losses": 1
-      },
       "Strategy A: Trend Continuation": {
         "closed_trades": 3,
         "win_rate": 33.3,
@@ -90,6 +90,16 @@
       }
     },
     "by_pair": {
+      "XAU/USD": {
+        "closed_trades": 4,
+        "win_rate": 75.0,
+        "profit_factor": 4.25,
+        "avg_r": 0.81,
+        "expectancy": 0.81,
+        "max_drawdown_r": 1.0,
+        "max_consec_wins": 2,
+        "max_consec_losses": 1
+      },
       "BTC/USD": {
         "closed_trades": 3,
         "win_rate": 33.3,
@@ -210,16 +220,6 @@
         "max_consec_wins": 2,
         "max_consec_losses": 0
       },
-      "XAU/USD": {
-        "closed_trades": 3,
-        "win_rate": 66.7,
-        "profit_factor": 2.11,
-        "avg_r": 0.37,
-        "expectancy": 0.37,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 2,
-        "max_consec_losses": 1
-      },
       "APT/USD": {
         "closed_trades": 1,
         "win_rate": 100.0,
@@ -283,11 +283,11 @@
     },
     "by_regime": {
       "Playlist SELL Trend": {
-        "closed_trades": 17,
-        "win_rate": 52.9,
-        "profit_factor": 1.54,
-        "avg_r": 0.25,
-        "expectancy": 0.25,
+        "closed_trades": 18,
+        "win_rate": 55.6,
+        "profit_factor": 1.8,
+        "avg_r": 0.36,
+        "expectancy": 0.36,
         "max_drawdown_r": 2.0,
         "max_consec_wins": 3,
         "max_consec_losses": 2
@@ -330,11 +330,11 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "SL too far (2.07 ATR > 1.5) \u2014 playlist: small SL only"
     }
   ],
   "signals": [
@@ -427,7 +427,7 @@
       "candles": [
         {
           "t": 1797910200,
-          "o": 3639.7,
+          "o": 3639.9,
           "h": 3641.7,
           "l": 3630.0,
           "c": 3630.8
@@ -441,7 +441,7 @@
         },
         {
           "t": 1797912000,
-          "o": 3628.7,
+          "o": 3628.4,
           "h": 3629.3,
           "l": 3616.7,
           "c": 3620.5
@@ -483,7 +483,7 @@
         },
         {
           "t": 1797917400,
-          "o": 3619.9,
+          "o": 3619.8,
           "h": 3624.1,
           "l": 3614.0,
           "c": 3619.7
@@ -500,39 +500,39 @@
           "o": 3623.8,
           "h": 3628.5,
           "l": 3620.0,
-          "c": 3620.7
+          "c": 3620.6
         },
         {
           "t": 1797920100,
-          "o": 3620.5,
+          "o": 3620.6,
           "h": 3622.1,
           "l": 3615.3,
           "c": 3616.6
         },
         {
           "t": 1797921000,
-          "o": 3616.3,
+          "o": 3616.2,
           "h": 3619.0,
           "l": 3611.7,
           "c": 3613.9
         },
         {
           "t": 1797921900,
-          "o": 3613.2,
+          "o": 3613.3,
           "h": 3613.3,
           "l": 3607.6,
-          "c": 3609.0
+          "c": 3608.8
         },
         {
           "t": 1797922800,
-          "o": 3609.5,
+          "o": 3609.3,
           "h": 3616.3,
           "l": 3605.1,
           "c": 3616.0
         },
         {
           "t": 1797923700,
-          "o": 3615.7,
+          "o": 3616.0,
           "h": 3618.8,
           "l": 3612.7,
           "c": 3614.0
@@ -553,7 +553,7 @@
         },
         {
           "t": 1797926400,
-          "o": 3612.1,
+          "o": 3612.5,
           "h": 3612.6,
           "l": 3605.7,
           "c": 3610.0
@@ -605,11 +605,11 @@
           "o": 3607.7,
           "h": 3609.3,
           "l": 3603.0,
-          "c": 3603.5
+          "c": 3603.6
         },
         {
           "t": 1797933600,
-          "o": 3603.2,
+          "o": 3603.5,
           "h": 3605.6,
           "l": 3600.7,
           "c": 3601.7
@@ -623,7 +623,7 @@
         },
         {
           "t": 1797935400,
-          "o": 3602.5,
+          "o": 3601.9,
           "h": 3607.9,
           "l": 3600.9,
           "c": 3606.8
@@ -651,14 +651,14 @@
         },
         {
           "t": 1797939000,
-          "o": 3606.5,
+          "o": 3606.6,
           "h": 3606.9,
           "l": 3601.4,
           "c": 3602.4
         },
         {
           "t": 1797939900,
-          "o": 3602.2,
+          "o": 3602.1,
           "h": 3606.7,
           "l": 3601.1,
           "c": 3606.4
@@ -674,8 +674,15 @@
           "t": 1797941700,
           "o": 3606.3,
           "h": 3607.7,
-          "l": 3603.8,
-          "c": 3607.2
+          "l": 3603.6,
+          "c": 3603.7
+        },
+        {
+          "t": 1797942600,
+          "o": 3603.6,
+          "h": 3604.5,
+          "l": 3600.5,
+          "c": 3600.8
         }
       ],
       "id": "XAUUSD_202612221215",
@@ -683,19 +690,21 @@
       "direction": "SELL",
       "created_at": "2026-12-22 12:15 UTC",
       "expires_at": "2026-12-22 16:15 UTC",
-      "status": "ACTIVE",
+      "status": "TP1_HIT",
       "entry_filled": 1,
-      "mfe_r": 1.589,
+      "mfe_r": 2.682,
       "mae_r": 0.0,
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-22T12:15:00+00:00",
-      "exit_decision": "WARNING",
+      "exit_decision": "TP1_HIT",
       "exit_reasons": [
-        "Bullish momentum shift (RSI/MACD)"
-      ]
+        "TP1 target reached"
+      ],
+      "exit_time": "2026-12-22 12:45 UTC",
+      "r_multiple": 2.139
     },
     {
       "engine_version": "V2.5-BtcGoldOnly",
