@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-22 08:01 UTC",
+  "updated_at": "2026-12-22 08:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-22 08:01 UTC",
+    "updated_at": "2026-12-22 08:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 659325.71,
-        "sell_usd": 407701.95,
-        "buy_pct": 61.8,
+        "buy_usd": 758793.87,
+        "sell_usd": 204219.46,
+        "buy_pct": 78.8,
         "trades": 1000,
-        "window_minutes_covered": 10.6
+        "window_minutes_covered": 11.4
       }
     }
   },
@@ -334,7 +334,7 @@
       "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Opposing zone too close (room 1.22R) \u2014 no room to TP, wait for better location"
+      "wait_reason": "Opposing zone too close (room 0.78R) \u2014 no room to TP, wait for better location"
     }
   ],
   "signals": [
