@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-22 14:15 UTC",
+  "updated_at": "2026-12-22 14:31 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-22 14:15 UTC",
+    "updated_at": "2026-12-22 14:31 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 635253.37,
-        "sell_usd": 642191.73,
-        "buy_pct": 49.7,
+        "buy_usd": 1247289.39,
+        "sell_usd": 206673.57,
+        "buy_pct": 85.8,
         "trades": 1000,
-        "window_minutes_covered": 8.6
+        "window_minutes_covered": 5.9
       }
     }
   },
@@ -48,21 +48,21 @@
     }
   ],
   "performance": {
-    "closed_trades": 36,
-    "win_rate": 44.4,
-    "profit_factor": 1.0,
-    "avg_r": 0.0,
-    "expectancy": 0.0,
+    "closed_trades": 37,
+    "win_rate": 43.2,
+    "profit_factor": 0.96,
+    "avg_r": -0.03,
+    "expectancy": -0.03,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 5,
     "max_consec_losses": 5,
     "by_strategy": {
       "Playlist OB Zone": {
-        "closed_trades": 2,
-        "win_rate": 50.0,
-        "profit_factor": 2.14,
-        "avg_r": 0.57,
-        "expectancy": 0.57,
+        "closed_trades": 3,
+        "win_rate": 33.3,
+        "profit_factor": 1.07,
+        "avg_r": 0.05,
+        "expectancy": 0.05,
         "max_drawdown_r": 1.0,
         "max_consec_wins": 1,
         "max_consec_losses": 1
@@ -110,11 +110,11 @@
     },
     "by_pair": {
       "XAU/USD": {
-        "closed_trades": 4,
-        "win_rate": 75.0,
-        "profit_factor": 4.25,
-        "avg_r": 0.81,
-        "expectancy": 0.81,
+        "closed_trades": 5,
+        "win_rate": 60.0,
+        "profit_factor": 2.13,
+        "avg_r": 0.45,
+        "expectancy": 0.45,
         "max_drawdown_r": 1.0,
         "max_consec_wins": 2,
         "max_consec_losses": 1
@@ -302,11 +302,11 @@
     },
     "by_regime": {
       "Playlist SELL Trend": {
-        "closed_trades": 18,
-        "win_rate": 55.6,
-        "profit_factor": 1.8,
-        "avg_r": 0.36,
-        "expectancy": 0.36,
+        "closed_trades": 19,
+        "win_rate": 52.6,
+        "profit_factor": 1.6,
+        "avg_r": 0.29,
+        "expectancy": 0.29,
         "max_drawdown_r": 2.0,
         "max_consec_wins": 3,
         "max_consec_losses": 2
@@ -349,11 +349,11 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
     }
   ],
   "signals": [
@@ -689,9 +689,16 @@
         {
           "t": 1797948000,
           "o": 3601.8,
-          "h": 3605.5,
+          "h": 3609.6,
           "l": 3600.1,
-          "c": 3603.5
+          "c": 3608.1
+        },
+        {
+          "t": 1797948900,
+          "o": 3607.9,
+          "h": 3612.0,
+          "l": 3606.3,
+          "c": 3607.7
         }
       ],
       "id": "XAUUSD_202612221401",
@@ -699,19 +706,21 @@
       "direction": "SELL",
       "created_at": "2026-12-22 14:01 UTC",
       "expires_at": "2026-12-22 18:01 UTC",
-      "status": "ACTIVE",
+      "status": "SL_HIT",
       "entry_filled": 1,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": -2.031,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
       "filled_at": "2026-12-22T14:01:00+00:00",
-      "exit_decision": "HOLD",
+      "exit_decision": "SL_HIT",
       "exit_reasons": [
-        "Trade structure intact within 48h horizon"
-      ]
+        "Stop Loss hit (conservative same-candle SL-first check)"
+      ],
+      "exit_time": "2026-12-22 14:31 UTC",
+      "r_multiple": -1.0
     },
     {
       "engine_version": "V2.7.1-TrendMemoryFix",
