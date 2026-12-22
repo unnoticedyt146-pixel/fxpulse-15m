@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-22 14:01 UTC",
+  "updated_at": "2026-12-22 14:15 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-22 14:01 UTC",
+    "updated_at": "2026-12-22 14:15 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 198650.05,
-        "sell_usd": 516444.16,
-        "buy_pct": 27.8,
+        "buy_usd": 635253.37,
+        "sell_usd": 642191.73,
+        "buy_pct": 49.7,
         "trades": 1000,
-        "window_minutes_covered": 9.2
+        "window_minutes_covered": 8.6
       }
     }
   },
@@ -349,11 +349,11 @@
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
-      "decision": "SELL",
-      "regime": "Playlist SELL Trend",
-      "strategy": "Playlist OB Zone",
-      "score": 79,
-      "wait_reason": "[Playlist SELL Trend \u2022 Playlist OB Zone] Day candle red today \u2014 SELL only + 4H swing trend SELL (LH/LL) + Fresh 1H OB zone touch + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     }
   ],
   "signals": [
@@ -682,9 +682,16 @@
         {
           "t": 1797947100,
           "o": 3596.6,
-          "h": 3599.6,
+          "h": 3603.0,
           "l": 3594.2,
-          "c": 3595.4
+          "c": 3601.4
+        },
+        {
+          "t": 1797948000,
+          "o": 3601.8,
+          "h": 3605.5,
+          "l": 3600.1,
+          "c": 3603.5
         }
       ],
       "id": "XAUUSD_202612221401",
@@ -699,7 +706,12 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "filled_at": "2026-12-22T14:01:00+00:00",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Trade structure intact within 48h horizon"
+      ]
     },
     {
       "engine_version": "V2.7.1-TrendMemoryFix",
