@@ -1,8 +1,8 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-23 13:46 UTC",
-  "btc_bias": "BUY",
+  "updated_at": "2026-12-23 14:02 UTC",
+  "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
     "EUR": 0.0,
@@ -16,12 +16,12 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-23 13:46 UTC",
+    "updated_at": "2026-12-23 14:02 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 126140.79,
-        "sell_usd": 352958.11,
-        "buy_pct": 26.3,
+        "buy_usd": 561710.16,
+        "sell_usd": 320588.6,
+        "buy_pct": 63.7,
         "trades": 1000,
         "window_minutes_covered": 6.9
       }
@@ -329,19 +329,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NEWS_RISK",
-      "strategy": "None",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "High-impact news safety filter active \u2014 new entry blocked"
+      "wait_reason": "1H swing BUY opposes day-candle SELL \u2014 wait for alignment"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NEWS_RISK",
-      "strategy": "None",
+      "regime": "Playlist SELL Trend",
+      "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "High-impact news safety filter active \u2014 new entry blocked"
+      "wait_reason": "Confirmation present but no zone breakout / fresh 1H zone touch within 8 bars"
     }
   ],
   "signals": [
@@ -429,13 +429,6 @@
         "close": 3595.4
       },
       "candles": [
-        {
-          "t": 1797966900,
-          "o": 3610.2,
-          "h": 3611.9,
-          "l": 3607.5,
-          "c": 3609.5
-        },
         {
           "t": 1797967800,
           "o": 3609.9,
@@ -655,7 +648,7 @@
         },
         {
           "t": 1797999300,
-          "o": 3608.0,
+          "o": 3607.7,
           "h": 3608.0,
           "l": 3603.8,
           "c": 3604.0
@@ -683,14 +676,14 @@
         },
         {
           "t": 1798002900,
-          "o": 3603.4,
+          "o": 3603.0,
           "h": 3604.4,
           "l": 3598.5,
           "c": 3599.2
         },
         {
           "t": 1798003800,
-          "o": 3598.3,
+          "o": 3598.5,
           "h": 3609.1,
           "l": 3598.3,
           "c": 3604.6
@@ -704,7 +697,7 @@
         },
         {
           "t": 1798005600,
-          "o": 3610.1,
+          "o": 3610.5,
           "h": 3610.8,
           "l": 3604.0,
           "c": 3608.5
@@ -732,7 +725,7 @@
         },
         {
           "t": 1798009200,
-          "o": 3608.5,
+          "o": 3607.9,
           "h": 3613.0,
           "l": 3607.0,
           "c": 3607.5
@@ -742,18 +735,18 @@
           "o": 3607.6,
           "h": 3617.4,
           "l": 3607.4,
-          "c": 3615.0
+          "c": 3614.8
         },
         {
           "t": 1798011000,
-          "o": 3615.6,
+          "o": 3615.2,
           "h": 3622.4,
           "l": 3614.2,
-          "c": 3622.4
+          "c": 3622.0
         },
         {
           "t": 1798011900,
-          "o": 3621.9,
+          "o": 3622.0,
           "h": 3625.5,
           "l": 3620.5,
           "c": 3624.5
@@ -788,7 +781,7 @@
         },
         {
           "t": 1798016400,
-          "o": 3623.2,
+          "o": 3623.3,
           "h": 3628.6,
           "l": 3620.9,
           "c": 3624.2
@@ -802,7 +795,7 @@
         },
         {
           "t": 1798018200,
-          "o": 3618.8,
+          "o": 3619.2,
           "h": 3622.3,
           "l": 3616.9,
           "c": 3620.8
@@ -826,7 +819,7 @@
           "o": 3622.4,
           "h": 3623.0,
           "l": 3617.4,
-          "c": 3617.9
+          "c": 3618.0
         },
         {
           "t": 1798021800,
@@ -851,7 +844,7 @@
         },
         {
           "t": 1798024500,
-          "o": 3623.0,
+          "o": 3623.1,
           "h": 3624.1,
           "l": 3619.1,
           "c": 3619.6
@@ -886,7 +879,7 @@
         },
         {
           "t": 1798029000,
-          "o": 3613.9,
+          "o": 3613.8,
           "h": 3615.3,
           "l": 3608.5,
           "c": 3614.6
@@ -900,24 +893,31 @@
         },
         {
           "t": 1798030800,
-          "o": 3614.5,
+          "o": 3614.9,
           "h": 3618.1,
           "l": 3611.3,
           "c": 3612.3
         },
         {
           "t": 1798031700,
-          "o": 3612.1,
+          "o": 3612.0,
           "h": 3617.9,
           "l": 3611.3,
-          "c": 3617.7
+          "c": 3616.7
         },
         {
           "t": 1798032600,
-          "o": 3616.7,
+          "o": 3614.2,
           "h": 3622.4,
-          "l": 3606.0,
-          "c": 3610.9
+          "l": 3601.3,
+          "c": 3602.2
+        },
+        {
+          "t": 1798033500,
+          "o": 3601.9,
+          "h": 3602.0,
+          "l": 3594.3,
+          "c": 3597.7
         }
       ],
       "id": "XAUUSD_202612221401",
@@ -927,7 +927,7 @@
       "expires_at": "2026-12-22 18:01 UTC",
       "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 0.0,
+      "mfe_r": 0.096,
       "mae_r": -5.204,
       "missed_tp1": 0,
       "missed_tp2": 0,
