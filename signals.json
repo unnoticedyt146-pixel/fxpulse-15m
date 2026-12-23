@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-23 00:45 UTC",
+  "updated_at": "2026-12-23 01:00 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-23 00:45 UTC",
+    "updated_at": "2026-12-23 01:00 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1326336.24,
-        "sell_usd": 1116934.04,
-        "buy_pct": 54.3,
+        "buy_usd": 822685.62,
+        "sell_usd": 549626.37,
+        "buy_pct": 59.9,
         "trades": 1000,
-        "window_minutes_covered": 6.4
+        "window_minutes_covered": 7.9
       }
     }
   },
@@ -341,19 +341,19 @@
       "pair": "BTC/USD",
       "category": "CRYPTO",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
+      "regime": "Playlist SELL Trend",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Volatility spike (ATR 2.0x normal) \u2014 wait for calm"
     },
     {
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "NO_DAY_CANDLE",
+      "regime": "HTF_CONFLICT",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "Today's daily candle is flat / no bars today \u2014 no trade"
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
     }
   ],
   "signals": [
@@ -441,13 +441,6 @@
         "close": 3595.4
       },
       "candles": [
-        {
-          "t": 1797920100,
-          "o": 3620.6,
-          "h": 3622.1,
-          "l": 3615.3,
-          "c": 3616.6
-        },
         {
           "t": 1797921000,
           "o": 3616.2,
@@ -928,8 +921,15 @@
           "t": 1797985800,
           "o": 3617.4,
           "h": 3620.1,
-          "l": 3616.7,
-          "c": 3617.0
+          "l": 3616.3,
+          "c": 3616.9
+        },
+        {
+          "t": 1797986700,
+          "o": 3617.0,
+          "h": 3621.7,
+          "l": 3616.3,
+          "c": 3621.3
         }
       ],
       "id": "XAUUSD_202612221401",
