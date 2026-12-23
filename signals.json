@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-23 20:30 UTC",
+  "updated_at": "2026-12-23 20:45 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-23 20:30 UTC",
+    "updated_at": "2026-12-23 20:45 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1785275.85,
-        "sell_usd": 203826.22,
-        "buy_pct": 89.8,
+        "buy_usd": 576329.37,
+        "sell_usd": 6065462.39,
+        "buy_pct": 8.7,
         "trades": 1000,
-        "window_minutes_covered": 10.8
+        "window_minutes_covered": 5.7
       }
     }
   },
@@ -429,13 +429,6 @@
         "close": 3595.4
       },
       "candles": [
-        {
-          "t": 1797994800,
-          "o": 3621.3,
-          "h": 3621.3,
-          "l": 3616.9,
-          "c": 3617.4
-        },
         {
           "t": 1797995700,
           "o": 3617.8,
@@ -917,7 +910,14 @@
           "o": 3628.8,
           "h": 3632.2,
           "l": 3628.4,
-          "c": 3631.3
+          "c": 3631.4
+        },
+        {
+          "t": 1798057800,
+          "o": 3631.2,
+          "h": 3636.9,
+          "l": 3631.0,
+          "c": 3636.3
         }
       ],
       "id": "XAUUSD_202612221401",
