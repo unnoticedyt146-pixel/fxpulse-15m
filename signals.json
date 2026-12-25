@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-25 07:01 UTC",
+  "updated_at": "2026-12-25 07:15 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-25 07:01 UTC",
+    "updated_at": "2026-12-25 07:16 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 499016.8,
-        "sell_usd": 560868.31,
-        "buy_pct": 47.1,
+        "buy_usd": 1433097.59,
+        "sell_usd": 149054.64,
+        "buy_pct": 90.6,
         "trades": 1000,
-        "window_minutes_covered": 11.8
+        "window_minutes_covered": 10.6
       }
     }
   },
@@ -321,11 +321,11 @@
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "WAIT",
+      "decision": "BUY",
       "regime": "Playlist BUY Trend",
-      "strategy": "Playlist Zone",
-      "score": 0,
-      "wait_reason": "Opposing zone too close (room 0.23R) \u2014 no room to TP, wait for better location"
+      "strategy": "Playlist FVG Zone",
+      "score": 79,
+      "wait_reason": "[Playlist BUY Trend \u2022 Playlist FVG Zone] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Fresh 1H FVG zone touch + 30m aligned + 15m confirmation"
     },
     {
       "pair": "XAU/USD",
@@ -338,6 +338,355 @@
     }
   ],
   "signals": [
+    {
+      "engine_version": "V2.7.1-TrendMemoryFix",
+      "pair": "BTC/USD",
+      "category": "CRYPTO",
+      "timeframe": "15M",
+      "type": "BUY",
+      "decision": "BUY",
+      "setup_tier": "VALID_SETUP",
+      "wait_reason": "",
+      "strategy": "Playlist FVG Zone",
+      "regime": "Playlist BUY Trend",
+      "score": 79,
+      "confidence": 79,
+      "evidence_breakdown": {
+        "daily_bias": "BUY",
+        "daily_candle": "BUY",
+        "candle_colour": "green",
+        "htf_trend": "BUY",
+        "tf30_aligned": true,
+        "zone_kind": "FVG",
+        "sweep": false,
+        "tp_info": {
+          "tp_basis": "opposing_zones",
+          "room_r": 3.12,
+          "walls": [
+            50355.24482421875,
+            50801.6771484375,
+            52138.72470703125
+          ]
+        },
+        "trend_1h": "BUY",
+        "zone_plan": {
+          "type": "zone_touch",
+          "zone_lo": 49380.99,
+          "zone_hi": 49647.94,
+          "tp1": 50340.48,
+          "tp2": 50786.91
+        }
+      },
+      "mandatory_checks": {
+        "closed_candle": true,
+        "session_liquidity": true,
+        "news_safety": true,
+        "exposure_limit": true,
+        "spread_limit": true,
+        "risk_reward": true
+      },
+      "htf_liquidity_map": {
+        "h1_high": 49919.21875,
+        "h1_low": 47561.73046875,
+        "h4_high": 49919.21875,
+        "h4_low": 46088.94921875,
+        "nearest_resistance": 49919.21875,
+        "nearest_support": 47561.73046875
+      },
+      "ref_close": 49750.04,
+      "entry": 49772.43,
+      "sl": 49585.5,
+      "pips_sl": 186.93,
+      "tp1": 50340.48,
+      "pips_tp1": 568.05,
+      "tp2": 50786.91,
+      "pips_tp2": 1014.48,
+      "rr_ratio": "1:3",
+      "atr_closed": 147.68,
+      "entry_extension_atr": 1.6,
+      "execution_cost_model": "0.05% Spread (1.0x) + 0.04% Slip + 0.08% Comm",
+      "reason": "[Playlist BUY Trend \u2022 Playlist FVG Zone] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Fresh 1H FVG zone touch + 30m aligned + 15m confirmation",
+      "confirmations": [
+        "Day candle green today \u2014 BUY only",
+        "4H swing trend BUY (HH/HL)",
+        "Fresh 1H FVG zone touch + 30m aligned + 15m confirmation"
+      ],
+      "conflicts": [
+        "No major conflicting factors"
+      ],
+      "invalidation_price": 49585.5,
+      "invalidation_reason": "Close beyond zone extreme invalidates playlist setup",
+      "data_source": "Yahoo Finance Feed (BTC-USD)",
+      "session": "24/7 Global Crypto",
+      "signal_candle_time": "2026-12-25 07:00 UTC",
+      "signal_candle_unix": 1798182000,
+      "signal_candle_ohlc": {
+        "open": 49712.04,
+        "high": 49809.43,
+        "low": 49667.55,
+        "close": 49750.04
+      },
+      "candles": [
+        {
+          "t": 1798151400,
+          "o": 49371.23,
+          "h": 49456.17,
+          "l": 48890.94,
+          "c": 48891.72
+        },
+        {
+          "t": 1798152300,
+          "o": 48894.56,
+          "h": 49220.0,
+          "l": 48825.77,
+          "c": 49015.58
+        },
+        {
+          "t": 1798153200,
+          "o": 49018.9,
+          "h": 49179.69,
+          "l": 48996.34,
+          "c": 49178.64
+        },
+        {
+          "t": 1798154100,
+          "o": 49158.2,
+          "h": 49170.25,
+          "l": 49024.92,
+          "c": 49097.44
+        },
+        {
+          "t": 1798155000,
+          "o": 49100.98,
+          "h": 49332.71,
+          "l": 49056.11,
+          "c": 49294.02
+        },
+        {
+          "t": 1798155900,
+          "o": 49283.73,
+          "h": 49321.04,
+          "l": 49181.27,
+          "c": 49181.67
+        },
+        {
+          "t": 1798156800,
+          "o": 49188.29,
+          "h": 49213.86,
+          "l": 49078.07,
+          "c": 49102.32
+        },
+        {
+          "t": 1798157700,
+          "o": 49104.87,
+          "h": 49269.56,
+          "l": 49104.87,
+          "c": 49177.99
+        },
+        {
+          "t": 1798158600,
+          "o": 49175.41,
+          "h": 49301.34,
+          "l": 49120.71,
+          "c": 49264.37
+        },
+        {
+          "t": 1798159500,
+          "o": 49255.91,
+          "h": 49390.93,
+          "l": 49250.96,
+          "c": 49308.34
+        },
+        {
+          "t": 1798160400,
+          "o": 49311.01,
+          "h": 49519.37,
+          "l": 49281.63,
+          "c": 49478.49
+        },
+        {
+          "t": 1798161300,
+          "o": 49476.18,
+          "h": 49493.77,
+          "l": 49260.39,
+          "c": 49279.06
+        },
+        {
+          "t": 1798162200,
+          "o": 49289.11,
+          "h": 49432.86,
+          "l": 49275.6,
+          "c": 49415.47
+        },
+        {
+          "t": 1798163100,
+          "o": 49422.2,
+          "h": 49573.71,
+          "l": 49417.05,
+          "c": 49521.95
+        },
+        {
+          "t": 1798164000,
+          "o": 49525.48,
+          "h": 49605.78,
+          "l": 49409.34,
+          "c": 49442.97
+        },
+        {
+          "t": 1798164900,
+          "o": 49449.32,
+          "h": 49499.6,
+          "l": 49378.15,
+          "c": 49466.74
+        },
+        {
+          "t": 1798165800,
+          "o": 49452.53,
+          "h": 49570.4,
+          "l": 49448.62,
+          "c": 49460.9
+        },
+        {
+          "t": 1798166700,
+          "o": 49457.92,
+          "h": 49522.47,
+          "l": 49324.37,
+          "c": 49337.26
+        },
+        {
+          "t": 1798167600,
+          "o": 49345.59,
+          "h": 49345.59,
+          "l": 49180.87,
+          "c": 49231.28
+        },
+        {
+          "t": 1798168500,
+          "o": 49228.27,
+          "h": 49365.32,
+          "l": 49208.73,
+          "c": 49211.72
+        },
+        {
+          "t": 1798169400,
+          "o": 49206.75,
+          "h": 49430.85,
+          "l": 49187.67,
+          "c": 49404.7
+        },
+        {
+          "t": 1798170300,
+          "o": 49411.61,
+          "h": 49414.72,
+          "l": 49321.69,
+          "c": 49339.63
+        },
+        {
+          "t": 1798171200,
+          "o": 49341.81,
+          "h": 49380.99,
+          "l": 49245.05,
+          "c": 49269.51
+        },
+        {
+          "t": 1798172100,
+          "o": 49269.5,
+          "h": 49338.52,
+          "l": 49212.65,
+          "c": 49234.76
+        },
+        {
+          "t": 1798173000,
+          "o": 49223.66,
+          "h": 49358.45,
+          "l": 49221.92,
+          "c": 49302.54
+        },
+        {
+          "t": 1798173900,
+          "o": 49309.32,
+          "h": 49356.81,
+          "l": 49176.64,
+          "c": 49326.16
+        },
+        {
+          "t": 1798174800,
+          "o": 49321.63,
+          "h": 49546.86,
+          "l": 49281.4,
+          "c": 49527.89
+        },
+        {
+          "t": 1798175700,
+          "o": 49521.85,
+          "h": 49717.84,
+          "l": 49517.85,
+          "c": 49686.57
+        },
+        {
+          "t": 1798176600,
+          "o": 49683.06,
+          "h": 49788.4,
+          "l": 49644.4,
+          "c": 49704.08
+        },
+        {
+          "t": 1798177500,
+          "o": 49704.08,
+          "h": 49776.53,
+          "l": 49600.27,
+          "c": 49665.33
+        },
+        {
+          "t": 1798178400,
+          "o": 49662.55,
+          "h": 49777.79,
+          "l": 49662.55,
+          "c": 49687.58
+        },
+        {
+          "t": 1798179300,
+          "o": 49694.17,
+          "h": 49780.97,
+          "l": 49647.94,
+          "c": 49715.04
+        },
+        {
+          "t": 1798180200,
+          "o": 49705.64,
+          "h": 49785.41,
+          "l": 49661.22,
+          "c": 49663.71
+        },
+        {
+          "t": 1798181100,
+          "o": 49662.71,
+          "h": 49745.41,
+          "l": 49649.46,
+          "c": 49709.9
+        },
+        {
+          "t": 1798182000,
+          "o": 49712.04,
+          "h": 49809.43,
+          "l": 49667.55,
+          "c": 49750.04
+        }
+      ],
+      "id": "BTCUSD_202612250715",
+      "symbol": "BTC/USD",
+      "direction": "BUY",
+      "created_at": "2026-12-25 07:15 UTC",
+      "expires_at": "2026-12-25 11:15 UTC",
+      "status": "ACTIVE",
+      "entry_filled": 1,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "missed_tp1": 0,
+      "missed_tp2": 0,
+      "post_exit_watch": 0,
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+    },
     {
       "engine_version": "V2.7.1-TrendMemoryFix",
       "pair": "XAU/USD",
