@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-25 07:15 UTC",
+  "updated_at": "2026-12-25 07:30 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-25 07:16 UTC",
+    "updated_at": "2026-12-25 07:30 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1433097.59,
-        "sell_usd": 149054.64,
-        "buy_pct": 90.6,
+        "buy_usd": 302143.05,
+        "sell_usd": 2156295.15,
+        "buy_pct": 12.3,
         "trades": 1000,
-        "window_minutes_covered": 10.6
+        "window_minutes_covered": 6.7
       }
     }
   },
@@ -321,11 +321,11 @@
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "BUY",
-      "regime": "Playlist BUY Trend",
-      "strategy": "Playlist FVG Zone",
-      "score": 79,
-      "wait_reason": "[Playlist BUY Trend \u2022 Playlist FVG Zone] Day candle green today \u2014 BUY only + 4H swing trend BUY (HH/HL) + Fresh 1H FVG zone touch + 30m aligned + 15m confirmation"
+      "decision": "ACTIVE",
+      "regime": "Active Trade",
+      "strategy": "Managing Open Position",
+      "score": 85,
+      "wait_reason": "Position currently active/monitoring on dashboard"
     },
     {
       "pair": "XAU/USD",
@@ -685,7 +685,11 @@
       "missed_tp1": 0,
       "missed_tp2": 0,
       "post_exit_watch": 0,
-      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)"
+      "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
+      "exit_decision": "HOLD",
+      "exit_reasons": [
+        "Waiting for closed 15M candle data"
+      ]
     },
     {
       "engine_version": "V2.7.1-TrendMemoryFix",
