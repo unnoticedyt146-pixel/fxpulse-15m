@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-26 11:45 UTC",
+  "updated_at": "2026-12-26 12:01 UTC",
   "btc_bias": "SELL",
   "currency_strength": {
     "USD": 0.0,
@@ -16,28 +16,38 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-26 11:45 UTC",
+    "updated_at": "2026-12-26 12:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 408606.22,
-        "sell_usd": 139362.78,
-        "buy_pct": 74.6,
-        "trades": 1000,
-        "window_minutes_covered": 14.8
+        "buy_usd": 411836.72,
+        "sell_usd": 157730.53,
+        "buy_pct": 72.3,
+        "trades": 974,
+        "window_minutes_covered": 14.9
       }
     }
   },
   "news_events": [],
   "performance": {
-    "closed_trades": 37,
-    "win_rate": 43.2,
-    "profit_factor": 0.96,
-    "avg_r": -0.03,
-    "expectancy": -0.03,
+    "closed_trades": 38,
+    "win_rate": 42.1,
+    "profit_factor": 0.91,
+    "avg_r": -0.05,
+    "expectancy": -0.05,
     "max_drawdown_r": 8.0,
     "max_consec_wins": 5,
     "max_consec_losses": 5,
     "by_strategy": {
+      "Playlist FVG Zone": {
+        "closed_trades": 4,
+        "win_rate": 25.0,
+        "profit_factor": 0.67,
+        "avg_r": -0.25,
+        "expectancy": -0.25,
+        "max_drawdown_r": 2.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 2
+      },
       "Playlist OB Zone": {
         "closed_trades": 3,
         "win_rate": 33.3,
@@ -57,16 +67,6 @@
         "max_drawdown_r": 8.0,
         "max_consec_wins": 5,
         "max_consec_losses": 4
-      },
-      "Playlist FVG Zone": {
-        "closed_trades": 3,
-        "win_rate": 33.3,
-        "profit_factor": 1.0,
-        "avg_r": 0.0,
-        "expectancy": 0.0,
-        "max_drawdown_r": 1.0,
-        "max_consec_wins": 1,
-        "max_consec_losses": 1
       },
       "Playlist SR Zone": {
         "closed_trades": 3,
@@ -90,6 +90,16 @@
       }
     },
     "by_pair": {
+      "BTC/USD": {
+        "closed_trades": 4,
+        "win_rate": 25.0,
+        "profit_factor": 0.33,
+        "avg_r": -0.5,
+        "expectancy": -0.5,
+        "max_drawdown_r": 2.0,
+        "max_consec_wins": 1,
+        "max_consec_losses": 2
+      },
       "XAU/USD": {
         "closed_trades": 5,
         "win_rate": 60.0,
@@ -99,16 +109,6 @@
         "max_drawdown_r": 1.0,
         "max_consec_wins": 2,
         "max_consec_losses": 1
-      },
-      "BTC/USD": {
-        "closed_trades": 3,
-        "win_rate": 33.3,
-        "profit_factor": 0.5,
-        "avg_r": -0.33,
-        "expectancy": -0.33,
-        "max_drawdown_r": 2.0,
-        "max_consec_wins": 1,
-        "max_consec_losses": 2
       },
       "USD/JPY": {
         "closed_trades": 5,
@@ -282,6 +282,16 @@
       }
     },
     "by_regime": {
+      "Playlist BUY Trend": {
+        "closed_trades": 16,
+        "win_rate": 31.2,
+        "profit_factor": 0.47,
+        "avg_r": -0.37,
+        "expectancy": -0.37,
+        "max_drawdown_r": 9.0,
+        "max_consec_wins": 4,
+        "max_consec_losses": 6
+      },
       "Playlist SELL Trend": {
         "closed_trades": 19,
         "win_rate": 52.6,
@@ -291,16 +301,6 @@
         "max_drawdown_r": 2.0,
         "max_consec_wins": 3,
         "max_consec_losses": 2
-      },
-      "Playlist BUY Trend": {
-        "closed_trades": 15,
-        "win_rate": 33.3,
-        "profit_factor": 0.51,
-        "avg_r": -0.32,
-        "expectancy": -0.32,
-        "max_drawdown_r": 8.0,
-        "max_consec_wins": 4,
-        "max_consec_losses": 5
       },
       "Trending Market": {
         "closed_trades": 3,
@@ -321,11 +321,11 @@
     {
       "pair": "BTC/USD",
       "category": "CRYPTO",
-      "decision": "ACTIVE",
-      "regime": "Active Trade",
-      "strategy": "Managing Open Position",
-      "score": 85,
-      "wait_reason": "Position currently active/monitoring on dashboard"
+      "decision": "WAIT",
+      "regime": "HTF_CONFLICT",
+      "strategy": "Playlist Zone",
+      "score": 0,
+      "wait_reason": "Day candle red (SELL) but 4H swing BUY opposes \u2014 wait for alignment"
     },
     {
       "pair": "XAU/USD",
@@ -427,41 +427,6 @@
         "close": 49750.04
       },
       "candles": [
-        {
-          "t": 1798151400,
-          "o": 49371.23,
-          "h": 49456.17,
-          "l": 48890.94,
-          "c": 48891.72
-        },
-        {
-          "t": 1798152300,
-          "o": 48894.56,
-          "h": 49220.0,
-          "l": 48825.77,
-          "c": 49015.58
-        },
-        {
-          "t": 1798153200,
-          "o": 49018.9,
-          "h": 49179.69,
-          "l": 48996.34,
-          "c": 49178.64
-        },
-        {
-          "t": 1798154100,
-          "o": 49158.2,
-          "h": 49170.25,
-          "l": 49024.92,
-          "c": 49097.44
-        },
-        {
-          "t": 1798155000,
-          "o": 49100.98,
-          "h": 49332.71,
-          "l": 49056.11,
-          "c": 49294.02
-        },
         {
           "t": 1798155900,
           "o": 49283.73,
@@ -671,6 +636,286 @@
           "h": 49809.43,
           "l": 49667.55,
           "c": 49750.04
+        },
+        {
+          "t": 1798250400,
+          "o": 49993.6,
+          "h": 50051.2,
+          "l": 49915.2,
+          "c": 49930.0
+        },
+        {
+          "t": 1798251300,
+          "o": 49930.0,
+          "h": 50075.0,
+          "l": 49926.4,
+          "c": 50021.4
+        },
+        {
+          "t": 1798252200,
+          "o": 50021.4,
+          "h": 50130.8,
+          "l": 49702.2,
+          "c": 49773.7
+        },
+        {
+          "t": 1798253100,
+          "o": 49773.7,
+          "h": 49803.9,
+          "l": 49415.6,
+          "c": 49501.1
+        },
+        {
+          "t": 1798254000,
+          "o": 49501.1,
+          "h": 49588.1,
+          "l": 49168.6,
+          "c": 49329.4
+        },
+        {
+          "t": 1798254900,
+          "o": 49329.4,
+          "h": 49475.1,
+          "l": 49321.9,
+          "c": 49402.5
+        },
+        {
+          "t": 1798255800,
+          "o": 49402.5,
+          "h": 49520.5,
+          "l": 49385.4,
+          "c": 49440.1
+        },
+        {
+          "t": 1798256700,
+          "o": 49440.1,
+          "h": 49500.0,
+          "l": 48680.1,
+          "c": 48986.1
+        },
+        {
+          "t": 1798257600,
+          "o": 48986.1,
+          "h": 49028.0,
+          "l": 48747.6,
+          "c": 48906.0
+        },
+        {
+          "t": 1798258500,
+          "o": 48906.0,
+          "h": 48910.8,
+          "l": 48700.0,
+          "c": 48845.3
+        },
+        {
+          "t": 1798259400,
+          "o": 48845.3,
+          "h": 48979.6,
+          "l": 48836.6,
+          "c": 48893.9
+        },
+        {
+          "t": 1798260300,
+          "o": 48893.9,
+          "h": 49080.0,
+          "l": 48865.2,
+          "c": 49060.0
+        },
+        {
+          "t": 1798261200,
+          "o": 49060.0,
+          "h": 49115.0,
+          "l": 48888.0,
+          "c": 48935.7
+        },
+        {
+          "t": 1798262100,
+          "o": 48935.7,
+          "h": 48990.0,
+          "l": 48888.7,
+          "c": 48939.9
+        },
+        {
+          "t": 1798263000,
+          "o": 48939.9,
+          "h": 48986.2,
+          "l": 48898.4,
+          "c": 48981.5
+        },
+        {
+          "t": 1798263900,
+          "o": 48981.5,
+          "h": 49042.8,
+          "l": 48937.4,
+          "c": 48966.2
+        },
+        {
+          "t": 1798264800,
+          "o": 48966.2,
+          "h": 49033.1,
+          "l": 48892.5,
+          "c": 48896.5
+        },
+        {
+          "t": 1798265700,
+          "o": 48896.5,
+          "h": 48963.5,
+          "l": 48880.4,
+          "c": 48930.0
+        },
+        {
+          "t": 1798266600,
+          "o": 48930.0,
+          "h": 48974.4,
+          "l": 48900.9,
+          "c": 48932.3
+        },
+        {
+          "t": 1798267500,
+          "o": 48932.3,
+          "h": 48945.8,
+          "l": 48890.9,
+          "c": 48945.5
+        },
+        {
+          "t": 1798268400,
+          "o": 48945.5,
+          "h": 49013.4,
+          "l": 48896.6,
+          "c": 48963.5
+        },
+        {
+          "t": 1798269300,
+          "o": 48963.5,
+          "h": 49037.9,
+          "l": 48941.8,
+          "c": 48983.2
+        },
+        {
+          "t": 1798270200,
+          "o": 48983.2,
+          "h": 49048.1,
+          "l": 48954.6,
+          "c": 49021.0
+        },
+        {
+          "t": 1798271100,
+          "o": 49021.0,
+          "h": 49273.1,
+          "l": 48999.1,
+          "c": 49200.0
+        },
+        {
+          "t": 1798272000,
+          "o": 49200.0,
+          "h": 49286.4,
+          "l": 49145.0,
+          "c": 49225.3
+        },
+        {
+          "t": 1798272900,
+          "o": 49225.3,
+          "h": 49225.6,
+          "l": 49086.1,
+          "c": 49110.3
+        },
+        {
+          "t": 1798273800,
+          "o": 49110.3,
+          "h": 49135.6,
+          "l": 49053.3,
+          "c": 49093.1
+        },
+        {
+          "t": 1798274700,
+          "o": 49093.1,
+          "h": 49165.1,
+          "l": 49093.1,
+          "c": 49111.8
+        },
+        {
+          "t": 1798275600,
+          "o": 49111.8,
+          "h": 49170.0,
+          "l": 49072.2,
+          "c": 49141.6
+        },
+        {
+          "t": 1798276500,
+          "o": 49141.6,
+          "h": 49144.7,
+          "l": 49065.1,
+          "c": 49070.7
+        },
+        {
+          "t": 1798277400,
+          "o": 49070.7,
+          "h": 49137.7,
+          "l": 48919.8,
+          "c": 48950.9
+        },
+        {
+          "t": 1798278300,
+          "o": 48950.9,
+          "h": 48990.0,
+          "l": 48752.7,
+          "c": 48811.0
+        },
+        {
+          "t": 1798279200,
+          "o": 48811.0,
+          "h": 48905.5,
+          "l": 48600.0,
+          "c": 48897.4
+        },
+        {
+          "t": 1798280100,
+          "o": 48897.4,
+          "h": 48957.5,
+          "l": 48862.4,
+          "c": 48912.7
+        },
+        {
+          "t": 1798281000,
+          "o": 48912.7,
+          "h": 49117.3,
+          "l": 48907.1,
+          "c": 49026.5
+        },
+        {
+          "t": 1798281900,
+          "o": 49026.5,
+          "h": 49460.1,
+          "l": 49025.7,
+          "c": 49360.8
+        },
+        {
+          "t": 1798282800,
+          "o": 49360.8,
+          "h": 49438.9,
+          "l": 49295.5,
+          "c": 49349.7
+        },
+        {
+          "t": 1798283700,
+          "o": 49349.7,
+          "h": 49372.6,
+          "l": 49222.6,
+          "c": 49260.0
+        },
+        {
+          "t": 1798284600,
+          "o": 49260.0,
+          "h": 49291.4,
+          "l": 49206.2,
+          "c": 49239.6
+        },
+        {
+          "t": 1798285500,
+          "o": 49239.6,
+          "h": 49315.3,
+          "l": 49218.7,
+          "c": 49260.9
         }
       ],
       "id": "BTCUSD_202612250715",
@@ -678,18 +923,21 @@
       "direction": "BUY",
       "created_at": "2026-12-25 07:15 UTC",
       "expires_at": "2026-12-25 11:15 UTC",
-      "status": "ACTIVE",
+      "status": "SL_HIT",
       "entry_filled": 1,
-      "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mfe_r": 0.289,
+      "mae_r": -2.162,
       "missed_tp1": 0,
       "missed_tp2": 0,
-      "post_exit_watch": 0,
+      "post_exit_watch": 1,
       "ai_verdict": "Groq auditor API error - auditor bypassed (fail-open)",
-      "exit_decision": "HOLD",
+      "exit_decision": "SL_HIT",
       "exit_reasons": [
-        "Waiting for closed 15M candle data"
-      ]
+        "Stop Loss hit (conservative same-candle SL-first check)"
+      ],
+      "filled_at": "2026-12-25T07:15:00+00:00",
+      "exit_time": "2026-12-26 12:01 UTC",
+      "r_multiple": -1.0
     },
     {
       "engine_version": "V2.7.1-TrendMemoryFix",
