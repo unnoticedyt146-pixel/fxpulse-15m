@@ -1,7 +1,7 @@
 {
   "engine_version": "V2.7.1-TrendMemoryFix",
   "exit_engine_version": "V1.2-NoEarlyExit",
-  "updated_at": "2026-12-30 14:45 UTC",
+  "updated_at": "2026-12-30 15:01 UTC",
   "btc_bias": "BUY",
   "currency_strength": {
     "USD": 0.0,
@@ -16,14 +16,14 @@
   "buy_sell": {
     "source": "Kraken",
     "window_minutes": 15,
-    "updated_at": "2026-12-30 14:45 UTC",
+    "updated_at": "2026-12-30 15:01 UTC",
     "pairs": {
       "BTC/USD": {
-        "buy_usd": 1135362.71,
-        "sell_usd": 1135974.85,
-        "buy_pct": 50.0,
+        "buy_usd": 1700038.82,
+        "sell_usd": 159742.14,
+        "buy_pct": 91.4,
         "trades": 1000,
-        "window_minutes_covered": 6.4
+        "window_minutes_covered": 3.9
       }
     }
   },
@@ -338,10 +338,10 @@
       "pair": "XAU/USD",
       "category": "METALS_INDICES",
       "decision": "WAIT",
-      "regime": "Playlist SELL Trend",
+      "regime": "HTF_CONFLICT",
       "strategy": "Playlist Zone",
       "score": 0,
-      "wait_reason": "30min candle not aligned with day-candle direction \u2014 wait"
+      "wait_reason": "Day candle green (BUY) but 4H swing SELL opposes \u2014 wait for alignment"
     }
   ],
   "signals": [
